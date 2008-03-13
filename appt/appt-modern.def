@@ -1,0 +1,9 @@
+EXPORTS
+    GetExeName=?GetExeName@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ @1
+    GetAppName=?GetAppName@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ @2
+    GetLongName=?GetLongName@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ @3
+    GetCompany=?GetCompany@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ @4
+    GetLogo=?GetLogo@@YAPAUHBITMAP__@@XZ @5
+    GetAppKey=?GetAppKey@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ @6
+    GetIDApp=?GetIDApp@@YAHXZ @7
+    GetURL=?GetURL@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ @8

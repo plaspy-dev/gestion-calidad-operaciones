@@ -99,6 +99,10 @@ void CMiscelaneosView::OnInitialUpdate()
 void CMiscelaneosView::OnBnClickedBaceptar()
 {
 	CQuery query("shared");
+	if(m_ENombre.Text.IsEmpty()) {
+		SetErrorEx(&m_ENombre, "El nombre no puede estar en blanco", 2, "miscelaneos");
+		return;
+	}
 	query["nombre"]= m_ENombre.Text;
 	query["descripcion"]= m_EDescripcion.Text;
 	CString temp;
@@ -128,6 +132,7 @@ void CMiscelaneosView::OnBnClickedBcancelar()
 	m_dwCurrentID=0;
 	m_ENombre.Text="";
 	m_EDescripcion.Text="";
+	m_BAceptar.SetWindowText("Nuevo");
 	m_ENombre.SetFocus();
 }
 
@@ -157,6 +162,7 @@ void CMiscelaneosView::OnEditar() {
 	m_dwCurrentID= m_LCElementos.GetItemData(index);
 	m_ENombre.Text= m_LCElementos.GetItemText(index, 0);
 	m_EDescripcion.Text= m_LCElementos.GetItemText(index, 1);
+	m_BAceptar.SetWindowText("Editar");
 	m_ENombre.SetFocus();
 }
 

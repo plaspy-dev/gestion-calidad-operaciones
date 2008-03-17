@@ -4,6 +4,7 @@
 #include "stdafx.h"
 #include "Template.h"
 # include "TemplateView.h"
+# include "fichatecnicaview.h"
 
 #include "MainFrm.h"
 
@@ -281,14 +282,15 @@ bool CMainFrame::LoadDocumentos() {
 
 	HTREEITEM hRoot;
 
-	hRoot= m_pNavBar.m_Tree.InsertItem(CApplicacion::GetAppName());
+	hRoot= m_pNavBar.m_Tree.InsertItem("Contratos");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 
 	CNewMenu *mimenu= new CNewMenu();
 
 	mimenu->CreateMenu();
 
-	LoadDocument(mimenu, hRoot, "Consecutivo contratos", IDR_TemplateTYPE ,RUNTIME_CLASS(CTemplateView));	
+	LoadDocument(mimenu, hRoot, "Consecutivo", IDR_TemplateTYPE ,RUNTIME_CLASS(CTemplateView));	
+	LoadDocument(mimenu, hRoot, "Ficha técnica", IDR_TemplateTYPE ,RUNTIME_CLASS(CFichaTecnicaView));
 	m_pMenus.Add(CApplicacion::GetAppName(), (DWORD)mimenu);
 
 	m_pNavBar.m_Tree.Expand(hRoot, TVE_EXPAND);

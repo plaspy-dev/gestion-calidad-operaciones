@@ -6,6 +6,7 @@ EXPORTS
 LoadFunciones		@1
 InitAdministrador	@2
 Miscelaneos			@3
+EntidadesView		@4
 
 ; Explicit exports can go here
 DllRegisterServer   @10 PRIVATE

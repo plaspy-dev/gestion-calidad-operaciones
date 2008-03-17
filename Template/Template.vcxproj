@@ -132,6 +132,7 @@
     <ClCompile Include="errorreport\ExceptionHandler.cpp" />
     <ClCompile Include="errorreport\GetWinVer.cpp" />
     <ClCompile Include="errorreport\MiniVersion.cpp" />
+    <ClCompile Include="FichaTecnicaView.cpp" />
     <ClCompile Include="MainFrm.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -146,6 +147,7 @@
     <ClInclude Include="errorreport\ExceptionHandler.h" />
     <ClInclude Include="errorreport\GetWinVer.h" />
     <ClInclude Include="errorreport\MiniVersion.h" />
+    <ClInclude Include="FichaTecnicaView.h" />
     <ClInclude Include="MainFrm.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="stdafx.h" />

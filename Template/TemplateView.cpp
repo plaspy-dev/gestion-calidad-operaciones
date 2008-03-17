@@ -20,6 +20,7 @@ BEGIN_MESSAGE_MAP(CTemplateView, CConectorFormView)
 	ON_BN_CLICKED(IDC_BACEPTAR, &CTemplateView::OnBnClickedBaceptar)
 	ON_BN_CLICKED(IDC_BCANCELAR, &CTemplateView::OnBnClickedBcancelar)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_WM_DESTROY()
 END_MESSAGE_MAP()
 
 // Construcción o destrucción de CTemplateView
@@ -63,7 +64,10 @@ BOOL CTemplateView::PreCreateWindow(CREATESTRUCT& cs)
 void CTemplateView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
-	GetDocument()->SetTitle("Consecutivo contratos");
+	GetDocument()->SetTitle("Consecutivo");
+
+	m_EAno.SetLimitText(4);
+	m_EObjeto.InitMultiline();
 
 	CQuery query("shared");
 	query+="id";
@@ -71,6 +75,9 @@ void CTemplateView::OnInitialUpdate()
 
 	m_pConector->Query(query.GetSelect("nReservado='3' AND (szReservado IS NULL OR szReservado!=-1)"), query_tipos, this);
 	m_pConector->Query(query.GetSelect("nReservado='4' AND (szReservado IS NULL OR szReservado!=-1)"), query_sectores, this);
+
+	query.SetTabla("entidades");
+	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_entidades, this);
 
 	OnBnClickedBcancelar();
 }
@@ -96,7 +103,7 @@ void CTemplateView::Dump(CDumpContext& dc) const
 void CTemplateView::OnEnKillfocusEnumero()
 {
 	CString temp= m_ENumero.Text;
-	if(temp==m_szNumero || m_szNumero.IsEmpty())
+	if(temp==m_szNumero || temp.IsEmpty())
 		return;
 	m_szNumero= temp;
 
@@ -142,7 +149,12 @@ void CTemplateView::OnBnClickedBaceptar()
 	query["numero"]= m_EContrato.Text;
 	query["vtl"]= m_EVTL.Text;
 	query["participacion"]= m_EParticipacion.Text;
-	query["contratante"]= m_CBEntidad.Text;
+	if(m_CBEntidad.SelectedIndex==-1) {
+		SetErrorEx(&m_CBEntidad, "Por favor seleccione una entidad", 2, "consecutivos");
+		return;
+	}
+	temp.Format("%d", m_CBEntidad.SelectedData);
+	query["contratante"]= temp;
 	query["areaintervencion"]= m_EArea.Text;
 	query["valor"]= m_EValor.Text;
 	query["smmlv"]= m_ESMMLV.Text;
@@ -191,7 +203,7 @@ void CTemplateView::OnBnClickedBcancelar()
 	m_szID="";
 	m_szNumero="";
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM contratos",query_maxcontrato, this);
-	m_ENumero.SetFocus();
+	SetError(&m_ENumero, "Listo");
 }
 
 LRESULT CTemplateView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -219,18 +231,27 @@ LRESULT CTemplateView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				tiempo.SetStringDateTime(query["final"]);
 				m_DTFinal.SetTime(tiempo);
 			} else if(query.GetID()==query_maxcontrato) {
-				m_ENumero.Text=query[0];
+				m_ENumero.Text=m_szNumero=query[0];
+				m_ENumero.SetSel(0,-1);
 			} else if(query.GetID()==query_tipos) {
 				m_CBTipo.SetItemData(m_CBTipo.AddString(query["nombre"]), atoi(query["id"]));
 			} else if(query.GetID()==query_sectores) {
 				m_CBSector.SetItemData(m_CBSector.AddString(query["nombre"]), atoi(query["id"]));
+			} else if(query.GetID()==query_entidades) {
+				m_CBEntidad.SetItemData(m_CBEntidad.AddString(query["nombre"]), atoi(query["id"]));
 			}
 			break;
 		case QUERY_EMPTY:
 			if(query.GetID()==query_contrato) {
-				Clean();
+				OnBnClickedBcancelar();
 			}
 			break;
 	}
 	return 0;
+}
+
+void CTemplateView::OnDestroy()
+{
+	m_ENumero.Text="";
+	CConectorFormView::OnDestroy();
 }

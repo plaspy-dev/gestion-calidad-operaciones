@@ -20,6 +20,7 @@ protected: // Crear sólo a partir de serialización
 		query_maxcontrato,
 		query_tipos, 
 		query_sectores,
+		query_entidades,
 	};
 public:
 	enum{ IDD = IDD_TEMPLATE_FORM };
@@ -31,8 +32,8 @@ public:
 public:
 	virtual BOOL PreCreateWindow(CREATESTRUCT& cs);
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // Compatibilidad con DDX/DDV
-	virtual void OnInitialUpdate(); // Se llama la primera vez después de la construcción
+	virtual void DoDataExchange(CDataExchange* pDX);
+	virtual void OnInitialUpdate();
 
 // Implementación
 public:
@@ -71,6 +72,7 @@ public:
 
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	void Clean();
+	afx_msg void OnDestroy();
 };
 
 

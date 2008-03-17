@@ -8,6 +8,7 @@
 #endif
 
 # include <definiciones.h>
+# include "resource.h"
 
 class CAdministradorApp : public CWinApp
 {

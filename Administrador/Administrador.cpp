@@ -6,6 +6,7 @@
 
 # include "FormUser.h"
 # include "miscelaneosview.h"
+# include "entidadesview.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -50,6 +51,7 @@ __declspec(dllexport) UINT LoadFunciones( CStringArray *funciones) {
 	new CDynLinkLibrary(AdministradorDLL);
 	(*funciones).Add("InitAdministrador");
 	(*funciones).Add("Miscelaneos");
+	(*funciones).Add("EntidadesView");
 	return 1;
 }
 
@@ -138,3 +140,25 @@ __declspec(dllexport) CMultiDocTemplateXP *Miscelaneos(CString *strLabel, DWORD 
 	*parent= "Administrador";
 	return pDocTemplate;
 }
+
+__declspec(dllexport) CMultiDocTemplateXP *EntidadesView(CString *strLabel, DWORD dwGrupo, CString *parent)
+{
+	if( (dwGrupo & 1)==0)
+		return NULL;
+	HICON hIcon;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+											RUNTIME_CLASS(CComponentesDoc),
+											RUNTIME_CLASS(CMDIChildWndXP),
+											RUNTIME_CLASS(CEntidadesView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Entidades";
+	*parent= "Administrador";
+	return pDocTemplate;
+}
+
+

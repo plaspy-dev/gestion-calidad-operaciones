@@ -128,11 +128,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ArchivosID.cpp" />
+    <ClCompile Include="CorrespondenciaDlg.cpp" />
+    <ClCompile Include="CorrespondenciaRecibidaView.cpp" />
+    <ClCompile Include="EditToolBar.cpp" />
     <ClCompile Include="errorreport\ExceptionAttacher.cpp" />
     <ClCompile Include="errorreport\ExceptionHandler.cpp" />
     <ClCompile Include="errorreport\GetWinVer.cpp" />
     <ClCompile Include="errorreport\MiniVersion.cpp" />
+    <ClCompile Include="EvaluacionProveedoresView.cpp" />
+    <ClCompile Include="FichaTecnicaDocumentoDlg.cpp" />
     <ClCompile Include="FichaTecnicaView.cpp" />
+    <ClCompile Include="FiltroFichaTecnicaDlg.cpp" />
+    <ClCompile Include="FiltroProveedoresDlg.cpp" />
     <ClCompile Include="MainFrm.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -142,12 +150,20 @@
     <ClCompile Include="TemplateView.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ArchivosID.h" />
+    <ClInclude Include="CorrespondenciaDlg.h" />
+    <ClInclude Include="CorrespondenciaRecibidaView.h" />
+    <ClInclude Include="EditToolBar.h" />
     <ClInclude Include="errorreport\CrashFileNames.h" />
     <ClInclude Include="errorreport\Dbghelp.h" />
     <ClInclude Include="errorreport\ExceptionHandler.h" />
     <ClInclude Include="errorreport\GetWinVer.h" />
     <ClInclude Include="errorreport\MiniVersion.h" />
+    <ClInclude Include="EvaluacionProveedoresView.h" />
+    <ClInclude Include="FichaTecnicaDocumentoDlg.h" />
     <ClInclude Include="FichaTecnicaView.h" />
+    <ClInclude Include="FiltroFichaTecnicaDlg.h" />
+    <ClInclude Include="FiltroProveedoresDlg.h" />
     <ClInclude Include="MainFrm.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="stdafx.h" />
@@ -166,9 +182,11 @@
     <Image Include="res\loading\loading0009.bmp" />
     <Image Include="res\loading\loading0010.bmp" />
     <Image Include="res\loading\loading0011.bmp" />
+    <Image Include="res\loading\toolbar1.bmp" />
     <Image Include="res\Template.ico" />
     <Image Include="res\TemplateDoc.ico" />
     <Image Include="res\Toolbar.bmp" />
+    <Image Include="res\toolbar1.bmp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Template.rc" />

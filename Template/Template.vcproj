@@ -193,7 +193,39 @@
 			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
 			>
 			<File
+				RelativePath=".\ArchivosID.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\CorrespondenciaDlg.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\CorrespondenciaRecibidaView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\EditToolBar.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\EvaluacionProveedoresView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\FichaTecnicaDocumentoDlg.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\FichaTecnicaView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\FiltroFichaTecnicaDlg.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\FiltroProveedoresDlg.cpp"
 				>
 			</File>
 			<File
@@ -255,7 +287,39 @@
 			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
 			>
 			<File
+				RelativePath=".\ArchivosID.h"
+				>
+			</File>
+			<File
+				RelativePath=".\CorrespondenciaDlg.h"
+				>
+			</File>
+			<File
+				RelativePath=".\CorrespondenciaRecibidaView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\EditToolBar.h"
+				>
+			</File>
+			<File
+				RelativePath=".\EvaluacionProveedoresView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\FichaTecnicaDocumentoDlg.h"
+				>
+			</File>
+			<File
 				RelativePath=".\FichaTecnicaView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\FiltroFichaTecnicaDlg.h"
+				>
+			</File>
+			<File
+				RelativePath=".\FiltroProveedoresDlg.h"
 				>
 			</File>
 			<File
@@ -370,6 +434,14 @@
 			</File>
 			<File
 				RelativePath=".\res\Toolbar.bmp"
+				>
+			</File>
+			<File
+				RelativePath=".\res\toolbar1.bmp"
+				>
+			</File>
+			<File
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

@@ -58,27 +58,6 @@ BOOL CTemplateApp::InitInstance()
 	
 	SetRegistryKey(_T("SDG"));
 
-#if defined(ENABLE_LICENSE_CHECK) && !defined(_DEBUG)
-	CTrialInfo trial;
-	CString commanline= m_lpCmdLine;
-	if( commanline.Find("-Register")!=-1) 
-		return false;
-
-	CMyRegKey key;
-	key.MyOpen(HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey() + "\\control");
-	CDefender info(key.GetString("licencia","", ""));
-	if( info.IsValidSerial()!=&info) {
-		if(GetLicenceDlg()!=IDOK)
-			return false;
-		CDefender info1(key.GetString("licencia","", ""));
-		if( info1.IsValidSerial()!=&info1) {
-			CTrialInfo trial1;
-			if( trial1.GetLeftDays()<0)
-				return false;
-		}
-	}
-#endif	
-
 	CMainFrame* pMainFrame = new CMainFrame;
 	if (!pMainFrame->LoadFrame(IDR_MAINFRAME))
 		return FALSE;

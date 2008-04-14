@@ -1,0 +1,323 @@
+// CorrespondenciaDlg.cpp : implementation file
+//
+
+#include "stdafx.h"
+#include "Template.h"
+#include "CorrespondenciaDlg.h"
+
+
+// CCorrespondenciaDlg dialog
+
+IMPLEMENT_DYNAMIC(CCorrespondenciaDlg, CDialog)
+
+CCorrespondenciaDlg::CCorrespondenciaDlg(CConector *conector,const CString &id/*=""*/,bool enviada/*=true*/, const CString  &respuesta/*=""*/, CWnd* pParent /*=NULL*/)
+	: CDialog(CCorrespondenciaDlg::IDD, pParent)
+{
+	m_bEnviada=enviada;
+	m_pConector=conector;
+	m_szIDRespuesta= respuesta;
+	m_szID=id;
+}
+
+CCorrespondenciaDlg::~CCorrespondenciaDlg()
+{
+}
+
+void CCorrespondenciaDlg::DoDataExchange(CDataExchange* pDX)
+{
+	CDialog::DoDataExchange(pDX);
+	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
+	DDX_Control(pDX, IDC_EREGISTROCR, m_ERegistroCR);
+	DDX_Control(pDX, IDC_EDEPARTAMENTO, m_EDepartamento);
+	DDX_Control(pDX, IDC_EMUNICIPIO, m_EMunicipio);
+	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
+	DDX_Control(pDX, IDC_CRESPONSABLE, m_CBResponsable);
+	DDX_Control(pDX, IDC_EDESTINATARIO, m_EDestinatario);
+	DDX_Control(pDX, IDC_EANEXOS, m_EAnexos);
+	DDX_Control(pDX, IDC_EASUNTOS, m_EAsunto);
+	DDX_Control(pDX, IDC_ETEXTO, m_ETexto);
+	DDX_Control(pDX, IDC_DFECHARESPUESTA, m_DTFechaRespuesta);
+	DDX_Control(pDX, IDC_EREGISTROCE, m_ERegistroCE);
+	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDC_SDESTINATARIO, m_SDestinatario);
+	DDX_Control(pDX, IDC_SREGISTROCR, m_SRegistroCR);
+	DDX_Control(pDX, IDC_SREGISTROCE, m_SRegistroCE);
+	DDX_Control(pDX, IDC_SARCHIVO, m_SArchivo);
+	DDX_Control(pDX, IDC_BEXAMINAR, m_BExaminar);
+	DDX_Control(pDX, IDC_BELIMINAR, m_BEliminar);
+	DDX_Control(pDX, IDC_CARCHIVADO, m_BArchivado);
+	DDX_Control(pDX, IDC_DFECHAARCHIVO, m_DTFechaArchivo);
+	DDX_Control(pDX, IDC_EUBICACION, m_EUbicacion);
+}
+
+
+BEGIN_MESSAGE_MAP(CCorrespondenciaDlg, CDialog)
+	ON_BN_CLICKED(IDOK, &CCorrespondenciaDlg::OnBnClickedOk)
+	ON_BN_CLICKED(IDCANCEL, &CCorrespondenciaDlg::OnBnClickedCancel)
+	ON_MESSAGE(WM_MYSQL,OnMySQLMessage)
+	ON_BN_CLICKED(IDC_BEXAMINAR, &CCorrespondenciaDlg::OnBnClickedBexaminar)
+	ON_BN_CLICKED(IDC_BELIMINAR, &CCorrespondenciaDlg::OnBnClickedBeliminar)
+	ON_STN_CLICKED(IDC_SARCHIVO, &CCorrespondenciaDlg::OnStnClickedSarchivo)
+	ON_CBN_SELCHANGE(IDC_CCONTRATO, &CCorrespondenciaDlg::OnCbnSelchangeCcontrato)
+END_MESSAGE_MAP()
+
+
+// CCorrespondenciaDlg message handlers
+
+void CCorrespondenciaDlg::OnBnClickedOk()
+{
+	CMyTime tiempo;
+	CString temp;
+	CQuery query("correspondencia");
+	m_DTFecha.GetTime(tiempo);
+	query["fecha"]= tiempo.GetFormatoMysql();
+	query["registrocr"]= m_ERegistroCR.Text;
+	query["departamento"]= m_EDepartamento.Text;
+	query["municipio"]= m_EMunicipio.Text;
+
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetErrorEx(&m_CBContrato, "Debe seleccionar un contrato.", 2, "correspondencia");
+		return;
+	}
+	if(m_EAsunto.Text.IsEmpty()) {
+		SetErrorEx(&m_EAsunto, "El asunto no puede estar en blanco.", 2, "correspondencia");
+		return;
+	}
+	temp.Format("%d", m_CBContrato.SelectedData);
+	query["contrato"]= temp;
+	if(m_CBResponsable.SelectedIndex!=-1)
+		temp.Format("%d", m_CBResponsable.SelectedData);
+	else temp.Empty();
+	query["responsable"]= temp;
+	query["destinatario"]= m_EDestinatario.Text;
+	query["anexos"]= m_EAnexos.Text;
+	query["titulo"]= m_EAsunto.Text;
+	query["asunto"]= m_ETexto.Text;
+	m_DTFechaRespuesta.GetTime(tiempo);
+	query["fechar"]= tiempo.GetFormatoMysql();
+	query["registroce"]= m_ERegistroCE.Text;
+	
+	if(m_szID.IsEmpty()) {
+		if(m_bEnviada)
+			query["envidada"]= "1";
+		if(!m_szIDRespuesta.IsEmpty()) 
+			query["respuesta"]=m_szIDRespuesta;
+
+		CStringArray valores;
+		if(m_pConector->Find(query.GetInsert(), this, &valores)<0)
+			return;
+		m_szID=valores[0];
+	} else {
+		m_pConector->Query(query.GetUpdate("id='" +m_szID + "'"));
+	}
+
+	m_DTFecha.GetTime(m_pArchivos.m_dtFecha);
+	if(!m_BArchivado.GetCheck())
+		m_pArchivos.m_dtFecha.m_status= COleDateTime::error;
+	m_pArchivos.m_szUbicacion=m_EUbicacion.Text;
+
+	CQuery archivo("documento_correspondencia");
+	archivo["ubicacion"]=m_pArchivos.m_szUbicacion;
+	archivo["fecha"]= m_pArchivos.m_dtFecha.GetFormatoMysql();
+	archivo["nombre"]= m_pArchivos.m_szArchivo;
+	if(m_pArchivos.HasFile())
+		archivo.SetBinario("archivo", *m_pArchivos.GetArchivo());
+
+	if(m_pArchivos.GetID()) {
+		temp.Format("id='%d'", m_pArchivos.GetID());
+		m_pConector->Query(archivo.GetUpdate(temp));
+	} else {
+		archivo["correspondencia"]=m_szID;
+		m_pConector->Query(archivo.GetInsert());
+	}
+	
+	OnOK();
+}
+
+void CCorrespondenciaDlg::OnBnClickedCancel()
+{
+	OnCancel();
+}
+
+BOOL CCorrespondenciaDlg::OnInitDialog()
+{
+	CDialog::OnInitDialog();
+	COleDateTime tiempo;
+	tiempo.m_status= COleDateTime::error;
+	m_DTFechaRespuesta.SetTime(tiempo);
+	if(!m_bEnviada) {
+		m_SDestinatario.SetWindowText("De");
+		SetWindowText("Correspondencia recibida");
+	} else {
+		SetWindowText("Correspondencia enviada");
+	}
+	
+	m_pConector->Query("SELECT contratos.id AS id,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
+					   LEFT JOIN shared ON (shared.id=contratos.unidad) \
+					   LEFT JOIN entidades ON (entidades.id=contratos.cliente)", query_contratos, this);
+	m_pConector->Query("SELECT id,nombre FROM shared WHERE nReservado=2 AND (szReservado IS NULL OR szReservado!=-1)", query_responsables, this);
+
+	if(!m_szID.IsEmpty()) {
+
+		m_BAceptar.EnableWindow(false);
+		CQuery query("correspondencia");
+		query+="contrato";
+		query+="titulo";
+		query+="fecha";
+		query+="registrocr";
+		query+="anexos";
+		query+="departamento";
+		query+="municipio";
+		query+="destinatario";
+		query+="asunto";
+		query+="responsable";
+		query+="fechar";
+		query+="registroce";
+		m_pConector->Query(query.GetSelect("id='" + m_szID +"'"), query_correspondencia, this);
+
+		CQuery archivo("documento_correspondencia");
+		archivo+="id";
+		archivo+="ubicacion";
+		archivo+="fecha";
+		archivo+="nombre";
+		m_pConector->Query(archivo.GetSelect("correspondencia='" + m_szID + "'"), query_documentacion, this);
+
+	} else if(!m_szIDRespuesta.IsEmpty()) {
+
+		m_BAceptar.EnableWindow(false);
+		CQuery query("correspondencia");
+		query+="contrato";
+		query+="titulo";
+		query+="departamento";
+		query+="municipio";
+		query+="destinatario";
+		query+="responsable";
+		m_pConector->Query(query.GetSelect("id='" + m_szIDRespuesta +"'"), query_respuesta, this);
+	}
+	
+	m_BEliminar.EnableWindow(false);
+
+	m_BArchivado.SetNextSectionCtrl(m_BAceptar);
+	m_BArchivado.AddControlledDlgItem(IDC_SUBICACION);
+	m_BArchivado.SetCheck(false);
+	m_BArchivado.UpdateControlledDlgItems();
+
+	return TRUE;
+}
+
+LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
+
+	CMySQLMessage query(lParam);
+	switch(wParam) {
+		case QUERY_RESULT:
+			if(query.GetID()==query_contratos) {
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
+			} else if(query.GetID()==query_responsables) {
+				m_CBResponsable.SetItemData(m_CBResponsable.AddString(query["nombre"]), atoi(query["id"]));
+			} else if(query.GetID()==query_correspondencia) {
+				
+				CMyTime tiempo(query["fecha"]);
+				m_DTFecha.SetTime(tiempo);
+				m_ERegistroCR.Text=query["registrocr"];
+				m_EDepartamento.Text=query["departamento"];
+				m_EMunicipio.Text=query["municipio"];
+				m_CBContrato.SelectedData=atoi(query["contrato"]);
+				m_CBResponsable.SelectedData=atoi(query["responsable"]);
+				m_EDestinatario.Text=query["destinatario"];
+				m_EAnexos.Text=query["anexos"];
+				m_EAsunto.Text=query["titulo"];
+				m_ETexto.Text=query["asunto"];
+				tiempo.SetStringDateTime(query["fechar"]);
+				m_DTFechaRespuesta.SetTime(tiempo);
+				m_ERegistroCE.Text=query["registroce"];
+
+			} else if(query.GetID()==query_respuesta) {
+
+				m_CBContrato.SelectedData=atoi(query["contrato"]);
+				m_EAsunto.Text="RE: " + query["titulo"];
+				m_EDepartamento.Text=query["departamento"];
+				m_EMunicipio.Text=query["municipio"];
+				m_EDestinatario.Text=query["destinatario"];
+				m_CBResponsable.SelectedData=atoi(query["responsable"]);
+				m_BAceptar.EnableWindow(true);
+			} else if(query.GetID()==query_archivo) {
+				m_pArchivos.SetFile(query.GetBinaryData());
+				AfxGetApp()->EndWaitCursor();
+				if(m_pArchivos.HasFile())
+					OnStnClickedSarchivo();
+			} else if(query.GetID()==query_documentacion) {
+
+				m_pArchivos.SetID(atoi(query["id"]));
+				m_pArchivos.m_szArchivo= query["nombre"];
+				m_pArchivos.m_szUbicacion= query["ubicacion"];
+				m_pArchivos.m_dtFecha.SetStringDateTime(query["fecha"]);
+
+				m_EUbicacion.Text=m_pArchivos.m_szUbicacion;
+				m_DTFechaArchivo.SetTime(m_pArchivos.m_dtFecha);
+				m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
+				m_SArchivo.SetURL("");
+				m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
+
+				m_BArchivado.SetCheck(m_pArchivos.m_dtFecha.EsValido());
+				m_BArchivado.UpdateControlledDlgItems();
+			}
+			break;
+		case THREAD_END:
+			if(query.GetID()==query_documentacion) {
+				m_BAceptar.EnableWindow(true);
+			}
+			break;
+	}
+	return 0;
+}
+
+void CCorrespondenciaDlg::OnBnClickedBexaminar()
+{
+	CFileDialog dlg(true);
+	if(dlg.DoModal()==IDOK) {
+		m_pArchivos.m_szArchivo= dlg.GetFileName();
+		m_pArchivos.SetFile(dlg.GetPathName());
+		m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
+		m_SArchivo.SetURL("");
+		m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
+	}
+}
+
+void CCorrespondenciaDlg::OnBnClickedBeliminar()
+{
+	m_pArchivos.m_szArchivo="";
+	m_pArchivos.GetArchivo()->RemoveAll();
+	m_SArchivo.SetWindowText("");
+	m_SArchivo.SetURL("");
+	m_BEliminar.EnableWindow(false);	
+}
+
+void CCorrespondenciaDlg::OnStnClickedSarchivo()
+{
+	if(m_pArchivos.GetID() && !m_pArchivos.m_szArchivo.IsEmpty() && !m_pArchivos.HasFile() ) { // cargamos el archivo de la base de datos
+
+		AfxGetApp()->BeginWaitCursor();
+		CString temp;
+		temp.Format("SELECT archivo FROM documento_correspondencia WHERE id='%d'", m_pArchivos.GetID());
+		m_pConector->QueryBinary(temp, query_archivo, this);
+		return;
+	}
+	if(!m_pArchivos.HasFile())
+		return;
+
+	CWaitCursor wait;
+	CString archivo= CImport::GetTemporalPath(m_pArchivos.m_szArchivo);
+	if(m_pArchivos.SaveFile(archivo))
+		ShellExecute(NULL, "open", archivo, NULL,NULL,SW_SHOWNORMAL);
+}
+
+void CCorrespondenciaDlg::OnCbnSelchangeCcontrato()
+{
+	if(m_CBContrato.SelectedIndex!=-1) {
+		if(m_ERegistroCE.Text.IsEmpty()) 
+			m_ERegistroCE.Text=m_CBContrato.Text;
+		if(m_ERegistroCR.Text.IsEmpty())
+			m_ERegistroCR.Text=m_CBContrato.Text;
+	}
+}

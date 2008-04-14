@@ -68,6 +68,7 @@ void CTemplateView::OnInitialUpdate()
 
 	m_EAno.SetLimitText(4);
 	m_EObjeto.InitMultiline();
+	m_EObjeto.Mensaje="Objeto";
 
 	CQuery query("shared");
 	query+="id";

@@ -4,7 +4,11 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "FichaTecnicaView.h"
+# include "FiltroFichatecnicadlg.h"
+# include "archivosid.h"
+# include "fichatecnicadocumentodlg.h"
 
+# define TAMANO_DATECTRL	100
 
 // CFichaTecnicaView
 
@@ -13,7 +17,7 @@ IMPLEMENT_DYNCREATE(CFichaTecnicaView, CConectorFormView)
 CFichaTecnicaView::CFichaTecnicaView()
 	: CConectorFormView(CFichaTecnicaView::IDD)
 {
-
+	
 }
 
 CFichaTecnicaView::~CFichaTecnicaView()
@@ -25,7 +29,7 @@ void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 	CConectorFormView::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ECONTRATO, m_ENumero);
 	DDX_Control(pDX, IDC_EOBJETO, m_EObjeto);
-	DDX_Control(pDX, IDC_CTIPO, m_CBTipo);
+	DDX_Control(pDX, IDC_CUNIDAD, m_CBUnidad);
 	DDX_Control(pDX, IDC_DINICIO, m_DTInicio);
 	DDX_Control(pDX, IDC_DFINAL, m_DTFinal);
 	DDX_Control(pDX, IDC_EPLAZO, m_EPlazo);
@@ -42,7 +46,6 @@ void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservacionesGeneral);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
-	DDX_Control(pDX, IDC_ETIEMPOS, m_ETiempo);
 	DDX_Control(pDX, IDC_EADICION1, m_ETiempoAdicion1);
 	DDX_Control(pDX, IDC_EADICION3, m_ETiempoAdicion2);
 	DDX_Control(pDX, IDC_DACTAINICIO, m_DTActaInicio);
@@ -51,6 +54,14 @@ void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_DTERMINACIONFINAL, m_DTTerminacionFinal);
 	DDX_Control(pDX, IDC_EOBSERVACIONESTIEMPOS, m_ETiemposObservaciones);
 	DDX_Control(pDX, IDC_LPOLIZAS, m_LCPolizas);
+	DDX_Control(pDX, IDC_BMAS, m_BMas);
+	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
+	DDX_Control(pDX, IDC_CCLIENTES, m_CBCliente);
+	DDX_Control(pDX, IDC_EANO, m_EAno);
+	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
+	DDX_Control(pDX, IDC_LDOCUMENTOS, m_LCDocumentos);
+	DDX_Control(pDX, IDC_BMENOSDOCUMENTOS, m_BMenosDocumentos);
+	DDX_Control(pDX, IDC_BMASDOCUMENTOS, m_BMasDocumentos);
 }
 
 BEGIN_MESSAGE_MAP(CFichaTecnicaView, CConectorFormView)
@@ -59,6 +70,16 @@ BEGIN_MESSAGE_MAP(CFichaTecnicaView, CConectorFormView)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ECONTRATO, &CFichaTecnicaView::OnEnKillfocusEcontrato)
+	ON_BN_CLICKED(IDC_BMENOS, &CFichaTecnicaView::OnBnClickedBmenos)
+	ON_BN_CLICKED(IDC_BMAS, &CFichaTecnicaView::OnBnClickedBmas)
+	ON_BN_CLICKED(IDC_BFILTRAR, &CFichaTecnicaView::OnBnClickedBfiltrar)
+	ON_BN_CLICKED(IDC_BMENOSDOCUMENTOS, &CFichaTecnicaView::OnBnClickedBmenosdocumentos)
+	ON_BN_CLICKED(IDC_BMASDOCUMENTOS, &CFichaTecnicaView::OnBnClickedBmasdocumentos)
+	ON_NOTIFY(NM_RCLICK, IDC_LDOCUMENTOS, &CFichaTecnicaView::OnNMRClickLdocumentos)
+	ON_NOTIFY(NM_DBLCLK, IDC_LDOCUMENTOS, &CFichaTecnicaView::OnNMDblclkLdocumentos)
+	ON_COMMAND(4000, OnVerDocumento)
+	ON_COMMAND(4001, OnEditarDocumento)
+	ON_COMMAND(4002, OnBnClickedBmenosdocumentos)
 END_MESSAGE_MAP()
 
 
@@ -88,6 +109,8 @@ void CFichaTecnicaView::OnInitialUpdate() {
 	m_EObjeto.InitMultiline();
 	m_EObservacionesGeneral.InitMultiline();
 	m_ETiemposObservaciones.InitMultiline();
+	m_EAno.SetLimitText(4);
+
 
 	m_LCPolizas.AddColumn("Tipo");
 	m_LCPolizas.AddColumn("Aseguradora");
@@ -104,11 +127,40 @@ void CFichaTecnicaView::OnInitialUpdate() {
 	m_LCPolizas.SetImageList(&m_imageList2,LVSIL_SMALL);
 	m_LCPolizas.AutoSizeColumns();
 
+	if(m_LCPolizas.GetColumnWidth(2)<TAMANO_DATECTRL) {
+		int tamano= m_LCPolizas.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCPolizas.GetColumnWidth(2));
+		m_LCPolizas.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+		m_LCPolizas.SetColumnWidth(2,TAMANO_DATECTRL);
+	}
+	if(m_LCPolizas.GetColumnWidth(3)<TAMANO_DATECTRL) 
+		m_LCPolizas.SetColumnWidth(3,TAMANO_DATECTRL);
+
+
+	m_LCDocumentos.AddColumn("Documento");
+	m_LCDocumentos.AddColumn("Archivo");
+	m_LCDocumentos.AddColumn("Fecha");
+	m_LCDocumentos.AddColumn("Ubicación");
+
+	m_LCDocumentos.Mensaje="No hay documentos";
+
+	m_LCDocumentos.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCDocumentos.AutoSizeColumns();
+
+	if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+		int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
+		m_LCDocumentos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+		m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
+	}
+
+
 	CQuery query("shared");
 	query+="id";
 	query+="nombre";
 
-	m_pConector->Query(query.GetSelect("nReservado='3' AND (szReservado IS NULL OR szReservado!=-1)"), query_tipos, this);
+	m_pConector->Query(query.GetSelect("nReservado='3' AND (szReservado IS NULL OR szReservado!=-1)"), query_unidades, this);
+
+	query.SetTabla("entidades");
+	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_clientes, this);
 	OnBnClickedCancel();
 }
 
@@ -118,12 +170,23 @@ void CFichaTecnicaView::OnBnClickedOk()
 	CString temp;
 	CMyTime tiempo;
 
-	if(m_CBTipo.SelectedIndex==-1) {
-		SetErrorEx(&m_CBTipo, "Debe selecccionar un tipo de contrato.", 2, "ficha tecnica");
+	if(m_CBUnidad.SelectedIndex==-1) {
+		SetErrorEx(&m_CBUnidad, "Debe selecccionar una unidad.", 2, "ficha tecnica");
 		return;
 	}
-	temp.Format("%d",m_CBTipo.SelectedData);
-	contrato["tipo"]=temp;
+	temp.Format("%d",m_CBUnidad.SelectedData);
+	contrato["unidad"]=temp;
+	if(m_CBCliente.SelectedIndex==-1) {
+		SetErrorEx(&m_CBCliente, "Debe selecccionar un cliente.", 2, "ficha tecnica");
+		return;
+	}
+	temp.Format("%d",m_CBCliente.SelectedData);
+	contrato["cliente"]= temp;
+	if(m_EAno.Text.IsEmpty()) {
+		SetErrorEx(&m_EAno, "Debe ingresar un año.", 2, "ficha tecnica");
+		return;
+	}
+	contrato["ano"]= m_EAno.Text;
 	contrato["objeto"]=m_EObjeto.Text;
 	m_DTInicio.GetTime(tiempo);
 	contrato["inicial"]= tiempo.GetFormatoMysql();
@@ -163,7 +226,6 @@ void CFichaTecnicaView::OnBnClickedOk()
 	// insertamos los tiempos
 	CQuery tiempos("tiempo_contrato");
 
-	tiempos["tiempos"]=m_ETiempo.Text;
 	tiempos["adicion1"]=m_ETiempoAdicion1.Text;
 	tiempos["adicion2"]= m_ETiempoAdicion2.Text;
 	tiempos["observaciones"]= m_ETiemposObservaciones.Text;
@@ -183,6 +245,60 @@ void CFichaTecnicaView::OnBnClickedOk()
 		m_pConector->Query(tiempos.GetUpdate("contrato='" + m_szID + "'"));
 	}
 
+	// insertamos las polizas
+	for(int i=0; i<m_LCPolizas.GetItemCount(); i++) {
+		temp.Empty();
+		if(m_LCPolizas.GetItemData(i))
+			temp.Format("id='%d'", m_LCPolizas.GetItemData(i));
+
+		CQuery polizas("poliza_contrato");
+		if(m_LCPolizas.GetItemText(i,0).IsEmpty() || m_LCPolizas.GetItemText(i,1).IsEmpty()) {
+			if(temp.IsEmpty())
+				continue;
+		}
+
+		polizas["tipo"]=m_LCPolizas.GetItemText(i,0);
+		polizas["aseguradora"]=m_LCPolizas.GetItemText(i,1);
+		CMyTime tiempo;
+		tiempo.ParseDateTime(m_LCPolizas.GetItemText(i,2));
+		polizas["desde"]=tiempo.GetFormatoMysql();
+		tiempo.ParseDateTime(m_LCPolizas.GetItemText(i,2));
+		polizas["hasta"]=tiempo.GetFormatoMysql();
+		if(temp.IsEmpty()) {
+			polizas["contrato"]= m_szID;
+			m_pConector->Query(polizas.GetInsert());
+		} else {
+			m_pConector->Query(polizas.GetUpdate(temp));
+		}
+	}
+
+	// insertamos los documentos
+	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
+
+		temp.Empty();
+		if(info && info->GetID()) 
+			temp.Format("id='%d'", info->GetID());
+
+		CQuery documentos("documentos_contrato");
+		if(info->m_szDocumento.IsEmpty()) {
+			if(temp.IsEmpty())
+				continue;
+		}
+		ASSERT(info);
+		documentos["documento"]=info->m_szDocumento;
+		documentos["nombre"]=info->m_szArchivo;
+		documentos["fecha"]= info->m_dtFecha.GetFormatoMysql();
+		documentos["ubicacion"]= info->m_szUbicacion;
+		if(info->HasFile())
+			documentos.SetBinario("archivo", *info->GetArchivo());
+
+		if(temp.IsEmpty()) {
+			documentos["contrato"]= m_szID;
+			m_pConector->Query(documentos.GetInsert());
+		} else m_pConector->Query(documentos.GetUpdate(temp));
+	}
+	
 	OnBnClickedCancel();
 }
 
@@ -193,20 +309,24 @@ void CFichaTecnicaView::OnBnClickedCancel()
 	m_szDetalleID="";
 	m_szTiemposID="";
 	m_szNumero="";
-	m_szPolizasID="";
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM contratos",query_maxcontrato, this);
 	m_LCPolizas.AddItem("Anticipo");
 	m_LCPolizas.AddItem("Cumplimiento");
 	m_LCPolizas.AddItem("Salarios y Prestaciones");
 	m_LCPolizas.AddItem("Calidad");
 	m_LCPolizas.AutoSizeColumns();
+	if(m_LCPolizas.GetColumnWidth(2)<TAMANO_DATECTRL) {
+		int tamano= m_LCPolizas.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCPolizas.GetColumnWidth(2));
+		m_LCPolizas.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+		m_LCPolizas.SetColumnWidth(2,TAMANO_DATECTRL);
+	}
 	SetError(&m_ENumero, "Listo");
 }
 
 void CFichaTecnicaView::Clean() {
 
 	m_EObjeto.Text="";
-	m_CBTipo.Text="";
+	m_CBUnidad.Text="";
 
 	CMyTime tiempo(true);
 	m_DTInicio.SetTime(tiempo);
@@ -225,9 +345,10 @@ void CFichaTecnicaView::Clean() {
 	m_EEmail.Text="";
 	m_ECelular.Text="";
 	m_EObservacionesGeneral.Text="";
+	m_CBCliente.Text="";
+	m_EAno.Text="";
 
 	// tiempos
-	m_ETiempo.Text="";
 	m_ETiempoAdicion1.Text="";
 	m_ETiempoAdicion2.Text="";
 	m_DTActaInicio.SetTime(tiempo);
@@ -237,8 +358,21 @@ void CFichaTecnicaView::Clean() {
 	m_ETiemposObservaciones.Text="";
 
 	// polizas
-
 	m_LCPolizas.DeleteAllItems();
+
+	// documentos
+	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
+		delete info;
+	}
+	m_LCDocumentos.DeleteAllItems();
+	m_LCDocumentos.AutoSizeColumns();
+
+	if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+		int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
+		m_LCDocumentos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+		m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
+	}
 }
 
 LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -249,13 +383,17 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			if(query.GetID()==query_contrato) {
 
 				m_szID=query["id"];
-				m_CBTipo.SelectedData= atoi(query["tipo"]);
+				m_CBUnidad.SelectedData= atoi(query["unidad"]);
+				m_CBCliente.SelectedData= atoi(query["cliente"]);
+				m_EAno.Text=query["ano"];
+
 				m_EObjeto.Text= query["objeto"];
 				CMyTime tiempo(query["inicial"]);
 				m_DTInicio.SetTime(tiempo);
 				tiempo.SetStringDateTime(query["final"]);
 				m_DTFinal.SetTime(tiempo);
 				m_EValor.Text= query["valor"];
+				
 				
 				CQuery detalle("datos_generales_contrato");
 				detalle+="plazo";
@@ -297,15 +435,31 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_pConector->Query(polizas.GetSelect("contrato='" +  m_szID + "'"), query_polizas, this);
 
+				// documentos
+
+				CQuery documentos("documentos_contrato");
+
+				documentos+="id";
+				documentos+="documento";
+				documentos+="nombre";
+				documentos+="fecha";
+				documentos+="ubicacion";
+
+				m_LCDocumentos.DeleteAllItems();
+				m_LCDocumentos.Mensaje="Cargando polizas";
+
+				m_pConector->Query(documentos.GetSelect("contrato='" +  m_szID + "'"), query_documentos, this);
+
 			} else if(query.GetID()==query_maxcontrato) {
 				m_szDetalleID="";
 				m_szTiemposID="";
-				m_szPolizasID="";
 				m_szID="";
 				m_ENumero.Text=m_szNumero=query[0];
 				m_ENumero.SetSel(0,-1);
-			} else if(query.GetID()==query_tipos) {
-				m_CBTipo.SetItemData(m_CBTipo.AddString(query["nombre"]), atoi(query["id"]));
+			} else if(query.GetID()==query_unidades) {
+				m_CBUnidad.SetItemData(m_CBUnidad.AddString(query["nombre"]), atoi(query["id"]));
+			}  else if(query.GetID()==query_clientes) {
+				m_CBCliente.SetItemData(m_CBCliente.AddString(query["nombre"]), atoi(query["id"]));
 			} else if(query.GetID()==query_detalle) {
 
 				m_szDetalleID= m_szID;
@@ -324,7 +478,6 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				
 				m_szTiemposID= m_szID;
 
-				m_ETiempo.Text=query["tiempos"];
 				m_ETiempoAdicion1.Text=query["adicion1"];
 				m_ETiempoAdicion2.Text=query["adicion2"];
 				m_ETiemposObservaciones.Text=query["observaciones"];
@@ -339,13 +492,38 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				tiempo.SetStringDateTime(query["terminacion_final"]);
 				m_DTTerminacionFinal.SetTime(tiempo);
 			} else if(query.GetID()==query_polizas) {
-				m_szPolizasID= m_szID;
 
 				int pos= m_LCPolizas.AddItem(query["tipo"]);
 				m_LCPolizas.SetItemData(pos, atoi(query["id"]));
 				m_LCPolizas.SetItemText(pos, 1, query["aseguradora"]);
-				m_LCPolizas.SetItemText(pos, 2, query["desde"]);
-				m_LCPolizas.SetItemText(pos, 3, query["hasta"]);
+				CMyTime tiempo(query["desde"]);
+				m_LCPolizas.SetItemText(pos, 2, tiempo.GetFecha());
+				tiempo.SetStringDateTime(query["hasta"]);
+				m_LCPolizas.SetItemText(pos, 3, tiempo.GetFecha());
+			} else if(query.GetID()==query_documentos) {
+				
+				int pos= m_LCDocumentos.AddItem(query["documento"]);
+				CArchivosID *info= new CArchivosID(atoi(query["id"]));
+				info->m_szDocumento=query["documento"];
+				info->m_szArchivo= query["nombre"];
+				info->m_dtFecha= CMyTime(query["fecha"]);
+				info->m_szUbicacion= query["ubicacion"];
+
+				m_LCDocumentos.SetItemData(pos, ( DWORD_PTR) info);
+				m_LCDocumentos.SetItemText(pos, 1, query["nombre"]);
+				m_LCDocumentos.SetItemText(pos, 2, query["fecha"]);
+				m_LCDocumentos.SetItemText(pos, 3, query["ubicacion"]);
+			} else if(query.GetID()==query_file) {
+				CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
+				ASSERT(info);
+				if(info) {
+					info->SetFile(query.GetBinaryData());
+					AfxGetApp()->EndWaitCursor();
+					if(info->HasFile())
+						OnVerDocumento();
+				} else {
+					AfxGetApp()->EndWaitCursor();
+				}
 			}
 			break;
 		case QUERY_EMPTY:
@@ -356,7 +534,20 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 		case THREAD_END:
 			if(query.GetID()==query_polizas) {
 				m_LCPolizas.AutoSizeColumns();
+				if(m_LCPolizas.GetColumnWidth(2)<TAMANO_DATECTRL) {
+					int tamano= m_LCPolizas.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCPolizas.GetColumnWidth(2));
+					m_LCPolizas.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+					m_LCPolizas.SetColumnWidth(2,TAMANO_DATECTRL);
+				}
 				m_LCPolizas.Mensaje="No se encontraron polizas.";
+			} else if(query.GetID()==query_documentos) {
+				m_LCDocumentos.AutoSizeColumns();
+				if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+					int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
+					m_LCDocumentos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+					m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
+				}
+				m_LCDocumentos.Mensaje="No se encontraron documentos.";
 			}
 			break;
 	}
@@ -365,6 +556,11 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 void CFichaTecnicaView::OnDestroy()
 {
 	m_ENumero.Text="";
+	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
+		delete info;
+	}
+	m_LCDocumentos.DeleteAllItems();
 	CConectorFormView::OnDestroy();
 }
 
@@ -378,10 +574,160 @@ void CFichaTecnicaView::OnEnKillfocusEcontrato()
 	CQuery query("contratos");
 
 	query+="id";
-	query+="tipo";
+	query+="unidad";
 	query+="objeto";
 	query+="inicial";
 	query+="final";
 	query+="valor";
+	query+="cliente";
+	query+="ano";
 	m_pConector->Query(query.GetSelect("id=" + m_szNumero), query_contrato, this);
+}
+
+void CFichaTecnicaView::OnBnClickedBmenos()
+{
+	if(m_LCPolizas.SelectedIndex==-1)
+		return;
+	if(m_LCPolizas.GetItemData(m_LCPolizas.SelectedIndex)) {
+		CString temp;
+		temp.Format("DELETE FROM poliza_contrato WHERE id='%d'", m_LCPolizas.GetItemData(m_LCPolizas.SelectedIndex));
+		m_pConector->Query(temp);
+	}
+	m_LCPolizas.DeleteItem(m_LCPolizas.SelectedIndex);
+}
+
+void CFichaTecnicaView::OnBnClickedBmas()
+{
+	int pos= m_LCPolizas.AddItem("Nuevo");
+	m_LCPolizas.EditCampo(0, pos);
+}
+
+void CFichaTecnicaView::OnBnClickedBfiltrar()
+{
+	if(m_CBUnidad.SelectedIndex==-1 && 
+		m_CBCliente.SelectedIndex==-1 && 
+		m_EAno.GetWindowTextLength()==0) {
+			SetErrorEx(&m_CBUnidad, "Debe seleccionar un criterio para el filtro", 2, "filtrofichatecnica");
+			return;
+	}
+
+	CString query,temp;
+	if(m_CBUnidad.SelectedIndex!=-1) 
+		query.Format(" unidad='%d' ", m_CBUnidad.SelectedData);
+	if(m_CBCliente.SelectedIndex!=-1) {
+		if(!query.IsEmpty())
+			query+=" AND ";
+		temp.Format(" cliente='%d' ", m_CBCliente.SelectedData);
+		query+=temp;
+	}
+	if(m_EAno.GetWindowTextLength()) {
+		if(!query.IsEmpty())
+			query+=" AND ";
+		temp.Format(" ano='%s' ", m_EAno.Text);
+		query+=temp;
+	}
+	CFiltroFichaTecnicaDlg dlg(m_pConector, query);
+	if(dlg.DoModal()==IDOK) {
+		temp= GetRightString(dlg.m_szSeleccion, "-");
+		temp= GetRightString(temp, "-");
+		temp= GetLeftString(temp, "-");
+		OnBnClickedCancel();
+		m_pConector->KillQuery(query_maxcontrato,this);
+		m_ENumero.Text=temp;
+		OnEnKillfocusEcontrato();
+	}
+}
+
+void CFichaTecnicaView::OnBnClickedBmenosdocumentos()
+{
+	if(m_LCDocumentos.SelectedIndex==-1)
+		return;
+	if(m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex)) {
+		CString temp;
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
+		temp.Format("DELETE FROM documentos_contrato WHERE id='%d'", info->GetID());
+		m_pConector->Query(temp);
+		delete info;
+	}
+	m_LCDocumentos.DeleteItem(m_LCDocumentos.SelectedIndex);
+}
+
+void CFichaTecnicaView::OnBnClickedBmasdocumentos()
+{
+	CFichaTecnicaDocumentoDlg dlg(m_pConector);
+	if(dlg.DoModal()==IDOK) {
+		
+		CArchivosID *info= new CArchivosID();
+		*info= dlg.m_pArchivo;
+		int pos= m_LCDocumentos.AddItem(info->m_szDocumento);
+		m_LCDocumentos.SetItemText(pos, 1, info->m_szArchivo);
+		m_LCDocumentos.SetItemText(pos, 2, info->m_dtFecha.GetFecha());
+		m_LCDocumentos.SetItemText(pos, 3, info->m_szUbicacion);
+		m_LCDocumentos.SetItemData(pos, (DWORD_PTR) info);
+	}
+}
+
+void CFichaTecnicaView::OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+		CNewMenu menu;
+		menu.CreatePopupMenu();
+		if(!m_LCDocumentos.GetItemText(pNMItemActivate->iItem, 1).IsEmpty()) 
+			menu.AppendMenu(MF_STRING, 4000, "&Ver archivo");
+		menu.AppendMenu(MF_STRING, 4001, "&Editar");
+		menu.AppendMenu(MF_STRING, 4002, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+		
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
+}
+
+void CFichaTecnicaView::OnEditarDocumento() {
+
+	if(m_LCDocumentos.SelectedIndex==-1)
+		return;
+	int pos= m_LCDocumentos.SelectedIndex;
+
+	CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(pos);
+	CFichaTecnicaDocumentoDlg dlg(m_pConector, info);
+	if(dlg.DoModal()==IDOK) {
+		
+		*info= dlg.m_pArchivo;
+		m_LCDocumentos.SetItemText(pos, 0, info->m_szDocumento);
+		m_LCDocumentos.SetItemText(pos, 1, info->m_szArchivo);
+		m_LCDocumentos.SetItemText(pos, 2, info->m_dtFecha.GetFecha());
+		m_LCDocumentos.SetItemText(pos, 3, info->m_szUbicacion);
+	}
+}
+
+void CFichaTecnicaView::OnVerDocumento() {
+	if(m_LCDocumentos.SelectedIndex==-1)
+		return;
+	CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
+	if(info->GetID() && !info->m_szArchivo.IsEmpty() && !info->HasFile() ) { // cargamos el archivo de la base de datos
+		AfxGetApp()->BeginWaitCursor();
+		CString temp;
+		temp.Format("SELECT archivo FROM documentos_contrato WHERE id='%d'", info->GetID());
+		m_pConector->QueryBinary(temp, query_file, this);
+		return;
+	}
+	if(!info->HasFile())
+		return;
+	CWaitCursor wait;
+	CString archivo= CImport::GetTemporalPath(info->m_szArchivo);
+	if(info->SaveFile(archivo))
+		ShellExecute(NULL, "open", archivo, NULL,NULL,SW_SHOWNORMAL);
+}
+
+void CFichaTecnicaView::OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(!m_LCDocumentos.GetItemText(pNMItemActivate->iItem, 1).IsEmpty()) 
+			OnVerDocumento();
+	else OnEditarDocumento();
+	*pResult = 0;
 }

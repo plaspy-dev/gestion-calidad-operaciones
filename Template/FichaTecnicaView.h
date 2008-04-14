@@ -16,15 +16,17 @@ protected:
 	CString m_szID;
 	CString m_szDetalleID;
 	CString m_szTiemposID;
-	CString m_szPolizasID;
 
 	enum {
 		query_contrato=1,
 		query_maxcontrato,
-		query_tipos, 
+		query_unidades,
+		query_clientes,
 		query_detalle,
 		query_tiempos,
 		query_polizas,
+		query_documentos,
+		query_file
 	};
 
 public:
@@ -43,7 +45,7 @@ protected:
 public:
 	CEditXP m_ENumero;
 	CEditXP m_EObjeto;
-	CComboBoxXP m_CBTipo;
+	CComboBoxXP m_CBUnidad;
 	CDateTimeCtrl m_DTInicio;
 	CDateTimeCtrl m_DTFinal;
 	CEditXP m_EPlazo;
@@ -67,7 +69,6 @@ public:
 	afx_msg void OnDestroy();
 	afx_msg void OnEnKillfocusEcontrato();
 
-	CEditXP m_ETiempo;
 	CEditXP m_ETiempoAdicion1;
 	CEditXP m_ETiempoAdicion2;
 	CDateTimeCtrl m_DTActaInicio;
@@ -77,6 +78,23 @@ public:
 	CEditXP m_ETiemposObservaciones;
 
 	CMyListCtrl m_LCPolizas;
+	CButtonXP m_BMas;
+	CButtonXP m_BMenos;
+	afx_msg void OnBnClickedBmenos();
+	afx_msg void OnBnClickedBmas();
+	CComboBoxXP m_CBCliente;
+	CEditXP m_EAno;
+	CButtonXP m_BFiltrar;
+	afx_msg void OnBnClickedBfiltrar();
+	CMyListCtrl m_LCDocumentos;
+	CButtonXP m_BMasDocumentos;
+	CButtonXP m_BMenosDocumentos;
+	afx_msg void OnBnClickedBmenosdocumentos();
+	afx_msg void OnBnClickedBmasdocumentos();
+	afx_msg void OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnEditarDocumento();
+	afx_msg void OnVerDocumento();
 };
 
 

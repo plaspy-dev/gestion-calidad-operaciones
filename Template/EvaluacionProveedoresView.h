@@ -1,0 +1,74 @@
+#pragma once
+#include "afxwin.h"
+#include "afxdtctl.h"
+#include "afxcmn.h"
+
+
+
+// CEvaluacionProveedoresView form view
+
+class CEvaluacionProveedoresView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CEvaluacionProveedoresView)
+
+protected:
+	CEvaluacionProveedoresView();           // protected constructor used by dynamic creation
+	CString			m_szCurrentNumero;
+	CString			m_szCurrentID;
+	CStringArray	m_saServicios;
+	CStringArray	m_saBienes;
+
+	virtual ~CEvaluacionProveedoresView();
+	enum {
+		query_numero=1,
+		query_proveedor,
+		query_evaluacion,
+		query_objetos,
+		query_proveedores,
+		query_bienes,
+		query_servicios,
+	};
+
+public:
+	enum { IDD = IDD_EVALUACIONPROVEEDORESVIEW };
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	virtual void OnInitialUpdate();
+	CEditXP m_ENumero;
+	CComboBoxXP m_CBProveedor;
+	CButtonXP m_BFiltrar;
+	CEditXP m_EServicios;
+	CDateTimeCtrl m_DTDesde;
+	CDateTimeCtrl m_DTHasta;
+	CListCtrlXP m_LCEvaluacion;
+	CEditXP m_ETotal;
+	CEditXP m_EDe;
+	CButtonXP m_BMas;
+	CButtonXP m_EMenos;
+	CEditXP m_EObservaciones;
+	CButtonXP m_BAceptar;
+	CButtonXP m_BCancelar;
+	afx_msg void OnEnKillfocusEnumero();
+	afx_msg void OnCbnSelchangeCproveedor();
+	afx_msg void OnBnClickedBfiltrar();
+	afx_msg void OnBnClickedBmas();
+	afx_msg void OnBnClickedBmenos();
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedCancel();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
+	void Clean();
+	afx_msg void OnDestroy();
+};
+
+

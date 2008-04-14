@@ -1,0 +1,354 @@
+// EvaluacionProveedoresView.cpp : implementation file
+//
+
+#include "stdafx.h"
+#include "Template.h"
+#include "EvaluacionProveedoresView.h"
+#include "FiltroProveedoresDlg.h"
+
+// CEvaluacionProveedoresView
+
+IMPLEMENT_DYNCREATE(CEvaluacionProveedoresView, CConectorFormView)
+
+CEvaluacionProveedoresView::CEvaluacionProveedoresView()
+	: CConectorFormView(CEvaluacionProveedoresView::IDD)
+{
+
+}
+
+CEvaluacionProveedoresView::~CEvaluacionProveedoresView()
+{
+}
+
+void CEvaluacionProveedoresView::DoDataExchange(CDataExchange* pDX)
+{
+	CConectorFormView::DoDataExchange(pDX);
+	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
+	DDX_Control(pDX, IDC_CPROVEEDOR, m_CBProveedor);
+	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
+	DDX_Control(pDX, IDC_ESERVICIOS, m_EServicios);
+	DDX_Control(pDX, IDC_DDESDE, m_DTDesde);
+	DDX_Control(pDX, IDC_DHASTA, m_DTHasta);
+	DDX_Control(pDX, IDC_LEVALUACION, m_LCEvaluacion);
+	DDX_Control(pDX, IDC_ETOTAL, m_ETotal);
+	DDX_Control(pDX, IDC_EMAXIMO, m_EDe);
+	DDX_Control(pDX, IDC_BMAS, m_BMas);
+	DDX_Control(pDX, IDC_BMENOS, m_EMenos);
+	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservaciones);
+	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+}
+
+BEGIN_MESSAGE_MAP(CEvaluacionProveedoresView, CConectorFormView)
+	ON_EN_KILLFOCUS(IDC_ENUMERO, &CEvaluacionProveedoresView::OnEnKillfocusEnumero)
+	ON_CBN_SELCHANGE(IDC_CPROVEEDOR, &CEvaluacionProveedoresView::OnCbnSelchangeCproveedor)
+	ON_BN_CLICKED(IDC_BFILTRAR, &CEvaluacionProveedoresView::OnBnClickedBfiltrar)
+	ON_BN_CLICKED(IDC_BMAS, &CEvaluacionProveedoresView::OnBnClickedBmas)
+	ON_BN_CLICKED(IDC_BMENOS, &CEvaluacionProveedoresView::OnBnClickedBmenos)
+	ON_BN_CLICKED(IDOK, &CEvaluacionProveedoresView::OnBnClickedOk)
+	ON_BN_CLICKED(IDCANCEL, &CEvaluacionProveedoresView::OnBnClickedCancel)
+	ON_MESSAGE(WM_MYSQL,OnMySQLMessage)
+	ON_MESSAGE(WM_LISTANOTIFICACION, OnListaNotificacion)
+	ON_WM_DESTROY()
+END_MESSAGE_MAP()
+
+
+// CEvaluacionProveedoresView diagnostics
+
+#ifdef _DEBUG
+void CEvaluacionProveedoresView::AssertValid() const
+{
+	CConectorFormView::AssertValid();
+}
+
+#ifndef _WIN32_WCE
+void CEvaluacionProveedoresView::Dump(CDumpContext& dc) const
+{
+	CConectorFormView::Dump(dc);
+}
+#endif
+#endif //_DEBUG
+
+
+// CEvaluacionProveedoresView message handlers
+
+void CEvaluacionProveedoresView::OnInitialUpdate()
+{
+	CConectorFormView::OnInitialUpdate();
+	GetDocument()->SetTitle("Evaluación proveedores");
+	m_EObservaciones.InitMultiline();
+	m_EObservaciones.Mensaje="Observaciones";
+	m_EServicios.InitMultiline();
+
+	m_LCEvaluacion.AddColumn("Objeto de evaluación");
+	m_LCEvaluacion.AddColumn("Calificación", CListCtrlXP::tipocol_numero);
+	m_LCEvaluacion.AddColumn("Observaciones");
+
+	CImageList m_imageList2;
+	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
+	m_LCEvaluacion.SetImageList(&m_imageList2,LVSIL_SMALL);
+
+	m_LCEvaluacion.SetEdit(0);
+	CmEdit *edit=(CmEdit *)m_LCEvaluacion.SetEdit(1);
+	edit->ModifyStyle(0, ES_NUMBER | ES_RIGHT);
+	edit->SetLimitText(1);
+	m_LCEvaluacion.SetEdit(2);
+
+	m_LCEvaluacion.AutoSizeColumns();
+	m_LCEvaluacion.Mensaje="No hay objetos";
+
+	CQuery query("proveedores");
+	query+="id";
+	query+="nombre";
+	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_proveedores, this);
+
+	query.SetTabla("shared");
+	m_pConector->Query(query.GetSelect("nReservado='5' AND (szReservado IS NULL OR szReservado!=-1)"), query_bienes, this);
+	m_pConector->Query(query.GetSelect("nReservado='6' AND (szReservado IS NULL OR szReservado!=-1)"), query_servicios, this);
+
+	OnBnClickedCancel();
+}
+
+void CEvaluacionProveedoresView::OnEnKillfocusEnumero()
+{
+	CString temp= m_ENumero.Text;
+	if(temp.IsEmpty() || temp==m_szCurrentNumero) 
+		return;
+	m_szCurrentNumero=temp;
+	Clean();
+	CQuery query("evaluacion_proveedor");
+	
+	query+="proveedor";
+	query+="desde";
+	query+="hasta";
+	query+="observaciones";
+
+	m_pConector->Query(query.GetSelect(), query_evaluacion , this);
+}
+
+void CEvaluacionProveedoresView::OnCbnSelchangeCproveedor()
+{
+	m_pConector->KillQuery(query_proveedor, this);
+	if(m_CBProveedor.SelectedIndex!=-1) {
+		
+		m_BFiltrar.EnableWindow(true);
+
+		CString temp;
+		temp.Format("SELECT tipo,servicios FROM proveedores WHERE id='%d'", m_CBProveedor.SelectedData);
+		m_pConector->Query(temp, query_proveedor, this);
+	} else {
+		m_BFiltrar.EnableWindow(false);
+	}
+}
+
+void CEvaluacionProveedoresView::OnBnClickedBfiltrar()
+{
+	CFiltroProveedoresDlg dlg(m_pConector, m_CBProveedor.SelectedData);
+	if(dlg.DoModal()==IDOK) {
+		OnBnClickedCancel();
+		m_pConector->KillQuery(query_numero, this);
+		m_ENumero.Text= dlg.m_szSeleccion;
+		OnEnKillfocusEnumero();
+	}
+}
+
+void CEvaluacionProveedoresView::OnBnClickedBmas()
+{
+	int pos= m_LCEvaluacion.AddItem("Nuevo");
+	CString temp;
+	temp.Format("%d", m_LCEvaluacion.GetItemCount()*5);
+	m_EDe.Text=temp;
+	m_LCEvaluacion.EditCampo(0, pos);
+}
+
+void CEvaluacionProveedoresView::OnBnClickedBmenos()
+{
+	if(m_LCEvaluacion.SelectedIndex==-1)
+		return;
+	if(m_LCEvaluacion.GetItemData(m_LCEvaluacion.SelectedIndex)) {
+		CString temp;
+		temp.Format("DELETE FROM objetos_evaluacion_proveedor WHERE id='%d'", m_LCEvaluacion.GetItemData(m_LCEvaluacion.SelectedIndex));
+		m_pConector->Query(temp);
+	}
+	m_LCEvaluacion.DeleteItem(m_LCEvaluacion.SelectedIndex);
+}
+
+void CEvaluacionProveedoresView::OnBnClickedOk()
+{
+	CQuery query("evaluacion_proveedor");
+	CString temp;
+	CMyTime tiempo;
+
+	if(m_CBProveedor.SelectedIndex==-1) {
+		SetErrorEx(&m_CBProveedor, "Debe seleccionar un proveedor", 2, "evaluacion proveedores");
+		return;
+	}
+	for(int i=0; i<m_LCEvaluacion.GetItemCount(); i++) {
+		if(m_LCEvaluacion.GetItemText(i, 0).IsEmpty()) {
+			SetErrorEx(NULL, "Debe ingresar un objeto de evaluación", 2, "evaluacion proveedores");
+			m_LCEvaluacion.EditCampo(0, i);
+			return;
+		}
+	}
+	
+	temp.Format("%d", m_CBProveedor.SelectedData);
+	query["proveedor"]=temp;
+	m_DTDesde.GetTime(tiempo);
+	query["desde"]= tiempo.GetFormatoMysql();
+	m_DTHasta.GetTime(tiempo);
+	query["hasta"]= tiempo.GetFormatoMysql();
+	query["observaciones"]=m_EObservaciones.Text;
+
+	if(m_szCurrentID.IsEmpty()) {
+
+		CStringArray valores;
+		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+			return ;
+		m_szCurrentID=valores[0];
+	} else {
+		temp.Format("id='%s'", m_szCurrentID);
+		m_pConector->Query(query.GetUpdate(temp));
+	}
+
+	for(int i=0; i<m_LCEvaluacion.GetItemCount(); i++) {
+
+		CQuery objetos("objetos_evaluacion_proveedor");
+		
+		objetos["objeto"]=m_LCEvaluacion.GetItemText(i, 0);
+		objetos["calificacion"]=m_LCEvaluacion.GetItemText(i,1);
+		objetos["observaciones"]=m_LCEvaluacion.GetItemText(i,2);
+
+		if(m_LCEvaluacion.GetItemData(i)) {
+			temp.Format("id='%d'", m_LCEvaluacion.GetItemData(i));
+			m_pConector->Query(objetos.GetUpdate(temp));
+		} else {
+			objetos["evaluacion"]= m_szCurrentID;
+			m_pConector->Query(objetos.GetInsert());
+		}
+	}
+	OnBnClickedCancel();
+}
+
+void CEvaluacionProveedoresView::Clean() {
+	
+	m_CBProveedor.Text="";
+	m_BFiltrar.EnableWindow(false);
+	m_EServicios.Text="";
+	m_ETotal.Text="";
+	m_EDe.Text="";
+	m_EObservaciones.Text="";
+	m_szCurrentID="";
+
+	CMyTime tiempo(true);
+	m_DTDesde.SetTime(tiempo);
+	m_DTHasta.SetTime(tiempo);
+	m_LCEvaluacion.DeleteAllItems();
+}
+
+void CEvaluacionProveedoresView::OnBnClickedCancel()
+{
+	Clean();
+	m_szCurrentNumero="";
+	m_ENumero.Text="";
+	m_ENumero.SetFocus();
+	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM evaluacion_proveedor", query_numero, this);
+}
+
+LRESULT CEvaluacionProveedoresView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
+
+	CMySQLMessage query(lParam);
+	switch(wParam) {
+		case QUERY_RESULT:
+			if(query.GetID()==query_numero) {
+				m_ENumero.Text=m_szCurrentNumero=query[0];
+			} else if(query.GetID()==query_proveedor) {
+				m_EServicios.Text= query["servicios"];
+				if(m_szCurrentID.IsEmpty()) {
+					int tipo= atoi(query["tipo"]);
+					m_LCEvaluacion.DeleteAllItems();
+					if(tipo&1) { // bienes
+						for(int i=0; i<m_saBienes.GetCount(); i++) 
+							m_LCEvaluacion.AddItem(m_saBienes[i]);
+					}
+					if(tipo&2) { // servicios
+						for(int i=0; i<m_saServicios.GetCount(); i++) 
+							m_LCEvaluacion.AddItem(m_saServicios[i]);
+					}
+					CString temp;
+					temp.Format("%d", m_LCEvaluacion.GetItemCount()*5);
+					m_EDe.Text=temp;
+				}
+			} else if(query.GetID()==query_evaluacion) {
+
+				m_szCurrentID= m_szCurrentNumero;
+				m_CBProveedor.SelectedData= atoi(query["proveedor"]);
+				CMyTime tiempo(query["desde"]);
+				m_DTDesde.SetTime(tiempo);
+				tiempo.SetStringDateTime(query["hasta"]);
+				m_DTHasta.SetTime(tiempo);
+				m_EObservaciones.Text=query["observaciones"];
+
+				m_LCEvaluacion.Mensaje="Cargando objetos";
+				CQuery objetos("objetos_evaluacion_proveedor");
+				objetos+="id";
+				objetos+="objeto";
+				objetos+="calificacion";
+				objetos+="observaciones";
+				m_pConector->Query(objetos.GetSelect("evaluacion='" + m_szCurrentNumero + "'"), query_objetos, this);
+			} else if(query.GetID()==query_objetos) {
+				int pos= m_LCEvaluacion.AddItem(query["objeto"]);
+				m_LCEvaluacion.SetItemData(pos, atoi(query["id"]));
+				m_LCEvaluacion.SetItemText(pos, 1, query["calificacion"]);
+				m_LCEvaluacion.SetItemText(pos, 2, query["observaciones"]);
+			} else if(query.GetID()==query_proveedores) {
+				m_CBProveedor.SetItemData(m_CBProveedor.AddString(query["nombre"]), atoi(query["id"]));
+			} else if(query.GetID()==query_bienes) {
+				m_saBienes.Add(query["nombre"]);
+			} else if(query.GetID()==query_servicios) {
+				m_saServicios.Add(query["nombre"]);
+			}
+			break;
+		case THREAD_END:
+			if(query.GetID()==query_objetos) {
+				m_LCEvaluacion.Mensaje="No se encontraron objetos";
+				m_LCEvaluacion.AutoSizeColumns();
+				CString temp;
+				temp.Format("%d", m_LCEvaluacion.GetItemCount()*5);
+				m_EDe.Text=temp;
+
+				int total=0;
+				for(int i=0; i<m_LCEvaluacion.GetItemCount(); i++) 
+					total+=atoi(m_LCEvaluacion.GetItemText(i, 1));
+				temp.Format("%d",total);
+				m_ETotal.Text=temp;
+			}
+			break;
+	}
+	return 0;
+}
+
+void CEvaluacionProveedoresView::OnDestroy()
+{
+	m_ENumero.Text="";
+	m_CBProveedor.Text="";
+	CConectorFormView::OnDestroy();
+}
+
+LRESULT CEvaluacionProveedoresView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
+	// wPAram==row
+	// lPAram==col
+	if(lParam==1) { // modifico el valor
+		CString valor= m_LCEvaluacion.GetItemText(wParam, 1);
+		if(atoi(valor)>5) {
+			SetErrorEx(NULL, "Valor máximo 5", 2, "EvaluacionProveedoresNota");
+			m_LCEvaluacion.SetItemText(wParam, 1, "5");
+			m_LCEvaluacion.EditCampo(1, wParam);
+		}
+		int total=0;
+		for(int i=0; i<m_LCEvaluacion.GetItemCount(); i++) 
+			total+=atoi(m_LCEvaluacion.GetItemText(i, 1));
+		valor.Format("%d",total);
+		m_ETotal.Text=valor;
+	}
+	return 0;
+}

@@ -86,6 +86,8 @@ void CMiscelaneosView::OnInitialUpdate()
 
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Tipo de contrato"), 3);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Sectores"), 4);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Evaluación bienes tangibles"), 5);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Evaluación Servicios"), 6);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");

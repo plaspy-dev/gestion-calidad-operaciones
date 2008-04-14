@@ -5,6 +5,8 @@
 #include "Template.h"
 # include "TemplateView.h"
 # include "fichatecnicaview.h"
+#include "CorrespondenciaRecibidaView.h"
+#include "EvaluacionProveedoresView.h"
 
 #include "MainFrm.h"
 
@@ -139,10 +141,6 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		CMyRegKey registration(HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey());
 		registration.WriteString("", "InstallPath", installPath.Left(installPath.ReverseFind('\\') + 1));
 	}
-#endif
-	// este es el de la licencia
-#ifdef ENABLE_LICENSE_CHECK
-	SetTimer(4, 30*60*1000, NULL);
 #endif
 	return 0;
 }
@@ -286,12 +284,21 @@ bool CMainFrame::LoadDocumentos() {
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 
 	CNewMenu *mimenu= new CNewMenu();
-
 	mimenu->CreateMenu();
 
-	LoadDocument(mimenu, hRoot, "Consecutivo", IDR_TemplateTYPE ,RUNTIME_CLASS(CTemplateView));	
+	// LoadDocument(mimenu, hRoot, "Consecutivo", IDR_TemplateTYPE ,RUNTIME_CLASS(CTemplateView));
 	LoadDocument(mimenu, hRoot, "Ficha técnica", IDR_TemplateTYPE ,RUNTIME_CLASS(CFichaTecnicaView));
-	m_pMenus.Add(CApplicacion::GetAppName(), (DWORD)mimenu);
+	LoadDocument(mimenu, hRoot, "Correspondencia", IDR_TemplateTYPE ,RUNTIME_CLASS(CCorrespondenciaRecibidaView));
+	m_pMenus.Add("Contratos", (DWORD)mimenu);
+
+	// menu
+	mimenu= new CNewMenu();
+	mimenu->CreateMenu();
+	hRoot= m_pNavBar.m_Tree.InsertItem("Financiero");
+	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
+
+	LoadDocument(mimenu, hRoot, "Evaluación proveedores", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionProveedoresView));
+	m_pMenus.Add("Financiero", (DWORD)mimenu);
 
 	m_pNavBar.m_Tree.Expand(hRoot, TVE_EXPAND);
 
@@ -466,22 +473,6 @@ void CMainFrame::OnTimer(UINT nIDEvent)
 		CString temp;
 		temp.Format("%d", m_nAnimation);
 		m_wndStatusBar.SetBitmap(4, temp, temp);
-#ifdef ENABLE_LICENSE_CHECK
-	} else if(nIDEvent==4) { // licencia
-#ifdef _DEBUG
-		CMyRegKey key;
-		key.MyOpen(HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey() + "\\control");
-		CDefender info(key.GetString("licencia","", ""));
-		if( info.IsValidSerial()!=&info) {
-			CTrialInfo info;
-			if( info.GetLeftDays()<=0) {
-				PostMessage(WM_CLOSE);
-			}
-		} else {
-			KillTimer(4);
-		}
-#endif
-#endif
 	} else if( nIDEvent==50000) {
 		// inactividad
 		KillTimer(nIDEvent);

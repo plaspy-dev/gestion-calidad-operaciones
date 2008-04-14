@@ -7,8 +7,16 @@
 #define IDD_TEMPLATE_FORM               101
 #define IDD_FICHATECNICAVIEW            103
 #define IDP_SOCKETS_INIT_FAILED         104
+#define IDD_CORRESPONDENCIARECIBIDAVIEW 105
+#define IDD_CORRESPONDENCIADLG          106
+#define IDD_FILTROFICHATECNICADLG       107
+#define IDD_FICHATECNICADOCUMENTODLG    108
+#define IDD_EVALUACIONPROVEEDORESVIEW   109
+#define IDD_FILTROPROVEEDORESDLG        110
 #define IDR_MAINFRAME                   128
 #define IDR_TemplateTYPE                129
+#define IDR_TOOLBAR1                    130
+#define IDR_TCORRESPONDENCIA            130
 #define ID_CONFIGURACION_SERVIDORES     142
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
@@ -47,8 +55,52 @@
 #define IDC_EADICION1                   1038
 #define IDC_EADICION3                   1039
 #define IDC_EOBSERVACIONESTIEMPOS       1040
-#define IDC_LIST1                       1042
+#define IDC_EDIRECTORPROYECTO           1041
 #define IDC_LPOLIZAS                    1042
+#define IDC_BMAS                        1043
+#define IDC_BMENOS                      1044
+#define IDC_LPAGOS                      1045
+#define IDC_BMASPAGOS                   1046
+#define IDC_DFECHA                      1046
+#define IDC_BMENOSPAGOS                 1047
+#define IDC_EREGISTROCR                 1047
+#define IDC_EANEXOS                     1048
+#define IDC_LDOCUMENTOS                 1048
+#define IDC_EDEPARTAMENTO               1049
+#define IDC_BMASDOCUMENTOS              1049
+#define IDC_EMUNICIPIO                  1050
+#define IDC_BMENOSDOCUMENTOS            1050
+#define IDC_EDESTINATARIO               1051
+#define IDC_EASUNTOS                    1052
+#define IDC_CRESPONSABLE                1053
+#define IDC_DFECHARESPUESTA             1054
+#define IDC_EREGISTROCE                 1055
+#define IDC_CCONTRATO                   1056
+#define IDC_ETEXTO                      1057
+#define IDC_SDESTINATARIO               1058
+#define IDC_SREGISTROCR                 1059
+#define IDC_SREGISTROCE                 1060
+#define IDC_CCLIENTES                   1061
+#define IDC_DFECHAARCHIVO               1061
+#define IDC_BFILTRAR                    1063
+#define IDC_CUNIDAD                     1064
+#define IDC_LCONTRATO                   1065
+#define IDC_EDOCUMENTO                  1066
+#define IDC_SARCHIVO                    1067
+#define IDC_BBUSCAR                     1068
+#define IDC_BELIMINARARCHIVO            1069
+#define IDC_EUBICACION                  1070
+#define IDC_CARCHIVADO                  1071
+#define IDC_BEXAMINAR                   1073
+#define IDC_BELIMINAR                   1074
+#define IDC_SUBICACION                  1075
+#define IDC_DDESDE                      1077
+#define IDC_DHASTA                      1078
+#define IDC_CPROVEEDOR                  1079
+#define IDC_LEVALUACION                 1083
+#define IDC_ESERVICIOS                  1086
+#define IDC_EMAXIMO                     1088
+#define IDC_LPROVEEDORES                1090
 #define IDB_BLOADING1                   1100
 #define IDB_BLOADING2                   1101
 #define IDB_BLOADING3                   1102
@@ -61,14 +113,20 @@
 #define IDB_BLOADING10                  1109
 #define IDB_BLOADING11                  1110
 #define IDB_BLOADING12                  1111
+#define ID_BVER                         32771
+#define ID_BESPACIO                     32772
+#define ID_BESPACIO2                    32773
+#define ID_BCANCELAR                    32774
+#define ID_BUTTON32775                  32775
+#define ID_BBUSCAR                      32775
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        130
-#define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         1043
-#define _APS_NEXT_SYMED_VALUE           104
+#define _APS_NEXT_RESOURCE_VALUE        132
+#define _APS_NEXT_COMMAND_VALUE         32776
+#define _APS_NEXT_CONTROL_VALUE         1091
+#define _APS_NEXT_SYMED_VALUE           111
 #endif
 #endif

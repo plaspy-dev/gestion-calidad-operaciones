@@ -7,6 +7,7 @@
 # include "fichatecnicaview.h"
 #include "CorrespondenciaRecibidaView.h"
 #include "EvaluacionProveedoresView.h"
+#include "OrdenDeCompraView.h"
 
 #include "MainFrm.h"
 
@@ -298,10 +299,10 @@ bool CMainFrame::LoadDocumentos() {
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 
 	LoadDocument(mimenu, hRoot, "Evaluación proveedores", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionProveedoresView));
+	LoadDocument(mimenu, hRoot, "Orden de compra", IDR_TemplateTYPE ,RUNTIME_CLASS(COrdenDeCompraView));
 	m_pMenus.Add("Financiero", (DWORD)mimenu);
 
 	m_pNavBar.m_Tree.Expand(hRoot, TVE_EXPAND);
-
 	// LoadDocumentosEx("administrador.dll", NULL, m_pUsuario->GetGrupo());
 
 	return CMDIFrameWndXP::LoadDocumentos(m_pUsuario->GetGrupo());

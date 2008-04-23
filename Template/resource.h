@@ -14,6 +14,7 @@
 #define IDD_EVALUACIONPROVEEDORESVIEW   109
 #define IDD_FILTROPROVEEDORESDLG        110
 #define IDD_ORDENDECOMPRAVIEW           111
+#define IDD_CAJAMENORVIEW               112
 #define IDR_MAINFRAME                   128
 #define IDR_TemplateTYPE                129
 #define IDR_TOOLBAR1                    130
@@ -115,12 +116,19 @@
 #define IDC_EIVA                        1104
 #define IDB_BLOADING6                   1105
 #define IDB_BLOADING7                   1106
-#define IDC_BUTTON2                     1106
+#define IDC_ECODIGO                     1106
 #define IDB_BLOADING8                   1107
+#define IDC_ECONCEPTO                   1107
 #define IDB_BLOADING9                   1108
 #define IDB_BLOADING10                  1109
 #define IDB_BLOADING11                  1110
 #define IDB_BLOADING12                  1111
+#define IDC_LIST1                       1112
+#define IDC_LCAJAMENOR                  1112
+#define IDC_SCONCEPTO                   1113
+#define IDC_SFECHA                      1114
+#define IDC_SCODIGO                     1115
+#define IDC_SVALOR                      1116
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -134,7 +142,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        132
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1106
-#define _APS_NEXT_SYMED_VALUE           112
+#define _APS_NEXT_CONTROL_VALUE         1117
+#define _APS_NEXT_SYMED_VALUE           113
 #endif
 #endif

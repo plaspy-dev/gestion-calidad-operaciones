@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{7f842cd6-e93b-4526-ada0-7d15a24ce706}</UniqueIdentifier>
+      <UniqueIdentifier>{9553ab10-bfb5-48a9-be89-b57844b1b1c6}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{6c743d0d-4ba5-434a-82f9-a036d826f9a1}</UniqueIdentifier>
+      <UniqueIdentifier>{d47cbc21-238d-460e-84da-ab7cc88d4aaa}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -22,6 +22,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="ArchivosID.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CajaMenorView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CorrespondenciaDlg.cpp">
@@ -78,6 +81,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ArchivosID.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CajaMenorView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CorrespondenciaDlg.h">
@@ -181,10 +187,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

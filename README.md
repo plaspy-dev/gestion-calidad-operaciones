@@ -24,6 +24,7 @@ The 2008-04-23 snapshot contains the Win32 operator workspace. The navigator ope
 - Open technical files and review the associated documents.
 - Look up suppliers and record supplier evaluations.
 - Review purchasing requests and the corresponding orders.
+- Keep petty cash and bank movement records.
 - Review incoming correspondence and responses.
 
 ### Requirements
@@ -98,6 +99,7 @@ El corte del 2008-04-23 conserva el entorno Win32 del operador. El navegador abr
 - Abre fichas técnicas y consulta sus documentos.
 - Consulta proveedores y registra sus evaluaciones.
 - Consulta las solicitudes de compra y sus órdenes.
+- Registra caja menor y movimientos bancarios.
 - Consulta la correspondencia recibida y sus respuestas.
 
 ### Requisitos

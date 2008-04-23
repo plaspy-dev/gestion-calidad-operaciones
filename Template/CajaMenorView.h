@@ -1,0 +1,49 @@
+#pragma once
+#include "afxwin.h"
+#include "afxdtctl.h"
+
+
+
+// CCajaMenorView form view
+
+class CCajaMenorView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CCajaMenorView)
+
+protected:
+	CCajaMenorView();           // protected constructor used by dynamic creation
+	virtual ~CCajaMenorView();
+	DWORD_PTR	m_dwCurrentCaja;
+	enum {
+		query_cajamenor=1,
+		query_insertar,
+	};
+
+public:
+	enum { IDD = IDD_CAJAMENORVIEW };
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	CEditXP m_ECodigo;
+	CEditXP m_EValor;
+	CEditXP m_EConcepto;
+	CDateTimeCtrl m_DTFecha;
+	CButtonXP m_BAceptar;
+	CButtonXP m_BCancelar;
+	CListCtrlXP m_LCCaja;
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedCancel();
+	virtual void OnInitialUpdate();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+};
+
+

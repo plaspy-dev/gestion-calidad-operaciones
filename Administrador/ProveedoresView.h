@@ -46,6 +46,9 @@ protected:
 public:
 	CEditXP m_EServicios;
 	CComboBoxXP m_CBTipo;
+	CEditXP m_ENit;
+	CEditXP m_ETelefono;
+	CEditXP m_EDireccion;
 };
 
 

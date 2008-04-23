@@ -29,6 +29,9 @@ void CProveedoresView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_ESERVICIOS, m_EServicios);
 	DDX_Control(pDX, IDC_CTIPO, m_CBTipo);
+	DDX_Control(pDX, IDC_ENIT, m_ENit);
+	DDX_Control(pDX, IDC_ETELEFONO, m_ETelefono);
+	DDX_Control(pDX, IDC_EDIRECCION, m_EDireccion);
 }
 
 BEGIN_MESSAGE_MAP(CProveedoresView, CConectorFormView)
@@ -64,12 +67,20 @@ void CProveedoresView::Dump(CDumpContext& dc) const
 void CProveedoresView::OnInitialUpdate()
 {
 	AddAnchor(IDC_LENTIDADES,TOP_LEFT,CSize(100,100));
+
 	AddAnchor(IDC_ENOMBRE, BOTTOM_LEFT);
 	AddAnchor(IDC_SNOMBRE, BOTTOM_LEFT);
 	AddAnchor(IDC_ESERVICIOS, BOTTOM_LEFT);
 	AddAnchor(IDC_SSERVICIOS, BOTTOM_LEFT);
 	AddAnchor(IDC_SPROVEEDORDE, BOTTOM_LEFT);
 	AddAnchor(IDC_CTIPO, BOTTOM_LEFT);	
+	AddAnchor(IDC_ENIT, BOTTOM_LEFT);
+	AddAnchor(IDC_ETELEFONO, BOTTOM_LEFT);
+	AddAnchor(IDC_EDIRECCION, BOTTOM_LEFT);
+	AddAnchor(IDC_SNIT, BOTTOM_LEFT);
+	AddAnchor(IDC_STELEFONO, BOTTOM_LEFT);
+	AddAnchor(IDC_SDIRECCION, BOTTOM_LEFT);
+
 	AddAnchor(IDOK, BOTTOM_RIGHT);
 	AddAnchor(IDCANCEL, BOTTOM_RIGHT);
 
@@ -78,6 +89,9 @@ void CProveedoresView::OnInitialUpdate()
 	GetDocument()->SetTitle("Proveedores");
 
 	m_LCEntidades.AddColumn("Proveedor");
+	m_LCEntidades.AddColumn("NIT");
+	m_LCEntidades.AddColumn("Dirección");
+	m_LCEntidades.AddColumn("Teléfono");
 	m_LCEntidades.AddColumn("Servicios");
 	m_LCEntidades.AddColumn("Proveedor de");
 	m_LCEntidades.SetOrdenable(true);
@@ -91,6 +105,9 @@ void CProveedoresView::OnInitialUpdate()
 	query+="nombre";
 	query+="servicios";
 	query+="tipo";
+	query+="nit";
+	query+="telefono";
+	query+="direccion";
 	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_proveedores, this);
 }
 
@@ -101,7 +118,10 @@ LRESULT CProveedoresView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 		case QUERY_RESULT:
 			if(mess.GetID()==query_proveedores) {
 				int pos= m_LCEntidades.AddItem(mess["nombre"]);
-				m_LCEntidades.SetItemText(pos, 1, mess["servicios"]);
+				m_LCEntidades.SetItemText(pos, 1, mess["nit"]);
+				m_LCEntidades.SetItemText(pos, 2, mess["direccion"]);
+				m_LCEntidades.SetItemText(pos, 3, mess["telefono"]);				
+				m_LCEntidades.SetItemText(pos, 4, mess["servicios"]);
 				CString temp;
 				if(mess["tipo"]=="1") {
 					temp="Servicios";
@@ -110,7 +130,7 @@ LRESULT CProveedoresView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				} else {
 					temp="Bienes y servicios";
 				}
-				m_LCEntidades.SetItemText(pos, 2, temp);
+				m_LCEntidades.SetItemText(pos, 5, temp);
 				m_LCEntidades.SetItemData(pos, atoi(mess["id"]));
 			} else if(mess.GetID()==query_insertar) {
 				for(int i=0; i<m_LCEntidades.GetItemCount(); i++) {
@@ -138,8 +158,11 @@ void CProveedoresView::OnEditar() {
 	int index=m_LCEntidades.SelectedIndex;
 	m_dwCurrentID= m_LCEntidades.GetItemData(index);
 	m_ENombre.Text= m_LCEntidades.GetItemText(index, 0);
-	m_EServicios.Text=m_LCEntidades.GetItemText(index,1);
-	m_CBTipo.Text= m_LCEntidades.GetItemText(index,2);
+	m_ENit.Text=m_LCEntidades.GetItemText(index,1);
+	m_EDireccion.Text= m_LCEntidades.GetItemText(index, 2);
+	m_ETelefono.Text= m_LCEntidades.GetItemText(index, 3);
+	m_EServicios.Text=m_LCEntidades.GetItemText(index,4);
+	m_CBTipo.Text= m_LCEntidades.GetItemText(index,5);
 	m_BAceptar.SetWindowText("Editar");
 	m_ENombre.SetFocus();
 }
@@ -202,6 +225,9 @@ void CProveedoresView::OnBnClickedOk()
 
 	query["nombre"]= m_ENombre.Text;
 	query["servicios"]=m_EServicios.Text;
+	query["nit"]=m_ENit.Text;
+	query["telefono"]=m_ETelefono.Text;
+	query["direccion"]=m_EDireccion.Text;
 	temp.Format("%d", m_CBTipo.SelectedData);
 	query["tipo"]= temp;
 	
@@ -220,8 +246,11 @@ void CProveedoresView::OnBnClickedOk()
 		m_pConector->Query(query.GetInsert(), query_insertar, this);
 	}
 	m_LCEntidades.SetItemText(pos, 0, m_ENombre.Text);
-	m_LCEntidades.SetItemText(pos, 1, m_EServicios.Text);
-	m_LCEntidades.SetItemText(pos, 2, m_CBTipo.Text);
+	m_LCEntidades.SetItemText(pos, 1, m_ENit.Text);
+	m_LCEntidades.SetItemText(pos, 2, m_EDireccion.Text);
+	m_LCEntidades.SetItemText(pos, 3, m_ETelefono.Text);
+	m_LCEntidades.SetItemText(pos, 4, m_EServicios.Text);
+	m_LCEntidades.SetItemText(pos, 5, m_CBTipo.Text);
 	OnBnClickedCancel();
 }
 
@@ -231,6 +260,9 @@ void CProveedoresView::OnBnClickedCancel()
 	m_ENombre.Text="";
 	m_EServicios.Text="";
 	m_CBTipo.Text="";
+	m_ENit.Text="";
+	m_ETelefono.Text="";
+	m_EDireccion.Text="";
 	m_BAceptar.SetWindowText("Nuevo");
 	m_ENombre.SetFocus();
 }

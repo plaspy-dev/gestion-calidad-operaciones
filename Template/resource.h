@@ -107,7 +107,6 @@
 #define IDC_LCOMPRA                     1098
 #define IDB_BLOADING1                   1100
 #define IDB_BLOADING2                   1101
-#define IDC_BUTTON2                     1101
 #define IDB_BLOADING3                   1102
 #define IDC_ESUBTOTAL                   1102
 #define IDB_BLOADING4                   1103
@@ -116,6 +115,7 @@
 #define IDC_EIVA                        1104
 #define IDB_BLOADING6                   1105
 #define IDB_BLOADING7                   1106
+#define IDC_BUTTON2                     1106
 #define IDB_BLOADING8                   1107
 #define IDB_BLOADING9                   1108
 #define IDB_BLOADING10                  1109
@@ -134,7 +134,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        132
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1104
+#define _APS_NEXT_CONTROL_VALUE         1106
 #define _APS_NEXT_SYMED_VALUE           112
 #endif
 #endif

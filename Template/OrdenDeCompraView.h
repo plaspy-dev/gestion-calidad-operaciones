@@ -14,6 +14,15 @@ protected:
 	COrdenDeCompraView();           // protected constructor used by dynamic creation
 	virtual ~COrdenDeCompraView();
 
+	CString			m_szCurrentNumero;
+	CString			m_szCurrentID;
+	enum {
+		query_proveedores=1,
+		query_orden,
+		query_proveedor,
+		query_numero,
+		query_descripcion
+	};
 public:
 	enum { IDD = IDD_ORDENDECOMPRAVIEW };
 #ifdef _DEBUG
@@ -28,25 +37,34 @@ protected:
 
 	DECLARE_MESSAGE_MAP()
 public:
-	CEdit m_ENumero;
+	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
-	CComboBox m_CBProveedor;
-	CEdit m_EDireccion;
-	CEdit m_ENoCotizacion;
-	CListCtrl m_LCCompra;
-	CEdit m_EObservaciones;
-	CEdit m_ESubTotal;
-	CEdit m_EDescuento;
-	CEdit m_EIVA;
-	CEdit m_ETotal;
-	CButton m_BAceptar;
-	CButton m_BCancelar;
+	CComboBoxXP m_CBProveedor;
+	CEditXP m_EDireccion;
+	CEditXP m_ENoCotizacion;
+	CListCtrlXP m_LCCompra;
+	CEditXP m_EObservaciones;
+	CEditFloat m_ESubTotal;
+	CEditFloat m_EDescuento;
+	CEditFloat m_EIVA;
+	CEditFloat m_ETotal;
+	CButtonXP m_BAceptar;
+	CButtonXP m_BCancelar;
 	afx_msg void OnEnKillfocusEnumero();
 	afx_msg void OnCbnSelchangeCproveedor();
-	afx_msg void OnEnKillfocusEdescuento();
-	afx_msg void OnEnKillfocusEiva();
-	afx_msg void OnEnKillfocusEtotal();
 	virtual void OnInitialUpdate();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnDestroy();
+	void Clean();
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedCancel();
+	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
+	CButtonXP m_BMas;
+	CButtonXP m_BMenos;
+	afx_msg void OnBnClickedBmas();
+	afx_msg void OnBnClickedBmenos();
+	afx_msg void OnEnChangeEdescuento();
+	afx_msg void OnEnChangeEiva();
 };
 
 

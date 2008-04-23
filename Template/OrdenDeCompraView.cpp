@@ -36,14 +36,24 @@ void COrdenDeCompraView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_ETOTAL, m_ETotal);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDC_BMAS, m_BMas);
+	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 }
 
 BEGIN_MESSAGE_MAP(COrdenDeCompraView, CConectorFormView)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &COrdenDeCompraView::OnEnKillfocusEnumero)
 	ON_CBN_SELCHANGE(IDC_CPROVEEDOR, &COrdenDeCompraView::OnCbnSelchangeCproveedor)
-	ON_EN_KILLFOCUS(IDC_EDESCUENTO, &COrdenDeCompraView::OnEnKillfocusEdescuento)
-	ON_EN_KILLFOCUS(IDC_EIVA, &COrdenDeCompraView::OnEnKillfocusEiva)
-	ON_EN_KILLFOCUS(IDC_ETOTAL, &COrdenDeCompraView::OnEnKillfocusEtotal)
+	ON_EN_KILLFOCUS(IDC_EDESCUENTO, &COrdenDeCompraView::OnEnChangeEdescuento)
+	ON_EN_KILLFOCUS(IDC_EIVA, &COrdenDeCompraView::OnEnChangeEiva)
+	ON_MESSAGE(WM_MYSQL,OnMySQLMessage)
+	ON_WM_DESTROY()
+	ON_BN_CLICKED(IDOK, &COrdenDeCompraView::OnBnClickedOk)
+	ON_BN_CLICKED(IDCANCEL, &COrdenDeCompraView::OnBnClickedCancel)
+	ON_MESSAGE(WM_LISTANOTIFICACION, OnListaNotificacion)
+	ON_BN_CLICKED(IDC_BMAS, &COrdenDeCompraView::OnBnClickedBmas)
+	ON_BN_CLICKED(IDC_BMENOS, &COrdenDeCompraView::OnBnClickedBmenos)
+	ON_EN_CHANGE(IDC_EDESCUENTO, &COrdenDeCompraView::OnEnChangeEdescuento)
+	ON_EN_CHANGE(IDC_EIVA, &COrdenDeCompraView::OnEnChangeEiva)
 END_MESSAGE_MAP()
 
 
@@ -64,32 +74,261 @@ void COrdenDeCompraView::Dump(CDumpContext& dc) const
 #endif //_DEBUG
 
 // COrdenDeCompraView message handlers
-void COrdenDeCompraView::OnEnKillfocusEnumero()
-{
-	
-}
-
-void COrdenDeCompraView::OnCbnSelchangeCproveedor()
-{
-	
-}
-
-void COrdenDeCompraView::OnEnKillfocusEdescuento()
-{
-	
-}
-
-void COrdenDeCompraView::OnEnKillfocusEiva()
-{
-	
-}
-
-void COrdenDeCompraView::OnEnKillfocusEtotal()
-{
-	
-}
 
 void COrdenDeCompraView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	GetDocument()->SetTitle("Orden de compra");
+	m_EObservaciones.InitMultiline();
+	m_EObservaciones.Mensaje="Observaciones";
+
+	m_LCCompra.AddColumn("Cantidad", CListCtrlXP::tipocol_numero);
+	m_LCCompra.AddColumn("Concepto");
+	m_LCCompra.AddColumn("Valor unitario", CListCtrlXP::tipocol_double);
+	m_LCCompra.AddColumn("Valor total", CListCtrlXP::tipocol_double);
+	
+	CImageList m_imageList2;
+	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
+	m_LCCompra.SetImageList(&m_imageList2,LVSIL_SMALL);
+
+	CmEdit *edit=(CmEdit *)m_LCCompra.SetEdit(0);
+	edit->ModifyStyle(0, ES_NUMBER | ES_RIGHT);
+	m_LCCompra.SetEdit(1);
+	m_LCCompra.SetEdit(2);
+
+	m_LCCompra.AutoSizeColumns();
+	m_LCCompra.Mensaje="No hay objetos";
+
+	CQuery query("proveedores");
+	query+="id";
+	query+="nombre";
+	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_proveedores, this);
+
+	OnBnClickedCancel();
+}
+
+void COrdenDeCompraView::OnEnKillfocusEnumero()
+{
+	CString temp= m_ENumero.Text;
+	if(temp.IsEmpty() || temp==m_szCurrentNumero) 
+		return;
+	m_szCurrentNumero=temp;
+	Clean();
+	CQuery query("orden_de_compra");
+	
+	query+="fecha";
+	query+="proveedor";
+	query+="cotizacion";
+	query+="observaciones";
+	query+="subtotal";
+	query+="descuento";
+	query+="iva";
+	query+="total";
+	
+	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_orden, this);
+}
+
+void COrdenDeCompraView::OnCbnSelchangeCproveedor()
+{
+	m_pConector->KillQuery(query_proveedor, this);
+	if(m_CBProveedor.SelectedIndex!=-1) {
+		CString temp;
+		temp.Format("SELECT telefono,direccion FROM proveedores WHERE id='%d'", m_CBProveedor.SelectedData);
+		m_pConector->Query(temp, query_proveedor, this);
+	} else {
+	}
+}
+
+LRESULT COrdenDeCompraView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
+
+	CMySQLMessage query(lParam);
+
+	switch(wParam) {
+		case QUERY_RESULT:
+			if(query.GetID()==query_numero) {
+				m_ENumero.Text=m_szCurrentNumero=query[0];
+			} else if(query.GetID()==query_orden) {
+
+				m_szCurrentID= m_szCurrentNumero;
+
+				CMyTime tiempo(query["fecha"]);
+				m_DTFecha.SetTime(tiempo);
+				m_CBProveedor.SelectedData= atoi(query["proveedor"]);
+				m_ENoCotizacion.Text= query["cotizacion"];
+				m_EObservaciones.Text= query["observaciones"];
+				m_ESubTotal.SetNumero(query["subtotal"]);
+				m_EDescuento.SetNumero(query["descuento"]);
+				m_EIVA.SetNumero(query["iva"]);
+				m_ETotal.SetNumero(query["total"]);
+
+				m_LCCompra.Mensaje="Cargando objetos";
+				CQuery descripcion("descripcion_orden_de_compra");
+				descripcion+="id";
+				descripcion+="cantidad";
+				descripcion+="concepto";
+				descripcion+="vrunitario";
+				
+				m_pConector->Query(descripcion.GetSelect("orden_de_compra='" + m_szCurrentNumero + "'"), query_descripcion, this);
+			} else if(query.GetID()==query_descripcion) {
+				int pos= m_LCCompra.AddItem(query["cantidad"]);
+				m_LCCompra.SetItemData(pos, atoi(query["id"]));
+				m_LCCompra.SetItemText(pos, 1, query["concepto"]);
+				m_LCCompra.SetItemText(pos, 2, query["vrunitario"]);
+				m_LCCompra.SetItemText(pos, 3, CEditFloat::GetFormatNumber(atof(query["cantidad"])*atof(query["vrunitario"])));
+			} else if(query.GetID()==query_proveedor) {
+				CString temp;
+				temp= query["direccion"];
+				if(!query["telefono"].IsEmpty()) 
+					temp+=" Teléfono(s): " + query["telefono"];
+				m_EDireccion.Text=  temp;
+			} else if(query.GetID()==query_proveedores) {
+				m_CBProveedor.SetItemData(m_CBProveedor.AddString(query["nombre"]), atoi(query["id"]));
+			}
+			break;
+		case QUERY_END:
+			if(query.GetID()==query_descripcion) {
+				m_LCCompra.Mensaje="No se encontraron objetos";
+				m_LCCompra.AutoSizeColumns();
+			}
+			break;
+	}
+	return 0;
+}
+
+void COrdenDeCompraView::Clean() {
+
+	CMyTime tiempo(true);
+	m_DTFecha.SetTime(tiempo);
+	m_CBProveedor.Text="";
+	m_EDireccion.Text="";
+	m_ENoCotizacion.Text="";
+	m_EObservaciones.Text="";
+	m_ESubTotal.Text="";
+	m_EDescuento.Text="";
+	m_EIVA.Text="";
+	m_ETotal.Text="";
+	m_szCurrentID="";
+
+	m_LCCompra.DeleteAllItems();
+}
+
+void COrdenDeCompraView::OnDestroy()
+{
+	m_ENumero.Text="";
+	m_CBProveedor.Text="";
+	CConectorFormView::OnDestroy();
+}
+
+void COrdenDeCompraView::OnBnClickedOk()
+{
+	CQuery query("orden_de_compra");
+	CString temp;
+	CMyTime tiempo;
+
+	if(m_CBProveedor.SelectedIndex==-1) {
+		SetErrorEx(&m_CBProveedor, "Debe seleccionar un proveedor.", 2, "ordendecompra");
+		return;
+	}
+
+	m_DTFecha.GetTime(tiempo);
+	query["fecha"]= tiempo.GetFormatoMysql();
+	temp.Format("%d", m_CBProveedor.SelectedData);
+	query["proveedor"]= temp;
+	query["cotizacion"]= m_ENoCotizacion.Text;
+	query["observaciones"]= m_EObservaciones.Text;
+	query["subtotal"]= m_ESubTotal.GetCleanNumero();
+	query["descuento"]= m_EDescuento.GetCleanNumero();
+	query["iva"]= m_EIVA.GetCleanNumero();
+	query["total"]= m_ETotal.GetCleanNumero();
+	
+	if(m_szCurrentID.IsEmpty()) {
+
+		CStringArray valores;
+		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+			return ;
+		m_szCurrentID=valores[0];
+	} else {
+		temp.Format("id='%s'", m_szCurrentID);
+		m_pConector->Query(query.GetUpdate(temp));
+	}
+
+	for(int i=0; i<m_LCCompra.GetItemCount(); i++) {
+
+		CQuery descripcion("descripcion_orden_de_compra");
+		
+		descripcion["cantidad"]=m_LCCompra.GetItemText(i, 0);
+		descripcion["concepto"]=m_LCCompra.GetItemText(i, 1);
+		descripcion["vrunitario"]=m_LCCompra.GetItemText(i, 2);
+
+		if(m_LCCompra.GetItemData(i)) {
+			temp.Format("id='%d'", m_LCCompra.GetItemData(i));
+			m_pConector->Query(descripcion.GetUpdate(temp));
+		} else {
+			descripcion["orden_de_compra"]= m_szCurrentID;
+			m_pConector->Query(descripcion.GetInsert());
+		}
+	}
+	OnBnClickedCancel();
+}
+
+void COrdenDeCompraView::OnBnClickedCancel()
+{
+	Clean();
+	m_szCurrentNumero="";
+	m_ENumero.Text="";
+	m_ENumero.SetFocus();
+	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM orden_de_compra", query_numero, this);
+}
+
+LRESULT COrdenDeCompraView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
+
+	if(lParam==0 || lParam==2) {
+		m_LCCompra.SetItemText(wParam, 3, CEditFloat::GetFormatNumber(
+			atof(m_LCCompra.GetItemText(wParam, 0))*atof(m_LCCompra.GetItemText(wParam, 2))));
+
+		double total=0;
+		for(int i=0; i<m_LCCompra.GetItemCount(); i++) {
+			total+= atof(m_LCCompra.GetItemText(i, 0))*atof(m_LCCompra.GetItemText(i, 2));
+		}
+		m_ESubTotal.SetNumero(total);
+		total-=atof(m_EDescuento.GetCleanNumero());
+		m_EIVA.SetNumero(total*0.16);
+		m_ETotal.SetNumero(total*1.16);
+	}
+	return 0;
+}
+
+void COrdenDeCompraView::OnBnClickedBmas() {
+
+	int pos= m_LCCompra.AddItem("");
+	m_LCCompra.SetItemText(pos, 1, "Nuevo");
+	m_LCCompra.EditCampo(0, pos);
+}
+
+void COrdenDeCompraView::OnBnClickedBmenos() {
+
+	if(m_LCCompra.SelectedIndex==-1)
+		return;
+	if(m_LCCompra.GetItemData(m_LCCompra.SelectedIndex)) {
+		CString temp;
+		temp.Format("DELETE FROM descripcion_orden_de_compra WHERE id='%d'", m_LCCompra.GetItemData(m_LCCompra.SelectedIndex));
+		m_pConector->Query(temp);
+	}
+	m_LCCompra.DeleteItem(m_LCCompra.SelectedIndex);
+}
+
+void COrdenDeCompraView::OnEnChangeEdescuento()
+{
+	double total= atof(m_ESubTotal.GetCleanNumero());
+	total-=atof(m_EDescuento.GetCleanNumero());
+	m_EIVA.SetNumero(total*0.16);
+	m_ETotal.SetNumero(total*1.16);
+}
+
+void COrdenDeCompraView::OnEnChangeEiva()
+{
+	double total= atof(m_ESubTotal.GetCleanNumero());
+	total-=atof(m_EDescuento.GetCleanNumero());
+	total+=atof(m_EIVA.GetCleanNumero());
+	m_ETotal.SetNumero(total);
 }

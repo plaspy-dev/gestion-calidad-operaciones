@@ -123,7 +123,7 @@ void CEvaluacionProveedoresView::OnEnKillfocusEnumero()
 	query+="hasta";
 	query+="observaciones";
 
-	m_pConector->Query(query.GetSelect(), query_evaluacion , this);
+	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_evaluacion , this);
 }
 
 void CEvaluacionProveedoresView::OnCbnSelchangeCproveedor()

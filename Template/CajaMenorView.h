@@ -34,7 +34,7 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	CEditXP m_ECodigo;
-	CEditXP m_EValor;
+	CEditFloat m_EValor;
 	CEditXP m_EConcepto;
 	CDateTimeCtrl m_DTFecha;
 	CButtonXP m_BAceptar;
@@ -44,6 +44,10 @@ public:
 	afx_msg void OnBnClickedCancel();
 	virtual void OnInitialUpdate();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnNMDblclkLcajamenor(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLcajamenor(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnEditar();
+	void OnEliminar();
 };
 
 

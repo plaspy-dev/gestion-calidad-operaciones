@@ -2,15 +2,15 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{2873d9c5-1f38-4ab5-9eab-fc181476166d}</UniqueIdentifier>
+      <UniqueIdentifier>{ac2f4cc7-b0f3-49a0-a0b2-0dc192b96496}</UniqueIdentifier>
       <Extensions>cpp;c;cxx;def;odl;idl;hpj;bat;asm</Extensions>
     </Filter>
     <Filter Include="Header Files">
-      <UniqueIdentifier>{de10e409-e138-4e96-bb00-bac143dba459}</UniqueIdentifier>
+      <UniqueIdentifier>{c6d08678-f475-4598-b4ee-b9ef3f0f3f82}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc</Extensions>
     </Filter>
     <Filter Include="Resource Files">
-      <UniqueIdentifier>{01ad9d92-a9ed-4a87-b7c2-be0efb99618b}</UniqueIdentifier>
+      <UniqueIdentifier>{9d5cce20-6a96-4eb7-bfee-8104e36d3e9f}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe</Extensions>
     </Filter>
   </ItemGroup>

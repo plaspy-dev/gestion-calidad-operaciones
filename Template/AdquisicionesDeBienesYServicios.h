@@ -21,6 +21,9 @@ protected:
 		query_proveedores=1,
 		query_numero,
 		query_adquisicion,
+		query_descripcion,
+		query_proveedor,
+		query_caracteristicas,
 	};
 public:
 	enum { IDD = IDD_ADQUISICIONESDEBIENESYSERVICIOS };
@@ -55,6 +58,7 @@ public:
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	void Clean();
 	afx_msg void OnCbnSelchangeCproveedor();
+	int GetProveedor(int proveedor);
 };
 
 

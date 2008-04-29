@@ -1,0 +1,47 @@
+#pragma once
+#include "afxdtctl.h"
+#include "afxwin.h"
+
+
+
+// CNominaView form view
+
+class CNominaView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CNominaView)
+
+protected:
+	CNominaView();           // protected constructor used by dynamic creation
+	virtual ~CNominaView();
+	CString		m_szOldTime;
+	CString		m_szCurrentID;
+
+public:
+	enum { IDD = IDD_NOMINAVIEW };
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	virtual void OnInitialUpdate();
+	CDateTimeCtrl m_DTDesde;
+	CDateTimeCtrl m_DTHasta;
+	CListCtrlXP m_LCNomina;
+	CButtonXP m_BCancelar;
+	CButtonXP m_BAceptar;
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedCancel();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	void Clean();
+	afx_msg void OnNMKillfocusDdesde(NMHDR *pNMHDR, LRESULT *pResult);
+	CEditXP m_EObservaciones;
+};
+
+

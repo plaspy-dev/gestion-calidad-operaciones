@@ -241,6 +241,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\NominaView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\OrdenDeCompraView.cpp"
 				>
 			</File>
@@ -344,6 +348,10 @@
 			</File>
 			<File
 				RelativePath=".\MainFrm.h"
+				>
+			</File>
+			<File
+				RelativePath=".\NominaView.h"
 				>
 			</File>
 			<File
@@ -461,11 +469,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

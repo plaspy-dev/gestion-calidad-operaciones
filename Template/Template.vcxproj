@@ -144,6 +144,7 @@
     <ClCompile Include="FiltroFichaTecnicaDlg.cpp" />
     <ClCompile Include="FiltroProveedoresDlg.cpp" />
     <ClCompile Include="MainFrm.cpp" />
+    <ClCompile Include="NominaView.cpp" />
     <ClCompile Include="OrdenDeCompraView.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -170,6 +171,7 @@
     <ClInclude Include="FiltroFichaTecnicaDlg.h" />
     <ClInclude Include="FiltroProveedoresDlg.h" />
     <ClInclude Include="MainFrm.h" />
+    <ClInclude Include="NominaView.h" />
     <ClInclude Include="OrdenDeCompraView.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="stdafx.h" />

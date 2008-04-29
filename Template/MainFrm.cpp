@@ -10,6 +10,7 @@
 #include "OrdenDeCompraView.h"
 #include "CajaMenorView.h"
 #include "AdquisicionesDeBienesYServicios.h"
+#include "NominaView.h"
 
 #include "MainFrm.h"
 
@@ -304,6 +305,7 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Orden de compra", IDR_TemplateTYPE ,RUNTIME_CLASS(COrdenDeCompraView));
 	LoadDocument(mimenu, hRoot, "Caja Menor", IDR_TemplateTYPE ,RUNTIME_CLASS(CCajaMenorView));
 	LoadDocument(mimenu, hRoot, "Adquisición de bienes y servicios", IDR_TemplateTYPE ,RUNTIME_CLASS(CAdquisicionesDeBienesYServicios));
+	LoadDocument(mimenu, hRoot, "Nómina", IDR_TemplateTYPE ,RUNTIME_CLASS(CNominaView));
 
 	m_pMenus.Add("Financiero", (DWORD)mimenu);
 

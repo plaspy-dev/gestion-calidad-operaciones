@@ -112,7 +112,7 @@ void CCajaMenorView::OnBnClickedOk()
 		SetErrorEx(&m_EConcepto, "Por favor ingrese un concepto", 2, "cajamenor");
 		return;
 	}
-	if(atoi(m_EValor.GetCleanNumero())==0) {
+	if(atof(m_EValor.GetCleanNumero())==0) {
 		SetErrorEx(&m_EValor, "Por favor ingrese un valor", 2, "cajamenor");
 		return;
 	}

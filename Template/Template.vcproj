@@ -205,6 +205,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\ControlFotocopiasView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\CorrespondenciaDlg.cpp"
 				>
 			</File>
@@ -238,6 +242,10 @@
 			</File>
 			<File
 				RelativePath=".\MainFrm.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\MovimientoBancos.cpp"
 				>
 			</File>
 			<File
@@ -315,6 +323,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\ControlFotocopiasView.h"
+				>
+			</File>
+			<File
 				RelativePath=".\CorrespondenciaDlg.h"
 				>
 			</File>
@@ -348,6 +360,10 @@
 			</File>
 			<File
 				RelativePath=".\MainFrm.h"
+				>
+			</File>
+			<File
+				RelativePath=".\MovimientoBancos.h"
 				>
 			</File>
 			<File

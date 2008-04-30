@@ -51,6 +51,8 @@ public:
 	void OnClickTipo();
 	void OnEliminar();
 	void OnEditar();
+	CStatic m_SNombre;
+	CStatic m_SDescripcion;
 };
 
 

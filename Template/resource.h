@@ -17,6 +17,8 @@
 #define IDD_CAJAMENORVIEW               112
 #define IDD_ADQUISICIONESDEBIENESYSERVICIOS 113
 #define IDD_NOMINAVIEW                  114
+#define IDD_CONTROLFOTOCOPIASVIEW       115
+#define IDD_MOVIMIENTOBANCOS            116
 #define IDR_MAINFRAME                   128
 #define IDR_TemplateTYPE                129
 #define IDR_TOOLBAR1                    130
@@ -135,7 +137,15 @@
 #define IDC_EBIEN                       1126
 #define IDC_BAGREGARBIEN                1127
 #define IDC_LNOMINA                     1134
-#define IDC_EDIT1                       1135
+#define IDC_ESOLICITANTE                1137
+#define IDC_EPORDOCUMENTO               1140
+#define IDC_LFOTOCOPIAS                 1143
+#define IDC_SOLICITANTE                 1146
+#define IDC_CCUENTAS                    1149
+#define IDC_ECHEQUE                     1150
+#define IDC_EBENEFICIARIO               1152
+#define IDC_LCHEQUES                    1155
+#define IDC_BUTTON2                     1157
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -149,7 +159,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        132
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1136
-#define _APS_NEXT_SYMED_VALUE           115
+#define _APS_NEXT_CONTROL_VALUE         1158
+#define _APS_NEXT_SYMED_VALUE           117
 #endif
 #endif

@@ -31,6 +31,8 @@ void CMiscelaneosView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EDESCRIPCION, m_EDescripcion);
 	DDX_Control(pDX, IDC_BCANCELAR, m_BCancelar);
 	DDX_Control(pDX, IDC_BACEPTAR, m_BAceptar);
+	DDX_Control(pDX, IDC_SNOMBRE, m_SNombre);
+	DDX_Control(pDX, IDC_SDESCRIPCION, m_SDescripcion);
 }
 
 BEGIN_MESSAGE_MAP(CMiscelaneosView, CConectorFormView)
@@ -88,6 +90,7 @@ void CMiscelaneosView::OnInitialUpdate()
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Sectores"), 4);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Evaluación bienes tangibles"), 5);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Evaluación Servicios"), 6);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Cuentas bancarias"), 7);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");
@@ -237,9 +240,27 @@ void CMiscelaneosView::OnClickTipo() {
 	m_nReservado= tipo;
 	OnBnClickedBcancelar();
 	m_LCElementos.DeleteAllItems();
+	while(m_LCElementos.GetColumnCount())
+		m_LCElementos.DeleteColumn(0);
+
 	GetDocument()->SetTitle("Misceláneos - " + m_LCTipo.GetItemText(m_LCTipo.SelectedIndex,0));
 	GetDocument()->SetTitle("Misceláneos - " + m_LCTipo.GetItemText(m_LCTipo.SelectedIndex,0));
 	m_LCElementos.Mensaje="Cargando '" + m_LCTipo.GetItemText(m_LCTipo.SelectedIndex,0) + "'";
+
+	switch(m_nReservado) {
+		case 7:
+			m_LCElementos.AddColumn("Banco");
+			m_LCElementos.AddColumn("Cuenta");
+			m_SNombre.SetWindowText("Banco");
+			m_SDescripcion.SetWindowText("Cuenta");
+			break;
+		default:
+			m_LCElementos.AddColumn("Nombre");
+			m_LCElementos.AddColumn("Descripción");
+			m_SNombre.SetWindowText("Nombre");
+			m_SDescripcion.SetWindowText("Descripción");
+			break;
+	}
 
 	CQuery query("shared");
 	query+="id";

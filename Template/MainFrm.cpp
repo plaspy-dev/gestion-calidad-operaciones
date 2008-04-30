@@ -11,6 +11,8 @@
 #include "CajaMenorView.h"
 #include "AdquisicionesDeBienesYServicios.h"
 #include "NominaView.h"
+#include "ControlFotocopiasView.h"
+#include "MovimientoBancos.h"
 
 #include "MainFrm.h"
 
@@ -306,6 +308,8 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Caja Menor", IDR_TemplateTYPE ,RUNTIME_CLASS(CCajaMenorView));
 	LoadDocument(mimenu, hRoot, "Adquisición de bienes y servicios", IDR_TemplateTYPE ,RUNTIME_CLASS(CAdquisicionesDeBienesYServicios));
 	LoadDocument(mimenu, hRoot, "Nómina", IDR_TemplateTYPE ,RUNTIME_CLASS(CNominaView));
+	LoadDocument(mimenu, hRoot, "Control de fotocopias", IDR_TemplateTYPE ,RUNTIME_CLASS(CControlFotocopiasView));
+	LoadDocument(mimenu, hRoot, "Movimiento bancos", IDR_TemplateTYPE ,RUNTIME_CLASS(CMovimientoBancos));
 
 	m_pMenus.Add("Financiero", (DWORD)mimenu);
 

@@ -131,6 +131,7 @@
     <ClCompile Include="AdquisicionesDeBienesYServicios.cpp" />
     <ClCompile Include="ArchivosID.cpp" />
     <ClCompile Include="CajaMenorView.cpp" />
+    <ClCompile Include="ControlFotocopiasView.cpp" />
     <ClCompile Include="CorrespondenciaDlg.cpp" />
     <ClCompile Include="CorrespondenciaRecibidaView.cpp" />
     <ClCompile Include="EditToolBar.cpp" />
@@ -144,6 +145,7 @@
     <ClCompile Include="FiltroFichaTecnicaDlg.cpp" />
     <ClCompile Include="FiltroProveedoresDlg.cpp" />
     <ClCompile Include="MainFrm.cpp" />
+    <ClCompile Include="MovimientoBancos.cpp" />
     <ClCompile Include="NominaView.cpp" />
     <ClCompile Include="OrdenDeCompraView.cpp" />
     <ClCompile Include="stdafx.cpp">
@@ -157,6 +159,7 @@
     <ClInclude Include="AdquisicionesDeBienesYServicios.h" />
     <ClInclude Include="ArchivosID.h" />
     <ClInclude Include="CajaMenorView.h" />
+    <ClInclude Include="ControlFotocopiasView.h" />
     <ClInclude Include="CorrespondenciaDlg.h" />
     <ClInclude Include="CorrespondenciaRecibidaView.h" />
     <ClInclude Include="EditToolBar.h" />
@@ -171,6 +174,7 @@
     <ClInclude Include="FiltroFichaTecnicaDlg.h" />
     <ClInclude Include="FiltroProveedoresDlg.h" />
     <ClInclude Include="MainFrm.h" />
+    <ClInclude Include="MovimientoBancos.h" />
     <ClInclude Include="NominaView.h" />
     <ClInclude Include="OrdenDeCompraView.h" />
     <ClInclude Include="Resource.h" />

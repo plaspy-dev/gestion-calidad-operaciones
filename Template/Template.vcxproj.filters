@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{154c5fe9-f617-40b7-8433-2368487379ed}</UniqueIdentifier>
+      <UniqueIdentifier>{b4365777-f2bb-4fff-a90e-675840bfa655}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{c7363eaf-b56b-42c5-b159-b94b94cda6a4}</UniqueIdentifier>
+      <UniqueIdentifier>{4704e41b-0579-4a7c-a8a0-8e733dc4cac8}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -28,6 +28,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CajaMenorView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlFotocopiasView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CorrespondenciaDlg.cpp">
@@ -55,6 +58,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="MainFrm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MovimientoBancos.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="NominaView.cpp">
@@ -95,6 +101,9 @@
     <ClInclude Include="CajaMenorView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ControlFotocopiasView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="CorrespondenciaDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -120,6 +129,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="MainFrm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MovimientoBancos.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="NominaView.h">

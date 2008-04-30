@@ -1,0 +1,59 @@
+#pragma once
+#include "afxdtctl.h"
+#include "afxwin.h"
+#include "afxcmn.h"
+
+
+
+// CMovimientoBancos form view
+
+class CMovimientoBancos : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CMovimientoBancos)
+	DWORD_PTR	m_dwCurrentID;
+protected:
+	CMovimientoBancos();           // protected constructor used by dynamic creation
+	virtual ~CMovimientoBancos();
+
+	enum {
+		query_cuentas=1,
+		query_cheques,
+		query_nuevo
+	};
+public:
+	enum { IDD = IDD_MOVIMIENTOBANCOS };
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	virtual void OnInitialUpdate();
+	afx_msg void OnDestroy();
+	afx_msg void OnSize(UINT nType, int cx, int cy);
+	CDateTimeCtrl m_DTFecha;
+	CComboBoxXP m_CBCuenta;
+	CEditXP m_ECheque;
+	CEditXP m_EConcepto;
+	CEditXP m_EBeneficiario;
+	CEditFloat m_EValor;
+	CComboBoxXP m_CBTipo;
+	CListCtrlXP m_LCCheques;
+	CButtonXP m_BAceptar;
+	CButtonXP m_BCancelar;
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedCancel();
+	afx_msg void OnNMDblclkLcheques(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLcheques(NMHDR *pNMHDR, LRESULT *pResult);
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	void OnEditar();
+	void OnEliminar();
+};
+
+

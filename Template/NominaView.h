@@ -15,6 +15,10 @@ protected:
 	virtual ~CNominaView();
 	CString		m_szOldTime;
 	CString		m_szCurrentID;
+	enum {
+		query_nomina=1,
+		query_empleados
+	};
 
 public:
 	enum { IDD = IDD_NOMINAVIEW };
@@ -39,9 +43,14 @@ public:
 	afx_msg void OnBnClickedOk();
 	afx_msg void OnBnClickedCancel();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
 	void Clean();
 	afx_msg void OnNMKillfocusDdesde(NMHDR *pNMHDR, LRESULT *pResult);
 	CEditXP m_EObservaciones;
+	CButtonXP m_BMenos;
+	CButtonXP m_BMas;
+	afx_msg void OnBnClickedBmenos();
+	afx_msg void OnBnClickedBmas();
 };
 
 

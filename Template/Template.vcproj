@@ -217,6 +217,14 @@
 				>
 			</File>
 			<File
+				RelativePath=".\CuentaPorDlg.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\CuentasPorView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\EditToolBar.cpp"
 				>
 			</File>
@@ -332,6 +340,14 @@
 			</File>
 			<File
 				RelativePath=".\CorrespondenciaRecibidaView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\CuentaPorDlg.h"
+				>
+			</File>
+			<File
+				RelativePath=".\CuentasPorView.h"
 				>
 			</File>
 			<File
@@ -485,11 +501,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

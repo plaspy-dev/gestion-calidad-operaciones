@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2008-04-30 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2008-05-02 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -26,6 +26,7 @@ The 2008-04-30 snapshot contains the Win32 operator workspace. The navigator ope
 - Look up suppliers and record supplier evaluations.
 - Review purchasing requests and the corresponding orders.
 - Keep petty cash and bank movement records.
+- Review accounts, invoices and supporting collection records.
 - Review incoming correspondence and responses.
 - Open payroll or personnel records available in this edition.
 
@@ -88,7 +89,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2008-04-30 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2008-05-02 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -103,6 +104,7 @@ El corte del 2008-04-30 conserva el entorno Win32 del operador. El navegador abr
 - Consulta proveedores y registra sus evaluaciones.
 - Consulta las solicitudes de compra y sus órdenes.
 - Registra caja menor y movimientos bancarios.
+- Consulta cuentas, facturas y sus documentos de cobro.
 - Consulta la correspondencia recibida y sus respuestas.
 - Abre los registros de nómina o personal disponibles en esta edición.
 

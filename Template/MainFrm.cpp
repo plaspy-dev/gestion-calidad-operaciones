@@ -13,6 +13,7 @@
 #include "NominaView.h"
 #include "ControlFotocopiasView.h"
 #include "MovimientoBancos.h"
+#include "CuentasPorView.h"
 
 #include "MainFrm.h"
 
@@ -310,6 +311,7 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Nómina", IDR_TemplateTYPE ,RUNTIME_CLASS(CNominaView));
 	LoadDocument(mimenu, hRoot, "Control de fotocopias", IDR_TemplateTYPE ,RUNTIME_CLASS(CControlFotocopiasView));
 	LoadDocument(mimenu, hRoot, "Movimiento bancos", IDR_TemplateTYPE ,RUNTIME_CLASS(CMovimientoBancos));
+	LoadDocument(mimenu, hRoot, "Cuentas por pagar y cobrar", IDR_TemplateTYPE ,RUNTIME_CLASS(CCuentasPorView));
 
 	m_pMenus.Add("Financiero", (DWORD)mimenu);
 

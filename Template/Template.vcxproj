@@ -134,6 +134,8 @@
     <ClCompile Include="ControlFotocopiasView.cpp" />
     <ClCompile Include="CorrespondenciaDlg.cpp" />
     <ClCompile Include="CorrespondenciaRecibidaView.cpp" />
+    <ClCompile Include="CuentaPorDlg.cpp" />
+    <ClCompile Include="CuentasPorView.cpp" />
     <ClCompile Include="EditToolBar.cpp" />
     <ClCompile Include="errorreport\ExceptionAttacher.cpp" />
     <ClCompile Include="errorreport\ExceptionHandler.cpp" />
@@ -162,6 +164,8 @@
     <ClInclude Include="ControlFotocopiasView.h" />
     <ClInclude Include="CorrespondenciaDlg.h" />
     <ClInclude Include="CorrespondenciaRecibidaView.h" />
+    <ClInclude Include="CuentaPorDlg.h" />
+    <ClInclude Include="CuentasPorView.h" />
     <ClInclude Include="EditToolBar.h" />
     <ClInclude Include="errorreport\CrashFileNames.h" />
     <ClInclude Include="errorreport\Dbghelp.h" />

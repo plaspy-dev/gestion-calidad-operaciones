@@ -1,0 +1,63 @@
+#pragma once
+#include "afxwin.h"
+#include "afxdtctl.h"
+#include "afxcmn.h"
+
+
+
+// CRequisicionView form view
+
+class CRequisicionView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CRequisicionView)
+
+protected:
+	CRequisicionView();           // protected constructor used by dynamic creation
+	virtual ~CRequisicionView();
+	CString		m_szCurrentNumero;
+	CString		m_szCurrentID;
+
+	enum {
+		query_contratos=1,
+		query_requisicion,
+		query_numero,
+		query_descripcion,
+	};
+
+public:
+	enum { IDD = IDD_REQUISICIONVIEW };
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	virtual void OnInitialUpdate();
+	afx_msg void OnDestroy();
+
+	CEditXP m_ENumero;
+	CDateTimeCtrl m_DTFecha;
+	CEditXP m_ESolicitante;
+	CComboBoxXP m_CBContrato;
+	CListCtrlXP m_LCSolicitudes;
+	CEditXP m_EObservaciones;
+	CButtonXP m_BAceptar;
+	CButtonXP m_BCancelar;
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnEnKillfocusEnumero();
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedCancel();
+	CButtonXP m_BMas;
+	CButtonXP m_BMenos;
+	afx_msg void OnBnClickedBmenos();
+	afx_msg void OnBnClickedBmas();
+	void Clean();
+};
+
+

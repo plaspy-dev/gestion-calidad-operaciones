@@ -14,6 +14,7 @@
 #include "ControlFotocopiasView.h"
 #include "MovimientoBancos.h"
 #include "CuentasPorView.h"
+#include "RequisicionView.h"
 
 #include "MainFrm.h"
 
@@ -138,17 +139,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	m_wndStatusBar.SetWidth(3, 100);
 
 	m_DefaultNewMenu.LoadToolBar(IDR_MAINFRAME, NULL);
-	// Preserve the installation-path update from the archived Componentes DLL.
-#if defined(ENABLE_ARCHIVED_INSTALL_REGISTRATION)
-	TCHAR executablePath[MAX_PATH];
-	const DWORD pathLength = GetModuleFileName(NULL, executablePath, MAX_PATH);
-	if (pathLength && pathLength < MAX_PATH) {
-		CString installPath(executablePath);
-		installPath.MakeLower();
-		CMyRegKey registration(HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey());
-		registration.WriteString("", "InstallPath", installPath.Left(installPath.ReverseFind('\\') + 1));
-	}
-#endif
+	Aldia();
 	return 0;
 }
 
@@ -312,6 +303,7 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Control de fotocopias", IDR_TemplateTYPE ,RUNTIME_CLASS(CControlFotocopiasView));
 	LoadDocument(mimenu, hRoot, "Movimiento bancos", IDR_TemplateTYPE ,RUNTIME_CLASS(CMovimientoBancos));
 	LoadDocument(mimenu, hRoot, "Cuentas por pagar y cobrar", IDR_TemplateTYPE ,RUNTIME_CLASS(CCuentasPorView));
+	LoadDocument(mimenu, hRoot, "Requisición", IDR_TemplateTYPE ,RUNTIME_CLASS(CRequisicionView));
 
 	m_pMenus.Add("Financiero", (DWORD)mimenu);
 

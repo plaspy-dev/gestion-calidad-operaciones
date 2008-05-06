@@ -9,6 +9,7 @@ class CCuentaPorDlg : public CDialog
 {
 	DECLARE_DYNAMIC(CCuentaPorDlg)
 	CString m_szID;
+	bool	m_bCobrar;
 
 	enum {
 		query_cuenta=1,
@@ -16,7 +17,7 @@ class CCuentaPorDlg : public CDialog
 	};
 public:
 	CConector *m_pConector;
-	CCuentaPorDlg(const CString &id, CConector *conector, CWnd* pParent = NULL);   // standard constructor
+	CCuentaPorDlg(CConector *conector, bool cobrar=true,const CString &id="", CWnd* pParent = NULL);   // standard constructor
 	virtual ~CCuentaPorDlg();
 
 // Dialog Data
@@ -42,4 +43,5 @@ public:
 	afx_msg void OnBnClickedCancel();
 	virtual BOOL OnInitDialog();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnEnChangeEvalor();
 };

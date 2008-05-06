@@ -1,5 +1,5 @@
 #pragma once
-
+# include "EditToolBar.h"
 
 
 // CCuentasPorView form view
@@ -7,7 +7,7 @@
 class CCuentasPorView : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CCuentasPorView)
-
+	DWORD_PTR m_dwSelectedItem;
 protected:
 	CCuentasPorView();           // protected constructor used by dynamic creation
 	virtual ~CCuentasPorView();
@@ -15,6 +15,8 @@ protected:
 		query_cuentas=1,
 	};
 	CToolBarXP	*m_wndPrincipal;
+	CToolBarXP	m_wndToolBar;
+	CEditToolBar m_EBuscar;
 
 public:
 	enum { IDD = IDD_CUENTASPORVIEW };
@@ -32,7 +34,7 @@ protected:
 public:
 	virtual void OnInitialUpdate();
 	afx_msg void OnDestroy();
-	CTreeListCtrl	m_TLCorrespondencia;
+	CTreeListCtrl	m_TLResultados;
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	void OnDbClickedArbol( NMHDR* pNMHDR, LRESULT* pResult);
 	void OnRClickArbol( NMHDR* pNMHDR, LRESULT* pResult);
@@ -41,6 +43,15 @@ public:
 	afx_msg void OnFileNew();
 	void OnCuentasPorPagar();
 	void OnCuentasPorCobrar();
+	void OnEnChangeBuscar();
+	afx_msg void OnCancelar();
+	afx_msg void OnUpdateCancelar(CCmdUI *pCmdUI);
+	void OnVerMenu();
+	void OnVerChange(UINT id);
+	HTREELISTITEM GetGrupo(const CMyTime &tiempo);
+	HTREELISTITEM GetGrupo(const CString &texto);
+	void OnEliminar();
+	void OnVer();
 };
 
 

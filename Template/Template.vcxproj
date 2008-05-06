@@ -72,7 +72,7 @@
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <AdditionalOptions>/Zc:forScope- /wd4430 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
     </ClCompile>
     <ResourceCompile>
@@ -106,7 +106,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <AdditionalOptions>/Zc:forScope- /wd4430 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
     </ClCompile>
     <ResourceCompile>
@@ -133,9 +133,9 @@
     <ClCompile Include="CajaMenorView.cpp" />
     <ClCompile Include="ControlFotocopiasView.cpp" />
     <ClCompile Include="CorrespondenciaDlg.cpp" />
-    <ClCompile Include="CorrespondenciaRecibidaView.cpp" />
+    <ClCompile Include="CorrespondenciaRecibidaViewBuild.cpp" />
     <ClCompile Include="CuentaPorDlg.cpp" />
-    <ClCompile Include="CuentasPorView.cpp" />
+    <ClCompile Include="CuentasPorViewBuild.cpp" />
     <ClCompile Include="EditToolBar.cpp" />
     <ClCompile Include="errorreport\ExceptionAttacher.cpp" />
     <ClCompile Include="errorreport\ExceptionHandler.cpp" />
@@ -146,10 +146,11 @@
     <ClCompile Include="FichaTecnicaView.cpp" />
     <ClCompile Include="FiltroFichaTecnicaDlg.cpp" />
     <ClCompile Include="FiltroProveedoresDlg.cpp" />
-    <ClCompile Include="MainFrm.cpp" />
+    <ClCompile Include="LocalStartupBuild.cpp" />
     <ClCompile Include="MovimientoBancos.cpp" />
     <ClCompile Include="NominaView.cpp" />
     <ClCompile Include="OrdenDeCompraView.cpp" />
+    <ClCompile Include="RequisicionView.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
@@ -181,6 +182,7 @@
     <ClInclude Include="MovimientoBancos.h" />
     <ClInclude Include="NominaView.h" />
     <ClInclude Include="OrdenDeCompraView.h" />
+    <ClInclude Include="RequisicionView.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Template.h" />

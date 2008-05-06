@@ -10,11 +10,12 @@
 
 IMPLEMENT_DYNAMIC(CCuentaPorDlg, CDialog)
 
-CCuentaPorDlg::CCuentaPorDlg(const CString &id, CConector *conector, CWnd* pParent /*=NULL*/)
+CCuentaPorDlg::CCuentaPorDlg(CConector *conector, bool cobrar/*=true*/,const CString &id/*=""*/, CWnd* pParent /*=NULL*/)
 	: CDialog(CCuentaPorDlg::IDD, pParent)
 {
 	m_pConector=conector;
 	m_szID= id;
+	m_bCobrar=cobrar;
 }
 
 CCuentaPorDlg::~CCuentaPorDlg()
@@ -42,6 +43,7 @@ BEGIN_MESSAGE_MAP(CCuentaPorDlg, CDialog)
 	ON_BN_CLICKED(IDOK, &CCuentaPorDlg::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CCuentaPorDlg::OnBnClickedCancel)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_EN_CHANGE(IDC_EVALOR, &CCuentaPorDlg::OnEnChangeEvalor)
 END_MESSAGE_MAP()
 
 
@@ -49,6 +51,11 @@ END_MESSAGE_MAP()
 BOOL CCuentaPorDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
+	if(m_bCobrar) {
+		SetWindowText("Cuenta por cobrar");
+	} else {
+		SetWindowText("Cuenta por pagar");
+	}
 
 	m_pConector->Query("SELECT contratos.id AS id,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
 					   LEFT JOIN shared ON (shared.id=contratos.unidad) \
@@ -110,10 +117,11 @@ void CCuentaPorDlg::OnBnClickedOk()
 	CMyTime tiempo;
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]= tiempo.GetFormatoMysql();
-	m_DTFecha.GetTime(tiempo);
+	m_DTVencimiento.GetTime(tiempo);
 	query["vencimiento"]= tiempo.GetFormatoMysql();
 
 	if(m_szID.IsEmpty()) {
+		query["tipo"]= m_bCobrar ? "1" : "0";
 		m_pConector->Query(query.GetInsert());
 	} else {
 		m_pConector->Query(query.GetUpdate("id='" + m_szID +"'"));
@@ -122,7 +130,7 @@ void CCuentaPorDlg::OnBnClickedOk()
 }
 
 void CCuentaPorDlg::OnBnClickedCancel()
-{	
+{
 	OnCancel();
 }
 
@@ -145,7 +153,7 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				CMyTime tiempo(query["fecha"]);
 				m_DTFecha.SetTime(tiempo);
 				tiempo.SetStringDateTime(query["vencimiento"]);
-				m_DTFecha.SetTime(tiempo);
+				m_DTVencimiento.SetTime(tiempo);
 				m_BAceptar.EnableWindow(true);
 			}
 			break;
@@ -153,4 +161,11 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			break;
 	}
 	return 0;
+}
+
+void CCuentaPorDlg::OnEnChangeEvalor()
+{
+	double valor=atoi(m_EValor.GetNumero());
+	valor= valor*0.16;
+	m_EIVA.SetNumero(valor);
 }

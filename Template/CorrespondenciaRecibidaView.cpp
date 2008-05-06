@@ -194,9 +194,9 @@ void CCorrespondenciaRecibidaView::OnVerMenu() {
 	m_wndToolBar.SetButtonStyle(0, m_wndToolBar.GetButtonStyle (0)&~TBBS_INDETERMINATE);
 }
 
-HTREELISTITEM CCorrespondenciaRecibidaView::GetGrupo(const CString &texto) {
+CTreeListItem *CCorrespondenciaRecibidaView::GetGrupo(const CString &texto) {
 
-	HTREELISTITEM item=m_TLResultados.GetRootItem();
+	CTreeListItem *item=m_TLResultados.GetRootItem();
 	while(item) {
 		if(texto.Compare(m_TLResultados.GetItemText(item))==0) 
 			return item;
@@ -209,7 +209,7 @@ HTREELISTITEM CCorrespondenciaRecibidaView::GetGrupo(const CString &texto) {
 	return item;
 }
 
-HTREELISTITEM CCorrespondenciaRecibidaView::GetGrupo(const CMyTime &tiempo) {
+CTreeListItem *CCorrespondenciaRecibidaView::GetGrupo(const CMyTime &tiempo) {
 
 	CString temp;
 	CMyTime actual(true);
@@ -260,7 +260,7 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 			if(query.GetID()==query_correspondencia) {
 				
 				CMyTime fecha(query["fecha"]);
-				HTREELISTITEM item= NULL;
+				CTreeListItem *item= NULL;
 				switch(m_TLResultados.GetSortedColumn()) {
 					case 0:
 						{
@@ -308,7 +308,7 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 
 void CCorrespondenciaRecibidaView::OnEliminar() {
 
-	HTREELISTITEM item= m_TLResultados.GetSelectedItem();
+	CTreeListItem *item= m_TLResultados.GetSelectedItem();
 	if(!item)
 		return;
 	CString temp;
@@ -327,7 +327,7 @@ void CCorrespondenciaRecibidaView::OnEliminar() {
 
 void CCorrespondenciaRecibidaView::OnVer() {
 
-	HTREELISTITEM item= m_TLResultados.GetSelectedItem();
+	CTreeListItem *item= m_TLResultados.GetSelectedItem();
 	if(!item)
 		return;
 	CString temp;
@@ -343,8 +343,8 @@ void CCorrespondenciaRecibidaView::OnVer() {
 			break;
 		default:
 			{
-				CString enviada= m_TLResultados.GetItemText(item, 4);
-				enviada=="Enviada";
+				CString szEnviada= m_TLResultados.GetItemText(item, 4);
+				enviada=  szEnviada=="Enviada";
 			}
 			break;
 	}
@@ -355,7 +355,7 @@ void CCorrespondenciaRecibidaView::OnVer() {
 }
 
 void CCorrespondenciaRecibidaView::OnResponder() {
-	HTREELISTITEM item= m_TLResultados.GetSelectedItem();
+	CTreeListItem *item= m_TLResultados.GetSelectedItem();
 	if(!item)
 		return;
 	CString temp;
@@ -384,7 +384,7 @@ void CCorrespondenciaRecibidaView::OnResponder() {
 
 void CCorrespondenciaRecibidaView::OnDbClickedArbol( NMHDR* pNMHDR, LRESULT* pResult) {
 	LPNMTREELIST lpnmtl = ( LPNMTREELIST )pNMHDR;
-	HTREELISTITEM item = 	lpnmtl->pItem;
+	CTreeListItem* item = 	lpnmtl->pItem;
 	if(!item)
 		return;
 	OnVer();
@@ -393,7 +393,7 @@ void CCorrespondenciaRecibidaView::OnDbClickedArbol( NMHDR* pNMHDR, LRESULT* pRe
 
 void CCorrespondenciaRecibidaView::OnRClickArbol( NMHDR* pNMHDR, LRESULT* pResult) {
 	LPNMTREELIST lpnmtl = ( LPNMTREELIST )pNMHDR;
-	HTREELISTITEM item = 	lpnmtl->pItem;
+	CTreeListItem* item = 	lpnmtl->pItem;
 	
 	CNewMenu menu;
 	menu.CreatePopupMenu();
@@ -414,7 +414,7 @@ void CCorrespondenciaRecibidaView::OnRClickArbol( NMHDR* pNMHDR, LRESULT* pResul
 
 void CCorrespondenciaRecibidaView::OnExpand( NMHDR* pNMHDR, LRESULT* pResult) {
 	LPNMTREELIST lpnmtl = ( LPNMTREELIST )pNMHDR;
-	HTREELISTITEM item = 	lpnmtl->pItem;
+	CTreeListItem* item = 	lpnmtl->pItem;
 	if(!item)
 		return;
 	*pResult=0;
@@ -424,7 +424,7 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 
 	CWaitCursor wait;
 	m_TLResultados.SetMessageLista("Cargando correspondencia");
-	HTREELISTITEM item=m_TLResultados.GetSelectedItem();
+	CTreeListItem *item=m_TLResultados.GetSelectedItem();
 	m_dwSelectedItem=0;
 	if(item)
 		m_dwSelectedItem= m_TLResultados.GetItemData(item);

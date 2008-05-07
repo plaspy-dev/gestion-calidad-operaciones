@@ -42,6 +42,7 @@ BEGIN_MESSAGE_MAP(CCorrespondenciaRecibidaView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_BCANCELAR, OnUpdateCancelar)
 	ON_COMMAND(ID_BCANCELAR, OnCancelar)
 	ON_COMMAND(ID_FILE_NEW, &CCorrespondenciaRecibidaView::OnFileNew)
+	ON_WM_SIZE()
 END_MESSAGE_MAP()
 
 
@@ -95,7 +96,7 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 		| TLC_BUTTON								// show expand/collapse button [+]
 		);
 
-	AddAnchor(IDC_TREERECIBIDOS, TOP_LEFT, BOTTOM_RIGHT);
+	// AddAnchor(IDC_TREERECIBIDOS, TOP_LEFT, BOTTOM_RIGHT);
 	CConectorFormView::OnInitialUpdate();
 
 	if(!m_wndToolBar.CreateEx(AfxGetMainWnd(), TBSTYLE_FLAT, WS_CHILD | WS_VISIBLE | CBRS_TOP
@@ -511,4 +512,12 @@ void CCorrespondenciaRecibidaView::OnNuevaCorrespondencia(UINT id) {
 	CCorrespondenciaDlg dlg(m_pConector, "", id==4201);
 	if(dlg.DoModal()==IDOK)
 		OnColumnClick( NULL, NULL);	
+}
+
+void CCorrespondenciaRecibidaView::OnSize(UINT nType, int cx, int cy)
+{
+	CConectorFormView::OnSize(nType, cx, cy);
+	if(::IsWindow(m_TLResultados)) {
+		m_TLResultados.MoveWindow(5,5,cx-10,cy-10);
+	}
 }

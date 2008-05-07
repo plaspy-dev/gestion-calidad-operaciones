@@ -51,4 +51,5 @@ public:
 	afx_msg void OnCancelar();
 	void OnNuevaCorrespondencia(UINT id);
 	void OnResponder();
+	afx_msg void OnSize(UINT nType, int cx, int cy);
 };

@@ -52,6 +52,7 @@ public:
 	HTREELISTITEM GetGrupo(const CString &texto);
 	void OnEliminar();
 	void OnVer();
+	afx_msg void OnSize(UINT nType, int cx, int cy);
 };
 
 

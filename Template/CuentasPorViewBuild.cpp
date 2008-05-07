@@ -44,6 +44,7 @@ BEGIN_MESSAGE_MAP(CCuentasPorView, CConectorFormView)
 	ON_COMMAND_RANGE(4100, 4102, OnVerChange)
 	ON_COMMAND(2001, OnEliminar)
 	ON_COMMAND(2000, OnVer)
+	ON_WM_SIZE()
 END_MESSAGE_MAP()
 
 
@@ -97,7 +98,7 @@ void CCuentasPorView::OnInitialUpdate()
 		| TLC_BUTTON								// show expand/collapse button [+]
 		);
 
-	AddAnchor(IDC_TCUENTASPOR, TOP_LEFT, BOTTOM_RIGHT);
+	// AddAnchor(IDC_TCUENTASPOR, TOP_LEFT, BOTTOM_RIGHT);
 	CConectorFormView::OnInitialUpdate();
 
 	if(!m_wndToolBar.CreateEx(AfxGetMainWnd(), TBSTYLE_FLAT, WS_CHILD | WS_VISIBLE | CBRS_TOP
@@ -524,4 +525,12 @@ void CCuentasPorView::OnVer() {
 	CCuentaPorDlg dlg(m_pConector, cobrar, temp);
 	if(dlg.DoModal()==IDOK)
 		OnColumnClick( NULL, NULL);
+}
+
+void CCuentasPorView::OnSize(UINT nType, int cx, int cy)
+{
+	CConectorFormView::OnSize(nType, cx, cy);
+	if(::IsWindow(m_TLResultados)) {
+		m_TLResultados.MoveWindow(5,5,cx-10,cy-10);
+	}
 }

@@ -24,6 +24,8 @@ protected:
 		query_descripcion,
 		query_proveedor,
 		query_caracteristicas,
+		query_file,
+		query_documentos,
 	};
 public:
 	enum { IDD = IDD_ADQUISICIONESDEBIENESYSERVICIOS };
@@ -59,6 +61,17 @@ public:
 	void Clean();
 	afx_msg void OnCbnSelchangeCproveedor();
 	int GetProveedor(int proveedor);
+	CComboBoxXP m_CBProveedorContrato;
+	CListCtrlXP m_LCDocumentos;
+	CButtonXP m_BMenos;
+	CButtonXP m_BMas;
+	afx_msg void OnBnClickedBmas();
+	afx_msg void OnBnClickedBmenos();
+	afx_msg void OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnVerDocumento();
+	void OnEditarDocumento();
+	afx_msg void OnDestroy();
 };
 
 

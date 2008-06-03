@@ -436,7 +436,6 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_pConector->Query(polizas.GetSelect("contrato='" +  m_szID + "'"), query_polizas, this);
 
 				// documentos
-
 				CQuery documentos("documentos_contrato");
 
 				documentos+="id";

@@ -9,8 +9,9 @@ class CFichaTecnicaDocumentoDlg : public CDialog
 {
 	DECLARE_DYNAMIC(CFichaTecnicaDocumentoDlg)
 	CConector	*m_pConector;
+	bool		m_bFichaTecnica;
 public:
-	CFichaTecnicaDocumentoDlg(CConector *conector,const CArchivosID *archivo=NULL,CWnd* pParent = NULL);   // standard constructor
+	CFichaTecnicaDocumentoDlg(CConector *conector,const CArchivosID *archivo=NULL, bool fichatecnica=true,CWnd* pParent = NULL);   // standard constructor
 	virtual ~CFichaTecnicaDocumentoDlg();
 	CArchivosID m_pArchivo;
 // Dialog Data

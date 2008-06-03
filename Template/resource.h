@@ -26,6 +26,8 @@
 #define IDR_TemplateTYPE                129
 #define IDR_TOOLBAR1                    130
 #define IDR_TCORRESPONDENCIA            130
+#define IDD_DIALOG1                     132
+#define IDD_DLISTADO                    132
 #define ID_CONFIGURACION_SERVIDORES     142
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
@@ -151,7 +153,9 @@
 #define IDC_ESALDO                      1164
 #define IDC_DVENCIMIENTO                1167
 #define IDC_LSOLICITUDES                1171
-#define IDC_BMENO                       1176
+#define IDC_CPROVEEDORCONTRATO          1177
+#define IDC_BVER                        1180
+#define IDC_LLISTADO                    1181
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -163,9 +167,9 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        132
+#define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1176
+#define _APS_NEXT_CONTROL_VALUE         1182
 #define _APS_NEXT_SYMED_VALUE           120
 #endif
 #endif

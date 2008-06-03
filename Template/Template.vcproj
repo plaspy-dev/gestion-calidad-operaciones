@@ -241,6 +241,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\FiltroDlg.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\FiltroFichaTecnicaDlg.cpp"
 				>
 			</File>
@@ -368,6 +372,10 @@
 			</File>
 			<File
 				RelativePath=".\FichaTecnicaView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\FiltroDlg.h"
 				>
 			</File>
 			<File
@@ -509,11 +517,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "NominaView.h"
-
+#include "FiltroDlg.h"
 
 // CNominaView
 
@@ -31,6 +31,7 @@ void CNominaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservaciones);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
+	DDX_Control(pDX, IDC_BVER, m_BVerTodas);
 }
 
 BEGIN_MESSAGE_MAP(CNominaView, CConectorFormView)
@@ -41,6 +42,7 @@ BEGIN_MESSAGE_MAP(CNominaView, CConectorFormView)
 	ON_MESSAGE(WM_LISTANOTIFICACION, OnListaNotificacion)
 	ON_BN_CLICKED(IDC_BMENOS, &CNominaView::OnBnClickedBmenos)
 	ON_BN_CLICKED(IDC_BMAS, &CNominaView::OnBnClickedBmas)
+	ON_BN_CLICKED(IDC_BVER, &CNominaView::OnBnClickedBver)
 END_MESSAGE_MAP()
 
 
@@ -233,6 +235,7 @@ void CNominaView::OnNMKillfocusDdesde(NMHDR *pNMHDR, LRESULT *pResult)
 	if(temp.IsEmpty() || tiempo==m_szOldTime)
 		return;
 	m_szOldTime= temp;
+	Clean();
 	CQuery query("nomina");
 	query+="desde";
 	query+="hasta";
@@ -290,4 +293,16 @@ void CNominaView::OnBnClickedBmas()
 	int pos= m_LCNomina.AddItem("Nuevo");
 	CString temp;
 	m_LCNomina.EditCampo(0, pos);
+}
+
+void CNominaView::OnBnClickedBver()
+{
+	CFiltroDlg dlg(m_pConector, "SELECT desde,hasta,observaciones FROM nomina ORDER BY desde", "Seleccione una nomina");
+	if(dlg.DoModal()==IDOK) {
+		CMyTime tiempo(dlg.GetSeleccion());
+		m_szOldTime="";
+		m_DTDesde.SetTime(tiempo);
+		LRESULT resultado;
+		OnNMKillfocusDdesde(NULL,&resultado);
+	}
 }

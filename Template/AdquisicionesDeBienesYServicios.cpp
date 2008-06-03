@@ -4,7 +4,8 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "AdquisicionesDeBienesYServicios.h"
-
+# include "FichaTecnicaDocumentoDlg.h"
+# define TAMANO_DATECTRL	100
 
 // CAdquisicionesDeBienesYServicios
 
@@ -33,6 +34,10 @@ void CAdquisicionesDeBienesYServicios::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservaciones);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDC_CPROVEEDORCONTRATO, m_CBProveedorContrato);
+	DDX_Control(pDX, IDC_LDOCUMENTOS, m_LCDocumentos);
+	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
+	DDX_Control(pDX, IDC_BMAS, m_BMas);
 }
 
 BEGIN_MESSAGE_MAP(CAdquisicionesDeBienesYServicios, CConectorFormView)
@@ -43,6 +48,14 @@ BEGIN_MESSAGE_MAP(CAdquisicionesDeBienesYServicios, CConectorFormView)
 	ON_BN_CLICKED(IDCANCEL, &CAdquisicionesDeBienesYServicios::OnBnClickedCancel)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_CBN_SELCHANGE(IDC_CPROVEEDOR, &CAdquisicionesDeBienesYServicios::OnCbnSelchangeCproveedor)
+	ON_BN_CLICKED(IDC_BMAS, &CAdquisicionesDeBienesYServicios::OnBnClickedBmas)
+	ON_BN_CLICKED(IDC_BMENOS, &CAdquisicionesDeBienesYServicios::OnBnClickedBmenos)
+	ON_NOTIFY(NM_RCLICK, IDC_LDOCUMENTOS, &CAdquisicionesDeBienesYServicios::OnNMRClickLdocumentos)
+	ON_NOTIFY(NM_DBLCLK, IDC_LDOCUMENTOS, &CAdquisicionesDeBienesYServicios::OnNMDblclkLdocumentos)
+	ON_WM_DESTROY()
+	ON_COMMAND(4000, OnVerDocumento)
+	ON_COMMAND(4001, OnEditarDocumento)
+	ON_COMMAND(4002, OnBnClickedBmenos)
 END_MESSAGE_MAP()
 
 
@@ -75,6 +88,22 @@ void CAdquisicionesDeBienesYServicios::OnInitialUpdate()
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
 	m_LCElementos.SetImageList(&m_imageList2,LVSIL_SMALL);
 
+	m_LCDocumentos.AddColumn("Documento");
+	m_LCDocumentos.AddColumn("Archivo");
+	m_LCDocumentos.AddColumn("Fecha");
+	m_LCDocumentos.AddColumn("Ubicación");
+
+	m_LCDocumentos.Mensaje="No hay documentos";
+
+	m_LCDocumentos.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCDocumentos.AutoSizeColumns();
+
+	if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+		int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
+		m_LCDocumentos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+		m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
+	}
+
 	m_EObservaciones.Mensaje="Observaciones";
 	m_EObservaciones.InitMultiline();
 
@@ -95,6 +124,7 @@ void CAdquisicionesDeBienesYServicios::OnEnKillfocusEnumero()
 
 	CQuery query("adquisicion");
 	query+="fecha";
+	query+="proveedor";
 	query+="observaciones";
 	
 	m_pConector->Query(query.GetSelect("id='" +temp +"'"), query_adquisicion, this);
@@ -153,6 +183,15 @@ void CAdquisicionesDeBienesYServicios::OnBnClickedOk()
 
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]= tiempo.GetFormatoMysql();
+
+	if(m_CBProveedorContrato.SelectedIndex==-1) {
+		if(m_CBProveedorContrato.GetWindowTextLength()>0) {
+			SetErrorEx(&m_CBProveedorContrato,"Por favor seleccione un proveedor", 2, "adquisicion");
+			return; 
+		}
+		temp.Empty();
+	} else temp.Format("%d", m_CBProveedorContrato.SelectedData);
+	query["proveedor"]= temp;
 	query["observaciones"]=m_EObservaciones.Text;
 
 	if(m_szCurrentID.IsEmpty()) {
@@ -233,6 +272,33 @@ void CAdquisicionesDeBienesYServicios::OnBnClickedOk()
 		}
 	}
 
+	// insertamos los documentos
+	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
+
+		temp.Empty();
+		if(info && info->GetID()) 
+			temp.Format("id='%d'", info->GetID());
+
+		CQuery documentos("documentos_adquisicion");
+		if(info->m_szDocumento.IsEmpty()) {
+			if(temp.IsEmpty())
+				continue;
+		}
+		ASSERT(info);
+		documentos["documento"]=info->m_szDocumento;
+		documentos["nombre"]=info->m_szArchivo;
+		documentos["fecha"]= info->m_dtFecha.GetFormatoMysql();
+		documentos["ubicacion"]= info->m_szUbicacion;
+		if(info->HasFile())
+			documentos.SetBinario("archivo", *info->GetArchivo());
+
+		if(temp.IsEmpty()) {
+			documentos["adquisicion"]= m_szCurrentID;
+			m_pConector->Query(documentos.GetInsert());
+		} else m_pConector->Query(documentos.GetUpdate(temp));
+	}
+
 	OnBnClickedCancel();
 }
 
@@ -241,6 +307,7 @@ void CAdquisicionesDeBienesYServicios::Clean() {
 	m_szCurrentID="";
 	m_EObservaciones.Text="";
 	m_CBProveedor.Text="";
+	m_CBProveedorContrato.Text="";
 	m_EBien.Text="";
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
@@ -255,6 +322,20 @@ void CAdquisicionesDeBienesYServicios::Clean() {
 	m_LCElementos.AddItem("Valor final");
 	m_LCElementos.AddItem("Forma de pago");
 	m_LCElementos.AddItem("Experiencia");
+
+	// documentos
+	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
+		delete info;
+	}
+	m_LCDocumentos.DeleteAllItems();
+	m_LCDocumentos.AutoSizeColumns();
+
+	if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+		int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
+		m_LCDocumentos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+		m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
+	}
 }
 
 void CAdquisicionesDeBienesYServicios::OnBnClickedCancel()
@@ -309,8 +390,24 @@ LRESULT CAdquisicionesDeBienesYServicios::OnMySQLMessage(WPARAM wParam, LPARAM l
 			} else if(query.GetID()==query_adquisicion) {
 				m_szCurrentID= m_szCurrentNumero;
 				CMyTime tiempo(query["fecha"]);
+				m_CBProveedorContrato.SelectedData= atoi(query["proveedor"]);
 				m_EObservaciones.Text= query["observaciones"];
 				m_DTFecha.SetTime(tiempo);
+
+				// documentos
+				CQuery documentos("documentos_adquisicion");
+
+				documentos+="id";
+				documentos+="documento";
+				documentos+="nombre";
+				documentos+="fecha";
+				documentos+="ubicacion";
+
+				m_LCDocumentos.DeleteAllItems();
+				m_LCDocumentos.Mensaje="Cargando documentos";
+
+				m_pConector->Query(documentos.GetSelect("adquisicion='" +  m_szCurrentID + "'"), query_documentos, this);
+
 
 				CQuery descripcion("descripcion_adquisicion");
 				descripcion+="id";
@@ -374,9 +471,43 @@ LRESULT CAdquisicionesDeBienesYServicios::OnMySQLMessage(WPARAM wParam, LPARAM l
 					m_LCElementos.SetItemText(pos, col, query["resultado"]);
 			} else if(query.GetID()==query_proveedores) {
 				m_CBProveedor.SetItemData(m_CBProveedor.AddString(query["nombre"]), atoi(query["id"]));
+				m_CBProveedorContrato.SetItemData(m_CBProveedorContrato.AddString(query["nombre"]), atoi(query["id"]));				
+			} else if(query.GetID()==query_documentos) {
+
+				int pos= m_LCDocumentos.AddItem(query["documento"]);
+				CArchivosID *info= new CArchivosID(atoi(query["id"]));
+				info->m_szDocumento=query["documento"];
+				info->m_szArchivo= query["nombre"];
+				info->m_dtFecha= CMyTime(query["fecha"]);
+				info->m_szUbicacion= query["ubicacion"];
+
+				m_LCDocumentos.SetItemData(pos, ( DWORD_PTR) info);
+				m_LCDocumentos.SetItemText(pos, 1, query["nombre"]);
+				m_LCDocumentos.SetItemText(pos, 2, query["fecha"]);
+				m_LCDocumentos.SetItemText(pos, 3, query["ubicacion"]);
+			} else if(query.GetID()==query_file) {
+				CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
+				ASSERT(info);
+				if(info) {
+					info->SetFile(query.GetBinaryData());
+					AfxGetApp()->EndWaitCursor();
+					if(info->HasFile())
+						OnVerDocumento();
+				} else {
+					AfxGetApp()->EndWaitCursor();
+				}
 			}
 			break;
 		case QUERY_END:
+			if(query.GetID()==query_documentos) {
+				m_LCDocumentos.AutoSizeColumns();
+				if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+					int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
+					m_LCDocumentos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+					m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
+				}
+				m_LCDocumentos.Mensaje="No se encontraron documentos.";
+			}
 			break;
 	}
 	return 0;
@@ -401,4 +532,109 @@ void CAdquisicionesDeBienesYServicios::OnCbnSelchangeCproveedor()
 		}
 		m_BAgregarProveedor.SetWindowText("Agregar");
 	}
+}
+
+void CAdquisicionesDeBienesYServicios::OnBnClickedBmas()
+{
+	CFichaTecnicaDocumentoDlg dlg(m_pConector);
+	if(dlg.DoModal()==IDOK) {
+
+		CArchivosID *info= new CArchivosID();
+		*info= dlg.m_pArchivo;
+		int pos= m_LCDocumentos.AddItem(info->m_szDocumento);
+		m_LCDocumentos.SetItemText(pos, 1, info->m_szArchivo);
+		m_LCDocumentos.SetItemText(pos, 2, info->m_dtFecha.GetFecha());
+		m_LCDocumentos.SetItemText(pos, 3, info->m_szUbicacion);
+		m_LCDocumentos.SetItemData(pos, (DWORD_PTR) info);
+	}
+}
+
+void CAdquisicionesDeBienesYServicios::OnBnClickedBmenos()
+{
+	if(m_LCDocumentos.SelectedIndex==-1)
+		return;
+	if(m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex)) {
+		CString temp;
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
+		temp.Format("DELETE FROM documentos_adquisicion WHERE id='%d'", info->GetID());
+		m_pConector->Query(temp);
+		delete info;
+	}
+	m_LCDocumentos.DeleteItem(m_LCDocumentos.SelectedIndex);
+}
+
+void CAdquisicionesDeBienesYServicios::OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+		CNewMenu menu;
+		menu.CreatePopupMenu();
+		if(!m_LCDocumentos.GetItemText(pNMItemActivate->iItem, 1).IsEmpty()) 
+			menu.AppendMenu(MF_STRING, 4000, "&Ver archivo");
+		menu.AppendMenu(MF_STRING, 4001, "&Editar");
+		menu.AppendMenu(MF_STRING, 4002, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
+}
+
+void CAdquisicionesDeBienesYServicios::OnEditarDocumento() {
+
+	if(m_LCDocumentos.SelectedIndex==-1)
+		return;
+	int pos= m_LCDocumentos.SelectedIndex;
+
+	CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(pos);
+	CFichaTecnicaDocumentoDlg dlg(m_pConector, info, false);
+	if(dlg.DoModal()==IDOK) {
+
+		*info= dlg.m_pArchivo;
+		m_LCDocumentos.SetItemText(pos, 0, info->m_szDocumento);
+		m_LCDocumentos.SetItemText(pos, 1, info->m_szArchivo);
+		m_LCDocumentos.SetItemText(pos, 2, info->m_dtFecha.GetFecha());
+		m_LCDocumentos.SetItemText(pos, 3, info->m_szUbicacion);
+	}
+}
+
+void CAdquisicionesDeBienesYServicios::OnVerDocumento() {
+	if(m_LCDocumentos.SelectedIndex==-1)
+		return;
+	CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
+	if(info->GetID() && !info->m_szArchivo.IsEmpty() && !info->HasFile() ) { // cargamos el archivo de la base de datos
+		AfxGetApp()->BeginWaitCursor();
+		CString temp;
+		temp.Format("SELECT archivo FROM documentos_adquisicion WHERE id='%d'", info->GetID());
+		m_pConector->QueryBinary(temp, query_file, this);
+		return;
+	}
+	if(!info->HasFile())
+		return;
+	CWaitCursor wait;
+	CString archivo= CImport::GetTemporalPath(info->m_szArchivo);
+	if(info->SaveFile(archivo))
+		ShellExecute(NULL, "open", archivo, NULL,NULL,SW_SHOWNORMAL);
+}
+
+void CAdquisicionesDeBienesYServicios::OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(!m_LCDocumentos.GetItemText(pNMItemActivate->iItem, 1).IsEmpty()) 
+		OnVerDocumento();
+	else OnEditarDocumento();
+	*pResult = 0;
+}
+
+void CAdquisicionesDeBienesYServicios::OnDestroy()
+{
+	m_ENumero.Text="";
+	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
+		delete info;
+	}
+	m_LCDocumentos.DeleteAllItems();
+	CConectorFormView::OnDestroy();
 }

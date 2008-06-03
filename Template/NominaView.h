@@ -51,6 +51,8 @@ public:
 	CButtonXP m_BMas;
 	afx_msg void OnBnClickedBmenos();
 	afx_msg void OnBnClickedBmas();
+	CButtonXP m_BVerTodas;
+	afx_msg void OnBnClickedBver();
 };
 
 

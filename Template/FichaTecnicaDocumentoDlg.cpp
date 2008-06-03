@@ -10,10 +10,11 @@
 
 IMPLEMENT_DYNAMIC(CFichaTecnicaDocumentoDlg, CDialog)
 
-CFichaTecnicaDocumentoDlg::CFichaTecnicaDocumentoDlg(CConector *conector,const CArchivosID *archivo/*=NULL*/, CWnd* pParent /*=NULL*/)
+CFichaTecnicaDocumentoDlg::CFichaTecnicaDocumentoDlg(CConector *conector,const CArchivosID *archivo/*=NULL*/, bool fichatecnica/*=true*/, CWnd* pParent /*=NULL*/)
 	: CDialog(CFichaTecnicaDocumentoDlg::IDD, pParent)
 {
 	m_pConector= conector;
+	m_bFichaTecnica=fichatecnica;
 	if(archivo)
 		m_pArchivo= *archivo;
 }
@@ -55,6 +56,7 @@ BOOL CFichaTecnicaDocumentoDlg::OnInitDialog()
 	m_EUbicacion.Text= m_pArchivo.m_szUbicacion;
 	m_SArchivo.SetURL("");
 	m_SArchivo.SetWindowText(m_pArchivo.m_szArchivo);
+	m_SArchivo.SetURL("");
 	m_BEliminar.EnableWindow(!m_pArchivo.m_szArchivo.IsEmpty());
 
 	return TRUE;
@@ -78,7 +80,9 @@ void CFichaTecnicaDocumentoDlg::OnStnClickedSarchivo()
 
 		AfxGetApp()->BeginWaitCursor();
 		CString temp;
-		temp.Format("SELECT archivo FROM documentos_contrato WHERE id='%d'", m_pArchivo.GetID());
+		if(m_bFichaTecnica)
+			temp.Format("SELECT archivo FROM documentos_contrato WHERE id='%d'", m_pArchivo.GetID());
+		else temp.Format("SELECT archivo FROM documentos_adquisicion WHERE id='%d'", m_pArchivo.GetID());
 		m_pConector->QueryBinary(temp, 1, this);
 		return;
 	}

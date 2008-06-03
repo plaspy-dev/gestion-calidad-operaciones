@@ -144,6 +144,7 @@
     <ClCompile Include="EvaluacionProveedoresView.cpp" />
     <ClCompile Include="FichaTecnicaDocumentoDlg.cpp" />
     <ClCompile Include="FichaTecnicaView.cpp" />
+    <ClCompile Include="FiltroDlg.cpp" />
     <ClCompile Include="FiltroFichaTecnicaDlg.cpp" />
     <ClCompile Include="FiltroProveedoresDlg.cpp" />
     <ClCompile Include="LocalStartupBuild.cpp" />
@@ -176,6 +177,7 @@
     <ClInclude Include="EvaluacionProveedoresView.h" />
     <ClInclude Include="FichaTecnicaDocumentoDlg.h" />
     <ClInclude Include="FichaTecnicaView.h" />
+    <ClInclude Include="FiltroDlg.h" />
     <ClInclude Include="FiltroFichaTecnicaDlg.h" />
     <ClInclude Include="FiltroProveedoresDlg.h" />
     <ClInclude Include="MainFrm.h" />

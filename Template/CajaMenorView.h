@@ -48,6 +48,7 @@ public:
 	afx_msg void OnNMRClickLcajamenor(NMHDR *pNMHDR, LRESULT *pResult);
 	void OnEditar();
 	void OnEliminar();
+	CComboBoxXP m_CBTipo;
 };
 
 

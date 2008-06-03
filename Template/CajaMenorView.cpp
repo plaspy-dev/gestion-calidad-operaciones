@@ -30,6 +30,7 @@ void CCajaMenorView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_LCAJAMENOR, m_LCCaja);
+	DDX_Control(pDX, IDC_CTIPO, m_CBTipo);
 }
 
 BEGIN_MESSAGE_MAP(CCajaMenorView, CConectorFormView)
@@ -79,12 +80,17 @@ void CCajaMenorView::OnInitialUpdate()
 	CConectorFormView::OnInitialUpdate();
 	GetDocument()->SetTitle("Caja menor");
 
+	m_CBTipo.SetItemData(m_CBTipo.AddString("Débito"), 1);
+	m_CBTipo.SetItemData(m_CBTipo.AddString("Crédito"), 2);
+	
 	m_EConcepto.InitMultiline();
 
 	m_LCCaja.AddColumn("Fecha", CMyListCtrl::tipocol_fechahora);
 	m_LCCaja.AddColumn("Código");
 	m_LCCaja.AddColumn("Concepto");
-	m_LCCaja.AddColumn("Valor", CListCtrlXP::tipocol_double);
+	m_LCCaja.AddColumn("Débito", CListCtrlXP::tipocol_double);
+	m_LCCaja.AddColumn("Crédito", CListCtrlXP::tipocol_double);
+	m_LCCaja.AddColumn("Saldo", CListCtrlXP::tipocol_double);
 
 	m_LCCaja.SetOrdenable(true);
 	m_LCCaja.Mensaje="Cargando caja menor";
@@ -98,7 +104,7 @@ void CCajaMenorView::OnInitialUpdate()
 	query+="concepto";
 	query+="valor";
 
-	m_pConector->Query(query.GetSelect("", "ORDER BY fecha DESC"), query_cajamenor, this);
+	m_pConector->Query(query.GetSelect("", "ORDER BY fecha ASC"), query_cajamenor, this);
 }
 
 void CCajaMenorView::OnBnClickedOk()
@@ -116,11 +122,18 @@ void CCajaMenorView::OnBnClickedOk()
 		SetErrorEx(&m_EValor, "Por favor ingrese un valor", 2, "cajamenor");
 		return;
 	}
+	if(m_CBTipo.SelectedIndex==-1) {
+		SetErrorEx(&m_CBTipo, "Por favor seleccione un tipo.", 2, "cajamenor");
+		return;
+	}
 
 	query["fecha"]= tiempo.GetFormatoMysql();
 	query["codigo"]= m_ECodigo.Text;
 	query["concepto"]= m_EConcepto.Text;
-	query["valor"]= m_EValor.GetCleanNumero();
+
+	if(m_CBTipo.SelectedData==1)
+		query["valor"]= m_EValor.GetCleanNumero();
+	else query["valor"]= "-" + m_EValor.GetCleanNumero();
 
 	int pos;
 	if(m_dwCurrentCaja) {
@@ -140,7 +153,20 @@ void CCajaMenorView::OnBnClickedOk()
 	}
 	m_LCCaja.SetItemText(pos, 1, m_ECodigo.Text);
 	m_LCCaja.SetItemText(pos, 2, m_EConcepto.Text);
-	m_LCCaja.SetItemText(pos, 3, m_EValor.Text);
+	m_LCCaja.SetItemText(pos, 5, "");
+	if(m_CBTipo.SelectedData==1) {
+		m_LCCaja.SetItemText(pos, 3, m_EValor.Text);
+		m_LCCaja.SetItemText(pos, 4, "");
+		if(pos>0) 
+			m_LCCaja.SetItemText(pos, 5, CEditFloat::GetFormatNumber(atof(m_EValor.GetCleanNumero())+atof(CEditFloat::GetNormal(m_LCCaja.GetItemText(pos+1, 5)))));
+		else m_LCCaja.SetItemText(pos, 5, m_EValor.Text);
+	} else {
+		m_LCCaja.SetItemText(pos, 3, "");
+		m_LCCaja.SetItemText(pos, 4, m_EValor.Text);
+		if(pos>0) 
+			m_LCCaja.SetItemText(pos, 5, CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCCaja.GetItemText(pos+1, 5)))-atof(m_EValor.GetCleanNumero())));
+		else m_LCCaja.SetItemText(pos, 5, "-" + m_EValor.Text);
+	}
 	OnBnClickedCancel();
 }
 
@@ -150,6 +176,7 @@ void CCajaMenorView::OnBnClickedCancel()
 	m_ECodigo.Text="";
 	m_EConcepto.Text="";
 	m_EValor.Text="";
+	m_CBTipo.Text="";
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
 	m_BAceptar.SetWindowText("Agregar");
@@ -164,10 +191,16 @@ LRESULT CCajaMenorView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			if(query.GetID()==query_cajamenor) {
 
 				CMyTime tiempo(query["fecha"]);
-				int pos= m_LCCaja.AddItem(tiempo.GetFecha());
+				int pos= m_LCCaja.InsertItem(0, tiempo.GetFecha());
 				m_LCCaja.SetItemText(pos, 1, query["codigo"]);
 				m_LCCaja.SetItemText(pos, 2, query["concepto"]);
-				m_LCCaja.SetItemText(pos, 3, CEditFloat::GetFormatNumber(query["valor"]));
+				double valor= atof(query["valor"]);
+				if(valor>0)
+					m_LCCaja.SetItemText(pos, 3, CEditFloat::GetFormatNumber(query["valor"]));
+				else m_LCCaja.SetItemText(pos, 4, CEditFloat::GetFormatNumber(abs(atof(query["valor"]))));
+				if(m_LCCaja.GetItemCount()>1) 
+					m_LCCaja.SetItemText(pos, 5, CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCCaja.GetItemText(pos+1, 5)))+valor));
+				else m_LCCaja.SetItemText(pos, 5, CEditFloat::GetFormatNumber(query["valor"]));
 				m_LCCaja.SetItemData(pos, atoi(query["id"]));
 			} else if(query.GetID()==query_insertar) {
 				for(int i=0; i<m_LCCaja.GetItemCount(); i++) {
@@ -223,7 +256,13 @@ void CCajaMenorView::OnEditar() {
 	m_DTFecha.SetTime(tiempo);
 	m_ECodigo.Text= m_LCCaja.GetItemText(pos, 1);
 	m_EConcepto.Text= m_LCCaja.GetItemText(pos, 2);
-	m_EValor.SetNumero(CEditFloat::GetNormal(m_LCCaja.GetItemText(pos,3)));
+	if(m_LCCaja.GetItemText(pos, 3).IsEmpty()) {
+		m_EValor.SetNumero(CEditFloat::GetNormal(m_LCCaja.GetItemText(pos,4)));
+		m_CBTipo.SelectedData=2;
+	} else {
+		m_EValor.SetNumero(CEditFloat::GetNormal(m_LCCaja.GetItemText(pos,3)));
+		m_CBTipo.SelectedData=1;
+	}
 	m_dwCurrentCaja= m_LCCaja.GetItemData(pos);
 	m_BAceptar.SetWindowText("Editar");
 }

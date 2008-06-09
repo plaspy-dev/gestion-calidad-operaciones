@@ -18,7 +18,8 @@ protected:
 	enum {
 		query_cuentas=1,
 		query_cheques,
-		query_nuevo
+		query_nuevo,
+		query_contratos,
 	};
 public:
 	enum { IDD = IDD_MOVIMIENTOBANCOS };
@@ -54,6 +55,7 @@ public:
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	void OnEditar();
 	void OnEliminar();
+	CComboBoxXP m_CBContrato;
 };
 
 

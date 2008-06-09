@@ -1,6 +1,7 @@
 #pragma once
 #include "afxwin.h"
 #include "afxdtctl.h"
+#include "afxcmn.h"
 
 
 // CCuentaPorDlg dialog
@@ -44,4 +45,17 @@ public:
 	virtual BOOL OnInitDialog();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnEnChangeEvalor();
+	CEditFloat m_EReteIVA;
+	CEditFloat m_EReteICA;
+	CEditFloat m_ERetencion;
+	afx_msg void OnEnChangeEreteiva();
+	afx_msg void OnEnChangeEreteica();
+	afx_msg void OnEnChangeEretencion();
+	CListCtrlXP m_LCPagos;
+	CButtonXP m_BMas;
+	CButtonXP m_BMenos;
+	afx_msg void OnBnClickedBmas();
+	afx_msg void OnBnClickedBmenos();
+	afx_msg void OnNMDblclkLpagos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLpagos(NMHDR *pNMHDR, LRESULT *pResult);
 };

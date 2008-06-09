@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{6bd66141-ee67-49c3-baad-b2394b253228}</UniqueIdentifier>
+      <UniqueIdentifier>{66803916-c8d0-4f0f-8bdd-12bcc5d02f21}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{86419b2e-0cf5-4d41-8fdb-c89d658c2e22}</UniqueIdentifier>
+      <UniqueIdentifier>{b0002f8b-ddf1-4bc0-a6df-1f9029cc709d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -76,6 +76,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="OrdenDeCompraView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PagoDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="RequisicionView.cpp">
@@ -161,6 +164,9 @@
     <ClInclude Include="OrdenDeCompraView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="PagoDlg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="RequisicionView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -235,10 +241,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

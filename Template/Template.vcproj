@@ -269,6 +269,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\PagoDlg.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\RequisicionView.cpp"
 				>
 			</File>
@@ -403,6 +407,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\PagoDlg.h"
+				>
+			</File>
+			<File
 				RelativePath=".\RequisicionView.h"
 				>
 			</File>
@@ -517,11 +525,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

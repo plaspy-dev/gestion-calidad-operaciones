@@ -33,6 +33,7 @@ void CMovimientoBancos::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_LCHEQUES, m_LCCheques);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
 }
 
 BEGIN_MESSAGE_MAP(CMovimientoBancos, CConectorFormView)
@@ -74,6 +75,7 @@ void CMovimientoBancos::OnInitialUpdate()
 
 	m_LCCheques.AddColumn("Fecha", CListCtrlXP::tipocol_fechahora);
 	m_LCCheques.AddColumn("Cuenta");
+	m_LCCheques.AddColumn("Contrato");
 	m_LCCheques.AddColumn("Cheque");
 	m_LCCheques.AddColumn("Concepto");
 	m_LCCheques.AddColumn("Valor", CListCtrlXP::tipocol_double);
@@ -93,9 +95,16 @@ void CMovimientoBancos::OnInitialUpdate()
 	query+="descripcion";
 	m_pConector->Query(query.GetSelect("nReservado=7 AND (szReservado IS NULL OR szReservado!=-1)"), query_cuentas, this);
 
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+
 	CQuery cheques("cheque");
 
 	cheques+="id";
+	cheques+="contrato";
 	cheques+="fecha";
 	cheques+="cuenta";
 	cheques+="concepto";
@@ -135,6 +144,11 @@ void CMovimientoBancos::OnBnClickedOk()
 		SetErrorEx(&m_CBCuenta, "Por favor seleccione una cuenta", 2, "movimientobancos");
 		return;
 	}
+	if(m_CBContrato.SelectedIndex==-1) {
+	
+		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "movimientobancos");
+		return;
+	}
 	if(m_EConcepto.Text.IsEmpty()) {
 		SetErrorEx(&m_EConcepto, "Por favor ingrese un concepto", 2, "movimientobancos");
 		return;
@@ -156,6 +170,8 @@ void CMovimientoBancos::OnBnClickedOk()
 
 	m_DTFecha.GetTime(tiempo);
 	cheques["fecha"]=tiempo.GetFormatoMysql();
+	temp.Format("%d", m_CBContrato.SelectedData);
+	cheques["contrato"]= temp;
 	temp.Format("%d", m_CBCuenta.SelectedData);
 	cheques["cuenta"]=temp;
 	cheques["concepto"]=m_EConcepto.Text;
@@ -183,11 +199,12 @@ void CMovimientoBancos::OnBnClickedOk()
 
 	m_LCCheques.Items[pos][0]=tiempo.GetFecha();
 	m_LCCheques.Items[pos][1]=m_CBCuenta.Text;
-	m_LCCheques.Items[pos][2]=m_ECheque.Text;
-	m_LCCheques.Items[pos][3]=m_EConcepto.Text;
-	m_LCCheques.Items[pos][4]=m_EValor.Text;
-	m_LCCheques.Items[pos][5]=m_EBeneficiario.Text;
-	m_LCCheques.Items[pos][6]=m_CBTipo.Text;
+	m_LCCheques.Items[pos][2]=m_CBContrato.Text;
+	m_LCCheques.Items[pos][3]=m_ECheque.Text;
+	m_LCCheques.Items[pos][4]=m_EConcepto.Text;
+	m_LCCheques.Items[pos][5]=m_EValor.Text;
+	m_LCCheques.Items[pos][6]=m_EBeneficiario.Text;
+	m_LCCheques.Items[pos][7]=m_CBTipo.Text;
 
 	OnBnClickedCancel();
 }
@@ -200,6 +217,7 @@ void CMovimientoBancos::OnBnClickedCancel()
 	m_CBTipo.Text="";
 	m_EConcepto.Text="";
 	m_EValor.Text="";
+	m_CBContrato.Text="";
 
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
@@ -218,11 +236,12 @@ void CMovimientoBancos::OnEditar() {
 	tiempo.ParseDateTime(m_LCCheques.GetItemText(pos, 0));
 	m_DTFecha.SetTime(tiempo);
 	m_CBCuenta.Text= m_LCCheques.GetItemText(pos, 1);
-	m_ECheque.Text=m_LCCheques.GetItemText(pos, 2);
-	m_EConcepto.Text=m_LCCheques.GetItemText(pos, 3);
-	m_EValor.SetNumero(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos, 4)));
-	m_EBeneficiario.Text=m_LCCheques.GetItemText(pos, 5);
-	m_CBTipo.Text= m_LCCheques.GetItemText(pos, 6);
+	m_CBContrato.Text=m_LCCheques.GetItemText(pos, 2);
+	m_ECheque.Text=m_LCCheques.GetItemText(pos, 3);
+	m_EConcepto.Text=m_LCCheques.GetItemText(pos, 4);
+	m_EValor.SetNumero(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos, 5)));
+	m_EBeneficiario.Text=m_LCCheques.GetItemText(pos, 6);
+	m_CBTipo.Text= m_LCCheques.GetItemText(pos, 7);
 
 	m_BAceptar.SetWindowText("&Editar");
 }
@@ -282,13 +301,19 @@ LRESULT CMovimientoBancos::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 					m_LCCheques.SetItemText(pos, 1, m_CBCuenta.Text);
 				m_CBCuenta.SelectedIndex=sel;
 
-				m_LCCheques.SetItemText(pos, 2, query["cheque"]);
-				m_LCCheques.SetItemText(pos, 3, query["concepto"]);
+				sel= m_CBContrato.SelectedIndex;
+				m_CBContrato.SelectedData= atoi(query["contrato"]);
+				if(m_CBContrato.SelectedIndex!=-1)
+					m_LCCheques.SetItemText(pos, 2, m_CBContrato.Text);
+				m_CBContrato.SelectedIndex=sel;
+
+				m_LCCheques.SetItemText(pos, 3, query["cheque"]);
+				m_LCCheques.SetItemText(pos, 4, query["concepto"]);
 				if(query["credito"].IsEmpty())
-					m_LCCheques.SetItemText(pos, 4, CEditFloat::GetFormatNumber(query["debito"]));
-				else m_LCCheques.SetItemText(pos, 4, CEditFloat::GetFormatNumber(query["credito"]));
-				m_LCCheques.SetItemText(pos, 5, query["beneficiario"]);
-				m_LCCheques.SetItemText(pos, 6, query["credito"].IsEmpty() ? "Débito" : "Crédito");
+					m_LCCheques.SetItemText(pos, 5, CEditFloat::GetFormatNumber(query["debito"]));
+				else m_LCCheques.SetItemText(pos, 5, CEditFloat::GetFormatNumber(query["credito"]));
+				m_LCCheques.SetItemText(pos, 6, query["beneficiario"]);
+				m_LCCheques.SetItemText(pos, 7, query["credito"].IsEmpty() ? "Débito" : "Crédito");
 			} else if(query.GetID()==query_nuevo) {
 				for(int i=0; i<m_LCCheques.GetItemCount(); i++) {
 					if(!m_LCCheques.GetItemData(i)) {
@@ -298,6 +323,8 @@ LRESULT CMovimientoBancos::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				}
 			} else if(query.GetID()==query_cuentas) {
 				m_CBCuenta.SetItemData(m_CBCuenta.AddString(query["nombre"] + " - " + query["descripcion"]),atoi(query["id"]));
+			} else if(query.GetID()==query_contratos) {
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]),atoi(query["id"]));
 			}
 			break;
 		case QUERY_END:

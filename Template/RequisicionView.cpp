@@ -33,6 +33,7 @@ void CRequisicionView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
+	DDX_Control(pDX, IDC_CESTADO, m_CBEstado);
 }
 
 BEGIN_MESSAGE_MAP(CRequisicionView, CConectorFormView)
@@ -73,7 +74,6 @@ void CRequisicionView::OnInitialUpdate()
 	m_EObservaciones.Mensaje="Observaciones";
 	
 	m_LCSolicitudes.AddColumn("Cantidad", CListCtrlXP::tipocol_numero);
-	m_LCSolicitudes.AddColumn("Unidad");
 	m_LCSolicitudes.AddColumn("Descripción");
 
 	CImageList m_imageList2;
@@ -87,6 +87,11 @@ void CRequisicionView::OnInitialUpdate()
 
 	m_LCSolicitudes.AutoSizeColumns();
 	m_LCSolicitudes.Mensaje="No hay solicitudes";
+
+	CQuery query("shared");
+	query+="id";
+	query+="nombre";
+	m_pConector->Query(query.GetSelect("nReservado=8 AND (szReservado IS NULL OR szReservado!=-1)"), query_estados, this);
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
@@ -118,6 +123,7 @@ LRESULT CRequisicionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ESolicitante.Text= query["solicitante"];
 				m_CBContrato.SelectedData= atoi(query["contrato"]);
 				m_EObservaciones.Text= query["observaciones"];
+				m_CBEstado.SelectedData= atoi(query["estado"]);
 
 				m_LCSolicitudes.Mensaje="Cargando requisiciones";
 				CQuery requisicion("descripcion_requisicion");
@@ -125,18 +131,18 @@ LRESULT CRequisicionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				requisicion+="id";
 				requisicion+="descripcion";
 				requisicion+="cantidad";
-				requisicion+="unidad";
 
 				m_pConector->Query(requisicion.GetSelect("requisicion='" + m_szCurrentNumero + "'"), query_descripcion, this);
 			} else if(query.GetID()==query_descripcion) {
 
 				int pos=m_LCSolicitudes.AddItem(query["cantidad"]);
 				m_LCSolicitudes.SetItemData(pos, atoi(query["id"]));
-				m_LCSolicitudes.SetItemText(pos, 1, query["unidad"]);
-				m_LCSolicitudes.SetItemText(pos, 2, query["descripcion"]);
+				m_LCSolicitudes.SetItemText(pos, 1, query["descripcion"]);
 
 			} else if(query.GetID()==query_contratos) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
+			} else if(query.GetID()==query_estados) {
+				m_CBEstado.SetItemData(m_CBEstado.AddString(query["nombre"]),atoi(query["id"]));
 			}
 			break;
 		case QUERY_END:
@@ -157,6 +163,7 @@ void CRequisicionView::Clean() {
 	m_EObservaciones.Text="";
 	m_DTFecha.SetTime(tiempo);
 	m_ESolicitante.Text="";
+	m_CBEstado.Text="";
 	m_CBContrato.Text="";
 	m_LCSolicitudes.DeleteAllItems();
 
@@ -175,6 +182,7 @@ void CRequisicionView::OnEnKillfocusEnumero()
 	query+="solicitante";
 	query+="contrato";
 	query+="observaciones";
+	query+="estado";
 
 	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_requisicion, this);
 }
@@ -189,12 +197,18 @@ void CRequisicionView::OnBnClickedOk()
 		SetErrorEx(&m_CBContrato, "Debe seleccionar un contrato.", 2, "requisicion");
 		return;
 	}
+	if(m_CBEstado.SelectedIndex==-1) {
+		SetErrorEx(&m_CBEstado, "Debe seleccionar un estado.", 2, "requisicion");
+		return;
+	}
 
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]= tiempo.GetFormatoMysql();
 	query["solicitante"]= m_ESolicitante.Text;
 	temp.Format("%d", m_CBContrato.SelectedData);
 	query["contrato"]= temp;
+	temp.Format("%d", m_CBEstado.SelectedData);
+	query["estado"]= temp;
 	query["observaciones"]= m_EObservaciones.Text;
 
 	if(m_szCurrentID.IsEmpty()) {
@@ -213,8 +227,7 @@ void CRequisicionView::OnBnClickedOk()
 		CQuery descripcion("descripcion_requisicion");
 
 		descripcion["cantidad"]=m_LCSolicitudes.GetItemText(i, 0);
-		descripcion["unidad"]=m_LCSolicitudes.GetItemText(i, 1);
-		descripcion["descripcion"]=m_LCSolicitudes.GetItemText(i, 2);
+		descripcion["descripcion"]=m_LCSolicitudes.GetItemText(i, 1);
 
 		if(m_LCSolicitudes.GetItemData(i)) {
 			temp.Format("id='%d'", m_LCSolicitudes.GetItemData(i));

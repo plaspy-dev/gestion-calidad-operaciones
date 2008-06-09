@@ -22,6 +22,7 @@ protected:
 		query_requisicion,
 		query_numero,
 		query_descripcion,
+		query_estados,
 	};
 
 public:
@@ -58,6 +59,7 @@ public:
 	afx_msg void OnBnClickedBmenos();
 	afx_msg void OnBnClickedBmas();
 	void Clean();
+	CComboBoxXP m_CBEstado;
 };
 
 

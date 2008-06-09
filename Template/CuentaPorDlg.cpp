@@ -36,6 +36,12 @@ void CCuentaPorDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_DVENCIMIENTO, m_DTVencimiento);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDC_ERETEIVA, m_EReteIVA);
+	DDX_Control(pDX, IDC_ERETEICA, m_EReteICA);
+	DDX_Control(pDX, IDC_ERETENCION, m_ERetencion);
+	DDX_Control(pDX, IDC_LPAGOS, m_LCPagos);
+	DDX_Control(pDX, IDC_BMAS, m_BMas);
+	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 }
 
 
@@ -44,6 +50,13 @@ BEGIN_MESSAGE_MAP(CCuentaPorDlg, CDialog)
 	ON_BN_CLICKED(IDCANCEL, &CCuentaPorDlg::OnBnClickedCancel)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_EN_CHANGE(IDC_EVALOR, &CCuentaPorDlg::OnEnChangeEvalor)
+	ON_EN_CHANGE(IDC_ERETEIVA, &CCuentaPorDlg::OnEnChangeEreteiva)
+	ON_EN_CHANGE(IDC_ERETEICA, &CCuentaPorDlg::OnEnChangeEreteica)
+	ON_EN_CHANGE(IDC_ERETENCION, &CCuentaPorDlg::OnEnChangeEretencion)
+	ON_BN_CLICKED(IDC_BMAS, &CCuentaPorDlg::OnBnClickedBmas)
+	ON_BN_CLICKED(IDC_BMENOS, &CCuentaPorDlg::OnBnClickedBmenos)
+	ON_NOTIFY(NM_DBLCLK, IDC_LPAGOS, &CCuentaPorDlg::OnNMDblclkLpagos)
+	ON_NOTIFY(NM_RCLICK, IDC_LPAGOS, &CCuentaPorDlg::OnNMRClickLpagos)
 END_MESSAGE_MAP()
 
 
@@ -51,6 +64,12 @@ END_MESSAGE_MAP()
 BOOL CCuentaPorDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
+
+	m_LCPagos.AddColumn("Fecha",CListCtrlXP::tipocol_fechahora);
+	m_LCPagos.AddColumn("Cuenta");
+	m_LCPagos.AddColumn("Cheque");
+	m_LCPagos.AddColumn("Valor",CListCtrlXP::tipocol_double);
+
 	if(m_bCobrar) {
 		SetWindowText("Cuenta por cobrar");
 	} else {
@@ -75,6 +94,9 @@ BOOL CCuentaPorDlg::OnInitDialog()
 		query+="valor";
 		query+="saldo";
 		query+="iva";
+		query+="reteiva";
+		query+="reteica";
+		query+="retefuente";
 		query+="fecha";
 		query+="vencimiento";
 
@@ -113,6 +135,9 @@ void CCuentaPorDlg::OnBnClickedOk()
 	}
 	query["saldo"]= m_ESaldo.GetCleanNumero();
 	query["iva"]= m_EIVA.GetCleanNumero();
+	query["reteiva"]=m_EReteIVA.GetCleanNumero();
+	query["reteica"]=m_EReteICA.GetCleanNumero();
+	query["retefuente"]=m_ERetencion.GetCleanNumero();
 
 	CMyTime tiempo;
 	m_DTFecha.GetTime(tiempo);
@@ -150,6 +175,9 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EValor.SetNumero(query["valor"]);
 				m_ESaldo.SetNumero(query["saldo"]);
 				m_EIVA.SetNumero(query["iva"]);
+				m_EReteIVA.SetNumero(query["reteiva"]);
+				m_EReteICA.SetNumero(query["reteica"]);
+				m_ERetencion.SetNumero(query["retefuente"]);
 				CMyTime tiempo(query["fecha"]);
 				m_DTFecha.SetTime(tiempo);
 				tiempo.SetStringDateTime(query["vencimiento"]);
@@ -165,7 +193,58 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 void CCuentaPorDlg::OnEnChangeEvalor()
 {
-	double valor=atoi(m_EValor.GetNumero());
-	valor= valor*0.16;
-	m_EIVA.SetNumero(valor);
+	double valor=atof(m_EValor.GetNumero());
+	double iva= valor*0.16;
+	m_EIVA.SetNumero(iva);
+	m_ESaldo.SetNumero(iva+valor);
+}
+
+void CCuentaPorDlg::OnEnChangeEreteiva()
+{
+	
+}
+
+void CCuentaPorDlg::OnEnChangeEreteica()
+{
+	
+}
+
+void CCuentaPorDlg::OnEnChangeEretencion()
+{
+	double valor=atof(m_EValor.GetNumero());
+	valor-=atof(m_EIVA.GetNumero());
+	valor-=atof(m_ERetencion.GetNumero());
+	m_ESaldo.SetNumero(valor);
+}
+
+void CCuentaPorDlg::OnBnClickedBmas()
+{
+		
+}
+
+void CCuentaPorDlg::OnBnClickedBmenos()
+{
+	if(m_LCPagos.SelectedIndex==-1)
+		return;
+	if(m_LCPagos.GetItemData(m_LCPagos.SelectedIndex)) {
+		CString temp;
+		DWORD_PTR id= m_LCPagos.GetItemData(m_LCPagos.SelectedIndex);
+		temp.Format("DELETE FROM cheque WHERE id='%d'", id);
+		m_pConector->Query(temp);
+	}
+	m_LCPagos.DeleteItem(m_LCPagos.SelectedIndex);
+}
+
+void CCuentaPorDlg::OnNMDblclkLpagos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+
+	*pResult = 0;
+}
+
+void CCuentaPorDlg::OnNMRClickLpagos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+
+	*pResult = 0;
 }

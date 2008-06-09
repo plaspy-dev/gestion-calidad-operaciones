@@ -151,6 +151,7 @@
     <ClCompile Include="MovimientoBancos.cpp" />
     <ClCompile Include="NominaView.cpp" />
     <ClCompile Include="OrdenDeCompraView.cpp" />
+    <ClCompile Include="PagoDlg.cpp" />
     <ClCompile Include="RequisicionView.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -184,6 +185,7 @@
     <ClInclude Include="MovimientoBancos.h" />
     <ClInclude Include="NominaView.h" />
     <ClInclude Include="OrdenDeCompraView.h" />
+    <ClInclude Include="PagoDlg.h" />
     <ClInclude Include="RequisicionView.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="stdafx.h" />

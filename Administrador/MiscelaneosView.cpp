@@ -91,6 +91,7 @@ void CMiscelaneosView::OnInitialUpdate()
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Evaluación bienes tangibles"), 5);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Evaluación Servicios"), 6);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Cuentas bancarias"), 7);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Estado de requisición"), 8);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");

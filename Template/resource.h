@@ -22,11 +22,11 @@
 #define IDD_CUENTASPORVIEW              117
 #define IDD_CUENTAPORDLG                118
 #define IDD_REQUISICIONVIEW             119
+#define IDD_PAGODLG                     120
 #define IDR_MAINFRAME                   128
 #define IDR_TemplateTYPE                129
 #define IDR_TOOLBAR1                    130
 #define IDR_TCORRESPONDENCIA            130
-#define IDD_DIALOG1                     132
 #define IDD_DLISTADO                    132
 #define ID_CONFIGURACION_SERVIDORES     142
 #define IDC_ENUMERO                     1000
@@ -156,6 +156,12 @@
 #define IDC_CPROVEEDORCONTRATO          1177
 #define IDC_BVER                        1180
 #define IDC_LLISTADO                    1181
+#define IDC_CESTADO                     1183
+#define IDC_ERETEIVA                    1184
+#define IDC_ERETEICA                    1185
+#define IDC_ERETENCION                  1186
+#define IDC_CCUENTA                     1192
+#define IDC_EDIT2                       1193
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -169,7 +175,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1182
-#define _APS_NEXT_SYMED_VALUE           120
+#define _APS_NEXT_CONTROL_VALUE         1194
+#define _APS_NEXT_SYMED_VALUE           121
 #endif
 #endif

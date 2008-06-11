@@ -14,6 +14,9 @@ CPagoDlg::CPagoDlg(CConector *conector, CWnd* pParent /*=NULL*/)
 	: CDialog(CPagoDlg::IDD, pParent)
 {
 	m_pConector= conector;
+	m_dwCuenta=0;
+	m_dValor=0;
+	m_dtFecha= CMyTime(true);
 }
 
 CPagoDlg::~CPagoDlg()
@@ -24,7 +27,7 @@ void CPagoDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
-	DDX_Control(pDX, IDC_CCUENTA, m_ECuenta);
+	DDX_Control(pDX, IDC_CCUENTA, m_CBCuenta);
 	DDX_Control(pDX, IDC_ECHEQUE, m_ECheque);
 	DDX_Control(pDX, IDC_EVALOR, m_EValor);
 }
@@ -32,6 +35,7 @@ void CPagoDlg::DoDataExchange(CDataExchange* pDX)
 
 BEGIN_MESSAGE_MAP(CPagoDlg, CDialog)
 	ON_BN_CLICKED(IDOK, &CPagoDlg::OnBnClickedOk)
+	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 END_MESSAGE_MAP()
 
 
@@ -39,6 +43,20 @@ END_MESSAGE_MAP()
 
 void CPagoDlg::OnBnClickedOk()
 {
+	if(atof(m_EValor.GetCleanNumero())<=0) {
+		SetErrorEx(&m_EValor, "Por favor ingrese un valor", 2, "pagodlg");
+		return;
+	}
+	if(m_CBCuenta.SelectedIndex==-1 && !m_CBCuenta.Text.IsEmpty()) {
+		SetErrorEx(&m_CBCuenta, "Por favor seleccione una cuenta", 2, "pagodlg");
+		return;
+	}
+
+	m_szCheque= m_ECheque.Text;
+	m_DTFecha.GetTime(m_dtFecha);
+	m_dValor= atof(m_EValor.GetCleanNumero());
+	m_dwCuenta= m_CBCuenta.SelectedData;
+	m_szCuenta= m_CBCuenta.Text;
 
 	OnOK();
 }
@@ -47,5 +65,33 @@ BOOL CPagoDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
+	m_ECheque.Text= m_szCheque;
+	m_DTFecha.SetTime(m_dtFecha);
+	m_EValor.SetNumero(m_dValor);
+	m_CBCuenta.Text= m_szCuenta;
+
+	CQuery query("shared");
+	query+="id";
+	query+="nombre";
+	query+="descripcion";
+	m_pConector->Query(query.GetSelect("nReservado=7 AND (szReservado IS NULL OR szReservado!=-1)"), 1, this);
+
 	return TRUE;
+}
+
+LRESULT CPagoDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
+
+	CMySQLMessage query(lParam);
+	switch(wParam) {
+
+		case QUERY_RESULT:
+			m_CBCuenta.SetItemData(m_CBCuenta.AddString(query["nombre"] + " - " + query["descripcion"]), atoi(query["id"]));
+			break;
+		case QUERY_END:
+			m_CBCuenta.Text= m_szCuenta;
+			if(m_dwCuenta)
+				m_CBCuenta.SelectedData= m_dwCuenta;
+			break;
+	}
+	return 0;
 }

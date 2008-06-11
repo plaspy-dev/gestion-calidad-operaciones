@@ -14,8 +14,10 @@ public:
 	CPagoDlg(CConector *conector, CWnd* pParent = NULL);   // standard constructor
 	virtual ~CPagoDlg();
 	CString			m_szCheque;
-	COleDateTime	m_dtFecha;
-
+	CMyTime			m_dtFecha;
+	double			m_dValor;
+	DWORD_PTR		m_dwCuenta;
+	CString			m_szCuenta;
 
 // Dialog Data
 	enum { IDD = IDD_PAGODLG };
@@ -26,9 +28,10 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	CDateTimeCtrl	m_DTFecha;
-	CComboBoxXP		m_ECuenta;
+	CComboBoxXP		m_CBCuenta;
 	CEditXP			m_ECheque;
 	CEditFloat		m_EValor;
 	afx_msg void OnBnClickedOk();
 	virtual BOOL OnInitDialog();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 };

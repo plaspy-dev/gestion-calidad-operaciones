@@ -11,10 +11,14 @@ class CCuentaPorDlg : public CDialog
 	DECLARE_DYNAMIC(CCuentaPorDlg)
 	CString m_szID;
 	bool	m_bCobrar;
+	CStringArray	m_saBancos;
+	CStringArray	m_saBancosID;
 
 	enum {
 		query_cuenta=1,
 		query_contratos,
+		query_bancos,
+		query_cheques,
 	};
 public:
 	CConector *m_pConector;
@@ -58,4 +62,5 @@ public:
 	afx_msg void OnBnClickedBmenos();
 	afx_msg void OnNMDblclkLpagos(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnNMRClickLpagos(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnEditar();
 };

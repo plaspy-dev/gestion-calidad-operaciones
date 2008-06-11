@@ -78,9 +78,11 @@ void CMovimientoBancos::OnInitialUpdate()
 	m_LCCheques.AddColumn("Contrato");
 	m_LCCheques.AddColumn("Cheque");
 	m_LCCheques.AddColumn("Concepto");
-	m_LCCheques.AddColumn("Valor", CListCtrlXP::tipocol_double);
 	m_LCCheques.AddColumn("Beneficiario");
 	m_LCCheques.AddColumn("Tipo");
+	m_LCCheques.AddColumn("Debito", CListCtrlXP::tipocol_double);
+	m_LCCheques.AddColumn("Credito", CListCtrlXP::tipocol_double);
+	m_LCCheques.AddColumn("Saldo", CListCtrlXP::tipocol_double);
 
 	m_LCCheques.AutoSizeColumns();
 	m_LCCheques.Mensaje="Cargando movimiento";
@@ -113,7 +115,7 @@ void CMovimientoBancos::OnInitialUpdate()
 	cheques+="credito";
 	cheques+="debito";
 
-	m_pConector->Query(cheques.GetSelect("", "ORDER BY fecha DESC"), query_cheques, this);
+	m_pConector->Query(cheques.GetSelect("", "ORDER BY fecha ASC"), query_cheques, this);
 	m_BAceptar.SetWindowText("&Agregar");
 }
 
@@ -132,7 +134,7 @@ void CMovimientoBancos::OnSize(UINT nType, int cx, int cy)
 		rect.bottom= cy-5;
 		rect.right= cx-5;
 		m_LCCheques.MoveWindow(rect);
-	}	
+	}
 }
 
 void CMovimientoBancos::OnBnClickedOk()
@@ -183,6 +185,8 @@ void CMovimientoBancos::OnBnClickedOk()
 
 	int pos=-1;
 
+	double valor=0;
+
 	if(m_dwCurrentID) {
 		temp.Format("id='%d'", m_dwCurrentID);
 		m_pConector->Query(cheques.GetUpdate(temp));
@@ -192,19 +196,34 @@ void CMovimientoBancos::OnBnClickedOk()
 				break;
 			}
 		}
+		valor+= atof(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos, 7)));
+		valor-= atof(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos, 8)));
 	} else {
 		m_pConector->Query(cheques.GetInsert(), query_nuevo, this);
 		pos= m_LCCheques.InsertItem(0, "");
 	}
+
+	if(m_LCCheques.GetItemCount()>pos+1)
+		valor= atof(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos+1, 9)));
 
 	m_LCCheques.Items[pos][0]=tiempo.GetFecha();
 	m_LCCheques.Items[pos][1]=m_CBCuenta.Text;
 	m_LCCheques.Items[pos][2]=m_CBContrato.Text;
 	m_LCCheques.Items[pos][3]=m_ECheque.Text;
 	m_LCCheques.Items[pos][4]=m_EConcepto.Text;
-	m_LCCheques.Items[pos][5]=m_EValor.Text;
-	m_LCCheques.Items[pos][6]=m_EBeneficiario.Text;
-	m_LCCheques.Items[pos][7]=m_CBTipo.Text;
+	m_LCCheques.Items[pos][5]=m_EBeneficiario.Text;
+	m_LCCheques.Items[pos][6]=m_CBTipo.Text;
+	
+	if(m_CBTipo.SelectedData==1) {
+		m_LCCheques.Items[pos][7]=m_EValor.Text;
+		m_LCCheques.Items[pos][8]="";
+		valor+= atof(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos, 9)));
+	} else {
+		m_LCCheques.Items[pos][7]="";
+		m_LCCheques.Items[pos][8]=m_EValor.Text;
+		valor-= atof(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos, 9)));
+	}
+	m_LCCheques.Items[pos][9]=CEditFloat::GetFormatNumber(valor);
 
 	OnBnClickedCancel();
 }
@@ -239,9 +258,12 @@ void CMovimientoBancos::OnEditar() {
 	m_CBContrato.Text=m_LCCheques.GetItemText(pos, 2);
 	m_ECheque.Text=m_LCCheques.GetItemText(pos, 3);
 	m_EConcepto.Text=m_LCCheques.GetItemText(pos, 4);
-	m_EValor.SetNumero(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos, 5)));
-	m_EBeneficiario.Text=m_LCCheques.GetItemText(pos, 6);
-	m_CBTipo.Text= m_LCCheques.GetItemText(pos, 7);
+	m_EBeneficiario.Text=m_LCCheques.GetItemText(pos, 5);
+	m_CBTipo.Text= m_LCCheques.GetItemText(pos, 6);
+
+	if(m_CBTipo.SelectedData==1)
+		m_EValor.SetNumero(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos, 7)));
+	else m_EValor.SetNumero(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos, 8)));
 
 	m_BAceptar.SetWindowText("&Editar");
 }
@@ -292,7 +314,7 @@ LRESULT CMovimientoBancos::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				CWaitCursor wait;
 
 				CMyTime tiempo(query["fecha"]);
-				int pos= m_LCCheques.AddItem(tiempo.GetFecha());
+				int pos= m_LCCheques.InsertItem(0, tiempo.GetFecha());
 				m_LCCheques.SetItemData(pos, atoi(query["id"]));
 
 				int sel= m_CBCuenta.SelectedIndex;
@@ -309,11 +331,23 @@ LRESULT CMovimientoBancos::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_LCCheques.SetItemText(pos, 3, query["cheque"]);
 				m_LCCheques.SetItemText(pos, 4, query["concepto"]);
-				if(query["credito"].IsEmpty())
-					m_LCCheques.SetItemText(pos, 5, CEditFloat::GetFormatNumber(query["debito"]));
-				else m_LCCheques.SetItemText(pos, 5, CEditFloat::GetFormatNumber(query["credito"]));
-				m_LCCheques.SetItemText(pos, 6, query["beneficiario"]);
-				m_LCCheques.SetItemText(pos, 7, query["credito"].IsEmpty() ? "Débito" : "Crédito");
+				m_LCCheques.SetItemText(pos, 5, query["beneficiario"]);
+				m_LCCheques.SetItemText(pos, 6, query["credito"].IsEmpty() ? "Débito" : "Crédito");
+				
+				double valor=0;
+				if(m_LCCheques.GetItemCount()>1)
+					valor= atof(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos+1, 9)));
+
+				if(query["credito"].IsEmpty()) {
+					m_LCCheques.SetItemText(pos, 7, CEditFloat::GetFormatNumber(query["debito"]));
+					valor+= atof(query["debito"]);
+					m_LCCheques.SetItemText(pos, 9, CEditFloat::GetFormatNumber(valor));
+				} else {
+					m_LCCheques.SetItemText(pos, 8, CEditFloat::GetFormatNumber(query["credito"]));
+					valor-= atof(query["credito"]);
+					m_LCCheques.SetItemText(pos, 9, CEditFloat::GetFormatNumber(valor));
+				}
+				
 			} else if(query.GetID()==query_nuevo) {
 				for(int i=0; i<m_LCCheques.GetItemCount(); i++) {
 					if(!m_LCCheques.GetItemData(i)) {

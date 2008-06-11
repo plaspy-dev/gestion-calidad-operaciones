@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "CuentaPorDlg.h"
-
+# include "PagoDlg.h"
 
 // CCuentaPorDlg dialog
 
@@ -57,6 +57,8 @@ BEGIN_MESSAGE_MAP(CCuentaPorDlg, CDialog)
 	ON_BN_CLICKED(IDC_BMENOS, &CCuentaPorDlg::OnBnClickedBmenos)
 	ON_NOTIFY(NM_DBLCLK, IDC_LPAGOS, &CCuentaPorDlg::OnNMDblclkLpagos)
 	ON_NOTIFY(NM_RCLICK, IDC_LPAGOS, &CCuentaPorDlg::OnNMRClickLpagos)
+	ON_COMMAND(2000, OnEditar)
+	ON_COMMAND(2001, OnBnClickedBmenos)
 END_MESSAGE_MAP()
 
 
@@ -70,6 +72,8 @@ BOOL CCuentaPorDlg::OnInitDialog()
 	m_LCPagos.AddColumn("Cheque");
 	m_LCPagos.AddColumn("Valor",CListCtrlXP::tipocol_double);
 
+	m_LCPagos.Mensaje="No hay pagos";
+
 	if(m_bCobrar) {
 		SetWindowText("Cuenta por cobrar");
 	} else {
@@ -79,6 +83,12 @@ BOOL CCuentaPorDlg::OnInitDialog()
 	m_pConector->Query("SELECT contratos.id AS id,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
 					   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 					   LEFT JOIN entidades ON (entidades.id=contratos.cliente)", query_contratos, this);
+
+	CQuery query("shared");
+	query+="id";
+	query+="nombre";
+	query+="descripcion";
+	m_pConector->Query(query.GetSelect("nReservado=7 AND (szReservado IS NULL OR szReservado!=-1)"), query_bancos, this);
 
 	if(m_szID.IsEmpty()) {
 		
@@ -101,7 +111,19 @@ BOOL CCuentaPorDlg::OnInitDialog()
 		query+="vencimiento";
 
 		m_pConector->Query(query.GetSelect("id='" + m_szID + "'" ), query_cuenta, this);
+
+		CQuery cheques("cheque");
+
+		cheques+="id";
+		cheques+="fecha";
+		cheques+="cuenta";
+		cheques+="cheque";
+		cheques+="credito";
+		cheques+="debito";
+
+		m_pConector->Query(cheques.GetSelect("cuentaporpagar='" + m_szID + "' ORDER BY fecha DESC"), query_cheques, this);
 	}
+
 	return TRUE;
 }
 
@@ -147,9 +169,46 @@ void CCuentaPorDlg::OnBnClickedOk()
 
 	if(m_szID.IsEmpty()) {
 		query["tipo"]= m_bCobrar ? "1" : "0";
-		m_pConector->Query(query.GetInsert());
+		CStringArray valores;
+		if(m_pConector->Find(query.GetInsert(), this, &valores)>0) {
+			m_szID= valores[0];
+		}
 	} else {
 		m_pConector->Query(query.GetUpdate("id='" + m_szID +"'"));
+	}
+
+	for(int i=0; i<m_LCPagos.GetItemCount(); i++) {
+		CQuery cheques("cheque");
+		if(m_LCPagos.GetItemData(i)==0) {
+			cheques["cuentaporpagar"]= m_szID;
+			temp.Format("%d", m_CBContrato.SelectedData);
+			cheques["contrato"]= temp;
+		}
+
+		CMyTime tiempo;
+		tiempo.ParseDateTime(m_LCPagos.GetItemText(i,0));
+		cheques["fecha"]=tiempo.GetFormatoMysql();
+		cheques["concepto"]=m_EConcepto.Text;
+		cheques["cheque"]=m_LCPagos.GetItemText(i, 1);
+		cheques["beneficiario"]=m_EBeneficiario.Text;
+
+		for(int j=0; j<m_saBancos.GetCount(); j++) {
+			if(m_LCPagos.GetItemText(i, 2)==m_saBancos[j]) {
+				cheques["cuenta"]=m_saBancosID[j];
+				break;
+			}
+		}
+
+		if(m_bCobrar)
+			cheques["debito"]= CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 3));
+		else cheques["credito"]= CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 3));
+
+		if(m_LCPagos.GetItemData(i)==0) {
+			m_pConector->Query(cheques.GetInsert());
+		} else {
+			temp.Format("id='%d'", m_LCPagos.GetItemData(i));
+			m_pConector->Query(cheques.GetUpdate(temp));
+		}
 	}
 	OnOK();
 }
@@ -173,7 +232,6 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EBeneficiario.Text = query["beneficiario"];
 				m_ENumero.Text= query["factura"];
 				m_EValor.SetNumero(query["valor"]);
-				m_ESaldo.SetNumero(query["saldo"]);
 				m_EIVA.SetNumero(query["iva"]);
 				m_EReteIVA.SetNumero(query["reteiva"]);
 				m_EReteICA.SetNumero(query["reteica"]);
@@ -182,7 +240,27 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_DTFecha.SetTime(tiempo);
 				tiempo.SetStringDateTime(query["vencimiento"]);
 				m_DTVencimiento.SetTime(tiempo);
+				m_ESaldo.SetNumero(query["saldo"]);
 				m_BAceptar.EnableWindow(true);
+			} else if(query.GetID()==query_bancos) {
+				m_saBancos.Add(query["nombre"] + " - " + query["descripcion"]);
+				m_saBancosID.Add(query["id"]);
+			} else if(query.GetID()==query_cheques) {
+				
+				CMyTime tiempo(query["fecha"]);
+				int pos= m_LCPagos.AddItem(tiempo.GetFecha());
+				m_LCPagos.SetItemData(pos, atoi(query["id"]));
+				for(int i=0; i<m_saBancosID.GetCount(); i++) {
+					if(m_saBancosID[i]==query["cuenta"]) {
+						m_LCPagos.SetItemText(pos, 1,m_saBancos[i]);
+						break;
+					}
+				}
+				m_LCPagos.SetItemText(pos, 2, query["cheque"]);
+
+				if(query["credito"].IsEmpty())
+					m_LCPagos.SetItemText(pos, 3, CEditFloat::GetFormatNumber(query["debito"]));
+				else m_LCPagos.SetItemText(pos, 3, CEditFloat::GetFormatNumber(query["credito"]));
 			}
 			break;
 		case QUERY_END:
@@ -212,14 +290,22 @@ void CCuentaPorDlg::OnEnChangeEreteica()
 void CCuentaPorDlg::OnEnChangeEretencion()
 {
 	double valor=atof(m_EValor.GetNumero());
-	valor-=atof(m_EIVA.GetNumero());
+	valor+=atof(m_EIVA.GetNumero());
 	valor-=atof(m_ERetencion.GetNumero());
 	m_ESaldo.SetNumero(valor);
 }
 
 void CCuentaPorDlg::OnBnClickedBmas()
 {
-		
+	CPagoDlg dlg(m_pConector);
+	if(dlg.DoModal()==IDOK) {
+
+		int pos=m_LCPagos.InsertItem(0, dlg.m_dtFecha.GetFecha());
+		m_LCPagos.SetItemText(pos, 1, dlg.m_szCheque);
+		m_LCPagos.SetItemText(pos, 2, dlg.m_szCuenta);
+		m_ESaldo.SetNumero(atof(m_ESaldo.GetNumero())-dlg.m_dValor);
+		m_LCPagos.SetItemText(pos, 3, CEditFloat::GetFormatNumber(dlg.m_dValor));
+	}
 }
 
 void CCuentaPorDlg::OnBnClickedBmenos()
@@ -232,19 +318,51 @@ void CCuentaPorDlg::OnBnClickedBmenos()
 		temp.Format("DELETE FROM cheque WHERE id='%d'", id);
 		m_pConector->Query(temp);
 	}
+	m_ESaldo.SetNumero(atof(m_ESaldo.GetNumero())+atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(m_LCPagos.SelectedIndex, 3))));
 	m_LCPagos.DeleteItem(m_LCPagos.SelectedIndex);
+}
+
+void CCuentaPorDlg::OnEditar() {
+
+	if(m_LCPagos.SelectedIndex==-1)
+		return;
+	CPagoDlg dlg(m_pConector);
+	int pos= m_LCPagos.SelectedIndex;
+	dlg.m_dtFecha.ParseDateTime(m_LCPagos.GetItemText(pos, 0));
+	dlg.m_szCuenta= m_LCPagos.GetItemText(pos, 1);
+	dlg.m_szCheque= m_LCPagos.GetItemText(pos, 2);
+	dlg.m_dValor= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 3)));
+	if(dlg.DoModal()==IDOK) {
+
+		m_LCPagos.SetItemText(pos, 0, dlg.m_dtFecha.GetFecha());
+		m_LCPagos.SetItemText(pos, 1, dlg.m_szCheque);
+		m_LCPagos.SetItemText(pos, 2, dlg.m_szCuenta);
+		m_ESaldo.SetNumero(atof(m_ESaldo.GetNumero())-(dlg.m_dValor-atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 3)))));
+		m_LCPagos.SetItemText(pos, 3, CEditFloat::GetFormatNumber(dlg.m_dValor));
+	}
 }
 
 void CCuentaPorDlg::OnNMDblclkLpagos(NMHDR *pNMHDR, LRESULT *pResult)
 {
 	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
-
+	OnEditar();
 	*pResult = 0;
 }
 
 void CCuentaPorDlg::OnNMRClickLpagos(NMHDR *pNMHDR, LRESULT *pResult)
 {
 	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem==-1)
+		return;
 
+	CNewMenu menu;
+	menu.CreatePopupMenu();
+
+	menu.AppendMenu(MF_STRING, 2000, "&Editar");
+	menu.AppendMenu(MF_STRING, 2001, "&Eliminar");
+
+	POINT point;
+	GetCursorPos( &point );
+	menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
 	*pResult = 0;
 }

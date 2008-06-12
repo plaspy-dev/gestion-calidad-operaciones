@@ -15,6 +15,7 @@
 #include "MovimientoBancos.h"
 #include "CuentasPorView.h"
 #include "RequisicionView.h"
+#include "ActaComiteView.h"
 
 #include "MainFrm.h"
 
@@ -306,6 +307,16 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Requisición", IDR_TemplateTYPE ,RUNTIME_CLASS(CRequisicionView));
 
 	m_pMenus.Add("Financiero", (DWORD)mimenu);
+
+	// Gerencia
+	mimenu= new CNewMenu();
+	mimenu->CreateMenu();
+	hRoot= m_pNavBar.m_Tree.InsertItem("Gerencia");
+	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
+
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
+
+	m_pMenus.Add("Gerencia", (DWORD)mimenu);
 
 	m_pNavBar.m_Tree.Expand(hRoot, TVE_EXPAND);
 	// LoadDocumentosEx("administrador.dll", NULL, m_pUsuario->GetGrupo());

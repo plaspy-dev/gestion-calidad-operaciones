@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{fbbd582c-4042-4165-ba59-25a23e217cff}</UniqueIdentifier>
+      <UniqueIdentifier>{0de653df-ab97-412e-8c41-047a1e65b011}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{2bb30303-b9fe-4d76-83d2-2e5a48fc9ca4}</UniqueIdentifier>
+      <UniqueIdentifier>{60589562-be99-459f-b142-9fd5cab44de8}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -21,6 +21,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="ActaComiteView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="AdquisicionesDeBienesYServicios.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -43,6 +46,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CuentasPorView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="EditarAgendaDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="EditToolBar.cpp">
@@ -107,6 +113,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ActaComiteView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="AdquisicionesDeBienesYServicios.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -129,6 +138,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CuentasPorView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EditarAgendaDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="EditToolBar.h">
@@ -241,10 +253,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

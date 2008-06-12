@@ -1,0 +1,84 @@
+#pragma once
+#include "afxwin.h"
+#include "afxdtctl.h"
+#include "afxcmn.h"
+
+
+
+// CActaComiteView form view
+
+class CActaComiteView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CActaComiteView)
+	CString		m_szCurrentID;
+	CString		m_szOldNumero;
+
+protected:
+	CActaComiteView();           // protected constructor used by dynamic creation
+	virtual ~CActaComiteView();
+
+public:
+	enum {
+		query_contratos=1,
+		query_tipocomite,
+		query_numero,
+		query_acta,
+		query_participantes,
+		query_agenda,
+		query_desarrollo,
+	};
+	enum { IDD = IDD_ACTACOMITEVIEW };
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	virtual void OnInitialUpdate();
+	CEditXP m_ENumero;
+	CDateTimeCtrl m_DTFecha;
+	CComboBoxXP m_CBContrato;
+	CComboBoxXP m_CBComite;
+	CEditXP m_EObjeto;
+	CListCtrlXP m_LCParticipante;
+	CListCtrlXP m_LCAgenda;
+	CListCtrlXP m_LCDesarrollo;
+	CButtonXP m_BAddParticipante;
+	CButtonXP m_BDelParticipante;
+	CButtonXP m_BAddAgenda;
+	CButtonXP m_BDelAgenda;
+	CButtonXP m_BAddDesarrollo;
+	CButtonXP m_BDelDesarrollo;
+	CEditXP m_ECorrectivas;
+	CEditXP m_EPreventivas;
+	CDateTimeCtrl m_DTProxima;
+	CButtonXP m_BCancelar;
+	CButtonXP m_BAceptar;
+	afx_msg void OnBnClickedBaddparticipante();
+	afx_msg void OnBnClickedBdelparticipante();
+	afx_msg void OnBnClickedBaddagenda();
+	afx_msg void OnBnClickedBdelagenda();
+	afx_msg void OnBnClickedBadddesarrollo();
+	afx_msg void OnBnClickedBdeldesarrollo();
+	afx_msg void OnBnClickedCancel();
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnEnKillfocusEnumero();
+	afx_msg void OnNMRClickLparticipantes(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMDblclkLagenda(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLagenda(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLDesarrollo(NMHDR *pNMHDR, LRESULT *pResult);
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	void Clean();
+	afx_msg void OnDestroy();
+	afx_msg void OnEditarParticipante();
+	afx_msg void OnEditarAgenda();
+	afx_msg void OnEditarDesarrollo();
+};
+
+

@@ -23,6 +23,8 @@
 #define IDD_CUENTAPORDLG                118
 #define IDD_REQUISICIONVIEW             119
 #define IDD_PAGODLG                     120
+#define IDD_ACTACOMITEVIEW              121
+#define IDD_EDITARAGENDADLG             122
 #define IDR_MAINFRAME                   128
 #define IDR_TemplateTYPE                129
 #define IDR_TOOLBAR1                    130
@@ -161,7 +163,23 @@
 #define IDC_ERETEICA                    1185
 #define IDC_ERETENCION                  1186
 #define IDC_CCUENTA                     1192
-#define IDC_EDIT2                       1193
+#define IDC_CCOMITE                     1197
+#define IDC_LPARTICIPANTES              1198
+#define IDC_BADDPARTICIPANTE            1199
+#define IDC_BDELPARTICIPANTE            1200
+#define IDC_LAGENDA                     1202
+#define IDC_BADDAGENDA                  1203
+#define IDC_BDELAGENDA                  1204
+#define IDC_LDESARROLLO                 1205
+#define IDC_BADDDESARROLLO              1206
+#define IDC_BDELDESARROLLO              1207
+#define IDC_ECORRECTIVAS                1210
+#define IDC_EPREVENTIVAS                1211
+#define IDC_DPROXIMAREUNION             1212
+#define IDC_EACTIVIDADES                1213
+#define IDC_DINICION                    1214
+#define IDC_DATETIMEPICKER2             1215
+#define IDC_DTERMINACION                1215
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -175,7 +193,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1194
-#define _APS_NEXT_SYMED_VALUE           121
+#define _APS_NEXT_CONTROL_VALUE         1215
+#define _APS_NEXT_SYMED_VALUE           123
 #endif
 #endif

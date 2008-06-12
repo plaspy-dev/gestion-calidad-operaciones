@@ -128,6 +128,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ActaComiteView.cpp" />
     <ClCompile Include="AdquisicionesDeBienesYServicios.cpp" />
     <ClCompile Include="ArchivosID.cpp" />
     <ClCompile Include="CajaMenorView.cpp" />
@@ -136,6 +137,7 @@
     <ClCompile Include="CorrespondenciaRecibidaViewBuild.cpp" />
     <ClCompile Include="CuentaPorDlg.cpp" />
     <ClCompile Include="CuentasPorViewBuild.cpp" />
+    <ClCompile Include="EditarAgendaDlg.cpp" />
     <ClCompile Include="EditToolBar.cpp" />
     <ClCompile Include="errorreport\ExceptionAttacher.cpp" />
     <ClCompile Include="errorreport\ExceptionHandler.cpp" />
@@ -161,6 +163,7 @@
     <ClCompile Include="TemplateView.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ActaComiteView.h" />
     <ClInclude Include="AdquisicionesDeBienesYServicios.h" />
     <ClInclude Include="ArchivosID.h" />
     <ClInclude Include="CajaMenorView.h" />
@@ -169,6 +172,7 @@
     <ClInclude Include="CorrespondenciaRecibidaView.h" />
     <ClInclude Include="CuentaPorDlg.h" />
     <ClInclude Include="CuentasPorView.h" />
+    <ClInclude Include="EditarAgendaDlg.h" />
     <ClInclude Include="EditToolBar.h" />
     <ClInclude Include="errorreport\CrashFileNames.h" />
     <ClInclude Include="errorreport\Dbghelp.h" />

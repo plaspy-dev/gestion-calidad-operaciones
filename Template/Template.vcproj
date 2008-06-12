@@ -193,6 +193,10 @@
 			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
 			>
 			<File
+				RelativePath=".\ActaComiteView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\AdquisicionesDeBienesYServicios.cpp"
 				>
 			</File>
@@ -222,6 +226,10 @@
 			</File>
 			<File
 				RelativePath=".\CuentasPorView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\EditarAgendaDlg.cpp"
 				>
 			</File>
 			<File
@@ -331,6 +339,10 @@
 			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
 			>
 			<File
+				RelativePath=".\ActaComiteView.h"
+				>
+			</File>
+			<File
 				RelativePath=".\AdquisicionesDeBienesYServicios.h"
 				>
 			</File>
@@ -360,6 +372,10 @@
 			</File>
 			<File
 				RelativePath=".\CuentasPorView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\EditarAgendaDlg.h"
 				>
 			</File>
 			<File
@@ -525,11 +541,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

@@ -11,11 +11,13 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2008-06-12 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2008-06-13 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
 - Track photocopy records from the purchases and services module.
+- Review nonconformity records and their follow-up in the quality module.
+- Review management indicators by department.
 - Use the correspondence views to review incoming and outgoing items and their replies.
 - Open the purchase-order forms to review the order and supplier information.
 - Track incoming and outgoing correspondence and file the related responses.
@@ -28,6 +30,7 @@ The 2008-06-12 snapshot contains the Win32 operator workspace. The navigator ope
 - Keep petty cash and bank movement records.
 - Review accounts, invoices and supporting collection records.
 - Review incoming correspondence and responses.
+- Follow management indicators and committee minutes.
 - Open payroll or personnel records available in this edition.
 
 ### Requirements
@@ -117,11 +120,13 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2008-06-12 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2008-06-13 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
 - Registra y consulta las fotocopias desde el módulo de compras y servicios.
+- Consulta las no conformidades y su seguimiento en el módulo de calidad.
+- Consulta los indicadores de gestión por área.
 - Usa las vistas de correspondencia para consultar los elementos recibidos y enviados junto a sus respuestas.
 - Abre los formularios de órdenes de compra para consultar la orden y los datos del proveedor.
 - Sigue la correspondencia recibida y enviada y archiva las respuestas relacionadas.
@@ -134,6 +139,7 @@ El corte del 2008-06-12 conserva el entorno Win32 del operador. El navegador abr
 - Registra caja menor y movimientos bancarios.
 - Consulta cuentas, facturas y sus documentos de cobro.
 - Consulta la correspondencia recibida y sus respuestas.
+- Consulta indicadores de gestión y actas de comité.
 - Abre los registros de nómina o personal disponibles en esta edición.
 
 ### Requisitos

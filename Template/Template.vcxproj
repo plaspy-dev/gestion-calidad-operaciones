@@ -149,8 +149,10 @@
     <ClCompile Include="FiltroDlg.cpp" />
     <ClCompile Include="FiltroFichaTecnicaDlg.cpp" />
     <ClCompile Include="FiltroProveedoresDlg.cpp" />
+    <ClCompile Include="IndicadoresDeGestionView.cpp" />
     <ClCompile Include="LocalStartupBuild.cpp" />
     <ClCompile Include="MovimientoBancos.cpp" />
+    <ClCompile Include="NoConformidadesView.cpp" />
     <ClCompile Include="NominaView.cpp" />
     <ClCompile Include="OrdenDeCompraView.cpp" />
     <ClCompile Include="PagoDlg.cpp" />
@@ -185,8 +187,10 @@
     <ClInclude Include="FiltroDlg.h" />
     <ClInclude Include="FiltroFichaTecnicaDlg.h" />
     <ClInclude Include="FiltroProveedoresDlg.h" />
+    <ClInclude Include="IndicadoresDeGestionView.h" />
     <ClInclude Include="MainFrm.h" />
     <ClInclude Include="MovimientoBancos.h" />
+    <ClInclude Include="NoConformidadesView.h" />
     <ClInclude Include="NominaView.h" />
     <ClInclude Include="OrdenDeCompraView.h" />
     <ClInclude Include="PagoDlg.h" />

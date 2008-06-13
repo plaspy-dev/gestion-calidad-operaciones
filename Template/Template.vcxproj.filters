@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{0de653df-ab97-412e-8c41-047a1e65b011}</UniqueIdentifier>
+      <UniqueIdentifier>{d72be76a-a244-47bd-b45b-af50011c80b0}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{60589562-be99-459f-b142-9fd5cab44de8}</UniqueIdentifier>
+      <UniqueIdentifier>{cc953ee5-b17b-4459-8f11-9f9ab94d473d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -72,10 +72,16 @@
     <ClCompile Include="FiltroProveedoresDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="MainFrm.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="MovimientoBancos.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="NoConformidadesView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="NominaView.cpp">
@@ -164,10 +170,16 @@
     <ClInclude Include="FiltroProveedoresDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="MainFrm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="MovimientoBancos.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="NoConformidadesView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="NominaView.h">
@@ -253,10 +265,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

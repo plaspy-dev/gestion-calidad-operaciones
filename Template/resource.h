@@ -25,6 +25,8 @@
 #define IDD_PAGODLG                     120
 #define IDD_ACTACOMITEVIEW              121
 #define IDD_EDITARAGENDADLG             122
+#define IDD_NOCONFORMIDADESVIEW         123
+#define IDD_INDICADORESDEGESTIONVIEW    124
 #define IDR_MAINFRAME                   128
 #define IDR_TemplateTYPE                129
 #define IDR_TOOLBAR1                    130
@@ -178,8 +180,28 @@
 #define IDC_DPROXIMAREUNION             1212
 #define IDC_EACTIVIDADES                1213
 #define IDC_DINICION                    1214
-#define IDC_DATETIMEPICKER2             1215
 #define IDC_DTERMINACION                1215
+#define IDC_CFUENTE                     1216
+#define IDC_DCUMPLIMIENTO               1217
+#define IDC_DEJECUCION                  1218
+#define IDC_ERESPONSABLE                1220
+#define IDC_ESEGUIMIENTO                1222
+#define IDC_LISTADO                     1224
+#define IDC_LDEFINICIONES               1230
+#define IDC_ETR                         1234
+#define IDC_EOBJETIVO                   1235
+#define IDC_EMETA                       1236
+#define IDC_EINDICADOR                  1237
+#define IDC_ENOMBRE                     1238
+#define IDC_EFORMULA                    1239
+#define IDC_EUNIDAD                     1240
+#define IDC_EFRECUENCIA                 1241
+#define IDC_EPRODUCTO                   1242
+#define IDC_EESTRATEGIA                 1243
+#define IDC_ERESPONSABLEEJECUCION       1244
+#define IDC_ERESPONSABLESUPERVISION     1245
+#define IDC_BAGREGAR                    1246
+#define IDC_BUTTON4                     1247
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -193,7 +215,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1215
-#define _APS_NEXT_SYMED_VALUE           123
+#define _APS_NEXT_CONTROL_VALUE         1248
+#define _APS_NEXT_SYMED_VALUE           125
 #endif
 #endif

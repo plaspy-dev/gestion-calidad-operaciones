@@ -93,6 +93,8 @@ void CMiscelaneosView::OnInitialUpdate()
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Cuentas bancarias"), 7);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Estado de requisición"), 8);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Tipo comité"), 9);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Fuente de no conformidades"), 10);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Estado de no conformidades"), 11);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");

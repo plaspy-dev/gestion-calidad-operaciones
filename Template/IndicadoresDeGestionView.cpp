@@ -1,0 +1,390 @@
+// IndicadoresDeGestionView.cpp : implementation file
+//
+
+#include "stdafx.h"
+#include "Template.h"
+#include "IndicadoresDeGestionView.h"
+
+
+// CIndicadoresDeGestionView
+
+IMPLEMENT_DYNCREATE(CIndicadoresDeGestionView, CConectorFormView)
+
+CIndicadoresDeGestionView::CIndicadoresDeGestionView()
+	: CConectorFormView(CIndicadoresDeGestionView::IDD)
+{
+	m_dwCurrentID=0;
+}
+
+CIndicadoresDeGestionView::~CIndicadoresDeGestionView()
+{
+}
+
+void CIndicadoresDeGestionView::DoDataExchange(CDataExchange* pDX)
+{
+	CConectorFormView::DoDataExchange(pDX);
+	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
+	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
+	DDX_Control(pDX, IDC_ERESPONSABLE, m_EResponsable);
+	DDX_Control(pDX, IDC_ECODIGO, m_ECodigo);
+	DDX_Control(pDX, IDC_ETR, m_ETR);
+	DDX_Control(pDX, IDC_EOBJETIVO, m_EObjetivo);
+	DDX_Control(pDX, IDC_EMETA, m_EMeta);
+	DDX_Control(pDX, IDC_EINDICADOR, m_EIndicador);
+	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
+	DDX_Control(pDX, IDC_EFORMULA, m_EFormula);
+	DDX_Control(pDX, IDC_EUNIDAD, m_EUnidad);
+	DDX_Control(pDX, IDC_EFRECUENCIA, m_EFrecuencia);
+	DDX_Control(pDX, IDC_EPRODUCTO, m_EProducto);
+	DDX_Control(pDX, IDC_EESTRATEGIA, m_EEstrategia);
+	DDX_Control(pDX, IDC_ERESPONSABLEEJECUCION, m_EResponsableEjecucion);
+	DDX_Control(pDX, IDC_ERESPONSABLESUPERVISION, m_EResponsableSupervision);
+	DDX_Control(pDX, IDC_BAGREGAR, m_BAgregar);
+	DDX_Control(pDX, IDC_LDEFINICIONES, m_LCDefiniciones);
+	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDC_BCANCELAR, m_BCancelarObjetivo);
+}
+
+BEGIN_MESSAGE_MAP(CIndicadoresDeGestionView, CConectorFormView)
+	ON_EN_KILLFOCUS(IDC_ENUMERO, &CIndicadoresDeGestionView::OnEnKillfocusEnumero)
+	ON_BN_CLICKED(IDC_BAGREGAR, &CIndicadoresDeGestionView::OnBnClickedBagregar)
+	ON_BN_CLICKED(IDOK, &CIndicadoresDeGestionView::OnBnClickedOk)
+	ON_BN_CLICKED(IDCANCEL, &CIndicadoresDeGestionView::OnBnClickedCancel)
+	ON_NOTIFY(NM_DBLCLK, IDC_LDEFINICIONES, &CIndicadoresDeGestionView::OnNMDblclkLdefiniciones)
+	ON_NOTIFY(NM_RCLICK, IDC_LDEFINICIONES, &CIndicadoresDeGestionView::OnNMRClickLdefiniciones)
+	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_COMMAND(2000, OnEditar)
+	ON_COMMAND(2001, OnEliminar)
+	ON_WM_DESTROY()
+	ON_BN_CLICKED(IDC_BCANCELAR, &CIndicadoresDeGestionView::OnBnClickedBcancelar)
+END_MESSAGE_MAP()
+
+
+// CIndicadoresDeGestionView diagnostics
+
+#ifdef _DEBUG
+void CIndicadoresDeGestionView::AssertValid() const
+{
+	CConectorFormView::AssertValid();
+}
+
+#ifndef _WIN32_WCE
+void CIndicadoresDeGestionView::Dump(CDumpContext& dc) const
+{
+	CConectorFormView::Dump(dc);
+}
+#endif
+#endif //_DEBUG
+
+
+// CIndicadoresDeGestionView message handlers
+
+void CIndicadoresDeGestionView::OnInitialUpdate()
+{
+	CConectorFormView::OnInitialUpdate();
+	GetDocument()->SetTitle("Indicadores de gestión");
+
+	m_ECodigo.InitMultiline();
+	m_ETR.InitMultiline();
+	m_EObjetivo.InitMultiline();
+	m_EMeta.InitMultiline();
+	m_EIndicador.InitMultiline();
+	m_EProducto.InitMultiline();
+	m_EEstrategia.InitMultiline();
+	m_EResponsableEjecucion.InitMultiline();
+	m_EResponsableSupervision.InitMultiline();
+
+	m_LCDefiniciones.AddColumn("Código");
+	m_LCDefiniciones.AddColumn("T.R.");
+	m_LCDefiniciones.AddColumn("Objetivo estrategico");
+	m_LCDefiniciones.AddColumn("Meta");
+	m_LCDefiniciones.AddColumn("Indicador");
+	m_LCDefiniciones.AddColumn("Nombre");
+	m_LCDefiniciones.AddColumn("Formula de calculo");
+	m_LCDefiniciones.AddColumn("unidad");
+	m_LCDefiniciones.AddColumn("Frecuencia");
+	m_LCDefiniciones.AddColumn("Producto");
+	m_LCDefiniciones.AddColumn("Estrategia");
+	m_LCDefiniciones.AddColumn("Responsable ejecución");
+	m_LCDefiniciones.AddColumn("Responsable supervisión");
+
+	m_LCDefiniciones.AutoSizeColumns();
+	m_LCDefiniciones.Mensaje="No hay objetivos";
+
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+
+	OnBnClickedCancel();
+}
+
+void CIndicadoresDeGestionView::OnEnKillfocusEnumero()
+{
+	CString temp= m_ENumero.Text;
+	if(temp.IsEmpty() || temp==m_szOldNumero) 
+		return;
+	m_szOldNumero=temp;
+	Clean();
+
+	CQuery indicadores("no_conformidades");
+
+	indicadores+="contrato";
+	indicadores+="responsable";
+	
+	m_pConector->Query(indicadores.GetSelect("id='" + temp + "'"),query_indicadores, this);
+}
+
+void CIndicadoresDeGestionView::OnBnClickedBagregar()
+{
+	int pos=-1;
+
+	if(m_dwCurrentID) {
+		for(int i=0; i<m_LCDefiniciones.GetItemCount(); i++) {
+			if(m_LCDefiniciones.GetItemData(i)==m_dwCurrentID) {
+				pos= i;
+				break;
+			}
+		}
+	}
+	if(pos==-1)
+		pos= m_LCDefiniciones.AddItem("");
+
+	m_LCDefiniciones.SetItemText(pos, 0, m_ECodigo.Text);
+	m_LCDefiniciones.SetItemText(pos, 1, m_ETR.Text);
+	m_LCDefiniciones.SetItemText(pos, 2, m_EObjetivo.Text);
+	m_LCDefiniciones.SetItemText(pos, 3, m_EMeta.Text);
+	m_LCDefiniciones.SetItemText(pos, 4, m_EIndicador.Text);
+	m_LCDefiniciones.SetItemText(pos, 5, m_ENombre.Text);
+	m_LCDefiniciones.SetItemText(pos, 6, m_EFormula.Text);
+	m_LCDefiniciones.SetItemText(pos, 7, m_EUnidad.Text);
+	m_LCDefiniciones.SetItemText(pos, 8, m_EFrecuencia.Text);
+	m_LCDefiniciones.SetItemText(pos, 9, m_EProducto.Text);
+	m_LCDefiniciones.SetItemText(pos, 10, m_EEstrategia.Text);
+	m_LCDefiniciones.SetItemText(pos, 11, m_EResponsableEjecucion.Text);
+	m_LCDefiniciones.SetItemText(pos, 12, m_EResponsableSupervision.Text);
+	
+	OnBnClickedBcancelar();
+}
+
+void CIndicadoresDeGestionView::OnBnClickedOk()
+{
+	CString temp;
+	CQuery indicadores("no_conformidades");
+
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "indicadores de gestion");
+		return;
+	}
+
+	temp.Format("%d", m_CBContrato.SelectedData);
+	indicadores["contrato"]=temp;
+	indicadores["responsable"]=m_EResponsable.Text;
+	
+	if(m_szCurrentID.IsEmpty()) {
+		CStringArray valores;
+		if(m_pConector->Find(indicadores.GetInsert(), this, &valores)<1) {
+			SetErrorEx(NULL, "Error en la base de datos", 3, "indicadores de gestion");
+			return;
+		}
+		m_szCurrentID= valores[0];
+	} else {
+		m_pConector->Query(indicadores.GetUpdate("id='" + m_szCurrentID +"'"));
+	}
+
+	for(int i=0; i<m_LCDefiniciones.GetItemCount(); i++) {
+	
+		CQuery objetivos("objetivos_indicadores_gestion");
+
+		objetivos["codigo"]=m_LCDefiniciones.GetItemText(i, 0);
+		objetivos["tr"]=m_LCDefiniciones.GetItemText(i, 1);
+		objetivos["objetivo"]=m_LCDefiniciones.GetItemText(i, 2);
+		objetivos["meta"]=m_LCDefiniciones.GetItemText(i, 3);
+		objetivos["indicador"]=m_LCDefiniciones.GetItemText(i, 4);
+		objetivos["nombre"]=m_LCDefiniciones.GetItemText(i, 5);
+		objetivos["formula"]=m_LCDefiniciones.GetItemText(i, 6);
+		objetivos["unidad"]=m_LCDefiniciones.GetItemText(i, 7);
+		objetivos["frecuencia"]=m_LCDefiniciones.GetItemText(i, 8);
+		objetivos["producto"]=m_LCDefiniciones.GetItemText(i, 9);
+		objetivos["estrategia"]=m_LCDefiniciones.GetItemText(i, 10);
+		objetivos["responsablee"]=m_LCDefiniciones.GetItemText(i, 11);
+		objetivos["responsables"]=m_LCDefiniciones.GetItemText(i, 12);
+
+		if(m_LCDefiniciones.GetItemData(i)) {
+			temp.Format("%d", m_LCDefiniciones.GetItemData(i));
+			m_pConector->Query(objetivos.GetUpdate(temp));
+		} else {
+			objetivos["indicador_gestion"]= m_szCurrentID;
+			m_pConector->Query(objetivos.GetInsert());
+		}
+	}
+
+	OnBnClickedCancel();
+}
+
+void CIndicadoresDeGestionView::Clean() {
+
+	m_CBContrato.Text="";
+	m_EResponsable.Text="";
+	OnBnClickedBcancelar();
+	m_LCDefiniciones.DeleteAllItems();
+}
+
+void CIndicadoresDeGestionView::OnBnClickedCancel()
+{
+	m_ENumero.Text="";
+	m_szCurrentID="";
+	m_ENumero.SetFocus();
+	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM indicadores_gestion", query_numero, this);	
+	Clean();
+}
+
+void CIndicadoresDeGestionView::OnNMDblclkLdefiniciones(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	OnEditar();
+	*pResult = 0;
+}
+
+void CIndicadoresDeGestionView::OnNMRClickLdefiniciones(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+		CNewMenu menu;
+		menu.CreatePopupMenu();
+		menu.AppendMenu(MF_STRING, 2000, "&Editar");
+		menu.AppendMenu(MF_STRING, 2001, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
+}
+
+LRESULT CIndicadoresDeGestionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
+
+	CMySQLMessage query(lParam);
+	switch(wParam) {
+		case QUERY_RESULT:
+			if(query.GetID()==query_numero) {
+				m_ENumero.Text = m_szOldNumero= query[0];
+			} else if(query.GetID()==query_contratos) {
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
+			} else if(query.GetID()==query_indicadores) {
+
+				m_szCurrentID= m_szOldNumero;
+				m_CBContrato.SelectedData=atoi(query["contrato"]);
+				m_EResponsable.Text=query["responsable"];
+
+				m_LCDefiniciones.Mensaje="Cargando objetivos";
+
+				CQuery objetivos("objetivos_indicadores_gestion");
+
+				objetivos+="id";
+				objetivos+="codigo";
+				objetivos+="tr";
+				objetivos+="objetivo";
+				objetivos+="meta";
+				objetivos+="indicador";
+				objetivos+="nombre";
+				objetivos+="formula";
+				objetivos+="unidad";
+				objetivos+="frecuencia";
+				objetivos+="producto";
+				objetivos+="estrategia";
+				objetivos+="responsablee";
+				objetivos+="responsables";
+
+				m_pConector->Query(objetivos.GetSelect("indicador_gestion='" + m_szCurrentID + "'"), query_objetivos,this);
+			} else if(query.GetID()==query_objetivos) {
+
+				int pos= m_LCDefiniciones.AddItem(query["codigo"]);
+				m_LCDefiniciones.SetItemData(pos, atoi(query["id"]));
+				m_LCDefiniciones.SetItemText(pos, 1, query["tr"]);
+				m_LCDefiniciones.SetItemText(pos, 2, query["objetivo"]);
+				m_LCDefiniciones.SetItemText(pos, 3, query["meta"]);
+				m_LCDefiniciones.SetItemText(pos, 4, query["indicador"]);
+				m_LCDefiniciones.SetItemText(pos, 5, query["nombre"]);
+				m_LCDefiniciones.SetItemText(pos, 6, query["formula"]);
+				m_LCDefiniciones.SetItemText(pos, 7, query["unidad"]);
+				m_LCDefiniciones.SetItemText(pos, 8, query["frecuencia"]);
+				m_LCDefiniciones.SetItemText(pos, 9, query["producto"]);
+				m_LCDefiniciones.SetItemText(pos, 10, query["estrategia"]);
+				m_LCDefiniciones.SetItemText(pos, 11, query["responsablee"]);
+				m_LCDefiniciones.SetItemText(pos, 12, query["responsables"]);
+			}
+			break;
+		case QUERY_END:
+			if(query.GetID()==query_objetivos) {
+				m_LCDefiniciones.Mensaje="No se encontraron objetivos";
+				m_LCDefiniciones.AutoSizeColumns();
+			}
+			break;
+	}
+	return 0;
+}
+
+void CIndicadoresDeGestionView::OnEditar() {
+
+	if(m_LCDefiniciones.SelectedIndex==-1)
+		return;
+
+	int pos= m_LCDefiniciones.SelectedIndex;
+	m_dwCurrentID=m_LCDefiniciones.GetItemData(pos);
+	m_ECodigo.Text= m_LCDefiniciones.GetItemText(pos, 0);
+	m_ETR.Text= m_LCDefiniciones.GetItemText(pos, 1);
+	m_EObjetivo.Text= m_LCDefiniciones.GetItemText(pos, 2);
+	m_EMeta.Text= m_LCDefiniciones.GetItemText(pos, 3);
+	m_EIndicador.Text= m_LCDefiniciones.GetItemText(pos, 4);
+	m_ENombre.Text= m_LCDefiniciones.GetItemText(pos, 5);
+	m_EFormula.Text= m_LCDefiniciones.GetItemText(pos, 6);
+	m_EUnidad.Text= m_LCDefiniciones.GetItemText(pos, 7);
+	m_EFrecuencia.Text= m_LCDefiniciones.GetItemText(pos, 8);
+	m_EProducto.Text= m_LCDefiniciones.GetItemText(pos, 9);
+	m_EEstrategia.Text= m_LCDefiniciones.GetItemText(pos, 10);
+	m_EResponsableEjecucion.Text= m_LCDefiniciones.GetItemText(pos, 11);
+	m_EResponsableSupervision.Text = m_LCDefiniciones.GetItemText(pos, 12);
+	m_BAgregar.SetWindowText("Editar");
+}
+
+void CIndicadoresDeGestionView::OnEliminar() {
+
+	if(m_LCDefiniciones.SelectedIndex==-1)
+		return;
+	if(m_LCDefiniciones.GetItemData(m_LCDefiniciones.SelectedIndex)) {
+		CString temp;
+		temp.Format("DELETE FROM objetivos_indicadores_gestion WHERE id='%d'", m_LCDefiniciones.GetItemData(m_LCDefiniciones.SelectedIndex));
+		m_pConector->Query(temp);
+	}
+	m_LCDefiniciones.DeleteItem(m_LCDefiniciones.SelectedIndex);
+}
+
+
+void CIndicadoresDeGestionView::OnDestroy()
+{
+	m_ENumero.Text="";
+	CConectorFormView::OnDestroy();
+}
+
+void CIndicadoresDeGestionView::OnBnClickedBcancelar()
+{
+	m_ECodigo.Text="";
+	m_ETR.Text="";
+	m_EObjetivo.Text="";
+	m_EMeta.Text="";
+	m_EIndicador.Text="";
+	m_ENombre.Text="";
+	m_EFormula.Text="";
+	m_EUnidad.Text="";
+	m_EFrecuencia.Text="";
+	m_EProducto.Text="";
+	m_EEstrategia.Text="";
+	m_EResponsableEjecucion.Text="";
+	m_EResponsableSupervision.Text="";
+	m_dwCurrentID=0;
+	m_BAgregar.SetWindowText("Agregar");	
+}

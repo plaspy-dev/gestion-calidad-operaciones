@@ -16,6 +16,8 @@
 #include "CuentasPorView.h"
 #include "RequisicionView.h"
 #include "ActaComiteView.h"
+#include "NoConformidadesView.h"
+#include "IndicadoresDeGestionView.h"
 
 #include "MainFrm.h"
 
@@ -315,6 +317,8 @@ bool CMainFrame::LoadDocumentos() {
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 
 	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
+	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
 
 	m_pMenus.Add("Gerencia", (DWORD)mimenu);
 

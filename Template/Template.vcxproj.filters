@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{d72be76a-a244-47bd-b45b-af50011c80b0}</UniqueIdentifier>
+      <UniqueIdentifier>{4ca5c7ef-26ea-4299-93b6-809705829d7b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{cc953ee5-b17b-4459-8f11-9f9ab94d473d}</UniqueIdentifier>
+      <UniqueIdentifier>{c847b181-ffeb-484c-b801-761ae47a2b55}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -21,6 +21,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="AccionesCorrectivasPreventivasView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="ActaComiteView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -52,6 +55,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="EditToolBar.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="EvaluacionDesempeno.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="EvaluacionProveedoresView.cpp">
@@ -119,6 +125,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AccionesCorrectivasPreventivasView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="ActaComiteView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -150,6 +159,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="EditToolBar.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EvaluacionDesempeno.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="EvaluacionProveedoresView.h">
@@ -265,10 +277,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

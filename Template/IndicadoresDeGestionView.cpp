@@ -129,7 +129,7 @@ void CIndicadoresDeGestionView::OnEnKillfocusEnumero()
 	m_szOldNumero=temp;
 	Clean();
 
-	CQuery indicadores("no_conformidades");
+	CQuery indicadores("indicadores_gestion");
 
 	indicadores+="contrato";
 	indicadores+="responsable";
@@ -172,7 +172,7 @@ void CIndicadoresDeGestionView::OnBnClickedBagregar()
 void CIndicadoresDeGestionView::OnBnClickedOk()
 {
 	CString temp;
-	CQuery indicadores("no_conformidades");
+	CQuery indicadores("indicadores_gestion");
 
 	if(m_CBContrato.SelectedIndex==-1) {
 		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "indicadores de gestion");

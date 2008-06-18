@@ -18,6 +18,8 @@
 #include "ActaComiteView.h"
 #include "NoConformidadesView.h"
 #include "IndicadoresDeGestionView.h"
+#include "EvaluacionDesempeno.h"
+#include "AccionesCorrectivasPreventivasView.h"
 
 #include "MainFrm.h"
 
@@ -329,6 +331,8 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
 	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView));
 	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+	LoadDocument(mimenu, hRoot, "Evaluación de desempeño", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionDesempeno));
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
 
 	m_pMenus.Add("Gerencia", (DWORD)mimenu);
 

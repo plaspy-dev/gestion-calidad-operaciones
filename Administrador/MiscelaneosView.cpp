@@ -95,6 +95,9 @@ void CMiscelaneosView::OnInitialUpdate()
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Tipo comité"), 9);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Fuente de no conformidades"), 10);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Estado de no conformidades"), 11);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Aspectos de evaluación"), 12);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Tipo de acción"), 13);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Fuente de la acción"), 14);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");

@@ -27,6 +27,8 @@
 #define IDD_EDITARAGENDADLG             122
 #define IDD_NOCONFORMIDADESVIEW         123
 #define IDD_INDICADORESDEGESTIONVIEW    124
+#define IDD_EVALUACIONDESEMPENO         125
+#define IDD_ACCIONESCORRECTIVASPREVENTIVASVIEW 126
 #define IDR_MAINFRAME                   128
 #define IDR_TemplateTYPE                129
 #define IDR_TOOLBAR1                    130
@@ -201,7 +203,22 @@
 #define IDC_ERESPONSABLEEJECUCION       1244
 #define IDC_ERESPONSABLESUPERVISION     1245
 #define IDC_BAGREGAR                    1246
-#define IDC_BUTTON4                     1247
+#define IDC_ECARGO                      1249
+#define IDC_EEVALUADOR                  1251
+#define IDC_EPERIODO                    1253
+#define IDC_CPRUEBA                     1254
+#define IDC_EPROYECTO                   1255
+#define IDC_EFORTALEZA                  1257
+#define IDC_EOPORTUNIDADES              1258
+#define IDC_ECAPACITACION               1260
+#define IDC_EDESCRIPCION                1269
+#define IDC_EANALISIS                   1270
+#define IDC_EREALIZADOPOR               1271
+#define IDC_LPLANES                     1272
+#define IDC_BADD                        1273
+#define IDC_BUTTON4                     1274
+#define IDC_BDEL                        1274
+#define IDC_EPROPUESTOPOR               1275
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -215,7 +232,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1248
-#define _APS_NEXT_SYMED_VALUE           125
+#define _APS_NEXT_CONTROL_VALUE         1276
+#define _APS_NEXT_SYMED_VALUE           127
 #endif
 #endif

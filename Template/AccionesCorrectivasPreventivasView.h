@@ -1,0 +1,67 @@
+#pragma once
+#include "afxwin.h"
+#include "afxdtctl.h"
+#include "afxcmn.h"
+
+
+
+// CAccionesCorrectivasPreventivasView form view
+
+class CAccionesCorrectivasPreventivasView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CAccionesCorrectivasPreventivasView)
+
+protected:
+	CAccionesCorrectivasPreventivasView();           // protected constructor used by dynamic creation
+	virtual ~CAccionesCorrectivasPreventivasView();
+	CString		m_szCurrentID;
+	CString		m_szOldNumero;
+
+public:
+	enum { IDD = IDD_ACCIONESCORRECTIVASPREVENTIVASVIEW };
+	enum {
+		query_numero=1,
+		query_tipo, 
+		query_fuente,
+		query_accion,
+		query_acciones,
+	};
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	afx_msg void OnDestroy();
+	virtual void OnInitialUpdate();
+	CEditXP m_ENumero;
+	CDateTimeCtrl m_DTFecha;
+	CComboBoxXP m_CBTipo;
+	CComboBoxXP m_CBFuente;
+	CEditXP m_EDescripcion;
+	CEditXP m_EAnalisis;
+	CEditXP m_ERealizadoPor;
+	CListCtrlXP m_LCPlanes;
+	CEditXP m_EPropuestoPor;
+	CButtonXP m_BMas;
+	CButtonXP m_BMenos;
+	CButtonXP m_BCancelar;
+	CButtonXP m_BAceptar;
+	afx_msg void OnEnKillfocusEnumero();
+	afx_msg void OnNMRClickLplanes(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedCancel();
+	afx_msg void OnBnClickedBdel();
+	afx_msg void OnBnClickedBadd();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	void Clean();
+	void OnEditar();
+};
+
+

@@ -193,6 +193,10 @@
 			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
 			>
 			<File
+				RelativePath=".\AccionesCorrectivasPreventivasView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\ActaComiteView.cpp"
 				>
 			</File>
@@ -234,6 +238,10 @@
 			</File>
 			<File
 				RelativePath=".\EditToolBar.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\EvaluacionDesempeno.cpp"
 				>
 			</File>
 			<File
@@ -347,6 +355,10 @@
 			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
 			>
 			<File
+				RelativePath=".\AccionesCorrectivasPreventivasView.h"
+				>
+			</File>
+			<File
 				RelativePath=".\ActaComiteView.h"
 				>
 			</File>
@@ -388,6 +400,10 @@
 			</File>
 			<File
 				RelativePath=".\EditToolBar.h"
+				>
+			</File>
+			<File
+				RelativePath=".\EvaluacionDesempeno.h"
 				>
 			</File>
 			<File
@@ -557,11 +573,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

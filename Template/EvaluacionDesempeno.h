@@ -1,0 +1,64 @@
+#pragma once
+#include "afxwin.h"
+#include "afxcmn.h"
+
+
+
+// CEvaluacionDesempeno form view
+
+class CEvaluacionDesempeno : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CEvaluacionDesempeno)
+
+protected:
+	CEvaluacionDesempeno();           // protected constructor used by dynamic creation
+	virtual ~CEvaluacionDesempeno();
+	CString		m_szCurrentID;
+	CString		m_szOldNumero;
+	CStringArray	m_saAspectos;
+
+public:
+	enum { IDD = IDD_EVALUACIONDESEMPENO };
+	enum {
+		query_numero=1,
+		query_evaluacion,
+		query_aspectos,
+		query_aspectosevaluacion,
+	};
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	virtual void OnInitialUpdate();
+	afx_msg void OnDestroy();
+	CEditXP m_ENumero;
+	CEditXP m_ENombre;
+	CEditXP m_ECargo;
+	CEditXP m_EArea;
+	CEditXP m_EEvaluador;
+	CEditXP m_EPeriodo;
+	CButton m_CPrueba;
+	CEditXP m_EProyecto;
+	CListCtrlXP m_LCEvaluacion;
+	CEditXP m_EFortalezas;
+	CEditXP m_EOportunidades;
+	CEditXP m_ECapacitacion;
+	CEditXP m_EObservaciones;
+	CButtonXP m_BAceptar;
+	CButtonXP m_BCancelar;
+	afx_msg void OnEnKillfocusEnumero();
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedCancel();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	void Clean();
+};
+
+

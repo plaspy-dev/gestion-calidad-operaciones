@@ -128,6 +128,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AccionesCorrectivasPreventivasView.cpp" />
     <ClCompile Include="ActaComiteView.cpp" />
     <ClCompile Include="AdquisicionesDeBienesYServicios.cpp" />
     <ClCompile Include="ArchivosID.cpp" />
@@ -143,6 +144,7 @@
     <ClCompile Include="errorreport\ExceptionHandler.cpp" />
     <ClCompile Include="errorreport\GetWinVer.cpp" />
     <ClCompile Include="errorreport\MiniVersion.cpp" />
+    <ClCompile Include="EvaluacionDesempeno.cpp" />
     <ClCompile Include="EvaluacionProveedoresView.cpp" />
     <ClCompile Include="FichaTecnicaDocumentoDlg.cpp" />
     <ClCompile Include="FichaTecnicaView.cpp" />
@@ -165,6 +167,7 @@
     <ClCompile Include="TemplateView.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AccionesCorrectivasPreventivasView.h" />
     <ClInclude Include="ActaComiteView.h" />
     <ClInclude Include="AdquisicionesDeBienesYServicios.h" />
     <ClInclude Include="ArchivosID.h" />
@@ -181,6 +184,7 @@
     <ClInclude Include="errorreport\ExceptionHandler.h" />
     <ClInclude Include="errorreport\GetWinVer.h" />
     <ClInclude Include="errorreport\MiniVersion.h" />
+    <ClInclude Include="EvaluacionDesempeno.h" />
     <ClInclude Include="EvaluacionProveedoresView.h" />
     <ClInclude Include="FichaTecnicaDocumentoDlg.h" />
     <ClInclude Include="FichaTecnicaView.h" />

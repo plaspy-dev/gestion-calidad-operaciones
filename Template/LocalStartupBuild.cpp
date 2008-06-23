@@ -20,6 +20,7 @@
 #include "IndicadoresDeGestionView.h"
 #include "EvaluacionDesempeno.h"
 #include "AccionesCorrectivasPreventivasView.h"
+#include "RevisionPorLaDireccionView.h"
 
 #include "MainFrm.h"
 
@@ -333,6 +334,7 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
 	LoadDocument(mimenu, hRoot, "Evaluación de desempeño", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionDesempeno));
 	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
+	LoadDocument(mimenu, hRoot, "Revisión por la dirección", IDR_TemplateTYPE ,RUNTIME_CLASS(CRevisionPorLaDireccionView));
 
 	m_pMenus.Add("Gerencia", (DWORD)mimenu);
 

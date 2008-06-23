@@ -29,6 +29,7 @@
 #define IDD_INDICADORESDEGESTIONVIEW    124
 #define IDD_EVALUACIONDESEMPENO         125
 #define IDD_ACCIONESCORRECTIVASPREVENTIVASVIEW 126
+#define IDD_REVISIONPORLADIRECCIONVIEW  127
 #define IDR_MAINFRAME                   128
 #define IDR_TemplateTYPE                129
 #define IDR_TOOLBAR1                    130
@@ -216,9 +217,17 @@
 #define IDC_EREALIZADOPOR               1271
 #define IDC_LPLANES                     1272
 #define IDC_BADD                        1273
-#define IDC_BUTTON4                     1274
 #define IDC_BDEL                        1274
 #define IDC_EPROPUESTOPOR               1275
+#define IDC_EPROCESO                    1278
+#define IDC_ERESULTADOS                 1280
+#define IDC_EDOCUMENTOS                 1281
+#define IDC_ENOCONFORMIDADES            1282
+#define IDC_ERETROALIMENTACION          1283
+#define IDC_EINDICADORES                1284
+#define IDC_LACCIONES                   1287
+#define IDC_BUTTON2                     1289
+#define IDC_EFORTALEZAS                 1292
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -232,7 +241,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1276
-#define _APS_NEXT_SYMED_VALUE           127
+#define _APS_NEXT_CONTROL_VALUE         1291
+#define _APS_NEXT_SYMED_VALUE           128
 #endif
 #endif

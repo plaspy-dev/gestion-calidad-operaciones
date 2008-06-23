@@ -1,0 +1,297 @@
+// RevisionPorLaDireccionView.cpp : implementation file
+//
+
+#include "stdafx.h"
+#include "Template.h"
+#include "RevisionPorLaDireccionView.h"
+
+
+// CRevisionPorLaDireccionView
+
+IMPLEMENT_DYNCREATE(CRevisionPorLaDireccionView, CConectorFormView)
+
+CRevisionPorLaDireccionView::CRevisionPorLaDireccionView()
+	: CConectorFormView(CRevisionPorLaDireccionView::IDD)
+{
+
+}
+
+CRevisionPorLaDireccionView::~CRevisionPorLaDireccionView()
+{
+}
+
+void CRevisionPorLaDireccionView::DoDataExchange(CDataExchange* pDX)
+{
+	CConectorFormView::DoDataExchange(pDX);
+	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
+	DDX_Control(pDX, IDC_DFECHA, m_EFecha);
+	DDX_Control(pDX, IDC_EPROCESO, m_EProceso);
+	DDX_Control(pDX, IDC_ERESPONSABLE, m_EResponsable);
+	DDX_Control(pDX, IDC_ERESULTADOS, m_EResultados);
+	DDX_Control(pDX, IDC_EDOCUMENTOS, m_EDocumentos);
+	DDX_Control(pDX, IDC_ENOCONFORMIDADES, m_ENoConformidades);
+	DDX_Control(pDX, IDC_ERETROALIMENTACION, m_ERetroalimentacion);
+	DDX_Control(pDX, IDC_EINDICADORES, m_EIndicadores);
+	DDX_Control(pDX, IDC_ECORRECTIVAS, m_ECorrectivas);
+	DDX_Control(pDX, IDC_EPREVENTIVAS, m_EPreventivas);
+	DDX_Control(pDX, IDC_LACCIONES, m_LCAcciones);
+	DDX_Control(pDX, IDC_BADD, m_BMas);
+	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
+	DDX_Control(pDX, IDC_EFORTALEZAS, m_EFortalezas);
+	DDX_Control(pDX, IDC_BACEPTAR, m_BAceptar);
+	DDX_Control(pDX, IDC_BCANCELAR, m_BCancelar);
+}
+
+BEGIN_MESSAGE_MAP(CRevisionPorLaDireccionView, CConectorFormView)
+	ON_WM_DESTROY()
+	ON_EN_KILLFOCUS(IDC_ENUMERO, &CRevisionPorLaDireccionView::OnEnKillfocusEnumero)
+	ON_NOTIFY(NM_RCLICK, IDC_LACCIONES, &CRevisionPorLaDireccionView::OnNMRClickLacciones)
+	ON_BN_CLICKED(IDC_BADD, &CRevisionPorLaDireccionView::OnBnClickedBadd)
+	ON_BN_CLICKED(IDC_BMENOS, &CRevisionPorLaDireccionView::OnBnClickedBmenos)
+	ON_BN_CLICKED(IDC_BACEPTAR, &CRevisionPorLaDireccionView::OnBnClickedBaceptar)
+	ON_BN_CLICKED(IDC_BCANCELAR, &CRevisionPorLaDireccionView::OnBnClickedBcancelar)
+	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_COMMAND(2000,OnEditar)
+	ON_COMMAND(2001, OnBnClickedBmenos)
+END_MESSAGE_MAP()
+
+
+// CRevisionPorLaDireccionView diagnostics
+
+#ifdef _DEBUG
+void CRevisionPorLaDireccionView::AssertValid() const
+{
+	CConectorFormView::AssertValid();
+}
+
+#ifndef _WIN32_WCE
+void CRevisionPorLaDireccionView::Dump(CDumpContext& dc) const
+{
+	CConectorFormView::Dump(dc);
+}
+#endif
+#endif //_DEBUG
+
+
+// CRevisionPorLaDireccionView message handlers
+
+void CRevisionPorLaDireccionView::OnInitialUpdate()
+{
+	CConectorFormView::OnInitialUpdate();
+	GetDocument()->SetTitle("Revisión por la dirección");
+	m_EResultados.InitMultiline();
+	m_EDocumentos.InitMultiline();
+	m_ENoConformidades.InitMultiline();
+	m_ERetroalimentacion.InitMultiline();
+	m_EIndicadores.InitMultiline();
+	m_ECorrectivas.InitMultiline();
+	m_EPreventivas.InitMultiline();
+	m_EFortalezas.InitMultiline();
+
+	m_LCAcciones.SetEdit(m_LCAcciones.AddColumn("Acción"));
+	m_LCAcciones.SetEdit(m_LCAcciones.AddColumn("Responsable"));
+	m_LCAcciones.SetEdit(m_LCAcciones.AddColumn("Recursos asociados"));
+
+	m_LCAcciones.AutoSizeColumns();
+	m_LCAcciones.Mensaje="No hay acciones";
+
+	OnBnClickedBcancelar();
+}
+
+void CRevisionPorLaDireccionView::OnDestroy()
+{
+	m_ENumero.Text="";
+	CConectorFormView::OnDestroy();
+}
+
+void CRevisionPorLaDireccionView::Clean() {
+
+	m_EFecha.SetTime(CMyTime(true));
+	m_EProceso.Text="";
+	m_EResponsable.Text="";
+	m_EResultados.Text="";
+	m_EDocumentos.Text="";
+	m_ENoConformidades.Text="";
+	m_ERetroalimentacion.Text="";
+	m_EIndicadores.Text="";
+	m_ECorrectivas.Text="";
+	m_EPreventivas.Text="";
+	m_LCAcciones.DeleteAllItems();
+	m_EFortalezas.Text="";
+}
+
+void CRevisionPorLaDireccionView::OnEnKillfocusEnumero()
+{
+	CString temp= m_ENumero.Text;
+	if(temp.IsEmpty() || temp==m_szOldNumero) 
+		return;
+	m_szOldNumero=temp;
+	Clean();
+
+	CQuery revision("revision_direccion");
+
+	revision+="fecha";
+	revision+="proceso";
+	revision+="responsable";
+	revision+="resultados";
+	revision+="documentos";
+	revision+="noconformidades";
+	revision+="retroalimentacion";
+	revision+="indicadores";
+	revision+="accionescorrectivas";
+	revision+="accionespreventivas";
+	revision+="fortalezas";
+
+	m_pConector->Query(revision.GetSelect("id='" + temp + "'"),query_revision, this);
+}
+
+void CRevisionPorLaDireccionView::OnNMRClickLacciones(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+		CNewMenu menu;
+		menu.CreatePopupMenu();
+		menu.AppendMenu(MF_STRING, 2000, "&Editar");
+		menu.AppendMenu(MF_STRING, 2001, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
+}
+
+void CRevisionPorLaDireccionView::OnBnClickedBadd()
+{
+	m_LCAcciones.EditCampo(0,m_LCAcciones.AddItem("Nueva"));
+}
+
+void CRevisionPorLaDireccionView::OnBnClickedBmenos()
+{
+	if(m_LCAcciones.SelectedIndex==-1)
+		return;
+	if(m_LCAcciones.GetItemData(m_LCAcciones.SelectedIndex)) {
+		CString temp;
+		temp.Format("DELETE FROM acciones_revision_direccion WHERE id='%d'", m_LCAcciones.GetItemData(m_LCAcciones.SelectedIndex));
+		m_pConector->Query(temp);
+	}
+	m_LCAcciones.DeleteItem(m_LCAcciones.SelectedIndex);
+}
+
+void CRevisionPorLaDireccionView::OnEditar() {
+
+	if(m_LCAcciones.SelectedIndex==-1)
+		return;
+	m_LCAcciones.EditCampo(0, m_LCAcciones.SelectedIndex);
+}
+
+void CRevisionPorLaDireccionView::OnBnClickedBaceptar()
+{
+	CMyTime tiempo;
+
+	CQuery query("revision_direccion");
+	m_EFecha.GetTime(tiempo);
+	query["fecha"]= tiempo.GetFormatoMysql();
+	query["proceso"]= m_EProceso.Text;
+	query["responsable"]= m_EResponsable.Text;
+	query["resultados"]= m_EResultados.Text;
+	query["documentos"]= m_EDocumentos.Text;
+	query["noconformidades"]= m_ENoConformidades.Text;
+	query["retroalimentacion"]= m_ERetroalimentacion.Text;
+	query["indicadores"]= m_EIndicadores.Text;
+	query["accionescorrectivas"]= m_ECorrectivas.Text;
+	query["accionespreventivas"]= m_EPreventivas.Text;
+	query["fortalezas"]= m_EFortalezas.Text;
+
+	if(m_szCurrentID.IsEmpty()) {
+		CStringArray valores;
+		if(m_pConector->Find(query.GetInsert(), this, &valores)<1) {
+			SetErrorEx(NULL, valores[0], 3);
+			return;
+		}
+		m_szCurrentID= valores[0];
+	} else {
+		m_pConector->Query(query.GetUpdate("id='" + m_szCurrentID + "'"));
+	}
+
+	for(int i=0; i<m_LCAcciones.GetItemCount(); i++) {
+
+		CQuery acciones("acciones_revision_direccion");
+		acciones["accion"]= m_LCAcciones.GetItemText(i, 0);
+		acciones["responsable"]= m_LCAcciones.GetItemText(i, 1);
+		acciones["recursos"]= m_LCAcciones.GetItemText(i, 2);
+
+		if(m_LCAcciones.GetItemData(i)) {
+			CString temp;
+			temp.Format("id='%d'", m_LCAcciones.GetItemData(i));
+			m_pConector->Query(acciones.GetUpdate(temp));
+		} else {
+			acciones["revision_direccion"]=m_szCurrentID;
+			m_pConector->Query(acciones.GetInsert());
+		}
+	}
+	OnBnClickedBcancelar();
+}
+
+void CRevisionPorLaDireccionView::OnBnClickedBcancelar()
+{
+	m_ENumero.Text="";
+	m_szCurrentID="";
+	m_ENumero.SetFocus();
+	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM revision_direccion", query_numero, this);
+	Clean();
+}
+
+LRESULT CRevisionPorLaDireccionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
+
+	CMySQLMessage query(lParam);
+	switch(wParam) {
+		case QUERY_RESULT:
+			if(query.GetID()==query_numero) {
+				m_ENumero.Text=m_szOldNumero= query[0];
+			} else if(query.GetID()==query_revision) {
+			
+				m_szCurrentID= m_szOldNumero;
+				m_EFecha.SetTime(CMyTime(query["fecha"]));
+				m_EProceso.Text= query["proceso"];
+				m_EResponsable.Text= query["responsable"];
+				m_EResultados.Text= query["resultados"];
+				m_EDocumentos.Text= query["documentos"];
+				m_ENoConformidades.Text= query["noconformidades"];
+				m_ERetroalimentacion.Text= query["retroalimentacion"];
+				m_EIndicadores.Text= query["indicadores"];
+				m_ECorrectivas.Text= query["accionescorrectivas"];
+				m_EPreventivas.Text= query["accionespreventivas"];
+				m_EFortalezas.Text= query["fortalezas"];
+
+				m_LCAcciones.Mensaje="Cargando acciones";
+
+				CQuery acciones("acciones_revision_direccion");
+
+				acciones+="id";
+				acciones+="accion";
+				acciones+="responsable";
+				acciones+="recursos";
+
+				m_pConector->Query(acciones.GetSelect("revision_direccion='" + m_szCurrentID + "'"), query_acciones, this);
+
+			} else if(query.GetID()==query_acciones) {
+
+				int pos= m_LCAcciones.AddItem(query["accion"]);
+				m_LCAcciones.SetItemText(pos, 1, query["responsable"]);
+				m_LCAcciones.SetItemText(pos, 2, query["recursos"]);
+				m_LCAcciones.SetItemData(pos, atoi(query["id"]));
+			}
+			break;
+		case QUERY_END:
+			if(query.GetID()==query_acciones) {
+				
+				m_LCAcciones.Mensaje="No hay acciones";
+				m_LCAcciones.AutoSizeColumns();
+			}
+			break;
+	}
+	return 0;
+}
+

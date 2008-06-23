@@ -159,6 +159,7 @@
     <ClCompile Include="OrdenDeCompraView.cpp" />
     <ClCompile Include="PagoDlg.cpp" />
     <ClCompile Include="RequisicionView.cpp" />
+    <ClCompile Include="RevisionPorLaDireccionView.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
@@ -200,6 +201,7 @@
     <ClInclude Include="PagoDlg.h" />
     <ClInclude Include="RequisicionView.h" />
     <ClInclude Include="Resource.h" />
+    <ClInclude Include="RevisionPorLaDireccionView.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Template.h" />
     <ClInclude Include="TemplateView.h" />

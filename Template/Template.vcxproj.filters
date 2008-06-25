@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{49e76733-367a-4383-b3c6-20be5333bd89}</UniqueIdentifier>
+      <UniqueIdentifier>{af5bc35d-7a09-440c-a1cc-267448d00a00}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{1860f0e7-f136-428f-a193-5d264944af19}</UniqueIdentifier>
+      <UniqueIdentifier>{64b1870b-27f0-439e-83b0-10c7b4bae0aa}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -31,6 +31,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ArchivosID.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="AuditoriaInternaView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CajaMenorView.cpp">
@@ -81,6 +84,12 @@
     <ClCompile Include="IndicadoresDeGestionView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="ItinerarioDlg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ListaVerificacionAuditoriaView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="MainFrm.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -97,6 +106,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="PagoDlg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ProgramaAuditoriaDlg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ProgramaDeAuditoriaView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="RequisicionView.cpp">
@@ -138,6 +153,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="ArchivosID.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AuditoriaInternaView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CajaMenorView.h">
@@ -188,6 +206,12 @@
     <ClInclude Include="IndicadoresDeGestionView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ItinerarioDlg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ListaVerificacionAuditoriaView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="MainFrm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -204,6 +228,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PagoDlg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ProgramaAuditoriaDlg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ProgramaDeAuditoriaView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="RequisicionView.h">

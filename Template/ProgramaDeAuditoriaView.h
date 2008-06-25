@@ -1,0 +1,60 @@
+#pragma once
+#include "afxwin.h"
+#include "afxdtctl.h"
+#include "afxcmn.h"
+
+
+
+// CProgramaDeAuditoriaView form view
+
+class CProgramaDeAuditoriaView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CProgramaDeAuditoriaView)
+
+protected:
+	CProgramaDeAuditoriaView();           // protected constructor used by dynamic creation
+	virtual ~CProgramaDeAuditoriaView();
+	CString	m_szOldNumero;
+	CString	m_szCurrentID;
+
+public:
+	enum { IDD = IDD_PROGRAMADEAUDITORIAVIEW };
+	enum {
+		query_programa=1,
+		query_numero,
+		query_programas,
+	};
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	CEditXP m_ENumero;
+	CDateTimeCtrl m_DTFecha;
+	CListCtrlXP m_LCProgramas;
+	CButtonXP m_BMas;
+	CButtonXP m_BMenos;
+	CButtonXP m_BCancelar;
+	CButtonXP m_BAceptar;
+	afx_msg void OnDestroy();
+	virtual void OnInitialUpdate();
+	afx_msg void OnEnKillfocusEnumero();
+	afx_msg void OnNMDblclkLprogramas(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLprogramas(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnBnClickedBadd();
+	afx_msg void OnBnClickedBdel();
+	afx_msg void OnBnClickedCancel();
+	afx_msg void OnBnClickedOk();
+	void Clean();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	void OnEditar();
+};
+
+

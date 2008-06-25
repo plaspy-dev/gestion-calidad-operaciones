@@ -21,6 +21,9 @@
 #include "EvaluacionDesempeno.h"
 #include "AccionesCorrectivasPreventivasView.h"
 #include "RevisionPorLaDireccionView.h"
+#include "AuditoriaInternaView.h"
+#include "ProgramaDeAuditoriaView.h"
+#include "ListaVerificacionAuditoriaView.h"
 
 #include "MainFrm.h"
 
@@ -325,6 +328,9 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Evaluación de desempeño", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionDesempeno));
 	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
 	LoadDocument(mimenu, hRoot, "Revisión por la dirección", IDR_TemplateTYPE ,RUNTIME_CLASS(CRevisionPorLaDireccionView));
+	LoadDocument(mimenu, hRoot, "Plan de auditoria interna de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CAuditoriaInternaView));
+	LoadDocument(mimenu, hRoot, "Programa de auditorias internas de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CProgramaDeAuditoriaView));
+	LoadDocument(mimenu, hRoot, "Lista de verificación de auditoria interna", IDR_TemplateTYPE ,RUNTIME_CLASS(CListaVerificacionAuditoriaView));
 
 	m_pMenus.Add("Gerencia", (DWORD)mimenu);
 

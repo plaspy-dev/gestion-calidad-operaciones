@@ -1,0 +1,67 @@
+#pragma once
+#include "afxwin.h"
+#include "afxdtctl.h"
+#include "afxcmn.h"
+
+
+
+// CListaVerificacionAuditoriaView form view
+
+class CListaVerificacionAuditoriaView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CListaVerificacionAuditoriaView)
+
+protected:
+	CListaVerificacionAuditoriaView();           // protected constructor used by dynamic creation
+	virtual ~CListaVerificacionAuditoriaView();
+	CString m_szOldNumero;
+	CString m_szCurrentID;
+
+public:
+	enum { IDD = IDD_LISTAVERIFICACIONAUDITORIAVIEW };
+	enum {
+		query_listaverificacion=1,
+		query_numero,
+		query_items,
+		query_contratos,
+	};
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	CEditXP m_ENumero;
+	CComboBoxXP m_CBContrato;
+	CDateTimeCtrl m_DTFecha;
+	CEditXP m_EProceso;
+	CEditXP m_ENumerales;
+	CEditXP m_EAuditor;
+	CEditXP m_EAuditado;
+	CDateTimeCtrl m_DTInicio;
+	CDateTimeCtrl m_DTFin;
+	CListCtrlXP m_LCLista;
+	CButtonXP m_BMas;
+	CButtonXP m_BMenos;
+	CButtonXP m_BCancelar;
+	CButtonXP m_BAceptar;
+	afx_msg void OnEnKillfocusEnumero();
+	afx_msg void OnNMRClickLlista(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnBnClickedBmas();
+	afx_msg void OnBnClickedBmenos();
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedCancel();
+	afx_msg void OnDestroy();
+	virtual void OnInitialUpdate();
+	void Clean();
+	void OnEditar();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+};
+
+

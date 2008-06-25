@@ -209,6 +209,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\AuditoriaInternaView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\CajaMenorView.cpp"
 				>
 			</File>
@@ -273,6 +277,14 @@
 				>
 			</File>
 			<File
+				RelativePath=".\ItinerarioDlg.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\ListaVerificacionAuditoriaView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\MainFrm.cpp"
 				>
 			</File>
@@ -294,6 +306,14 @@
 			</File>
 			<File
 				RelativePath=".\PagoDlg.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\ProgramaAuditoriaDlg.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\ProgramaDeAuditoriaView.cpp"
 				>
 			</File>
 			<File
@@ -375,6 +395,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\AuditoriaInternaView.h"
+				>
+			</File>
+			<File
 				RelativePath=".\CajaMenorView.h"
 				>
 			</File>
@@ -439,6 +463,14 @@
 				>
 			</File>
 			<File
+				RelativePath=".\ItinerarioDlg.h"
+				>
+			</File>
+			<File
+				RelativePath=".\ListaVerificacionAuditoriaView.h"
+				>
+			</File>
+			<File
 				RelativePath=".\MainFrm.h"
 				>
 			</File>
@@ -460,6 +492,14 @@
 			</File>
 			<File
 				RelativePath=".\PagoDlg.h"
+				>
+			</File>
+			<File
+				RelativePath=".\ProgramaAuditoriaDlg.h"
+				>
+			</File>
+			<File
+				RelativePath=".\ProgramaDeAuditoriaView.h"
 				>
 			</File>
 			<File

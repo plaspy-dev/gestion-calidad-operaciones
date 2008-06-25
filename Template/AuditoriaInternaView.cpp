@@ -1,0 +1,310 @@
+// AuditoriaInternaView.cpp : implementation file
+//
+
+#include "stdafx.h"
+#include "Template.h"
+#include "AuditoriaInternaView.h"
+#include "ItinerarioDlg.h"
+
+// CAuditoriaInternaView
+
+IMPLEMENT_DYNCREATE(CAuditoriaInternaView, CConectorFormView)
+
+CAuditoriaInternaView::CAuditoriaInternaView()
+	: CConectorFormView(CAuditoriaInternaView::IDD)
+{
+
+}
+
+CAuditoriaInternaView::~CAuditoriaInternaView()
+{
+}
+
+void CAuditoriaInternaView::DoDataExchange(CDataExchange* pDX)
+{
+	CConectorFormView::DoDataExchange(pDX);
+	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
+	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
+	DDX_Control(pDX, IDC_ECRITERIOS, m_ECriterio);
+	DDX_Control(pDX, IDC_EOBJETIVO, m_EObjetivo);
+	DDX_Control(pDX, IDC_EDOCUMENTOS, m_EDocumento);
+	DDX_Control(pDX, IDC_EALCANCE, m_EAlcance);
+	DDX_Control(pDX, IDC_LITINERARIO, m_LCItinerario);
+	DDX_Control(pDX, IDC_BMAS, m_BMas);
+	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
+	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDOK, m_BAceptar);
+}
+
+BEGIN_MESSAGE_MAP(CAuditoriaInternaView, CConectorFormView)
+	ON_EN_KILLFOCUS(IDC_ENUMERO, &CAuditoriaInternaView::OnEnKillfocusEnumero)
+	ON_NOTIFY(NM_DBLCLK, IDC_LITINERARIO, &CAuditoriaInternaView::OnNMDblclkLitinerario)
+	ON_NOTIFY(NM_RCLICK, IDC_LITINERARIO, &CAuditoriaInternaView::OnNMRClickLitinerario)
+	ON_BN_CLICKED(IDC_BMENOS, &CAuditoriaInternaView::OnBnClickedBmenos)
+	ON_BN_CLICKED(IDC_BMAS, &CAuditoriaInternaView::OnBnClickedBmas)
+	ON_BN_CLICKED(IDCANCEL, &CAuditoriaInternaView::OnBnClickedCancel)
+	ON_BN_CLICKED(IDOK, &CAuditoriaInternaView::OnBnClickedOk)
+	ON_WM_DESTROY()
+	ON_COMMAND(2000,OnEditar)
+	ON_COMMAND(2001, OnBnClickedBmenos)
+	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+END_MESSAGE_MAP()
+
+
+// CAuditoriaInternaView diagnostics
+
+#ifdef _DEBUG
+void CAuditoriaInternaView::AssertValid() const
+{
+	CConectorFormView::AssertValid();
+}
+
+#ifndef _WIN32_WCE
+void CAuditoriaInternaView::Dump(CDumpContext& dc) const
+{
+	CConectorFormView::Dump(dc);
+}
+#endif
+#endif //_DEBUG
+
+
+// CAuditoriaInternaView message handlers
+void CAuditoriaInternaView::OnInitialUpdate()
+{
+	CConectorFormView::OnInitialUpdate();
+	GetDocument()->SetTitle("Plan de auditoria interna de calidad");
+	m_ECriterio.InitMultiline();
+	m_EObjetivo.InitMultiline();
+	m_EDocumento.InitMultiline();
+	m_EAlcance.InitMultiline();
+	
+	m_LCItinerario.SetType(m_LCItinerario.AddColumn("Inicio"), CMyListCtrl::tipocol_fechahora);
+	m_LCItinerario.SetType(m_LCItinerario.AddColumn("Final"), CMyListCtrl::tipocol_fechahora);
+	m_LCItinerario.AddColumn("Auditor");
+	m_LCItinerario.AddColumn("Proceso");
+	m_LCItinerario.AddColumn("Responsable");
+	m_LCItinerario.AddColumn("Requisito Normativo");
+
+	m_LCItinerario.AutoSizeColumns();
+	m_LCItinerario.Mensaje="No hay itinerario";
+
+	OnBnClickedCancel();
+}
+
+void CAuditoriaInternaView::Clean() {
+
+	m_DTFecha.SetTime(CMyTime(true));
+	m_ECriterio.Text="";
+	m_EObjetivo.Text="";
+	m_EDocumento.Text="";
+	m_EAlcance.Text="";
+	m_LCItinerario.DeleteAllItems();
+}
+
+void CAuditoriaInternaView::OnEnKillfocusEnumero()
+{
+	CString temp= m_ENumero.Text;
+	if(temp.IsEmpty() || temp==m_szOldNumero) 
+		return;
+	m_szOldNumero=temp;
+	Clean();
+
+	CQuery auditoria("auditoria_interna_calidad");
+
+	auditoria+="fecha";
+	auditoria+="criterios";
+	auditoria+="objetivos";
+	auditoria+="documentos";
+	auditoria+="alcance";
+
+	m_pConector->Query(auditoria.GetSelect("id='" + temp + "'"),query_auditoria, this);
+}
+
+LRESULT CAuditoriaInternaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
+
+	CMySQLMessage query(lParam);
+	switch(wParam) {
+		case QUERY_RESULT:
+			if(query.GetID()==query_numero) {
+				m_ENumero.Text= m_szOldNumero= query[0];
+			} else if(query.GetID()==query_auditoria) {
+				
+				m_szCurrentID= m_szOldNumero;
+				m_DTFecha.SetTime(CMyTime(query["fecha"]));
+				m_ECriterio.Text=query["criterios"];
+				m_EObjetivo.Text=query["objetivos"];
+				m_EDocumento.Text=query["documentos"];
+				m_EAlcance.Text=query["alcance"];
+
+				CQuery itinerario("itinerario_auditoria_interna_calidad");
+				itinerario+="id";
+				itinerario+="inicio";
+				itinerario+="fin";
+				itinerario+="auditor";
+				itinerario+="proceso";
+				itinerario+="responsable";
+				itinerario+="requisito";
+
+				m_pConector->Query(itinerario.GetSelect("auditoria='" + m_szCurrentID + "'"), query_itinerario, this);
+			} else if(query.GetID()==query_itinerario) {
+
+				CMyTime tiempo(query["inicio"]);
+				int pos= m_LCItinerario.AddItem(tiempo.GetFechaHora());
+				m_LCItinerario.SetItemData(pos, atoi(query["id"]));
+				tiempo.SetStringDateTime(query["fin"]);
+				m_LCItinerario.SetItemText(pos, 1, tiempo.GetFechaHora());
+				m_LCItinerario.SetItemText(pos, 2, query["auditor"]);
+				m_LCItinerario.SetItemText(pos, 3, query["proceso"]);
+				m_LCItinerario.SetItemText(pos, 4, query["responsable"]);
+				m_LCItinerario.SetItemText(pos, 5, query["requisito"]);
+			}
+			break;
+		case QUERY_END:
+			if(query.GetID()==query_itinerario) {
+				m_LCItinerario.Mensaje="";
+				m_LCItinerario.AutoSizeColumns();
+			}
+			break;
+	}
+	return 0;
+}
+
+void CAuditoriaInternaView::OnNMDblclkLitinerario(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	OnEditar();
+	*pResult = 0;
+}
+
+void CAuditoriaInternaView::OnEditar() {
+
+	if(m_LCItinerario.SelectedIndex==-1)
+		return;
+	int pos= m_LCItinerario.SelectedIndex;
+
+	CItinerarioDlg dlg;
+
+	dlg.m_dtInicio.ParseDateTime(m_LCItinerario.GetItemText(pos, 0));
+	dlg.m_dtFin.ParseDateTime(m_LCItinerario.GetItemText(pos, 1));
+	dlg.m_szAuditor= m_LCItinerario.GetItemText(pos, 2);
+	dlg.m_szProceso= m_LCItinerario.GetItemText(pos, 3);
+	dlg.m_szResponsable= m_LCItinerario.GetItemText(pos, 4);
+	dlg.m_szRequisito= m_LCItinerario.GetItemText(pos, 5);
+
+	if(dlg.DoModal()==IDOK) {
+
+		m_LCItinerario.SetItemText(pos, 0, dlg.m_dtInicio.GetFechaHora());
+		m_LCItinerario.SetItemText(pos, 1, dlg.m_dtFin.GetFechaHora());
+		m_LCItinerario.SetItemText(pos, 2, dlg.m_szAuditor);
+		m_LCItinerario.SetItemText(pos, 3, dlg.m_szProceso);
+		m_LCItinerario.SetItemText(pos, 4, dlg.m_szResponsable);
+		m_LCItinerario.SetItemText(pos, 5, dlg.m_szRequisito);
+	}
+}
+
+void CAuditoriaInternaView::OnNMRClickLitinerario(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+		CNewMenu menu;
+		menu.CreatePopupMenu();
+		menu.AppendMenu(MF_STRING, 2000, "&Editar");
+		menu.AppendMenu(MF_STRING, 2001, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
+}
+
+void CAuditoriaInternaView::OnBnClickedBmenos()
+{
+	if(m_LCItinerario.SelectedIndex==-1)
+		return;
+	if(m_LCItinerario.GetItemData(m_LCItinerario.SelectedIndex)) {
+		CString temp;
+		temp.Format("DELETE FROM itinerario_auditoria_interna_calidad WHERE id='%d'", m_LCItinerario.GetItemData(m_LCItinerario.SelectedIndex));
+		m_pConector->Query(temp);
+	}
+	m_LCItinerario.DeleteItem(m_LCItinerario.SelectedIndex);
+}
+
+void CAuditoriaInternaView::OnBnClickedBmas()
+{
+	CItinerarioDlg dlg;
+	if(dlg.DoModal()==IDOK) {
+		int pos= m_LCItinerario.AddItem(dlg.m_dtInicio.GetFechaHora());
+		m_LCItinerario.SetItemText(pos, 1, dlg.m_dtFin.GetFechaHora());
+		m_LCItinerario.SetItemText(pos, 2, dlg.m_szAuditor);
+		m_LCItinerario.SetItemText(pos, 3, dlg.m_szProceso);
+		m_LCItinerario.SetItemText(pos, 4, dlg.m_szResponsable);
+		m_LCItinerario.SetItemText(pos, 5, dlg.m_szRequisito);
+	}
+}
+
+void CAuditoriaInternaView::OnBnClickedCancel()
+{
+	m_ENumero.Text="";
+	m_szCurrentID="";
+	m_ENumero.SetFocus();
+	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM auditoria_interna_calidad", query_numero, this);
+	Clean();
+}
+
+void CAuditoriaInternaView::OnBnClickedOk()
+{
+	CQuery auditoria("auditoria_interna_calidad");
+	CMyTime tiempo;
+
+	m_DTFecha.GetTime(tiempo);
+	auditoria["fecha"]=tiempo.GetFormatoMysql();
+	auditoria["criterios"]=m_ECriterio.Text;
+	auditoria["objetivos"]=m_EObjetivo.Text;
+	auditoria["documentos"]=m_EDocumento.Text;
+	auditoria["alcance"]= m_EAlcance.Text;
+
+	if(m_szCurrentID.IsEmpty()) {
+
+		CStringArray valores;
+		if(m_pConector->Find(auditoria.GetInsert(),this, &valores)<1) {
+			SetErrorEx(NULL, valores[0], 3);
+			return;
+		}
+		m_szCurrentID= valores[0];
+	} else {
+		m_pConector->Query(auditoria.GetUpdate("id='" + m_szCurrentID + "'"));
+	}
+
+	for(int i=0; i<m_LCItinerario.GetItemCount(); i++) {
+
+		CQuery itinerario("itinerario_auditoria_interna_calidad");
+
+		tiempo.ParseDateTime(m_LCItinerario.GetItemText(i, 0));
+		itinerario["inicio"]=tiempo.GetFormatoMysql(true);
+		tiempo.ParseDateTime(m_LCItinerario.GetItemText(i, 1));
+		itinerario["fin"]=tiempo.GetFormatoMysql(true);
+		itinerario["auditor"]=m_LCItinerario.GetItemText(i, 2);
+		itinerario["proceso"]=m_LCItinerario.GetItemText(i, 3);
+		itinerario["responsable"]=m_LCItinerario.GetItemText(i, 4);
+		itinerario["requisito"]=m_LCItinerario.GetItemText(i, 5);
+
+		if(m_LCItinerario.GetItemData(i)) {
+			CString temp;
+			temp.Format("id='%d'", m_LCItinerario.GetItemData(i));
+			m_pConector->Query(itinerario.GetUpdate(temp));
+		} else {
+			itinerario["auditoria"]= m_szCurrentID;
+			m_pConector->Query(itinerario.GetInsert());
+		}
+	}
+	OnBnClickedCancel();
+}
+
+void CAuditoriaInternaView::OnDestroy()
+{
+	m_ENumero.Text="";
+	CConectorFormView::OnDestroy();
+}
+

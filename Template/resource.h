@@ -40,6 +40,8 @@
 #define IDD_PROGRAMADEAUDITORIAVIEW     134
 #define IDD_PROGRAMAAUDITORIADLG        135
 #define IDD_LISTAVERIFICACIONAUDITORIAVIEW 136
+#define IDD_INFORMEAUDITORIACALIDAD     137
+#define IDD_ENCUENTASATISFACCIONAUDITADOVIEW 138
 #define ID_CONFIGURACION_SERVIDORES     142
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
@@ -244,8 +246,14 @@
 #define IDC_ENUMERALES                  1317
 #define IDC_EAUDITADO                   1319
 #define IDC_EPROCEDIMIENTO              1320
-#define IDC_EDIT4                       1320
 #define IDC_LLISTA                      1324
+#define IDC_EPREPARADOPOR               1330
+#define IDC_LAUDITORES                  1333
+#define IDC_EHALLAZGOS                  1337
+#define IDC_EDEBILIDADES                1339
+#define IDC_EPOSIBILIDADES              1340
+#define IDC_LPREGUNTAS                  1346
+#define IDC_BUTTON1                     1350
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -259,7 +267,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1328
-#define _APS_NEXT_SYMED_VALUE           137
+#define _APS_NEXT_CONTROL_VALUE         1353
+#define _APS_NEXT_SYMED_VALUE           139
 #endif
 #endif

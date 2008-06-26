@@ -104,6 +104,7 @@ void CAccionesCorrectivasPreventivasView::OnDestroy()
 
 void CAccionesCorrectivasPreventivasView::Clean()
 {
+	m_szCurrentID="";
 	m_DTFecha.SetTime(CMyTime(true));
 	m_CBTipo.Text="";
 	m_CBFuente.Text="";

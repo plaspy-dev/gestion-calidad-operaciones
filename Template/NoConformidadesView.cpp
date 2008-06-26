@@ -182,6 +182,7 @@ void CNoConformidadesView::OnBnClickedCancel()
 
 void CNoConformidadesView::Clean()
 {
+	m_szCurrentID="";
 	m_CBFuente.Text="";
 	CMyTime tiempo(true);
 	m_DTCumplimiento.SetTime(tiempo);

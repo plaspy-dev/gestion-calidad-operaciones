@@ -93,6 +93,7 @@ void CAuditoriaInternaView::OnInitialUpdate()
 
 void CAuditoriaInternaView::Clean() {
 
+	m_szCurrentID="";
 	m_DTFecha.SetTime(CMyTime(true));
 	m_ECriterio.Text="";
 	m_EObjetivo.Text="";

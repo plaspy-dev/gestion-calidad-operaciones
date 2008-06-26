@@ -11,13 +11,16 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2008-06-25 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2008-06-26 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
+
+- This edition includes the internal audit report form for recording the audit objective, activities, auditors and findings.
 
 - Track photocopy records from the purchases and services module.
 - Review nonconformity records and their follow-up in the quality module.
 - Review management indicators by department.
+- Enter the survey that records the auditee’s satisfaction with an audit.
 - Open management reviews to examine the decisions and actions recorded for the quality system.
 - Use the correspondence views to review incoming and outgoing items and their replies.
 - Open the purchase-order forms to review the order and supplier information.
@@ -123,13 +126,16 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2008-06-25 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2008-06-26 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
+
+- Esta edición incluye el formulario del informe de auditoría interna para registrar su objetivo, las actividades, los auditores y los hallazgos.
 
 - Registra y consulta las fotocopias desde el módulo de compras y servicios.
 - Consulta las no conformidades y su seguimiento en el módulo de calidad.
 - Consulta los indicadores de gestión por área.
+- Diligencia la encuesta de satisfacción del auditado.
 - Abre revisiones por la dirección para consultar las decisiones y acciones del sistema de calidad.
 - Usa las vistas de correspondencia para consultar los elementos recibidos y enviados junto a sus respuestas.
 - Abre los formularios de órdenes de compra para consultar la orden y los datos del proveedor.

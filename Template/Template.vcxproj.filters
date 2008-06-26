@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{af5bc35d-7a09-440c-a1cc-267448d00a00}</UniqueIdentifier>
+      <UniqueIdentifier>{653091a4-b6bc-4060-b154-b876c6974835}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{64b1870b-27f0-439e-83b0-10c7b4bae0aa}</UniqueIdentifier>
+      <UniqueIdentifier>{4770a54c-28bf-42a5-a33f-690fa758ddc7}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -60,6 +60,9 @@
     <ClCompile Include="EditToolBar.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="EncuentaSatisfaccionAuditadoView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="EvaluacionDesempeno.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -82,6 +85,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="IndicadoresDeGestionView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="InformeAuditoriaCalidad.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ItinerarioDlg.cpp">
@@ -182,6 +188,9 @@
     <ClInclude Include="EditToolBar.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="EncuentaSatisfaccionAuditadoView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="EvaluacionDesempeno.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -204,6 +213,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="IndicadoresDeGestionView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="InformeAuditoriaCalidad.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="ItinerarioDlg.h">
@@ -313,10 +325,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

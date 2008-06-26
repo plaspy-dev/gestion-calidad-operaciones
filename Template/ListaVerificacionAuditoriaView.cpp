@@ -104,6 +104,7 @@ void CListaVerificacionAuditoriaView::OnDestroy()
 
 void CListaVerificacionAuditoriaView::Clean() {
 
+	m_szCurrentID="";
 	m_CBContrato.Text="";
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);

@@ -230,7 +230,8 @@ void CEvaluacionProveedoresView::OnBnClickedOk()
 }
 
 void CEvaluacionProveedoresView::Clean() {
-	
+
+	m_szCurrentID="";
 	m_CBProveedor.Text="";
 	m_BFiltrar.EnableWindow(false);
 	m_EServicios.Text="";

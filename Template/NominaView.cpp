@@ -166,7 +166,8 @@ void CNominaView::OnBnClickedCancel()
 }
 
 void CNominaView::Clean() {
-	
+
+	m_szCurrentID="";
 	m_EObservaciones.Text="";
 	CMyTime tiempo(true);
 	m_DTHasta.SetTime(tiempo);

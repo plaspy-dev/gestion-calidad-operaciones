@@ -93,6 +93,7 @@ void CProgramaDeAuditoriaView::OnInitialUpdate()
 
 void CProgramaDeAuditoriaView::Clean() {
 
+	m_szCurrentID="";
 	m_DTFecha.SetTime(CMyTime(true));
 	m_LCProgramas.DeleteAllItems();
 }

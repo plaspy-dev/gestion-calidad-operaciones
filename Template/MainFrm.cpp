@@ -24,6 +24,8 @@
 #include "AuditoriaInternaView.h"
 #include "ProgramaDeAuditoriaView.h"
 #include "ListaVerificacionAuditoriaView.h"
+#include "InformeAuditoriaCalidad.h"
+#include "EncuentaSatisfaccionAuditadoView.h"
 
 #include "MainFrm.h"
 
@@ -328,11 +330,21 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Evaluación de desempeño", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionDesempeno));
 	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
 	LoadDocument(mimenu, hRoot, "Revisión por la dirección", IDR_TemplateTYPE ,RUNTIME_CLASS(CRevisionPorLaDireccionView));
+
+	m_pMenus.Add("Gerencia", (DWORD)mimenu);
+
+	mimenu= new CNewMenu();
+	mimenu->CreateMenu();
+	hRoot= m_pNavBar.m_Tree.InsertItem("Calidad");
+	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
+
 	LoadDocument(mimenu, hRoot, "Plan de auditoria interna de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CAuditoriaInternaView));
 	LoadDocument(mimenu, hRoot, "Programa de auditorias internas de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CProgramaDeAuditoriaView));
 	LoadDocument(mimenu, hRoot, "Lista de verificación de auditoria interna", IDR_TemplateTYPE ,RUNTIME_CLASS(CListaVerificacionAuditoriaView));
+	LoadDocument(mimenu, hRoot, "Informe de auditoria interna de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CInformeAuditoriaCalidad));
+	LoadDocument(mimenu, hRoot, "Encuesta de satisfacción del auditado", IDR_TemplateTYPE ,RUNTIME_CLASS(CEncuentaSatisfaccionAuditadoView));
 
-	m_pMenus.Add("Gerencia", (DWORD)mimenu);
+	m_pMenus.Add("Calidad", (DWORD)mimenu);
 
 	m_pNavBar.m_Tree.Expand(hRoot, TVE_EXPAND);
 	// LoadDocumentosEx("administrador.dll", NULL, m_pUsuario->GetGrupo());

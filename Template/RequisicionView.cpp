@@ -157,6 +157,7 @@ LRESULT CRequisicionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 void CRequisicionView::Clean() {
 
+	m_szCurrentID="";
 	CMyTime tiempo(true);
 
 	m_szCurrentID="";

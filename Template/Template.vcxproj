@@ -141,6 +141,7 @@
     <ClCompile Include="CuentasPorViewBuild.cpp" />
     <ClCompile Include="EditarAgendaDlg.cpp" />
     <ClCompile Include="EditToolBar.cpp" />
+    <ClCompile Include="EncuentaSatisfaccionAuditadoView.cpp" />
     <ClCompile Include="errorreport\ExceptionAttacher.cpp" />
     <ClCompile Include="errorreport\ExceptionHandler.cpp" />
     <ClCompile Include="errorreport\GetWinVer.cpp" />
@@ -153,6 +154,7 @@
     <ClCompile Include="FiltroFichaTecnicaDlg.cpp" />
     <ClCompile Include="FiltroProveedoresDlg.cpp" />
     <ClCompile Include="IndicadoresDeGestionView.cpp" />
+    <ClCompile Include="InformeAuditoriaCalidad.cpp" />
     <ClCompile Include="ItinerarioDlg.cpp" />
     <ClCompile Include="ListaVerificacionAuditoriaView.cpp" />
     <ClCompile Include="LocalStartupBuild.cpp" />
@@ -186,6 +188,7 @@
     <ClInclude Include="CuentasPorView.h" />
     <ClInclude Include="EditarAgendaDlg.h" />
     <ClInclude Include="EditToolBar.h" />
+    <ClInclude Include="EncuentaSatisfaccionAuditadoView.h" />
     <ClInclude Include="errorreport\CrashFileNames.h" />
     <ClInclude Include="errorreport\Dbghelp.h" />
     <ClInclude Include="errorreport\ExceptionHandler.h" />
@@ -199,6 +202,7 @@
     <ClInclude Include="FiltroFichaTecnicaDlg.h" />
     <ClInclude Include="FiltroProveedoresDlg.h" />
     <ClInclude Include="IndicadoresDeGestionView.h" />
+    <ClInclude Include="InformeAuditoriaCalidad.h" />
     <ClInclude Include="ItinerarioDlg.h" />
     <ClInclude Include="ListaVerificacionAuditoriaView.h" />
     <ClInclude Include="MainFrm.h" />

@@ -197,6 +197,7 @@ LRESULT COrdenDeCompraView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 void COrdenDeCompraView::Clean() {
 
+	m_szCurrentID="";
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
 	m_CBProveedor.Text="";

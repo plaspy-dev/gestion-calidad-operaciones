@@ -177,7 +177,8 @@ void CTemplateView::OnBnClickedBaceptar()
 }
 
 void CTemplateView::Clean() {
-	
+
+	m_szID="";
 	m_ENumero.Text="";
 	m_CBTipo.Text="";
 	m_CBSector.Text="";

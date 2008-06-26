@@ -106,6 +106,7 @@ void CRevisionPorLaDireccionView::OnDestroy()
 
 void CRevisionPorLaDireccionView::Clean() {
 
+	m_szCurrentID="";
 	m_EFecha.SetTime(CMyTime(true));
 	m_EProceso.Text="";
 	m_EResponsable.Text="";

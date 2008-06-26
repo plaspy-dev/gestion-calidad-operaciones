@@ -245,6 +245,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\EncuentaSatisfaccionAuditadoView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\EvaluacionDesempeno.cpp"
 				>
 			</File>
@@ -274,6 +278,10 @@
 			</File>
 			<File
 				RelativePath=".\IndicadoresDeGestionView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\InformeAuditoriaCalidad.cpp"
 				>
 			</File>
 			<File
@@ -431,6 +439,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\EncuentaSatisfaccionAuditadoView.h"
+				>
+			</File>
+			<File
 				RelativePath=".\EvaluacionDesempeno.h"
 				>
 			</File>
@@ -460,6 +472,10 @@
 			</File>
 			<File
 				RelativePath=".\IndicadoresDeGestionView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\InformeAuditoriaCalidad.h"
 				>
 			</File>
 			<File
@@ -621,11 +637,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

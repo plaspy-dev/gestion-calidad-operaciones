@@ -325,6 +325,9 @@ void CFichaTecnicaView::OnBnClickedCancel()
 
 void CFichaTecnicaView::Clean() {
 
+	m_szID="";
+	m_szDetalleID="";
+	m_szTiemposID="";
 	m_EObjeto.Text="";
 	m_CBUnidad.Text="";
 

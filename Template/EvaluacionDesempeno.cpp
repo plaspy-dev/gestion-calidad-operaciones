@@ -191,6 +191,7 @@ void CEvaluacionDesempeno::OnBnClickedCancel()
 
 void CEvaluacionDesempeno::Clean()
 {
+	m_szCurrentID="";
 	m_ENombre.Text="";
 	m_ECargo.Text="";
 	m_EArea.Text="";

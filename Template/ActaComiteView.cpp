@@ -280,6 +280,7 @@ void CActaComiteView::OnBnClickedBdeldesarrollo()
 
 void CActaComiteView::Clean() {
 
+	m_szCurrentID="";
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
 	m_CBContrato.Text="";

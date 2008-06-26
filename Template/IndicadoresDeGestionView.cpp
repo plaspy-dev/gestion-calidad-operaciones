@@ -226,6 +226,7 @@ void CIndicadoresDeGestionView::OnBnClickedOk()
 
 void CIndicadoresDeGestionView::Clean() {
 
+	m_szCurrentID="";
 	m_CBContrato.Text="";
 	m_EResponsable.Text="";
 	OnBnClickedBcancelar();

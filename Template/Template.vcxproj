@@ -133,12 +133,13 @@
     <ClCompile Include="AdquisicionesDeBienesYServicios.cpp" />
     <ClCompile Include="ArchivosID.cpp" />
     <ClCompile Include="AuditoriaInternaView.cpp" />
+    <ClCompile Include="BaseDeDatosRecusosHumanosView.cpp" />
     <ClCompile Include="CajaMenorView.cpp" />
     <ClCompile Include="ControlFotocopiasView.cpp" />
     <ClCompile Include="CorrespondenciaDlg.cpp" />
-    <ClCompile Include="CorrespondenciaRecibidaViewBuild.cpp" />
+    <ClCompile Include="CorrespondenciaRecibidaView.cpp" />
     <ClCompile Include="CuentaPorDlg.cpp" />
-    <ClCompile Include="CuentasPorViewBuild.cpp" />
+    <ClCompile Include="CuentasPorView.cpp" />
     <ClCompile Include="EditarAgendaDlg.cpp" />
     <ClCompile Include="EditToolBar.cpp" />
     <ClCompile Include="EncuentaSatisfaccionAuditadoView.cpp" />
@@ -180,6 +181,7 @@
     <ClInclude Include="AdquisicionesDeBienesYServicios.h" />
     <ClInclude Include="ArchivosID.h" />
     <ClInclude Include="AuditoriaInternaView.h" />
+    <ClInclude Include="BaseDeDatosRecusosHumanosView.h" />
     <ClInclude Include="CajaMenorView.h" />
     <ClInclude Include="ControlFotocopiasView.h" />
     <ClInclude Include="CorrespondenciaDlg.h" />

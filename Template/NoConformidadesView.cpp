@@ -73,6 +73,7 @@ void CNoConformidadesView::Dump(CDumpContext& dc) const
 void CNoConformidadesView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+
 	GetDocument()->SetTitle("Consolidado de no conformidades");
 	m_EObservaciones.InitMultiline();
 	m_LCListado.AddColumn("Consecutivo");

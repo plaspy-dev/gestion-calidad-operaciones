@@ -11,11 +11,9 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2008-06-26 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2008-07-25 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
-
-- This edition includes the internal audit report form for recording the audit objective, activities, auditors and findings.
 
 - Track photocopy records from the purchases and services module.
 - Review nonconformity records and their follow-up in the quality module.
@@ -111,12 +109,6 @@ The converted project builds `Template/LocalStartupBuild.cpp` for local use.
 It keeps archived installation and registry updates behind an explicit build flag.
 The original `Template/MainFrm.cpp` stays alongside the translation unit.
 
-The correspondence and receivables projects compile separate copies of their
-views with the public tree-list handle type from the recovered control. The
-original source stays in place. This trial opens the main window and observes
-two application queries. It does not exercise correspondence editing or
-receivables changes.
-
 ## Español
 
 Legado · aplicación Windows para gestionar solicitudes de compra, auditorías de calidad y operaciones internas
@@ -126,11 +118,9 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2008-06-26 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2008-07-25 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
-
-- Esta edición incluye el formulario del informe de auditoría interna para registrar su objetivo, las actividades, los auditores y los hallazgos.
 
 - Registra y consulta las fotocopias desde el módulo de compras y servicios.
 - Consulta las no conformidades y su seguimiento en el módulo de calidad.
@@ -223,9 +213,3 @@ de los complementos requieren una prueba aparte en Windows.
 El proyecto convertido compila `Template/LocalStartupBuild.cpp` para uso local.
 La instalación y los cambios al registro de la versión de época requieren una
 opción explícita de compilación. `Template/MainFrm.cpp` conserva su contenido.
-
-El proyecto compila copias separadas de las vistas de correspondencia y cuentas
-por cobrar con el tipo público del control de listas recuperado. Las fuentes
-originales se conservan. La prueba abre la ventana principal y registra dos
-consultas de la aplicación. El ensayo deja pendientes las operaciones de
-edición de correspondencia y de cuentas por cobrar.

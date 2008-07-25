@@ -172,7 +172,7 @@ LRESULT CCuentasPorView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			if(query.GetID()==query_cuentas) {
 
 				CMyTime fecha(query["vencimiento"]);
-				CTreeListItem *item= NULL;
+				HTREELISTITEM item= NULL;
 				switch(m_TLResultados.GetSortedColumn()) {
 					case 0:
 						{
@@ -225,7 +225,7 @@ LRESULT CCuentasPorView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 void CCuentasPorView::OnDbClickedArbol( NMHDR* pNMHDR, LRESULT* pResult) {
 
 	LPNMTREELIST lpnmtl = ( LPNMTREELIST )pNMHDR;
-	CTreeListItem* item = 	lpnmtl->pItem;
+	HTREELISTITEM item = 	lpnmtl->pItem;
 	if(!item)
 		return;
 	OnVer();
@@ -235,7 +235,7 @@ void CCuentasPorView::OnDbClickedArbol( NMHDR* pNMHDR, LRESULT* pResult) {
 void CCuentasPorView::OnRClickArbol( NMHDR* pNMHDR, LRESULT* pResult) {
 
 	LPNMTREELIST lpnmtl = ( LPNMTREELIST )pNMHDR;
-	CTreeListItem* item = 	lpnmtl->pItem;
+	HTREELISTITEM item = 	lpnmtl->pItem;
 
 	CNewMenu menu;
 	menu.CreatePopupMenu();
@@ -256,7 +256,7 @@ void CCuentasPorView::OnRClickArbol( NMHDR* pNMHDR, LRESULT* pResult) {
 void CCuentasPorView::OnExpand( NMHDR* pNMHDR, LRESULT* pResult) {
 
 	LPNMTREELIST lpnmtl = ( LPNMTREELIST )pNMHDR;
-	CTreeListItem* item = 	lpnmtl->pItem;
+	HTREELISTITEM item = 	lpnmtl->pItem;
 	if(!item)
 		return;
 	*pResult=0;
@@ -266,7 +266,7 @@ void CCuentasPorView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResult) {
 
 	CWaitCursor wait;
 	m_TLResultados.SetMessageLista("Cargando correspondencia");
-	CTreeListItem *item=m_TLResultados.GetSelectedItem();
+	HTREELISTITEM item=m_TLResultados.GetSelectedItem();
 	m_dwSelectedItem=0;
 	if(item)
 		m_dwSelectedItem= m_TLResultados.GetItemData(item);
@@ -414,9 +414,9 @@ void CCuentasPorView::OnVerChange(UINT id) {
 	OnColumnClick( NULL, NULL);
 }
 
-CTreeListItem *CCuentasPorView::GetGrupo(const CString &texto) {
+HTREELISTITEM CCuentasPorView::GetGrupo(const CString &texto) {
 
-	CTreeListItem *item=m_TLResultados.GetRootItem();
+	HTREELISTITEM item=m_TLResultados.GetRootItem();
 	while(item) {
 		if(texto.CompareNoCase(m_TLResultados.GetItemText(item))==0) 
 			return item;
@@ -429,7 +429,7 @@ CTreeListItem *CCuentasPorView::GetGrupo(const CString &texto) {
 	return item;
 }
 
-CTreeListItem *CCuentasPorView::GetGrupo(const CMyTime &tiempo) {
+HTREELISTITEM CCuentasPorView::GetGrupo(const CMyTime &tiempo) {
 
 	CString temp;
 	CMyTime actual(true);
@@ -481,7 +481,7 @@ CTreeListItem *CCuentasPorView::GetGrupo(const CMyTime &tiempo) {
 
 void CCuentasPorView::OnEliminar() {
 
-	CTreeListItem *item= m_TLResultados.GetSelectedItem();
+	HTREELISTITEM item= m_TLResultados.GetSelectedItem();
 	if(!item)
 		return;
 	CString temp;
@@ -500,7 +500,7 @@ void CCuentasPorView::OnEliminar() {
 
 void CCuentasPorView::OnVer() {
 
-	CTreeListItem *item= m_TLResultados.GetSelectedItem();
+	HTREELISTITEM item= m_TLResultados.GetSelectedItem();
 	if(!item)
 		return;
 	CString temp;

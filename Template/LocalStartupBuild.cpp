@@ -26,6 +26,7 @@
 #include "ListaVerificacionAuditoriaView.h"
 #include "InformeAuditoriaCalidad.h"
 #include "EncuentaSatisfaccionAuditadoView.h"
+#include "BaseDeDatosRecusosHumanosView.h"
 
 #include "MainFrm.h"
 
@@ -356,7 +357,17 @@ bool CMainFrame::LoadDocumentos() {
 
 	m_pMenus.Add("Calidad", (DWORD)mimenu);
 
-	m_pNavBar.m_Tree.Expand(hRoot, TVE_EXPAND);
+	mimenu= new CNewMenu();
+	mimenu->CreateMenu();
+	hRoot= m_pNavBar.m_Tree.InsertItem("Personal");
+	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
+
+	LoadDocument(mimenu, hRoot, "Base de datos de recursos humanos", IDR_TemplateTYPE ,RUNTIME_CLASS(CBaseDeDatosRecusosHumanosView));
+
+	m_pMenus.Add("Personal", (DWORD)mimenu);
+
+
+	// m_pNavBar.m_Tree.Expand(hRoot, TVE_EXPAND);
 	// LoadDocumentosEx("administrador.dll", NULL, m_pUsuario->GetGrupo());
 
 	return CMDIFrameWndXP::LoadDocumentos(m_pUsuario->GetGrupo());

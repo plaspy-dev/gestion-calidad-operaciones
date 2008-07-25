@@ -42,6 +42,7 @@
 #define IDD_LISTAVERIFICACIONAUDITORIAVIEW 136
 #define IDD_INFORMEAUDITORIACALIDAD     137
 #define IDD_ENCUENTASATISFACCIONAUDITADOVIEW 138
+#define IDD_BASEDEDATOSRECUSOSHUMANOSVIEW 139
 #define ID_CONFIGURACION_SERVIDORES     142
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
@@ -72,6 +73,8 @@
 #define IDC_EINTERVENTOR                1030
 #define IDC_ETELEFONO                   1031
 #define IDC_EMAIL                       1032
+#define IDC_ETELEFONO2                  1032
+#define IDC_EMOVIL                      1032
 #define IDC_ECELULAR                    1033
 #define IDC_EOBSERVACIONES              1034
 #define IDC_DREINICIO                   1035
@@ -253,7 +256,17 @@
 #define IDC_EDEBILIDADES                1339
 #define IDC_EPOSIBILIDADES              1340
 #define IDC_LPREGUNTAS                  1346
-#define IDC_BUTTON1                     1350
+#define IDC_DNACIMIENTO                 1355
+#define IDC_CSEXO                       1356
+#define IDC_ECORREO                     1357
+#define IDC_EPREGRADO                   1359
+#define IDC_EUNIVERSIDAD                1360
+#define IDC_EPOSTGRADO1                 1361
+#define IDC_EPOSTGRADO2                 1362
+#define IDC_EEXPERIENCIALABORAL         1363
+#define IDC_EANOSEXPERIENCIA            1364
+#define IDC_ECARPETA                    1365
+#define IDC_SEDAD                       1369
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -267,7 +280,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1353
-#define _APS_NEXT_SYMED_VALUE           139
+#define _APS_NEXT_CONTROL_VALUE         1370
+#define _APS_NEXT_SYMED_VALUE           140
 #endif
 #endif

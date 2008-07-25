@@ -213,6 +213,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\BaseDeDatosRecusosHumanosView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\CajaMenorView.cpp"
 				>
 			</File>
@@ -404,6 +408,10 @@
 			</File>
 			<File
 				RelativePath=".\AuditoriaInternaView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\BaseDeDatosRecusosHumanosView.h"
 				>
 			</File>
 			<File
@@ -637,11 +645,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

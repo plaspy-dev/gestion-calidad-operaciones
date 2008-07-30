@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2008-07-25 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2008-07-30 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -19,6 +19,7 @@ The 2008-07-25 snapshot contains the Win32 operator workspace. The navigator ope
 - Review nonconformity records and their follow-up in the quality module.
 - Review management indicators by department.
 - Enter the survey that records the auditee’s satisfaction with an audit.
+- Record and review personnel updates.
 - Open management reviews to examine the decisions and actions recorded for the quality system.
 - Use the correspondence views to review incoming and outgoing items and their replies.
 - Open the purchase-order forms to review the order and supplier information.
@@ -118,7 +119,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2008-07-25 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2008-07-30 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -126,6 +127,7 @@ El corte del 2008-07-25 conserva el entorno Win32 del operador. El navegador abr
 - Consulta las no conformidades y su seguimiento en el módulo de calidad.
 - Consulta los indicadores de gestión por área.
 - Diligencia la encuesta de satisfacción del auditado.
+- Registra y consulta las novedades de personal.
 - Abre revisiones por la dirección para consultar las decisiones y acciones del sistema de calidad.
 - Usa las vistas de correspondencia para consultar los elementos recibidos y enviados junto a sus respuestas.
 - Abre los formularios de órdenes de compra para consultar la orden y los datos del proveedor.

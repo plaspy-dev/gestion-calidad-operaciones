@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{b4f3f64b-f803-441a-9cdc-c041d4aa1189}</UniqueIdentifier>
+      <UniqueIdentifier>{05fe7e8d-fefd-40a9-8434-5f8398bfe26a}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{74b4b85d-c9bb-4343-b394-f4dde46b594a}</UniqueIdentifier>
+      <UniqueIdentifier>{9a2bbf0a-6173-4e71-92bc-19a1dd99091b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -109,6 +109,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="NominaView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="NovedadesPersonalView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="OrdenDeCompraView.cpp">
@@ -242,6 +245,9 @@
     <ClInclude Include="NominaView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="NovedadesPersonalView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="OrdenDeCompraView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -331,10 +337,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

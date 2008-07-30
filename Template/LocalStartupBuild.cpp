@@ -27,6 +27,7 @@
 #include "InformeAuditoriaCalidad.h"
 #include "EncuentaSatisfaccionAuditadoView.h"
 #include "BaseDeDatosRecusosHumanosView.h"
+#include "NovedadesPersonalView.h"
 
 #include "MainFrm.h"
 
@@ -363,6 +364,7 @@ bool CMainFrame::LoadDocumentos() {
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 
 	LoadDocument(mimenu, hRoot, "Base de datos de recursos humanos", IDR_TemplateTYPE ,RUNTIME_CLASS(CBaseDeDatosRecusosHumanosView));
+	LoadDocument(mimenu, hRoot, "Novedades de personal", IDR_TemplateTYPE ,RUNTIME_CLASS(CNovedadesPersonalView));
 
 	m_pMenus.Add("Personal", (DWORD)mimenu);
 

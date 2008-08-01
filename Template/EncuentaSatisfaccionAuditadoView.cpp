@@ -251,6 +251,7 @@ void CEncuentaSatisfaccionAuditadoView::OnBnClickedCancel()
 {
 	m_ENumero.Text="";
 	m_szCurrentID="";
+	m_szOldNumero="";
 	m_ENumero.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM encuesta_satisfaccion_auditado", query_numero, this);
 	Clean();

@@ -225,6 +225,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\ControlyEficaciaCapacitacionesView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\CorrespondenciaDlg.cpp"
 				>
 			</File>
@@ -281,6 +285,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\HojaDeVidaView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\IndicadoresDeGestionView.cpp"
 				>
 			</File>
@@ -298,6 +306,10 @@
 			</File>
 			<File
 				RelativePath=".\MainFrm.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\ManualDeFuncionesView.cpp"
 				>
 			</File>
 			<File
@@ -427,6 +439,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\ControlyEficaciaCapacitacionesView.h"
+				>
+			</File>
+			<File
 				RelativePath=".\CorrespondenciaDlg.h"
 				>
 			</File>
@@ -483,6 +499,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\HojaDeVidaView.h"
+				>
+			</File>
+			<File
 				RelativePath=".\IndicadoresDeGestionView.h"
 				>
 			</File>
@@ -500,6 +520,10 @@
 			</File>
 			<File
 				RelativePath=".\MainFrm.h"
+				>
+			</File>
+			<File
+				RelativePath=".\ManualDeFuncionesView.h"
 				>
 			</File>
 			<File

@@ -44,7 +44,10 @@
 #define IDD_ENCUENTASATISFACCIONAUDITADOVIEW 138
 #define IDD_BASEDEDATOSRECUSOSHUMANOSVIEW 139
 #define IDD_NOVEDADESPERSONALVIEW       140
+#define IDD_HOJADEVIDAVIEW              141
 #define ID_CONFIGURACION_SERVIDORES     142
+#define IDD_CONTROLYEFICACIACAPACITACIONESVIEW 143
+#define IDD_MANUALDEFUNCIONESVIEW       144
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
 #define IDC_CSECTOR                     1002
@@ -269,7 +272,28 @@
 #define IDC_SEDAD                       1369
 #define IDC_EINFORMADOR                 1379
 #define IDC_EAPROBADOR                  1380
-#define IDC_BUTTON2                     1382
+#define IDC_EIDENTIFICACION             1384
+#define IDC_CESTADOCIVIL                1388
+#define IDC_ETITULO                     1391
+#define IDC_EMATRICULA                  1392
+#define IDC_DGRADO                      1394
+#define IDC_EOTROSESTUDIOS              1395
+#define IDC_EIDIOMAS                    1396
+#define IDC_ESISTEMAS                   1397
+#define IDC_EOTROS                      1398
+#define IDC_EPERFIL                     1399
+#define IDC_ECONTRATANTE                1400
+#define IDC_EOTROSEXPERIENCIA           1404
+#define IDC_LEXPERIENCIA                1407
+#define IDC_EPERSONAL                   1411
+#define IDC_EEFICACIA                   1413
+#define IDC_BUTTON1                     1414
+#define IDC_BUTTON2                     1415
+#define IDC_ECARGOS                     1421
+#define IDC_EELABORADOR                 1422
+#define IDC_EPROPOSITOS                 1423
+#define IDC_EDIT8                       1424
+#define IDC_EFUNCIONES                  1424
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -283,7 +307,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1383
-#define _APS_NEXT_SYMED_VALUE           141
+#define _APS_NEXT_CONTROL_VALUE         1425
+#define _APS_NEXT_SYMED_VALUE           145
 #endif
 #endif

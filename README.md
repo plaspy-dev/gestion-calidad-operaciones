@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2008-07-30 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2008-08-01 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -20,6 +20,9 @@ The 2008-07-30 snapshot contains the Win32 operator workspace. The navigator ope
 - Review management indicators by department.
 - Enter the survey that records the auditee’s satisfaction with an audit.
 - Record and review personnel updates.
+- Track staff training and its effectiveness.
+- Manage the résumé records used by human resources.
+- Consult job duties in the manual of functions.
 - Open management reviews to examine the decisions and actions recorded for the quality system.
 - Use the correspondence views to review incoming and outgoing items and their replies.
 - Open the purchase-order forms to review the order and supplier information.
@@ -119,7 +122,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2008-07-30 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2008-08-01 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -128,6 +131,9 @@ El corte del 2008-07-30 conserva el entorno Win32 del operador. El navegador abr
 - Consulta los indicadores de gestión por área.
 - Diligencia la encuesta de satisfacción del auditado.
 - Registra y consulta las novedades de personal.
+- Registra las capacitaciones del personal y consulta su eficacia.
+- Consulta y actualiza las hojas de vida que usa recursos humanos.
+- Consulta las responsabilidades de los cargos en el manual de funciones.
 - Abre revisiones por la dirección para consultar las decisiones y acciones del sistema de calidad.
 - Usa las vistas de correspondencia para consultar los elementos recibidos y enviados junto a sus respuestas.
 - Abre los formularios de órdenes de compra para consultar la orden y los datos del proveedor.

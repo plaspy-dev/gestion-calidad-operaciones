@@ -183,6 +183,7 @@ void CEvaluacionDesempeno::OnBnClickedOk()
 void CEvaluacionDesempeno::OnBnClickedCancel()
 {
 	m_ENumero.Text="";
+	m_szOldNumero="";
 	m_szCurrentID="";
 	m_ENumero.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM evaluacion_desempeno", query_numero, this);	

@@ -237,6 +237,7 @@ void CIndicadoresDeGestionView::OnBnClickedCancel()
 {
 	m_ENumero.Text="";
 	m_szCurrentID="";
+	m_szOldNumero="";
 	m_ENumero.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM indicadores_gestion", query_numero, this);	
 	Clean();

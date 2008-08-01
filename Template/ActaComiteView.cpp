@@ -299,6 +299,7 @@ void CActaComiteView::OnBnClickedCancel()
 {
 	Clean();
 	m_szCurrentID="";
+	m_szOldNumero="";
 	m_ENumero.Text="";
 	m_ENumero.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM acta_comite", query_numero, this);	

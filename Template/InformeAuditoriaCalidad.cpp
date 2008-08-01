@@ -288,6 +288,7 @@ void CInformeAuditoriaCalidad::OnBnClickedCancel()
 {
 	m_ENumero.Text="";
 	m_szCurrentID="";
+	m_szOldNumero="";
 	m_ENumero.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM informe_auditoria_interna", query_numero, this);
 	Clean();

@@ -206,6 +206,7 @@ void CNovedadesPersonalView::OnBnClickedOk()
 void CNovedadesPersonalView::OnBnClickedCancel()
 {
 	Clean();
+	m_szOldNumero="";
 	m_ENumero.Text="";
 	m_szCurrentID="";
 	m_ENumero.SetFocus();

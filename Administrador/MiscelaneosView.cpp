@@ -99,6 +99,7 @@ void CMiscelaneosView::OnInitialUpdate()
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Tipo de acción"), 13);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Fuente de la acción"), 14);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Tipo de novedad"), 15);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Estados civiles"), 16);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");

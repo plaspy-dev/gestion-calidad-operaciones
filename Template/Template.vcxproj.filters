@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{05fe7e8d-fefd-40a9-8434-5f8398bfe26a}</UniqueIdentifier>
+      <UniqueIdentifier>{6ad7228b-ac52-4e22-aa7b-7bdbab0a2245}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{9a2bbf0a-6173-4e71-92bc-19a1dd99091b}</UniqueIdentifier>
+      <UniqueIdentifier>{462c2221-f222-4793-acfd-502506f8075b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -43,6 +43,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ControlFotocopiasView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ControlyEficaciaCapacitacionesView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CorrespondenciaDlg.cpp">
@@ -87,6 +90,9 @@
     <ClCompile Include="FiltroProveedoresDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="HojaDeVidaView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="IndicadoresDeGestionView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -100,6 +106,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="MainFrm.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ManualDeFuncionesView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="MovimientoBancos.cpp">
@@ -179,6 +188,9 @@
     <ClInclude Include="ControlFotocopiasView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ControlyEficaciaCapacitacionesView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="CorrespondenciaDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -221,6 +233,9 @@
     <ClInclude Include="FiltroProveedoresDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="HojaDeVidaView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="IndicadoresDeGestionView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -234,6 +249,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="MainFrm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ManualDeFuncionesView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="MovimientoBancos.h">

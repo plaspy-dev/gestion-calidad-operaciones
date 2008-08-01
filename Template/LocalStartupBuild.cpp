@@ -28,6 +28,9 @@
 #include "EncuentaSatisfaccionAuditadoView.h"
 #include "BaseDeDatosRecusosHumanosView.h"
 #include "NovedadesPersonalView.h"
+# include "HojaDeVidaView.h"
+#include "ControlyEficaciaCapacitacionesView.h"
+#include "ManualDeFuncionesView.h"
 
 #include "MainFrm.h"
 
@@ -365,6 +368,9 @@ bool CMainFrame::LoadDocumentos() {
 
 	LoadDocument(mimenu, hRoot, "Base de datos de recursos humanos", IDR_TemplateTYPE ,RUNTIME_CLASS(CBaseDeDatosRecusosHumanosView));
 	LoadDocument(mimenu, hRoot, "Novedades de personal", IDR_TemplateTYPE ,RUNTIME_CLASS(CNovedadesPersonalView));
+	LoadDocument(mimenu, hRoot, "Hoja de vida", IDR_TemplateTYPE ,RUNTIME_CLASS(CHojaDeVidaView));
+	LoadDocument(mimenu, hRoot, "Control y eficacia de capacitación", IDR_TemplateTYPE ,RUNTIME_CLASS(CControlyEficaciaCapacitacionesView));
+	LoadDocument(mimenu, hRoot, "Manual de funciones", IDR_TemplateTYPE ,RUNTIME_CLASS(CManualDeFuncionesView));
 
 	m_pMenus.Add("Personal", (DWORD)mimenu);
 

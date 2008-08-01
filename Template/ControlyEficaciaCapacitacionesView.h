@@ -1,0 +1,52 @@
+#pragma once
+#include "afxwin.h"
+#include "afxdtctl.h"
+
+
+
+// CControlyEficaciaCapacitacionesView form view
+
+class CControlyEficaciaCapacitacionesView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CControlyEficaciaCapacitacionesView)
+
+protected:
+	CControlyEficaciaCapacitacionesView();           // protected constructor used by dynamic creation
+	virtual ~CControlyEficaciaCapacitacionesView();
+	CString m_szCurrentID;
+	CString m_szOldNumero;
+public:
+	enum { IDD = IDD_CONTROLYEFICACIACAPACITACIONESVIEW };
+	enum {
+		query_capacitacion=1,
+		query_numero,
+	};
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	virtual void OnInitialUpdate();
+	afx_msg void OnDestroy();
+	CEditXP m_ENumero;
+	CDateTimeCtrl m_DTFecha;
+	CEditXP m_EObjetivo;
+	CEditXP m_EPersonal;
+	CEditXP m_EEficacia;
+	CButtonXP m_BCancelar;
+	CButtonXP m_BAceptar;
+	afx_msg void OnEnKillfocusEnumero();
+	afx_msg void OnBnClickedAceptar();
+	afx_msg void OnBnClickedCancelar();
+	void Clean();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+};
+
+

@@ -1,0 +1,76 @@
+#pragma once
+#include "afxwin.h"
+#include "afxdtctl.h"
+#include "afxcmn.h"
+
+
+
+// CPerfilDeCargoView form view
+
+class CPerfilDeCargoView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CPerfilDeCargoView)
+
+	CString m_szCurrentID;
+	CString m_szOldNumero;
+	CStringArray m_saHabilidades;
+protected:
+	CPerfilDeCargoView();           // protected constructor used by dynamic creation
+	virtual ~CPerfilDeCargoView();
+
+public:
+	enum { IDD = IDD_PERFILDECARGOVIEW };
+	enum {
+		query_perfil=1,
+		query_habilidades,
+		query_numero,
+		query_habilidades_perfil,
+	};
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	virtual void OnInitialUpdate();
+	afx_msg void OnDestroy();
+	CEditXP m_ENumero;
+	CDateTimeCtrl m_DTFecha;
+	CEditXP m_ECargo;
+	CEditXP m_EPersonasACargo;
+	CEditXP m_EReportaA;
+	CEditXP m_ETipoDeContrato;
+	CEditXP m_EVacantes;
+	CEditXP m_EMonto;
+	CEditXP m_ETipoSalario;
+	CEditXP m_EPlazo;
+	CEditXP m_EDescripcion;
+	CButton m_BDisponibilidadCompleta;
+	CButton m_BDisponibilidadParaViajar;
+	CEditXP m_EGenero;
+	CEditXP m_ENivelDeEstudio;
+	CEditXP m_EFormacion;
+	CEditXP m_EAnos;
+	CEditXP m_ECargoDe;
+	CEditXP m_EArea;
+	CEditXP m_EAdicional;
+	CListCtrlXP m_LCHabilidades;
+	CEditXP m_EObservaciones;
+	CButtonXP m_BAceptar;
+	CButtonXP m_BCancelar;
+
+	void Clean();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnEnKillfocusEnumero();
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedCancel();
+	afx_msg void OnNMRClickLhabilidades(NMHDR *pNMHDR, LRESULT *pResult);
+};
+
+

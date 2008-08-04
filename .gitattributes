@@ -1,3 +1,9 @@
+"/vendor/include/Componentes/ColorButton.h" -text
+"/vendor/include/IOFile/XUnzip.h" -text
+"/vendor/include/IOFile/XZip.h" -text
+"/vendor/src/Componentes/ColorButton.cpp" -text
+"/vendor/src/IOFile/XZip.cpp" -text
+"/vendor/src/IOFile/xunzip.cpp" -text
 "/Template/errorreport/CrashFileNames.h" -text
 "/Template/errorreport/Dbghelp.h" -text
 "/Template/errorreport/ExceptionAttacher.cpp" -text
@@ -8,7 +14,6 @@
 "/Template/errorreport/MiniVersion.cpp" -text
 "/Template/errorreport/MiniVersion.h" -text
 "/vendor/include/Componentes/BitmapPicture.h" -text
-"/vendor/include/Componentes/ColorButton.h" -text
 "/vendor/include/Componentes/ColourPopup.h" -text
 "/vendor/include/Componentes/FadeWnd.h" -text
 "/vendor/include/Componentes/HTMLCtrl.h" -text
@@ -35,15 +40,12 @@
 "/vendor/include/IOFile/ImageDataObject.h" -text
 "/vendor/include/IOFile/TonyJpegDecoder.h" -text
 "/vendor/include/IOFile/TonyJpegEncoder.h" -text
-"/vendor/include/IOFile/XUnzip.h" -text
-"/vendor/include/IOFile/XZip.h" -text
 "/vendor/include/JPrint/StringHelpers.h" -text
 "/vendor/include/LAppc/MD5Checksum.h" -text
 "/vendor/include/LAppc/MD5ChecksumDefines.h" -text
 "/vendor/include/LAppc/XWinVer.h" -text
 "/vendor/include/errorreport/FunctionStackTrace.h" -text
 "/vendor/src/Componentes/BitmapPicture.cpp" -text
-"/vendor/src/Componentes/ColorButton.cpp" -text
 "/vendor/src/Componentes/ColourPopup.cpp" -text
 "/vendor/src/Componentes/FadeWnd.cpp" -text
 "/vendor/src/Componentes/HTMLCtrl.cpp" -text
@@ -67,8 +69,6 @@
 "/vendor/src/IOFile/ImageDataObject.cpp" -text
 "/vendor/src/IOFile/TonyJpegDecoder.cpp" -text
 "/vendor/src/IOFile/TonyJpegEncoder.cpp" -text
-"/vendor/src/IOFile/XZip.cpp" -text
-"/vendor/src/IOFile/xunzip.cpp" -text
 "/vendor/src/JPrint/StringHelpers.cpp" -text
 "/vendor/src/LAppc/MD5Checksum.cpp" -text
 "/vendor/src/LAppc/XWinVer.cpp" -text

@@ -31,6 +31,8 @@
 # include "HojaDeVidaView.h"
 #include "ControlyEficaciaCapacitacionesView.h"
 #include "ManualDeFuncionesView.h"
+#include "PerfilDeCargoView.h"
+#include "VerificacionDeCompetenciasView.h"
 
 #include "MainFrm.h"
 
@@ -157,6 +159,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	m_DefaultNewMenu.LoadToolBar(IDR_MAINFRAME, NULL);
 	// Preserve the installation-path update from the archived Componentes DLL.
 #if defined(ENABLE_ARCHIVED_INSTALL_REGISTRATION)
+#if defined(ENABLE_ARCHIVED_INSTALL_REGISTRATION)
 	TCHAR executablePath[MAX_PATH];
 	const DWORD pathLength = GetModuleFileName(NULL, executablePath, MAX_PATH);
 	if (pathLength && pathLength < MAX_PATH) {
@@ -165,6 +168,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		CMyRegKey registration(HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey());
 		registration.WriteString("", "InstallPath", installPath.Left(installPath.ReverseFind('\\') + 1));
 	}
+#endif
 #endif
 	return 0;
 }
@@ -371,6 +375,8 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Hoja de vida", IDR_TemplateTYPE ,RUNTIME_CLASS(CHojaDeVidaView));
 	LoadDocument(mimenu, hRoot, "Control y eficacia de capacitación", IDR_TemplateTYPE ,RUNTIME_CLASS(CControlyEficaciaCapacitacionesView));
 	LoadDocument(mimenu, hRoot, "Manual de funciones", IDR_TemplateTYPE ,RUNTIME_CLASS(CManualDeFuncionesView));
+	LoadDocument(mimenu, hRoot, "Perfil de cargo", IDR_TemplateTYPE ,RUNTIME_CLASS(CPerfilDeCargoView));
+	LoadDocument(mimenu, hRoot, "Verificación de competencias", IDR_TemplateTYPE ,RUNTIME_CLASS(CVerificacionDeCompetenciasView));
 
 	m_pMenus.Add("Personal", (DWORD)mimenu);
 

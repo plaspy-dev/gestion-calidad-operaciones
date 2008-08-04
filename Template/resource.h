@@ -48,6 +48,8 @@
 #define ID_CONFIGURACION_SERVIDORES     142
 #define IDD_CONTROLYEFICACIACAPACITACIONESVIEW 143
 #define IDD_MANUALDEFUNCIONESVIEW       144
+#define IDD_PERFILDECARGOVIEW           145
+#define IDD_VERIFICACIONDECOMPETENCIASVIEW 146
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
 #define IDC_CSECTOR                     1002
@@ -292,8 +294,26 @@
 #define IDC_ECARGOS                     1421
 #define IDC_EELABORADOR                 1422
 #define IDC_EPROPOSITOS                 1423
-#define IDC_EDIT8                       1424
 #define IDC_EFUNCIONES                  1424
+#define IDC_EPERSONASACARGO             1427
+#define IDC_ETIPODECONTRATO             1429
+#define IDC_EMONTO                      1430
+#define IDC_EPLAZOREQUERIMIENTO         1431
+#define IDC_EREPORTAA                   1433
+#define IDC_EVACANTES                   1434
+#define IDC_ETIPOSALARIO                1435
+#define IDC_CDISPONIBILIDADCOMPLETA     1437
+#define IDC_CDISPONIBILIDADPARAVIAJAR   1438
+#define IDC_EGENERO                     1439
+#define IDC_ENIVELESTUDIO               1440
+#define IDC_EFORMACION                  1441
+#define IDC_EANOS                       1442
+#define IDC_ECARGODE                    1444
+#define IDC_EADICIONAL                  1445
+#define IDC_LHABILIDADES                1446
+#define IDC_LREQUISITOS                 1453
+#define IDC_EAUTORIZACION               1455
+#define IDC_DATETIMEPICKER1             1456
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -307,7 +327,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1425
-#define _APS_NEXT_SYMED_VALUE           145
+#define _APS_NEXT_CONTROL_VALUE         1457
+#define _APS_NEXT_SYMED_VALUE           147
 #endif
 #endif

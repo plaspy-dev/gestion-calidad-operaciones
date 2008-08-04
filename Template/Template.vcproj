@@ -337,6 +337,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\PerfilDeCargoView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\ProgramaAuditoriaDlg.cpp"
 				>
 			</File>
@@ -378,6 +382,10 @@
 			</File>
 			<File
 				RelativePath=".\TemplateView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\VerificacionDeCompetenciasView.cpp"
 				>
 			</File>
 			<Filter
@@ -551,6 +559,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\PerfilDeCargoView.h"
+				>
+			</File>
+			<File
 				RelativePath=".\ProgramaAuditoriaDlg.h"
 				>
 			</File>
@@ -580,6 +592,10 @@
 			</File>
 			<File
 				RelativePath=".\TemplateView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\VerificacionDeCompetenciasView.h"
 				>
 			</File>
 			<Filter
@@ -677,11 +693,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

@@ -33,6 +33,7 @@
 #include "ManualDeFuncionesView.h"
 #include "PerfilDeCargoView.h"
 #include "VerificacionDeCompetenciasView.h"
+#include "RelacionDePropuestasView.h"
 
 #include "MainFrm.h"
 
@@ -159,7 +160,6 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	m_DefaultNewMenu.LoadToolBar(IDR_MAINFRAME, NULL);
 	// Preserve the installation-path update from the archived Componentes DLL.
 #if defined(ENABLE_ARCHIVED_INSTALL_REGISTRATION)
-#if defined(ENABLE_ARCHIVED_INSTALL_REGISTRATION)
 	TCHAR executablePath[MAX_PATH];
 	const DWORD pathLength = GetModuleFileName(NULL, executablePath, MAX_PATH);
 	if (pathLength && pathLength < MAX_PATH) {
@@ -168,7 +168,6 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		CMyRegKey registration(HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey());
 		registration.WriteString("", "InstallPath", installPath.Left(installPath.ReverseFind('\\') + 1));
 	}
-#endif
 #endif
 	return 0;
 }
@@ -307,69 +306,56 @@ bool CMainFrame::LoadDocumentos() {
 	FUNCTION_STACK_TRACE("AAAAAAAB");
 
 	HTREEITEM hRoot;
+	CNewMenu *mimenu;
+
+	hRoot= m_pNavBar.m_Tree.InsertItem("Propuestas y licitaciones");
+	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
+	mimenu= new CNewMenu();
+	mimenu->CreateMenu();
+
+	LoadDocument(mimenu, hRoot, "Relación de propuestas", IDR_TemplateTYPE ,RUNTIME_CLASS(CRelacionDePropuestasView));
+
+	hRoot= m_pNavBar.m_Tree.InsertItem("Seguimiento y control a proyectos");
+	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
+	mimenu= new CNewMenu();
+	mimenu->CreateMenu();
+
+	LoadDocument(mimenu, hRoot, "Ficha técnica", IDR_TemplateTYPE ,RUNTIME_CLASS(CFichaTecnicaView));
+	LoadDocument(mimenu, hRoot, "Correspondencia", IDR_TemplateTYPE ,RUNTIME_CLASS(CCorrespondenciaRecibidaView));
+
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Contratos");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
-
-	CNewMenu *mimenu= new CNewMenu();
-	mimenu->CreateMenu();
-
-	// LoadDocument(mimenu, hRoot, "Consecutivo", IDR_TemplateTYPE ,RUNTIME_CLASS(CTemplateView));
-	LoadDocument(mimenu, hRoot, "Ficha técnica", IDR_TemplateTYPE ,RUNTIME_CLASS(CFichaTecnicaView));
-	LoadDocument(mimenu, hRoot, "Correspondencia", IDR_TemplateTYPE ,RUNTIME_CLASS(CCorrespondenciaRecibidaView));
-	m_pMenus.Add("Contratos", (DWORD)mimenu);
-
-	// menu
 	mimenu= new CNewMenu();
 	mimenu->CreateMenu();
-	hRoot= m_pNavBar.m_Tree.InsertItem("Financiero");
+
+	hRoot= m_pNavBar.m_Tree.InsertItem("Compras y servicios");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
+	mimenu= new CNewMenu();
+	mimenu->CreateMenu();
 
 	LoadDocument(mimenu, hRoot, "Evaluación proveedores", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionProveedoresView));
 	LoadDocument(mimenu, hRoot, "Orden de compra", IDR_TemplateTYPE ,RUNTIME_CLASS(COrdenDeCompraView));
 	LoadDocument(mimenu, hRoot, "Caja Menor", IDR_TemplateTYPE ,RUNTIME_CLASS(CCajaMenorView));
 	LoadDocument(mimenu, hRoot, "Adquisición de bienes y servicios", IDR_TemplateTYPE ,RUNTIME_CLASS(CAdquisicionesDeBienesYServicios));
-	LoadDocument(mimenu, hRoot, "Nómina", IDR_TemplateTYPE ,RUNTIME_CLASS(CNominaView));
 	LoadDocument(mimenu, hRoot, "Control de fotocopias", IDR_TemplateTYPE ,RUNTIME_CLASS(CControlFotocopiasView));
-	LoadDocument(mimenu, hRoot, "Movimiento bancos", IDR_TemplateTYPE ,RUNTIME_CLASS(CMovimientoBancos));
-	LoadDocument(mimenu, hRoot, "Cuentas por pagar y cobrar", IDR_TemplateTYPE ,RUNTIME_CLASS(CCuentasPorView));
 	LoadDocument(mimenu, hRoot, "Requisición", IDR_TemplateTYPE ,RUNTIME_CLASS(CRequisicionView));
 
-	m_pMenus.Add("Financiero", (DWORD)mimenu);
-
-	// Gerencia
+	hRoot= m_pNavBar.m_Tree.InsertItem("Financiero");
+	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 	mimenu= new CNewMenu();
 	mimenu->CreateMenu();
-	hRoot= m_pNavBar.m_Tree.InsertItem("Gerencia");
-	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
-	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+	LoadDocument(mimenu, hRoot, "Movimiento bancos", IDR_TemplateTYPE ,RUNTIME_CLASS(CMovimientoBancos));
+	LoadDocument(mimenu, hRoot, "Cuentas por pagar y cobrar", IDR_TemplateTYPE ,RUNTIME_CLASS(CCuentasPorView));
+
+	hRoot= m_pNavBar.m_Tree.InsertItem("Gestión de recursos humanos");
+	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
+	mimenu= new CNewMenu();
+	mimenu->CreateMenu();
+
+	LoadDocument(mimenu, hRoot, "Nómina", IDR_TemplateTYPE ,RUNTIME_CLASS(CNominaView));
 	LoadDocument(mimenu, hRoot, "Evaluación de desempeño", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionDesempeno));
-	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
-	LoadDocument(mimenu, hRoot, "Revisión por la dirección", IDR_TemplateTYPE ,RUNTIME_CLASS(CRevisionPorLaDireccionView));
-
-	m_pMenus.Add("Gerencia", (DWORD)mimenu);
-
-	mimenu= new CNewMenu();
-	mimenu->CreateMenu();
-	hRoot= m_pNavBar.m_Tree.InsertItem("Calidad");
-	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
-
-	LoadDocument(mimenu, hRoot, "Plan de auditoria interna de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CAuditoriaInternaView));
-	LoadDocument(mimenu, hRoot, "Programa de auditorias internas de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CProgramaDeAuditoriaView));
-	LoadDocument(mimenu, hRoot, "Lista de verificación de auditoria interna", IDR_TemplateTYPE ,RUNTIME_CLASS(CListaVerificacionAuditoriaView));
-	LoadDocument(mimenu, hRoot, "Informe de auditoria interna de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CInformeAuditoriaCalidad));
-	LoadDocument(mimenu, hRoot, "Encuesta de satisfacción del auditado", IDR_TemplateTYPE ,RUNTIME_CLASS(CEncuentaSatisfaccionAuditadoView));
-
-	m_pMenus.Add("Calidad", (DWORD)mimenu);
-
-	mimenu= new CNewMenu();
-	mimenu->CreateMenu();
-	hRoot= m_pNavBar.m_Tree.InsertItem("Personal");
-	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
-
 	LoadDocument(mimenu, hRoot, "Base de datos de recursos humanos", IDR_TemplateTYPE ,RUNTIME_CLASS(CBaseDeDatosRecusosHumanosView));
 	LoadDocument(mimenu, hRoot, "Novedades de personal", IDR_TemplateTYPE ,RUNTIME_CLASS(CNovedadesPersonalView));
 	LoadDocument(mimenu, hRoot, "Hoja de vida", IDR_TemplateTYPE ,RUNTIME_CLASS(CHojaDeVidaView));
@@ -378,11 +364,33 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Perfil de cargo", IDR_TemplateTYPE ,RUNTIME_CLASS(CPerfilDeCargoView));
 	LoadDocument(mimenu, hRoot, "Verificación de competencias", IDR_TemplateTYPE ,RUNTIME_CLASS(CVerificacionDeCompetenciasView));
 
-	m_pMenus.Add("Personal", (DWORD)mimenu);
+	hRoot= m_pNavBar.m_Tree.InsertItem("Gerencia");
+	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
+	mimenu= new CNewMenu();
+	mimenu->CreateMenu();
 
+	LoadDocument(mimenu, hRoot, "Revisión por la dirección", IDR_TemplateTYPE ,RUNTIME_CLASS(CRevisionPorLaDireccionView));
 
-	// m_pNavBar.m_Tree.Expand(hRoot, TVE_EXPAND);
-	// LoadDocumentosEx("administrador.dll", NULL, m_pUsuario->GetGrupo());
+	hRoot= m_pNavBar.m_Tree.InsertItem("Común");
+	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
+	mimenu= new CNewMenu();
+	mimenu->CreateMenu();
+
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
+	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+
+	hRoot= m_pNavBar.m_Tree.InsertItem("Calidad");
+	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
+	mimenu= new CNewMenu();
+	mimenu->CreateMenu();
+		
+	LoadDocument(mimenu, hRoot, "Plan de auditoria interna de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CAuditoriaInternaView));
+	LoadDocument(mimenu, hRoot, "Programa de auditorias internas de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CProgramaDeAuditoriaView));
+	LoadDocument(mimenu, hRoot, "Lista de verificación de auditoria interna", IDR_TemplateTYPE ,RUNTIME_CLASS(CListaVerificacionAuditoriaView));
+	LoadDocument(mimenu, hRoot, "Informe de auditoria interna de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CInformeAuditoriaCalidad));
+	LoadDocument(mimenu, hRoot, "Encuesta de satisfacción del auditado", IDR_TemplateTYPE ,RUNTIME_CLASS(CEncuentaSatisfaccionAuditadoView));
 
 	return CMDIFrameWndXP::LoadDocumentos(m_pUsuario->GetGrupo());
 }

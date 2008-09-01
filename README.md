@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2008-08-04 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2008-09-01 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -40,26 +40,19 @@ The 2008-08-04 snapshot contains the Win32 operator workspace. The navigator ope
 - Plan internal audits and review the checklists and findings.
 - Follow corrective and preventive actions.
 - Open payroll or personnel records available in this edition.
+- Track proposals and review their feasibility.
 
 ### Requirements
 
-The recovered Win32 solution uses MSVC v145, MFC, the Windows SDK and the MySQL 5.0.16 Win32 client SDK. The isolated demo requires Docker Compose.
+Download the [official MySQL 5.0.16 Win32 ZIP](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) and check its SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` with `Get-FileHash`. From `mysql-5.0.16-win32/`, copy `include/` into a new client SDK directory, then copy `lib/opt/libmysql.lib` and `lib/opt/libmysql.dll` alongside `include/`. Set `MySqlSdkDir` to that directory. Copy `libmysql.dll` alongside the program before running it.
+
+The exact Visual C++, MFC and database client versions are unknown for this snapshot. The `.vcproj` files declare format `9,00`. The `.sln` files declare format `10.00`.
 
 ### Getting started
 
-Download the [official MySQL 5.0.16 Win32 ZIP](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) and check its SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` with `Get-FileHash`. From `mysql-5.0.16-win32/`, copy `include/` into a new client SDK directory, then copy `lib/opt/libmysql.lib` and `lib/opt/libmysql.dll` alongside `include/`. Set `MySqlSdkDir` to that directory. Copy `libmysql.dll` alongside the program before running it.
+The cut retains project descriptors such as `Administrador/Administrador.sln`, `Template/Template.sln`, `Template/Template.vcproj`, `appt/appt.sln`. Open them with the Visual C++ toolset of the edition. A complete build requires the matching shared projects, MFC headers and data-access libraries.
 
-The reconstructed solution uses the MySQL 5.0.16 Win32 client headers and import library. The current verification environment uses MSBuild 18.11.1 and Windows SDK 10.0.26100.0.
-
-Use Developer PowerShell with the v145 C++ tools, Win32 MFC, the Windows SDK and the Win32 MySQL Client SDK.
-
-```powershell
-MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Release /p:Platform=Win32 /p:MySqlSdkDir=C:\sdk\mysql-win32
-```
-
-Use `demo/compose.yaml` with two fresh fictional passwords, `CALIDAD_DEMO_ROOT` and `CALIDAD_DEMO_PASSWORD`. The local client uses the `consulta_demo` account and the disposable database on `127.0.0.1:33361`.
-
-The archived third-party components are listed in [Third-party notices](THIRD-PARTY-NOTICES.md).
+For any runtime check, configure an isolated database with fictional records and the database structure required by this edition.
 
 ### Usage
 
@@ -130,7 +123,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2008-08-04 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2008-09-01 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -159,26 +152,19 @@ El corte del 2008-08-04 conserva el entorno Win32 del operador. El navegador abr
 - Planifica auditorías internas y consulta sus listas y hallazgos.
 - Haz seguimiento a las acciones correctivas y preventivas.
 - Abre los registros de nómina o personal disponibles en esta edición.
+- Haz seguimiento a propuestas y revisa su factibilidad.
 
 ### Requisitos
 
-La solución Win32 recuperada usa MSVC v145, MFC, el SDK de Windows y el SDK cliente MySQL 5.0.16 para Win32. La demo aislada requiere Docker Compose.
+Descarga el [ZIP oficial de MySQL 5.0.16 para Win32](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) y comprueba su SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` con `Get-FileHash`. Desde `mysql-5.0.16-win32/`, copia `include/` a una carpeta nueva para el SDK cliente. Copia `lib/opt/libmysql.lib` y `lib/opt/libmysql.dll` junto a `include/`. Indica esa carpeta en `MySqlSdkDir` y copia `libmysql.dll` junto al ejecutable antes de abrirlo.
+
+Las versiones exactas de Visual C++, MFC y el cliente de base de datos son desconocidas para este corte. Los archivos `.vcproj` declaran el formato `9,00`. Las soluciones `.sln` declaran el formato `10.00`.
 
 ### Cómo empezar
 
-Descarga el [ZIP oficial de MySQL 5.0.16 para Win32](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) y comprueba su SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` con `Get-FileHash`. Desde `mysql-5.0.16-win32/`, copia `include/` a una carpeta nueva para el SDK cliente. Copia `lib/opt/libmysql.lib` y `lib/opt/libmysql.dll` junto a `include/`. Indica esa carpeta en `MySqlSdkDir` y copia `libmysql.dll` junto al ejecutable antes de abrirlo.
+El corte conserva los descriptores `Administrador/Administrador.sln`, `Template/Template.sln`, `Template/Template.vcproj`, `appt/appt.sln`. Ábrelos con las herramientas de Visual C++ de la edición. La compilación completa requiere sus proyectos compartidos, las cabeceras MFC y las bibliotecas de acceso a datos.
 
-La solución reconstruida usa los encabezados y biblioteca de importación de MySQL 5.0.16 para Win32. El entorno actual de verificación usa MSBuild 18.11.1 y el SDK de Windows 10.0.26100.0.
-
-Usa Developer PowerShell con las herramientas C++ v145, MFC de Win32, el SDK de Windows y el SDK cliente de MySQL para Win32.
-
-```powershell
-MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Release /p:Platform=Win32 /p:MySqlSdkDir=C:\sdk\mysql-win32
-```
-
-Usa `demo/compose.yaml` con dos contraseñas ficticias nuevas, `CALIDAD_DEMO_ROOT` y `CALIDAD_DEMO_PASSWORD`. El cliente local usa la cuenta `consulta_demo` y la base desechable en `127.0.0.1:33361`.
-
-Los componentes archivados se atribuyen en los [avisos de terceros](THIRD-PARTY-NOTICES.md).
+Para comprobar la ejecución, configura una base aislada con registros ficticios y la estructura que requiere esta edición.
 
 ### Uso
 

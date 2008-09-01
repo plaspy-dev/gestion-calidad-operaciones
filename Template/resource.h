@@ -50,6 +50,7 @@
 #define IDD_MANUALDEFUNCIONESVIEW       144
 #define IDD_PERFILDECARGOVIEW           145
 #define IDD_VERIFICACIONDECOMPETENCIASVIEW 146
+#define IDD_RELACIONDEPROPUESTASVIEW    147
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
 #define IDC_CSECTOR                     1002
@@ -313,7 +314,22 @@
 #define IDC_LHABILIDADES                1446
 #define IDC_LREQUISITOS                 1453
 #define IDC_EAUTORIZACION               1455
-#define IDC_DATETIMEPICKER1             1456
+#define IDC_LPROPUESTAS                 1458
+#define IDC_DPUBLICACION                1459
+#define IDC_ELUGAR                      1460
+#define IDC_CUG                         1463
+#define IDC_CPRODUCTO                   1465
+#define IDC_EPOSIBILIDAD                1466
+#define IDC_ECIUDAD                     1467
+#define IDC_EENTIDAD                    1468
+#define IDC_EVPLIEGOS                   1471
+#define IDC_EVAPROXIMADO                1472
+#define IDC_ELUGARCIERRE                1473
+#define IDC_DFECHACIERRE                1474
+#define IDC_DAPERTURAREAL               1475
+#define IDC_DCIERREREAL                 1476
+#define IDC_EDIT12                      1480
+#define IDC_EEJECUCION                  1480
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -327,7 +343,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1457
-#define _APS_NEXT_SYMED_VALUE           147
+#define _APS_NEXT_CONTROL_VALUE         1481
+#define _APS_NEXT_SYMED_VALUE           148
 #endif
 #endif

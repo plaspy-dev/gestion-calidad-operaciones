@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{e88afe4c-09b8-47ef-a561-01e9f85681ba}</UniqueIdentifier>
+      <UniqueIdentifier>{e9841c5c-2019-49fb-b672-cb83d06b8614}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{75be3596-7c24-453b-b931-247244bf31d4}</UniqueIdentifier>
+      <UniqueIdentifier>{0ed1332e-03f7-4008-883c-1a4463d367b8}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -136,6 +136,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ProgramaDeAuditoriaView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="RelacionDePropuestasView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="RequisicionView.cpp">
@@ -287,6 +290,9 @@
     <ClInclude Include="ProgramaDeAuditoriaView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="RelacionDePropuestasView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="RequisicionView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -367,10 +373,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

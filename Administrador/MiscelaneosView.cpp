@@ -101,6 +101,9 @@ void CMiscelaneosView::OnInitialUpdate()
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Tipo de novedad"), 15);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Estados civiles"), 16);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Habilidades"), 17);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Tipo propuesta"), 18);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Clasificación UG"), 19);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Tipo producto"), 20);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");

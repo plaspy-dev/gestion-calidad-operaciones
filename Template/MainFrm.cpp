@@ -34,6 +34,10 @@
 #include "PerfilDeCargoView.h"
 #include "VerificacionDeCompetenciasView.h"
 #include "RelacionDePropuestasView.h"
+#include "VerificacionDeOpcionesDeContratacionView.h"
+
+
+
 
 #include "MainFrm.h"
 
@@ -304,6 +308,7 @@ bool CMainFrame::LoadDocumentos() {
 	mimenu->CreateMenu();
 
 	LoadDocument(mimenu, hRoot, "Relación de propuestas", IDR_TemplateTYPE ,RUNTIME_CLASS(CRelacionDePropuestasView));
+	LoadDocument(mimenu, hRoot, "Verificación de opciones de contratación", IDR_TemplateTYPE ,RUNTIME_CLASS(CVerificacionDeOpcionesDeContratacionView));
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Seguimiento y control a proyectos");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);

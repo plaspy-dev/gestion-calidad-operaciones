@@ -114,6 +114,7 @@ void CRelacionDePropuestasView::OnInitialUpdate()
 	CRect rect;
 	m_LCPropuestas.GetWindowRect(rect);
 	m_LCPropuestas.SetMinSize(CSize (rect.Width(), rect.Height()));
+	m_LCPropuestas.SetMaxSize(CSize(-1,-1));
 
 	CQuery query("shared");
 	query+="id";
@@ -131,11 +132,13 @@ void CRelacionDePropuestasView::OnNMKillfocusDfecha(NMHDR *pNMHDR, LRESULT *pRes
 {
 	CMyTime tiempo;
 	m_DTFecha.GetTime(tiempo);
+	tiempo.SetDate(tiempo.GetYear(), tiempo.GetMonth(), 1);
 	CString temp= tiempo.GetFormatoMysql();
 	if(temp.IsEmpty() || temp==m_szCurrentNumero) 
 		return;
 	m_szCurrentNumero=temp;
 	Clean();
+	m_LCPropuestas.Mensaje="Cargando propuestas";
 	CQuery query("propuesta");
 
 	query+="id";
@@ -172,14 +175,34 @@ void CRelacionDePropuestasView::OnBnClickedBagregar()
 	CMyTime tiempo;
 	CString temp;
 
+	if(m_ELugar.Text.IsEmpty()) {
+
+		SetErrorEx(&m_ELugar, "Debe ingresar un lugar de publicación", 2, "relaciondepropuestas");
+		return;
+	}
+
+	if(m_CBTipo.SelectedIndex==-1) {
+
+		SetErrorEx(&m_CBTipo, "Debe seleccionar un tipo", 2, "relaciondepropuestas");
+		return;
+	}
+	if(m_CBUG.SelectedIndex==-1) {
+
+		SetErrorEx(&m_CBUG, "Debe seleccionar una unidad de gestión", 2, "relaciondepropuestas");
+		return;
+	}
+	if(m_CBProducto.SelectedIndex==-1) {
+
+		SetErrorEx(&m_CBProducto, "Debe seleccionar un producto", 2, "relaciondepropuestas");
+		return;
+	}
+
 	m_DTFecha.GetTime(tiempo);
-	query["fecha"]=tiempo.GetFecha();
+	tiempo.SetDate(tiempo.GetYear(), tiempo.GetMonth(), 1);
+	query["fecha"]=tiempo.GetFormatoMysql();
 	m_DTPublicacion.GetTime(tiempo);
 	query["publicacion"]=tiempo.GetFormatoMysql();
 	query["lugar"]=m_ELugar.Text;
-	ASSERT(false);
-	// falta validar todos los campos
-
 	temp.Format("%d", m_CBTipo.SelectedData);
 	query["tipo"]=temp;
 	temp.Format("%d", m_CBUG.SelectedData);
@@ -213,7 +236,6 @@ void CRelacionDePropuestasView::OnBnClickedBagregar()
 	}
 
 	OnBnClickedBcancelar();
-	OnNMKillfocusDfecha(NULL, NULL);
 }
 
 void CRelacionDePropuestasView::OnBnClickedBcancelar()
@@ -223,6 +245,7 @@ void CRelacionDePropuestasView::OnBnClickedBcancelar()
 	m_DTFecha.SetTime(CMyTime(true));
 	Clean();
 	m_DTFecha.SetFocus();
+	OnNMKillfocusDfecha(NULL, NULL);
 }
 
 void CRelacionDePropuestasView::OnNMRClickLpropuestas(NMHDR *pNMHDR, LRESULT *pResult)
@@ -253,6 +276,7 @@ void CRelacionDePropuestasView::OnDestroy()
 {
 	CMyTime tiempo;
 	m_DTFecha.GetTime(tiempo);
+	tiempo.SetDate(tiempo.GetYear(), tiempo.GetMonth(), 1);
 	m_szCurrentNumero= tiempo.GetFormatoMysql();
 	CConectorFormView::OnDestroy();
 }
@@ -325,18 +349,18 @@ LRESULT CRelacionDePropuestasView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) 
 				m_LCPropuestas.Text[pos][8]= query["ciudad"];
 				m_LCPropuestas.Text[pos][9]= query["entidad"];
 				m_LCPropuestas.Text[pos][10]= query["proceso"];
-				m_LCPropuestas.Text[pos][12]= query["objeto"];
-				m_LCPropuestas.Text[pos][13]= query["valorpliego"];
-				m_LCPropuestas.Text[pos][14]= query["valoraprox"];
-				m_LCPropuestas.Text[pos][15]= query["ejecucion"];
-				m_LCPropuestas.Text[pos][16]= query["lugarcierre"];
+				m_LCPropuestas.Text[pos][11]= query["objeto"];
+				m_LCPropuestas.Text[pos][12]= query["valorpliego"];
+				m_LCPropuestas.Text[pos][13]= query["valoraprox"];
+				m_LCPropuestas.Text[pos][14]= query["ejecucion"];
+				m_LCPropuestas.Text[pos][15]= query["lugarcierre"];
 				tiempo.SetStringDateTime(query["fechacierre"]);
-				m_LCPropuestas.Text[pos][17]= tiempo.GetFecha();
+				m_LCPropuestas.Text[pos][16]= tiempo.GetFecha();
 				tiempo.SetStringDateTime(query["aperturareal"]);
-				m_LCPropuestas.Text[pos][18]= tiempo.GetFecha();
+				m_LCPropuestas.Text[pos][17]= tiempo.GetFecha();
 				tiempo.SetStringDateTime(query["cierrereal"]);
-				m_LCPropuestas.Text[pos][19]= tiempo.GetFecha();
-				m_LCPropuestas.Text[pos][20]= query["observaciones"];
+				m_LCPropuestas.Text[pos][18]= tiempo.GetFecha();
+				m_LCPropuestas.Text[pos][19]= query["observaciones"];
 
 			} else if(query.GetID()==query_tipo) {
 				m_CBTipo.SetItemData(m_CBTipo.AddString(query["nombre"]), atoi(query["id"]));
@@ -376,19 +400,19 @@ void CRelacionDePropuestasView::OnEditar() {
 	m_ECiudad.Text= m_LCPropuestas.Text[pos][8];
 	m_EEntidad.Text= m_LCPropuestas.Text[pos][9];
 	m_EProceso.Text= m_LCPropuestas.Text[pos][10];
-	m_EObjeto.Text= m_LCPropuestas.Text[pos][12];
-	m_EValorPliego.Text= m_LCPropuestas.Text[pos][13];
-	m_EValorAproximado.Text= m_LCPropuestas.Text[pos][14];
-	m_EEjecucion.Text= m_LCPropuestas.Text[pos][15];
-	m_ELugarCierre.Text= m_LCPropuestas.Text[pos][16];
+	m_EObjeto.Text= m_LCPropuestas.Text[pos][11];
+	m_EValorPliego.Text= m_LCPropuestas.Text[pos][12];
+	m_EValorAproximado.Text= m_LCPropuestas.Text[pos][13];
+	m_EEjecucion.Text= m_LCPropuestas.Text[pos][14];
+	m_ELugarCierre.Text= m_LCPropuestas.Text[pos][15];
 
-	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][17]);
+	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][16]);
 	m_DTFechaCierre.SetTime(tiempo);
-	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][18]);
+	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][17]);
 	m_DTAperturaReal.SetTime(tiempo);
-	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][19]);
+	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][18]);
 	m_DTCierreReal.SetTime(tiempo);
-	m_EObservaciones.Text= m_LCPropuestas.Text[pos][20];
+	m_EObservaciones.Text= m_LCPropuestas.Text[pos][19];
 
 	m_BAgregar.SetWindowText("Editar");
 }

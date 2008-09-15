@@ -158,11 +158,8 @@ LRESULT CRequisicionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 void CRequisicionView::Clean() {
 
 	m_szCurrentID="";
-	CMyTime tiempo(true);
-
-	m_szCurrentID="";
 	m_EObservaciones.Text="";
-	m_DTFecha.SetTime(tiempo);
+	m_DTFecha.SetTime(CMyTime(true));
 	m_ESolicitante.Text="";
 	m_CBEstado.Text="";
 	m_CBContrato.Text="";

@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{e9841c5c-2019-49fb-b672-cb83d06b8614}</UniqueIdentifier>
+      <UniqueIdentifier>{aff16fb4-dbce-4315-8d82-43e8e5989171}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{0ed1332e-03f7-4008-883c-1a4463d367b8}</UniqueIdentifier>
+      <UniqueIdentifier>{ead9e1a6-22f1-4e84-b2d5-ba9ad37c283c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -73,6 +73,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="EvaluacionProveedoresView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FactibilidadYRevisionView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="FichaTecnicaDocumentoDlg.cpp">
@@ -159,6 +162,9 @@
     <ClCompile Include="VerificacionDeCompetenciasView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="VerificacionDeOpcionesDeContratacionView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="errorreport\ExceptionAttacher.cpp">
       <Filter>Source Files\error</Filter>
     </ClCompile>
@@ -225,6 +231,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="EvaluacionProveedoresView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="FactibilidadYRevision1.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="FactibilidadYRevisionView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="FichaTecnicaDocumentoDlg.h">
@@ -312,6 +324,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="VerificacionDeCompetenciasView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="VerificacionDeOpcionesDeContratacionView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="errorreport\CrashFileNames.h">

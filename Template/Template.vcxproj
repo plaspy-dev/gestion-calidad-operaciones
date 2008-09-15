@@ -150,6 +150,7 @@
     <ClCompile Include="errorreport\MiniVersion.cpp" />
     <ClCompile Include="EvaluacionDesempeno.cpp" />
     <ClCompile Include="EvaluacionProveedoresView.cpp" />
+    <ClCompile Include="FactibilidadYRevisionView.cpp" />
     <ClCompile Include="FichaTecnicaDocumentoDlg.cpp" />
     <ClCompile Include="FichaTecnicaView.cpp" />
     <ClCompile Include="FiltroDlg.cpp" />
@@ -181,6 +182,7 @@
     <ClCompile Include="Template.cpp" />
     <ClCompile Include="TemplateView.cpp" />
     <ClCompile Include="VerificacionDeCompetenciasView.cpp" />
+    <ClCompile Include="VerificacionDeOpcionesDeContratacionView.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AccionesCorrectivasPreventivasView.h" />
@@ -206,6 +208,8 @@
     <ClInclude Include="errorreport\MiniVersion.h" />
     <ClInclude Include="EvaluacionDesempeno.h" />
     <ClInclude Include="EvaluacionProveedoresView.h" />
+    <ClInclude Include="FactibilidadYRevision1.h" />
+    <ClInclude Include="FactibilidadYRevisionView.h" />
     <ClInclude Include="FichaTecnicaDocumentoDlg.h" />
     <ClInclude Include="FichaTecnicaView.h" />
     <ClInclude Include="FiltroDlg.h" />
@@ -235,6 +239,7 @@
     <ClInclude Include="Template.h" />
     <ClInclude Include="TemplateView.h" />
     <ClInclude Include="VerificacionDeCompetenciasView.h" />
+    <ClInclude Include="VerificacionDeOpcionesDeContratacionView.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="res\loading\loading0001.bmp" />

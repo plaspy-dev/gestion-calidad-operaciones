@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2008-09-01 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2008-09-15 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -25,10 +25,12 @@ The 2008-09-01 snapshot contains the Win32 operator workspace. The navigator ope
 - Consult job duties in the manual of functions.
 - Open management reviews to examine the decisions and actions recorded for the quality system.
 - Use the correspondence views to review incoming and outgoing items and their replies.
+- Review the records used to evaluate contracting options.
 - Open the purchase-order forms to review the order and supplier information.
 - Track incoming and outgoing correspondence and file the related responses.
 - Review supplier records and evaluations before purchasing.
 - Prepare purchase orders and review the supporting supplier information.
+- Inspect procurement options and compare contracting records.
 - Manage operator accounts, permissions and organization records.
 - Open technical files and review the associated documents.
 - Look up suppliers and record supplier evaluations.
@@ -123,7 +125,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2008-09-01 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2008-09-15 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -137,10 +139,12 @@ El corte del 2008-09-01 conserva el entorno Win32 del operador. El navegador abr
 - Consulta las responsabilidades de los cargos en el manual de funciones.
 - Abre revisiones por la dirección para consultar las decisiones y acciones del sistema de calidad.
 - Usa las vistas de correspondencia para consultar los elementos recibidos y enviados junto a sus respuestas.
+- Consulta los registros con que se evalúan las opciones de contratación.
 - Abre los formularios de órdenes de compra para consultar la orden y los datos del proveedor.
 - Sigue la correspondencia recibida y enviada y archiva las respuestas relacionadas.
 - Consulta las fichas y evaluaciones de proveedores antes de comprar.
 - Prepara órdenes de compra y consulta la información de respaldo del proveedor.
+- Consulta las opciones de contratación y compara sus registros.
 - Gestiona cuentas de operador, permisos y registros de entidades.
 - Abre fichas técnicas y consulta sus documentos.
 - Consulta proveedores y registra sus evaluaciones.

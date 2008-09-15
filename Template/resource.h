@@ -51,6 +51,8 @@
 #define IDD_PERFILDECARGOVIEW           145
 #define IDD_VERIFICACIONDECOMPETENCIASVIEW 146
 #define IDD_RELACIONDEPROPUESTASVIEW    147
+#define IDD_FACTIBILIDADYREVISIONVIEW   148
+#define IDD_VERIFICACIONDEOPCIONESDECONTRATACIONVIEW 149
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
 #define IDC_CSECTOR                     1002
@@ -292,9 +294,17 @@
 #define IDC_EEFICACIA                   1413
 #define IDC_BUTTON1                     1414
 #define IDC_BUTTON2                     1415
+#define IDC_BADDRUP                     1416
+#define IDC_BMENOSRUP                   1417
+#define IDC_BMASINDICES                 1418
+#define IDC_BMENOSINDICES               1419
+#define IDC_BMASREQUISITOS              1420
 #define IDC_ECARGOS                     1421
+#define IDC_BMENOSREQUISITOS            1421
 #define IDC_EELABORADOR                 1422
+#define IDC_BMASPERSONAL                1422
 #define IDC_EPROPOSITOS                 1423
+#define IDC_BMENOSPERSONAL              1423
 #define IDC_EFUNCIONES                  1424
 #define IDC_EPERSONASACARGO             1427
 #define IDC_ETIPODECONTRATO             1429
@@ -328,8 +338,22 @@
 #define IDC_DFECHACIERRE                1474
 #define IDC_DAPERTURAREAL               1475
 #define IDC_DCIERREREAL                 1476
-#define IDC_EDIT12                      1480
 #define IDC_EEJECUCION                  1480
+#define IDC_EMEDIOCONSULTA              1485
+#define IDC_CCLASE                      1487
+#define IDC_LFECHAS                     1488
+#define IDC_LINSCRIPCIONES              1489
+#define IDC_EKCONTRATACION              1490
+#define IDC_EARQK                       1491
+#define IDC_EKRESIDUAL                  1492
+#define IDC_EARQRESIDUAL                1493
+#define IDC_LINDICES                    1494
+#define IDC_LPERSONAL                   1496
+#define IDC_BUTTON11                    1498
+#define IDC_BMENOSFECHAS                1500
+#define IDC_BMASFECHAS                  1501
+#define IDC_SDATOSBASICOS               1502
+#define IDC_SVERIFICACION               1503
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -343,7 +367,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1481
-#define _APS_NEXT_SYMED_VALUE           148
+#define _APS_NEXT_CONTROL_VALUE         1504
+#define _APS_NEXT_SYMED_VALUE           150
 #endif
 #endif

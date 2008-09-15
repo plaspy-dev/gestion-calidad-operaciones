@@ -1,0 +1,103 @@
+#pragma once
+#include "afxwin.h"
+#include "afxdtctl.h"
+#include "afxcmn.h"
+
+
+
+// CVerificacionDeOpcionesDeContratacionView form view
+
+class CVerificacionDeOpcionesDeContratacionView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CVerificacionDeOpcionesDeContratacionView)
+
+	CString		m_szCurrentNumero;
+	CString		m_szCurrentID;
+	enum {
+		query_numero=1,
+		query_verificacion,
+		query_clases,
+		query_fechas,
+		query_rup,
+		query_indices,
+		query_experiencia,
+		query_personal,
+	};
+	void Clean();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+protected:
+	CVerificacionDeOpcionesDeContratacionView();           // protected constructor used by dynamic creation
+	virtual ~CVerificacionDeOpcionesDeContratacionView();
+
+public:
+	enum { IDD = IDD_VERIFICACIONDEOPCIONESDECONTRATACIONVIEW };
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	virtual void OnInitialUpdate();
+	CEditXP m_ENumero;
+	CDateTimeCtrl m_DTFecha;
+	CEditXP m_EEntidad;
+	CEditXP m_EValor;
+	CEditXP m_EMedio;
+	CComboBoxXP m_CBClase;
+	CEditXP m_EObjeto;
+	CListCtrlXP m_LCFechas;
+	CListCtrlXP m_LCRUP;
+	CListCtrlXP m_LCIndices;
+	CListCtrlXP m_LCExperiencia;
+	CListCtrlXP m_LCPersonal;
+	CEditXP m_EKContratacion;
+	CEditXP m_EKARQ;
+	CEditXP m_EKResidual;
+	CEditXP m_EKResidualARQ;
+	CButtonXP m_BMasFechas;
+	CButtonXP m_BMasRUP;
+	CButtonXP m_BMasIndices;
+	CButtonXP m_BMasExperiencia;
+	CButtonXP m_BMasPersonal;
+	CButtonXP m_BMenosPersonal;
+	CButtonXP m_BMenosExperiencia;
+	CButtonXP m_BMenosIndices;
+	CButtonXP m_BMenosRUP;
+	CEditXP m_EObservaciones;
+	CButtonXP m_BCancelar;
+	CButtonXP m_BAceptar;
+	CStaticSeparator m_SDatosBasicos;
+	CStaticSeparator m_SVerificaciones;
+	afx_msg void OnEnKillfocusEnumero();
+	afx_msg void OnNMRClickLfechas(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLinscripciones(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLindices(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLrequisitos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLpersonal(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnBnClickedBmasfechas();
+	afx_msg void OnBnClickedBmenosfechas();
+	afx_msg void OnBnClickedBaddrup();
+	afx_msg void OnBnClickedBmenosrup();
+	afx_msg void OnBnClickedBmasindices();
+	afx_msg void OnBnClickedBmenosindices();
+	afx_msg void OnBnClickedBmasrequisitos();
+	afx_msg void OnBnClickedBmenosrequisitos();
+	afx_msg void OnBnClickedBmaspersonal();
+	afx_msg void OnBnClickedBmenospersonal();
+	afx_msg void OnBnClickedCancel();
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnDestroy();
+	afx_msg void OnEditarFechas();
+	afx_msg void OnEditarRUP();
+	afx_msg void OnEditarIndices();
+	afx_msg void OnEditarExperiencia();
+	afx_msg void OnEditarPersonal();
+};
+
+

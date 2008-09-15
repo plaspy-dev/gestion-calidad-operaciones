@@ -265,6 +265,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\FactibilidadYRevisionView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\FichaTecnicaDocumentoDlg.cpp"
 				>
 			</File>
@@ -392,6 +396,10 @@
 				RelativePath=".\VerificacionDeCompetenciasView.cpp"
 				>
 			</File>
+			<File
+				RelativePath=".\VerificacionDeOpcionesDeContratacionView.cpp"
+				>
+			</File>
 			<Filter
 				Name="error"
 				>
@@ -488,6 +496,14 @@
 			</File>
 			<File
 				RelativePath=".\EvaluacionProveedoresView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\FactibilidadYRevision1.h"
+				>
+			</File>
+			<File
+				RelativePath=".\FactibilidadYRevisionView.h"
 				>
 			</File>
 			<File
@@ -604,6 +620,10 @@
 			</File>
 			<File
 				RelativePath=".\VerificacionDeCompetenciasView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\VerificacionDeOpcionesDeContratacionView.h"
 				>
 			</File>
 			<Filter

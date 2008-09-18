@@ -35,7 +35,7 @@
 #include "VerificacionDeCompetenciasView.h"
 #include "RelacionDePropuestasView.h"
 #include "VerificacionDeOpcionesDeContratacionView.h"
-
+#include "FactibilidadYRevisionView.h"
 
 
 
@@ -309,6 +309,7 @@ bool CMainFrame::LoadDocumentos() {
 
 	LoadDocument(mimenu, hRoot, "Relación de propuestas", IDR_TemplateTYPE ,RUNTIME_CLASS(CRelacionDePropuestasView));
 	LoadDocument(mimenu, hRoot, "Verificación de opciones de contratación", IDR_TemplateTYPE ,RUNTIME_CLASS(CVerificacionDeOpcionesDeContratacionView));
+	LoadDocument(mimenu, hRoot, "Factibilidad y control de costos", IDR_TemplateTYPE ,RUNTIME_CLASS(CFactibilidadYRevisionView));
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Seguimiento y control a proyectos");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);

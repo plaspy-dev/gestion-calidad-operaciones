@@ -295,12 +295,17 @@
 #define IDC_BUTTON1                     1414
 #define IDC_BUTTON2                     1415
 #define IDC_BADDRUP                     1416
+#define IDC_BMASCOSTOSPREVIOS           1416
 #define IDC_BMENOSRUP                   1417
+#define IDC_BMENOSCOSTOSPREVIOS         1417
 #define IDC_BMASINDICES                 1418
+#define IDC_BADDPERSONAL                1418
 #define IDC_BMENOSINDICES               1419
 #define IDC_BMASREQUISITOS              1420
+#define IDC_BMASVARIOS                  1420
 #define IDC_ECARGOS                     1421
 #define IDC_BMENOSREQUISITOS            1421
+#define IDC_BMENOSVARIOS                1421
 #define IDC_EELABORADOR                 1422
 #define IDC_BMASPERSONAL                1422
 #define IDC_EPROPOSITOS                 1423
@@ -349,11 +354,28 @@
 #define IDC_EARQRESIDUAL                1493
 #define IDC_LINDICES                    1494
 #define IDC_LPERSONAL                   1496
-#define IDC_BUTTON11                    1498
 #define IDC_BMENOSFECHAS                1500
 #define IDC_BMASFECHAS                  1501
 #define IDC_SDATOSBASICOS               1502
 #define IDC_SVERIFICACION               1503
+#define IDC_EDURACION                   1506
+#define IDC_LPRESUPUESTOOFICIAL         1507
+#define IDC_CUNIONTEMPORAL              1508
+#define IDC_ECONSORCIADOS               1509
+#define IDC_EDATOSCONSORCIADOS          1510
+#define IDC_ENOTASCONSORCIO             1511
+#define IDC_ENOTASADICION               1512
+#define IDC_ENOTASRECIBIR               1513
+#define IDC_LCOSTOSPREVIOS              1514
+#define IDC_LVARIOS                     1516
+#define IDC_SPRESUPUESTOOFICIAL         1519
+#define IDC_BADDPRESUPUESTO             1520
+#define IDC_BMENOSPRESUPUESTO           1521
+#define IDC_SCOSTOSPREVIOS              1522
+#define IDC_SPERSONAL                   1523
+#define IDC_SVARIOS                     1524
+#define IDC_SNOTAS                      1525
+#define IDC_SDATOSCONSORCIADOS          1526
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -367,7 +389,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1504
+#define _APS_NEXT_CONTROL_VALUE         1527
 #define _APS_NEXT_SYMED_VALUE           150
 #endif
 #endif

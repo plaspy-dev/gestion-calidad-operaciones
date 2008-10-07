@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2008-09-18 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2008-10-07 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -23,6 +23,7 @@ The 2008-09-18 snapshot contains the Win32 operator workspace. The navigator ope
 - Track staff training and its effectiveness.
 - Manage the résumé records used by human resources.
 - Consult job duties in the manual of functions.
+- Open the audit form for a proposal.
 - Open management reviews to examine the decisions and actions recorded for the quality system.
 - Use the correspondence views to review incoming and outgoing items and their replies.
 - Review the records used to evaluate contracting options.
@@ -125,7 +126,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2008-09-18 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2008-10-07 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -137,6 +138,7 @@ El corte del 2008-09-18 conserva el entorno Win32 del operador. El navegador abr
 - Registra las capacitaciones del personal y consulta su eficacia.
 - Consulta y actualiza las hojas de vida que usa recursos humanos.
 - Consulta las responsabilidades de los cargos en el manual de funciones.
+- Abre el formulario de auditoría de una propuesta.
 - Abre revisiones por la dirección para consultar las decisiones y acciones del sistema de calidad.
 - Usa las vistas de correspondencia para consultar los elementos recibidos y enviados junto a sus respuestas.
 - Consulta los registros con que se evalúan las opciones de contratación.

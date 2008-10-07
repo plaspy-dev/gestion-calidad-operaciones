@@ -105,6 +105,9 @@ void CMiscelaneosView::OnInitialUpdate()
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Clasificación UG"), 19);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Tipo producto"), 20);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Clase de verificación"), 21);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Presupuesto oficial"), 22);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Costos previos"), 23);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Requisitos propuesta"), 24);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");

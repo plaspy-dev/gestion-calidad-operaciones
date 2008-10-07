@@ -132,6 +132,7 @@
     <ClCompile Include="ActaComiteView.cpp" />
     <ClCompile Include="AdquisicionesDeBienesYServicios.cpp" />
     <ClCompile Include="ArchivosID.cpp" />
+    <ClCompile Include="AuditoriaDeLaPropuestaView.cpp" />
     <ClCompile Include="AuditoriaInternaView.cpp" />
     <ClCompile Include="BaseDeDatosRecusosHumanosView.cpp" />
     <ClCompile Include="CajaMenorView.cpp" />
@@ -189,6 +190,7 @@
     <ClInclude Include="ActaComiteView.h" />
     <ClInclude Include="AdquisicionesDeBienesYServicios.h" />
     <ClInclude Include="ArchivosID.h" />
+    <ClInclude Include="AuditoriaDeLaPropuestaView.h" />
     <ClInclude Include="AuditoriaInternaView.h" />
     <ClInclude Include="BaseDeDatosRecusosHumanosView.h" />
     <ClInclude Include="CajaMenorView.h" />

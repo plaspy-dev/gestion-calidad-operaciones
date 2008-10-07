@@ -47,7 +47,7 @@ public:
 	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
 	CEditXP m_EEntidad;
-	CEditXP m_EValor;
+	CEditFloat m_EValor;
 	CEditXP m_EMedio;
 	CComboBoxXP m_CBClase;
 	CEditXP m_EObjeto;
@@ -56,10 +56,10 @@ public:
 	CListCtrlXP m_LCIndices;
 	CListCtrlXP m_LCExperiencia;
 	CListCtrlXP m_LCPersonal;
-	CEditXP m_EKContratacion;
-	CEditXP m_EKARQ;
-	CEditXP m_EKResidual;
-	CEditXP m_EKResidualARQ;
+	CEditFloat m_EKContratacion;
+	CEditFloat m_EKARQ;
+	CEditFloat m_EKResidual;
+	CEditFloat m_EKResidualARQ;
 	CButtonXP m_BMasFechas;
 	CButtonXP m_BMasRUP;
 	CButtonXP m_BMasIndices;
@@ -98,6 +98,8 @@ public:
 	afx_msg void OnEditarIndices();
 	afx_msg void OnEditarExperiencia();
 	afx_msg void OnEditarPersonal();
+	CButtonXP m_BFiltrar;
+	afx_msg void OnBnClickedBfiltrar();
 };
 
 

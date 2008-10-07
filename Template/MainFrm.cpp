@@ -36,7 +36,7 @@
 #include "RelacionDePropuestasView.h"
 #include "VerificacionDeOpcionesDeContratacionView.h"
 #include "FactibilidadYRevisionView.h"
-
+#include "AuditoriaDeLaPropuestaView.h"
 
 
 #include "MainFrm.h"
@@ -310,8 +310,14 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Relación de propuestas", IDR_TemplateTYPE ,RUNTIME_CLASS(CRelacionDePropuestasView));
 	LoadDocument(mimenu, hRoot, "Verificación de opciones de contratación", IDR_TemplateTYPE ,RUNTIME_CLASS(CVerificacionDeOpcionesDeContratacionView));
 	LoadDocument(mimenu, hRoot, "Factibilidad y control de costos", IDR_TemplateTYPE ,RUNTIME_CLASS(CFactibilidadYRevisionView));
+	LoadDocument(mimenu, hRoot, "Auditoria de la propuesta", IDR_TemplateTYPE ,RUNTIME_CLASS(CAuditoriaDeLaPropuestaView));
 
-	hRoot= m_pNavBar.m_Tree.InsertItem("Seguimiento y control a proyectos");
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
+	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+
+	hRoot= m_pNavBar.m_Tree.InsertItem("Realización de producto");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 	mimenu= new CNewMenu();
 	mimenu->CreateMenu();
@@ -319,11 +325,16 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Ficha técnica", IDR_TemplateTYPE ,RUNTIME_CLASS(CFichaTecnicaView));
 	LoadDocument(mimenu, hRoot, "Correspondencia", IDR_TemplateTYPE ,RUNTIME_CLASS(CCorrespondenciaRecibidaView));
 
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
+	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
 
-	hRoot= m_pNavBar.m_Tree.InsertItem("Contratos");
+
+	/*hRoot= m_pNavBar.m_Tree.InsertItem("Contratos");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 	mimenu= new CNewMenu();
-	mimenu->CreateMenu();
+	mimenu->CreateMenu();*/
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Compras y servicios");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
@@ -337,6 +348,11 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Control de fotocopias", IDR_TemplateTYPE ,RUNTIME_CLASS(CControlFotocopiasView));
 	LoadDocument(mimenu, hRoot, "Requisición", IDR_TemplateTYPE ,RUNTIME_CLASS(CRequisicionView));
 
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
+	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+
 	hRoot= m_pNavBar.m_Tree.InsertItem("Financiero");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 	mimenu= new CNewMenu();
@@ -344,6 +360,11 @@ bool CMainFrame::LoadDocumentos() {
 
 	LoadDocument(mimenu, hRoot, "Movimiento bancos", IDR_TemplateTYPE ,RUNTIME_CLASS(CMovimientoBancos));
 	LoadDocument(mimenu, hRoot, "Cuentas por pagar y cobrar", IDR_TemplateTYPE ,RUNTIME_CLASS(CCuentasPorView));
+
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
+	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Gestión de recursos humanos");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
@@ -360,6 +381,11 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Perfil de cargo", IDR_TemplateTYPE ,RUNTIME_CLASS(CPerfilDeCargoView));
 	LoadDocument(mimenu, hRoot, "Verificación de competencias", IDR_TemplateTYPE ,RUNTIME_CLASS(CVerificacionDeCompetenciasView));
 
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
+	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+
 	hRoot= m_pNavBar.m_Tree.InsertItem("Gerencia");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 	mimenu= new CNewMenu();
@@ -367,7 +393,12 @@ bool CMainFrame::LoadDocumentos() {
 
 	LoadDocument(mimenu, hRoot, "Revisión por la dirección", IDR_TemplateTYPE ,RUNTIME_CLASS(CRevisionPorLaDireccionView));
 
-	hRoot= m_pNavBar.m_Tree.InsertItem("Común");
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
+	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+
+	/*hRoot= m_pNavBar.m_Tree.InsertItem("Común");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 	mimenu= new CNewMenu();
 	mimenu->CreateMenu();
@@ -375,7 +406,7 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesCorrectivasPreventivasView));
 	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView));
 	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));*/
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Calidad");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);

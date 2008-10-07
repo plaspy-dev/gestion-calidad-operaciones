@@ -44,13 +44,12 @@ public:
 	CComboBoxXP m_CBUG;
 	CEditXP m_ECodigo;
 	CComboBoxXP m_CBProducto;
-	CEditXP m_EPosibilidad;
 	CEditXP m_ECiudad;
 	CEditXP m_EEntidad;
 	CEditXP m_EProceso;
 	CEditXP m_EObjeto;
-	CEditXP m_EValorPliego;
-	CEditXP m_EValorAproximado;
+	CEditFloat m_EValorPliego;
+	CEditFloat m_EValorAproximado;
 	CEditXP m_EEjecucion;
 	CEditXP m_ELugarCierre;
 	CDateTimeCtrl m_DTFechaCierre;
@@ -71,6 +70,8 @@ public:
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	void OnEditar();
 	void OnEliminar();
+	CDateTimeCtrl m_DTExpresionInteres;
+	CDateTimeCtrl m_DTListaCorta;
 };
 
 

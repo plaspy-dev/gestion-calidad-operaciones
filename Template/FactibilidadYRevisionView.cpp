@@ -36,7 +36,6 @@ void CFactibilidadYRevisionView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_LPERSONAL, m_LCRecursosHumanos);
 	DDX_Control(pDX, IDC_LVARIOS, m_LCVarios);
 	DDX_Control(pDX, IDC_CUNIONTEMPORAL, m_CUnionTemporal);
-	DDX_Control(pDX, IDC_BADDPRESUPUESTO, m_BMasPresupuesto);
 	DDX_Control(pDX, IDC_BMASCOSTOSPREVIOS, m_BMasCostosPrevios);
 	DDX_Control(pDX, IDC_BADDPERSONAL, m_BMasRecursosHumanos);
 	DDX_Control(pDX, IDC_BMASVARIOS, m_BMasVarios);
@@ -45,7 +44,6 @@ void CFactibilidadYRevisionView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMENOSVARIOS, m_BMenosVarios);
 	DDX_Control(pDX, IDC_BMENOSPERSONAL, m_BMenosRecursosHumanos);
 	DDX_Control(pDX, IDC_BMENOSCOSTOSPREVIOS, m_BMenosCostosPrevios);
-	DDX_Control(pDX, IDC_BMENOSPRESUPUESTO, m_BMenosPresupuesto);
 	DDX_Control(pDX, IDC_SPRESUPUESTOOFICIAL, m_SPresupuesto);
 	DDX_Control(pDX, IDC_SCOSTOSPREVIOS, m_SCostosPrevios);
 	DDX_Control(pDX, IDC_SPERSONAL, m_SRecursosHumanos);
@@ -55,8 +53,6 @@ void CFactibilidadYRevisionView::DoDataExchange(CDataExchange* pDX)
 BEGIN_MESSAGE_MAP(CFactibilidadYRevisionView, CConectorFormView)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CFactibilidadYRevisionView::OnEnKillfocusEnumero)
-	ON_BN_CLICKED(IDC_BADDPRESUPUESTO, &CFactibilidadYRevisionView::OnBnClickedBaddpresupuesto)
-	ON_BN_CLICKED(IDC_BMENOSPRESUPUESTO, &CFactibilidadYRevisionView::OnBnClickedBmenospresupuesto)
 	ON_BN_CLICKED(IDC_BMENOSCOSTOSPREVIOS, &CFactibilidadYRevisionView::OnBnClickedBmenoscostosprevios)
 	ON_BN_CLICKED(IDC_BMASCOSTOSPREVIOS, &CFactibilidadYRevisionView::OnBnClickedBmascostosprevios)
 	ON_BN_CLICKED(IDC_BMENOSPERSONAL, &CFactibilidadYRevisionView::OnBnClickedBmenospersonal)
@@ -65,19 +61,16 @@ BEGIN_MESSAGE_MAP(CFactibilidadYRevisionView, CConectorFormView)
 	ON_BN_CLICKED(IDC_BMASVARIOS, &CFactibilidadYRevisionView::OnBnClickedBmasvarios)
 	ON_BN_CLICKED(IDOK, &CFactibilidadYRevisionView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CFactibilidadYRevisionView::OnBnClickedCancel)
-	ON_NOTIFY(NM_RCLICK, IDC_LPRESUPUESTOOFICIAL, &CFactibilidadYRevisionView::OnNMRClickLpresupuestooficial)
 	ON_NOTIFY(NM_RCLICK, IDC_LCOSTOSPREVIOS, &CFactibilidadYRevisionView::OnNMRClickLcostosprevios)
 	ON_NOTIFY(NM_RCLICK, IDC_LPERSONAL, &CFactibilidadYRevisionView::OnNMRClickLpersonal)
 	ON_NOTIFY(NM_RCLICK, IDC_LVARIOS, &CFactibilidadYRevisionView::OnNMRClickLvarios)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
-	ON_COMMAND(2000, OnBnClickedBaddpresupuesto)
-	ON_COMMAND(3000, OnBnClickedBmascostosprevios)
-	ON_COMMAND(4000, OnBnClickedBaddpersonal)
-	ON_COMMAND(5000, OnBnClickedBmasvarios)
-	ON_COMMAND(2001, OnEditarPresupuesto)
-	ON_COMMAND(3001, OnEditarCostosPrevios)
-	ON_COMMAND(4001, OnEditarPersonal)
-	ON_COMMAND(5001, OnEditarVarios)
+	ON_COMMAND(3000, OnEditarCostosPrevios)
+	ON_COMMAND(4000, OnEditarPersonal)
+	ON_COMMAND(5000, OnEditarVarios)
+	ON_COMMAND(3001, OnBnClickedBmenoscostosprevios)
+	ON_COMMAND(4001, OnBnClickedBmenospersonal)
+	ON_COMMAND(5001, OnBnClickedBmenosvarios)
 END_MESSAGE_MAP()
 
 
@@ -119,7 +112,7 @@ void CFactibilidadYRevisionView::OnInitialUpdate()
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
 
-	m_LCPresupuesto.SetEdit(m_LCPresupuesto.AddColumn("Concepto"));
+	m_LCPresupuesto.AddColumn("Concepto");
 	m_LCPresupuesto.SetEdit(m_LCPresupuesto.AddColumn("Porcentaje retención"));
 	m_LCPresupuesto.SetEdit(m_LCPresupuesto.AddColumn("Total porcentaje grupo"));
 	m_LCPresupuesto.SetEdit(m_LCPresupuesto.AddColumn("Valor retenido"));
@@ -165,6 +158,29 @@ void CFactibilidadYRevisionView::OnInitialUpdate()
 	m_LCVarios.AutoSizeColumns();
 	m_LCVarios.Mensaje="No hay costos previos";
 
+	CRect rect;
+	m_LCPresupuesto.GetWindowRect(rect);
+	m_LCPresupuesto.SetMinSize(CSize (rect.Width(), rect.Height()));
+	m_LCPresupuesto.SetMaxSize(CSize(-1,-1));
+
+	m_LCCostosPrevios.GetWindowRect(rect);
+	m_LCCostosPrevios.SetMinSize(CSize (rect.Width(), rect.Height()));
+	m_LCCostosPrevios.SetMaxSize(CSize(-1,-1));
+
+	m_LCRecursosHumanos.GetWindowRect(rect);
+	m_LCRecursosHumanos.SetMinSize(CSize (rect.Width(), rect.Height()));
+	m_LCRecursosHumanos.SetMaxSize(CSize(-1,-1));
+
+	m_LCVarios.GetWindowRect(rect);
+	m_LCVarios.SetMinSize(CSize (rect.Width(), rect.Height()));
+	m_LCVarios.SetMaxSize(CSize(-1,-1));
+
+	CQuery query("shared");
+	query+="id";
+	query+="nombre";
+	m_pConector->Query(query.GetSelect("nReservado=22 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedpresupuesto, this);
+	m_pConector->Query(query.GetSelect("nReservado=23 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedcostosprevios, this);
+
 	OnBnClickedCancel();
 }
 
@@ -184,10 +200,22 @@ void CFactibilidadYRevisionView::Clean() {
 	m_ENotasConsorcio.Text="";
 	m_ENotasAdicion.Text="";
 	m_ENotasValorARecibir.Text="";
-	m_LCPresupuesto.DeleteAllItems();
+	for(int i=0; i<m_LCPresupuesto.GetItemCount(); i++) {
+		for(int j=1; j<m_LCPresupuesto.GetColumnCount(); j++) {
+			m_LCPresupuesto.SetItemText(i, j, "");
+		}
+		m_LCPresupuesto.SetItemData(i, 0);
+	}
+	m_LCPresupuesto.UpdateSize();
 	m_LCCostosPrevios.DeleteAllItems();
+	for(int i=0; i<m_saCostosPrevios.GetCount(); i++) {
+		m_LCCostosPrevios.SetItemText(m_LCCostosPrevios.AddItem(""), 2, m_saCostosPrevios[i]);
+	}
+	m_LCPresupuesto.UpdateSize();
 	m_LCRecursosHumanos.DeleteAllItems();
+	m_LCRecursosHumanos.UpdateSize();
 	m_LCVarios.DeleteAllItems();
+	m_LCVarios.UpdateSize();
 	m_CUnionTemporal.SetCheck(0);
 	m_CUnionTemporal.UpdateControlledDlgItems();
 }
@@ -269,7 +297,15 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				m_pConector->Query(varios.GetSelect(temp), query_varios , this);
 			} else if(query.GetID()==query_presupuesto) {
 
-				int pos= m_LCPresupuesto.AddItem(query["concepto"]);
+				int pos=-1;
+				for(int i=0; i<m_LCPresupuesto.GetItemCount(); i++) {
+					if(m_LCPresupuesto.GetItemText(i, 0)==query["concepto"]) {
+						pos=i;
+						break;
+					}
+				}
+				if(pos==-1) 
+					pos= m_LCPresupuesto.AddItem(query["concepto"]);
 				m_LCPresupuesto.SetItemText(pos, 1, query["porcentaje"]);
 				m_LCPresupuesto.SetItemText(pos, 2, query["totalporcentaje"]);
 				m_LCPresupuesto.SetItemText(pos, 3, query["valor"]);
@@ -277,7 +313,16 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				m_LCPresupuesto.SetItemData(pos, atoi(query["id"]));
 			} else if(query.GetID()==query_costosprevios) {
 
-				int pos= m_LCCostosPrevios.AddItem(query["codigo"]);
+				int pos=-1;
+				for(int i=0; i<m_LCCostosPrevios.GetItemCount(); i++) {
+					if(m_LCCostosPrevios.GetItemText(i, 2)==query["item"]) {
+						pos=i;
+						break;
+					}
+				}
+				if(pos==-1)
+					pos= m_LCCostosPrevios.AddItem("");
+				m_LCCostosPrevios.SetItemText(pos, 0, query["codigo"]);
 				m_LCCostosPrevios.SetItemText(pos, 1,query["numero"]);
 				m_LCCostosPrevios.SetItemText(pos, 2,query["item"]);
 				m_LCCostosPrevios.SetItemText(pos, 3,query["observaciones"]);
@@ -308,6 +353,11 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				m_LCVarios.SetItemText(pos, 5,query["unitario"]);
 				m_LCVarios.SetItemText(pos, 6,query["total"]);
 				m_LCVarios.SetItemData(pos, atoi(query["id"]));
+			} else if(query.GetID()==query_sharedpresupuesto) {
+				m_LCPresupuesto.AddItem(query["nombre"]);
+			} else if(query.GetID()==query_sharedcostosprevios) {
+				m_saCostosPrevios.Add(query["nombre"]);
+				m_LCCostosPrevios.SetItemText(m_LCCostosPrevios.AddItem(""), 2, query["nombre"]);
 			}
 			break;
 		case QUERY_END:
@@ -315,18 +365,29 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				
 				m_LCPresupuesto.Mensaje="No se encontro presupuesto";
 				m_LCPresupuesto.AutoSizeColumns();
+				m_LCPresupuesto.UpdateSize();
 			} else if(query.GetID()==query_costosprevios) {
 
 				m_LCCostosPrevios.Mensaje="No se encontraron costos previos";
 				m_LCCostosPrevios.AutoSizeColumns();
+				m_LCCostosPrevios.UpdateSize();
 			} else if(query.GetID()==query_recursoshumanos) {
 
 				m_LCRecursosHumanos.Mensaje="No se encontraron recursos humanos";
 				m_LCRecursosHumanos.AutoSizeColumns();
+				m_LCRecursosHumanos.UpdateSize();
 			} else if(query.GetID()==query_varios) {
 
 				m_LCVarios.Mensaje="No se encontraron costos varios";
 				m_LCVarios.AutoSizeColumns();
+				m_LCVarios.UpdateSize();
+			} else if(query.GetID()==query_sharedpresupuesto) {
+				m_LCPresupuesto.AutoSizeColumns();
+				m_LCPresupuesto.UpdateSize();
+			} else if(query.GetID()==query_sharedcostosprevios) {
+				
+				m_LCCostosPrevios.AutoSizeColumns();
+				m_LCCostosPrevios.UpdateSize();
 			}
 			break;
 	}
@@ -354,24 +415,6 @@ void CFactibilidadYRevisionView::OnEnKillfocusEnumero()
 	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_factibilidad, this);
 }
 
-void CFactibilidadYRevisionView::OnBnClickedBaddpresupuesto()
-{
-	m_LCPresupuesto.EditCampo(0, m_LCPresupuesto.AddItem(""));
-}
-
-void CFactibilidadYRevisionView::OnBnClickedBmenospresupuesto()
-{
-	if(m_LCPresupuesto.SelectedIndex==-1)
-		return;
-	if(m_LCPresupuesto.GetItemData(m_LCPresupuesto.SelectedIndex)) {
-
-		CString temp;
-		temp.Format("DELETE FROM presupuesto_factibilidad WHERE id='%d'", m_LCPresupuesto.GetItemData(m_LCPresupuesto.SelectedIndex));
-		m_pConector->Query(temp);
-	}
-	m_LCPresupuesto.DeleteItem(m_LCPresupuesto.SelectedIndex);
-}
-
 void CFactibilidadYRevisionView::OnBnClickedBmenoscostosprevios()
 {
 	if(m_LCCostosPrevios.SelectedIndex==-1)
@@ -383,11 +426,14 @@ void CFactibilidadYRevisionView::OnBnClickedBmenoscostosprevios()
 		m_pConector->Query(temp);
 	}
 	m_LCCostosPrevios.DeleteItem(m_LCCostosPrevios.SelectedIndex);
+	m_LCCostosPrevios.UpdateSize();
 }
 
 void CFactibilidadYRevisionView::OnBnClickedBmascostosprevios()
 {
-	m_LCCostosPrevios.EditCampo(0, m_LCCostosPrevios.AddItem(""));
+	int pos=m_LCCostosPrevios.AddItem("");
+	m_LCCostosPrevios.UpdateSize();
+	m_LCCostosPrevios.EditCampo(0, pos);
 }
 
 void CFactibilidadYRevisionView::OnBnClickedBmenospersonal()
@@ -401,11 +447,14 @@ void CFactibilidadYRevisionView::OnBnClickedBmenospersonal()
 		m_pConector->Query(temp);
 	}
 	m_LCRecursosHumanos.DeleteItem(m_LCRecursosHumanos.SelectedIndex);
+	m_LCRecursosHumanos.UpdateSize();
 }
 
 void CFactibilidadYRevisionView::OnBnClickedBaddpersonal()
 {
-	m_LCRecursosHumanos.EditCampo(0, m_LCRecursosHumanos.AddItem(""));
+	int pos=m_LCRecursosHumanos.AddItem("");
+	m_LCRecursosHumanos.UpdateSize();
+	m_LCRecursosHumanos.EditCampo(0, pos);
 }
 
 void CFactibilidadYRevisionView::OnBnClickedBmenosvarios()
@@ -419,11 +468,14 @@ void CFactibilidadYRevisionView::OnBnClickedBmenosvarios()
 		m_pConector->Query(temp);
 	}
 	m_LCVarios.DeleteItem(m_LCVarios.SelectedIndex);
+	m_LCVarios.UpdateSize();
 }
 
 void CFactibilidadYRevisionView::OnBnClickedBmasvarios()
 {
-	m_LCVarios.EditCampo(0, m_LCVarios.AddItem(""));
+	int pos=m_LCVarios.AddItem("");
+	m_LCVarios.UpdateSize();
+	m_LCVarios.EditCampo(0, pos);
 }
 
 void CFactibilidadYRevisionView::OnBnClickedOk()
@@ -543,23 +595,6 @@ void CFactibilidadYRevisionView::OnBnClickedCancel()
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM factibilidad", query_numero, this);
 }
 
-void CFactibilidadYRevisionView::OnNMRClickLpresupuestooficial(NMHDR *pNMHDR, LRESULT *pResult)
-{
-	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
-	if(pNMItemActivate->iItem!=-1) {
-		CNewMenu menu;
-		menu.CreatePopupMenu();
-		menu.AppendMenu(MF_STRING, 2000, "&Editar");
-		menu.AppendMenu(MF_STRING, 2001, "&Eliminar");
-		menu.SetDefaultItem(0, TRUE);
-
-		POINT point;
-		GetCursorPos( &point );
-		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
-	}
-	*pResult = 0;
-}
-
 void CFactibilidadYRevisionView::OnNMRClickLcostosprevios(NMHDR *pNMHDR, LRESULT *pResult)
 {
 	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
@@ -609,13 +644,6 @@ void CFactibilidadYRevisionView::OnNMRClickLvarios(NMHDR *pNMHDR, LRESULT *pResu
 		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
 	}
 	*pResult = 0;
-}
-
-void CFactibilidadYRevisionView::OnEditarPresupuesto() {
-	
-	if(m_LCPresupuesto.SelectedIndex==-1)
-		return;
-	m_LCPresupuesto.EditCampo(0, m_LCPresupuesto.SelectedIndex);
 }
 
 void CFactibilidadYRevisionView::OnEditarCostosPrevios() {

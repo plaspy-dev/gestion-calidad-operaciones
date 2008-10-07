@@ -13,6 +13,7 @@ class CFactibilidadYRevisionView : public CConectorFormView
 protected:
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
+	CStringArray	m_saCostosPrevios;
 	CFactibilidadYRevisionView();           // protected constructor used by dynamic creation
 	virtual ~CFactibilidadYRevisionView();
 
@@ -25,6 +26,8 @@ public:
 		query_costosprevios,
 		query_recursoshumanos,
 		query_varios,
+		query_sharedpresupuesto,
+		query_sharedcostosprevios,
 	};
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
@@ -50,12 +53,11 @@ public:
 	CEditXP m_ENotasConsorcio;
 	CEditXP m_ENotasAdicion;
 	CEditXP m_ENotasValorARecibir;
-	CListCtrlXP m_LCPresupuesto;
-	CListCtrlXP m_LCCostosPrevios;
-	CListCtrlXP m_LCRecursosHumanos;
-	CListCtrlXP m_LCVarios;
+	CListCtrlSize m_LCPresupuesto;
+	CListCtrlSize m_LCCostosPrevios;
+	CListCtrlSize m_LCRecursosHumanos;
+	CListCtrlSize m_LCVarios;
 	CCheckBoxSeparator m_CUnionTemporal;
-	CButtonXP m_BMasPresupuesto;
 	CButtonXP m_BMasCostosPrevios;
 	CButtonXP m_BMasRecursosHumanos;
 	CButtonXP m_BMasVarios;
@@ -64,14 +66,11 @@ public:
 	CButtonXP m_BMenosVarios;
 	CButtonXP m_BMenosRecursosHumanos;
 	CButtonXP m_BMenosCostosPrevios;
-	CButtonXP m_BMenosPresupuesto;
 	CStaticSeparator m_SPresupuesto;
 	CStaticSeparator m_SCostosPrevios;
 	CStaticSeparator m_SRecursosHumanos;
 	CStaticSeparator m_SCostosVarios;
 	afx_msg void OnEnKillfocusEnumero();
-	afx_msg void OnBnClickedBaddpresupuesto();
-	afx_msg void OnBnClickedBmenospresupuesto();
 	afx_msg void OnBnClickedBmenoscostosprevios();
 	afx_msg void OnBnClickedBmascostosprevios();
 	afx_msg void OnBnClickedBmenospersonal();
@@ -80,12 +79,10 @@ public:
 	afx_msg void OnBnClickedBmasvarios();
 	afx_msg void OnBnClickedOk();
 	afx_msg void OnBnClickedCancel();
-	afx_msg void OnNMRClickLpresupuestooficial(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnNMRClickLcostosprevios(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnNMRClickLpersonal(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnNMRClickLvarios(NMHDR *pNMHDR, LRESULT *pResult);
 
-	afx_msg void OnEditarPresupuesto();
 	afx_msg void OnEditarCostosPrevios();
 	afx_msg void OnEditarPersonal();
 	afx_msg void OnEditarVarios();

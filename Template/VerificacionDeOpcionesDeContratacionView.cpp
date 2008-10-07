@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "VerificacionDeOpcionesDeContratacionView.h"
-
+# include "FiltroDlg.h"
 
 // CVerificacionDeOpcionesDeContratacionView
 
@@ -53,6 +53,7 @@ void CVerificacionDeOpcionesDeContratacionView::DoDataExchange(CDataExchange* pD
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDC_SDATOSBASICOS, m_SDatosBasicos);
 	DDX_Control(pDX, IDC_SVERIFICACION, m_SVerificaciones);
+	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
 }
 
 BEGIN_MESSAGE_MAP(CVerificacionDeOpcionesDeContratacionView, CConectorFormView)
@@ -86,6 +87,7 @@ BEGIN_MESSAGE_MAP(CVerificacionDeOpcionesDeContratacionView, CConectorFormView)
 	ON_COMMAND(5000,OnEditarExperiencia)
 	ON_COMMAND(6000,OnEditarPersonal)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_BN_CLICKED(IDC_BFILTRAR, &CVerificacionDeOpcionesDeContratacionView::OnBnClickedBfiltrar)
 END_MESSAGE_MAP()
 
 // CVerificacionDeOpcionesDeContratacionView diagnostics
@@ -123,7 +125,7 @@ void CVerificacionDeOpcionesDeContratacionView::OnInitialUpdate()
 	m_LCFechas.Mensaje="No hay Fechas";
 
 	m_LCRUP.SetEdit(m_LCRUP.AddColumn("Actividad"));
-	m_LCRUP.SetEdit(m_LCRUP.AddColumn("Consultor"));
+	m_LCRUP.SetEdit(m_LCRUP.AddColumn("Especialidad"));
 	m_LCRUP.SetEdit(m_LCRUP.AddColumn("Cumple"));
 	m_LCRUP.SetImageList(&m_imageList2,LVSIL_SMALL);
 	m_LCRUP.AutoSizeColumns();
@@ -201,14 +203,14 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 				m_szCurrentID= m_szCurrentNumero;
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
 				m_EEntidad.Text=query["entidad"];
-				m_EValor.Text=query["valor"];
+				m_EValor.SetNumero(query["valor"]);
 				m_EMedio.Text=query["medio"];
 				m_CBClase.SelectedData= atoi(query["clase"]);
 				m_EObjeto.Text=query["objeto"];
-				m_EKContratacion.Text=query["kcontratacion"];
-				m_EKARQ.Text=query["karq"];
-				m_EKResidual.Text=query["kresidual"];
-				m_EKResidualARQ.Text=query["kresidualarq"];
+				m_EKContratacion.SetNumero(query["kcontratacion"]);
+				m_EKARQ.SetNumero(query["karq"]);
+				m_EKResidual.SetNumero(query["kresidual"]);
+				m_EKResidualARQ.SetNumero(query["kresidualarq"]);
 				m_EObservaciones.Text=query["observaciones"];
 
 				CString temp;
@@ -224,7 +226,7 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 				CQuery rup("rup_verifiacion_opciones_contratacion");
 				rup+="id";
 				rup+="actividad";
-				rup+="consultor";
+				rup+="especialidad";
 				rup+="cumple";
 				m_LCRUP.Mensaje="Cargando incripciones";
 				m_pConector->Query(rup.GetSelect(temp), query_rup, this);
@@ -262,7 +264,7 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 			} else if(query.GetID()==query_rup) {
 
 				int pos= m_LCRUP.AddItem(query["actividad"]);
-				m_LCRUP.SetItemText(pos, 1, query["consultor"]);
+				m_LCRUP.SetItemText(pos, 1, query["especialidad"]);
 				m_LCRUP.SetItemText(pos, 2, query["cumple"]);
 				m_LCRUP.SetItemData(pos, atoi(query["id"]));
 			} else if(query.GetID()==query_indices) {
@@ -576,15 +578,15 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedOk()
 	query["fecha"]= tiempo.GetFormatoMysql();
 
 	query["entidad"]= m_EEntidad.Text;
-	query["valor"]= m_EValor.Text;
+	query["valor"]= m_EValor.GetNumero();
 	query["medio"]= m_EMedio.Text;
 	temp.Format("%d", m_CBClase.SelectedData);
 	query["clase"]=temp;
 	query["objeto"]= m_EObjeto.Text;
-	query["kcontratacion"]= m_EKContratacion.Text;
-	query["karq"]= m_EKARQ.Text;
-	query["kresidual"]= m_EKResidual.Text;
-	query["kresidualarq"]= m_EKResidualARQ.Text;
+	query["kcontratacion"]= m_EKContratacion.GetNumero();
+	query["karq"]= m_EKARQ.GetNumero();
+	query["kresidual"]= m_EKResidual.GetNumero();
+	query["kresidualarq"]= m_EKResidualARQ.GetNumero();
 	query["observaciones"]= m_EObservaciones.Text;
 	
 	if(m_szCurrentID.IsEmpty()) {
@@ -618,7 +620,7 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedOk()
 
 		CQuery temporal("rup_verifiacion_opciones_contratacion");
 		temporal["actividad"]=m_LCRUP.GetItemText(i, 0);
-		temporal["consultor"]=m_LCRUP.GetItemText(i, 1);
+		temporal["especialidad"]=m_LCRUP.GetItemText(i, 1);
 		temporal["cumple"]=m_LCRUP.GetItemText(i, 2);
 
 		if(m_LCRUP.GetItemData(i)) {
@@ -682,3 +684,23 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedOk()
 	OnBnClickedCancel();
 }
 
+
+void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBfiltrar()
+{
+	if(m_EEntidad.Text.IsEmpty()) {
+		SetErrorEx(&m_EEntidad, "Por favor ingrese una entidad", 2, "verificacionopcionescontratacion");
+		return ;
+	}
+	CQuery query("verificacion_opciones_contratacion");
+
+	query["Número"]="id";
+	query["Entidad"]="entidad";
+	query["Fecha"]="DATE_FORMAT(fecha, '%d/%m/%Y')";
+
+	CFiltroDlg dlg(m_pConector, query.GetSelect("entidad LIKE '%" + m_EEntidad.Text + "%'"), "Entidad " + m_EEntidad.Text);
+	if(dlg.DoModal()==IDOK) {
+		m_szCurrentNumero="";
+		m_ENumero.Text= dlg.GetSeleccion();
+		OnEnKillfocusEnumero();
+	}
+}

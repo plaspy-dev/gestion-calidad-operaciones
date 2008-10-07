@@ -30,7 +30,6 @@ void CRelacionDePropuestasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CUG, m_CBUG);
 	DDX_Control(pDX, IDC_ECODIGO, m_ECodigo);
 	DDX_Control(pDX, IDC_CPRODUCTO, m_CBProducto);
-	DDX_Control(pDX, IDC_EPOSIBILIDAD, m_EPosibilidad);
 	DDX_Control(pDX, IDC_ECIUDAD, m_ECiudad);
 	DDX_Control(pDX, IDC_EENTIDAD, m_EEntidad);
 	DDX_Control(pDX, IDC_EPROCESO, m_EProceso);
@@ -46,6 +45,8 @@ void CRelacionDePropuestasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BCANCELAR, m_BCancelar);
 	DDX_Control(pDX, IDC_LPROPUESTAS, m_LCPropuestas);
 	DDX_Control(pDX, IDC_EEJECUCION, m_EEjecucion);
+	DDX_Control(pDX, IDC_DEXPRESIONINTERES, m_DTExpresionInteres);
+	DDX_Control(pDX, IDC_DLISTACORTA, m_DTListaCorta);
 }
 
 BEGIN_MESSAGE_MAP(CRelacionDePropuestasView, CConectorFormView)
@@ -94,16 +95,17 @@ void CRelacionDePropuestasView::OnInitialUpdate()
 	m_LCPropuestas.AddColumn("UG");
 	m_LCPropuestas.AddColumn("Código");
 	m_LCPropuestas.AddColumn("Producto");
-	m_LCPropuestas.AddColumn("Posibilidad");
 	m_LCPropuestas.AddColumn("Ciudad");
+	m_LCPropuestas.SetType(m_LCPropuestas.AddColumn("Tiempo ejecución"), CListCtrlXP::tipocol_numero);
 	m_LCPropuestas.AddColumn("Entidad");
 	m_LCPropuestas.AddColumn("Proceso");
 	m_LCPropuestas.AddColumn("Objeto");
 	m_LCPropuestas.SetType(m_LCPropuestas.AddColumn("Valor pliego"), CListCtrlXP::tipocol_double);
 	m_LCPropuestas.SetType(m_LCPropuestas.AddColumn("Valor aproximado"), CListCtrlXP::tipocol_double);
-	m_LCPropuestas.AddColumn("Tiempo ejecución");
 	m_LCPropuestas.AddColumn("Lugar cierre esperado");
 	m_LCPropuestas.SetType(m_LCPropuestas.AddColumn("Fecha cierre esperado"), CListCtrlXP::tipocol_fechahora);
+	m_LCPropuestas.SetType(m_LCPropuestas.AddColumn("Fecha expresión de interes"), CListCtrlXP::tipocol_fechahora);
+	m_LCPropuestas.SetType(m_LCPropuestas.AddColumn("Fecha lista corta"), CListCtrlXP::tipocol_fechahora);
 	m_LCPropuestas.SetType(m_LCPropuestas.AddColumn("Apertura real"), CListCtrlXP::tipocol_fechahora);
 	m_LCPropuestas.SetType(m_LCPropuestas.AddColumn("Cierre real"), CListCtrlXP::tipocol_fechahora);
 	m_LCPropuestas.AddColumn("Observaciones");
@@ -149,7 +151,6 @@ void CRelacionDePropuestasView::OnNMKillfocusDfecha(NMHDR *pNMHDR, LRESULT *pRes
 	query+="UG";
 	query+="codigo";
 	query+="producto";
-	query+="posibilidad";
 	query+="ciudad";
 	query+="entidad";
 	query+="proceso";
@@ -162,6 +163,8 @@ void CRelacionDePropuestasView::OnNMKillfocusDfecha(NMHDR *pNMHDR, LRESULT *pRes
 	query+="aperturareal";
 	query+="cierrereal";
 	query+="observaciones";
+	query+="expresioninteres";
+	query+="listacorta";
 
 	m_pConector->Query(query.GetSelect("fecha='" + temp + "'"), query_propuestas, this);
 
@@ -210,13 +213,12 @@ void CRelacionDePropuestasView::OnBnClickedBagregar()
 	query["codigo"]=m_ECodigo.Text;
 	temp.Format("%d", m_CBProducto.SelectedData);
 	query["producto"]=temp;
-	query["posibilidad"]=m_EPosibilidad.Text;
 	query["ciudad"]=m_ECiudad.Text;
 	query["entidad"]=m_EEntidad.Text;
 	query["proceso"]=m_EProceso.Text;
 	query["objeto"]=m_EObjeto.Text;
-	query["valorpliego"]=m_EValorPliego.Text;
-	query["valoraprox"]=m_EValorAproximado.Text;
+	query["valorpliego"]=m_EValorPliego.GetNumero();
+	query["valoraprox"]=m_EValorAproximado.GetNumero();
 	query["ejecucion"]=m_EEjecucion.Text;
 	query["lugarcierre"]=m_ELugarCierre.Text;
 	m_DTFechaCierre.GetTime(tiempo);
@@ -226,6 +228,10 @@ void CRelacionDePropuestasView::OnBnClickedBagregar()
 	m_DTCierreReal.GetTime(tiempo);
 	query["cierrereal"]=tiempo.GetFormatoMysql();
 	query["observaciones"]=m_EObservaciones.Text;
+	m_DTExpresionInteres.GetTime(tiempo);
+	query["expresioninteres"]= tiempo.GetFormatoMysql();
+	m_DTListaCorta.GetTime(tiempo);
+	query["listacorta"]= tiempo.GetFormatoMysql();
 
 	if(m_dwCurrentID) {
 
@@ -291,7 +297,6 @@ void CRelacionDePropuestasView::Clean() {
 	m_CBUG.Text="";
 	m_ECodigo.Text="";
 	m_CBProducto.Text="";
-	m_EPosibilidad.Text="";
 	m_ECiudad.Text="";
 	m_EEntidad.Text="";
 	m_EProceso.Text="";
@@ -306,6 +311,8 @@ void CRelacionDePropuestasView::Clean() {
 	m_DTFechaCierre.SetTime(tiempo);
 	m_DTAperturaReal.SetTime(tiempo);
 	m_DTCierreReal.SetTime(tiempo);
+	m_DTExpresionInteres.SetTime(tiempo);
+	m_DTListaCorta.SetTime(tiempo);
 	
 	m_LCPropuestas.DeleteAllItems();
 	m_LCPropuestas.UpdateSize();
@@ -345,22 +352,25 @@ LRESULT CRelacionDePropuestasView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) 
 				m_CBProducto.SelectedData= atoi(query["producto"]);
 				m_LCPropuestas.Text[pos][6]= m_CBProducto.Text;
 				m_CBProducto.Text= temp;
-				m_LCPropuestas.Text[pos][7]= query["posibilidad"];
-				m_LCPropuestas.Text[pos][8]= query["ciudad"];
+				m_LCPropuestas.Text[pos][7]= query["ciudad"];
+				m_LCPropuestas.Text[pos][8]= query["ejecucion"];
 				m_LCPropuestas.Text[pos][9]= query["entidad"];
 				m_LCPropuestas.Text[pos][10]= query["proceso"];
 				m_LCPropuestas.Text[pos][11]= query["objeto"];
-				m_LCPropuestas.Text[pos][12]= query["valorpliego"];
-				m_LCPropuestas.Text[pos][13]= query["valoraprox"];
-				m_LCPropuestas.Text[pos][14]= query["ejecucion"];
-				m_LCPropuestas.Text[pos][15]= query["lugarcierre"];
+				m_LCPropuestas.Text[pos][12]= CEditFloat::GetFormatNumber(query["valorpliego"]);
+				m_LCPropuestas.Text[pos][13]= CEditFloat::GetFormatNumber(query["valoraprox"]);
+				m_LCPropuestas.Text[pos][14]= query["lugarcierre"];
 				tiempo.SetStringDateTime(query["fechacierre"]);
+				m_LCPropuestas.Text[pos][15]= tiempo.GetFecha();
+				tiempo.SetStringDateTime(query["expresioninteres"]);
 				m_LCPropuestas.Text[pos][16]= tiempo.GetFecha();
-				tiempo.SetStringDateTime(query["aperturareal"]);
+				tiempo.SetStringDateTime(query["listacorta"]);
 				m_LCPropuestas.Text[pos][17]= tiempo.GetFecha();
-				tiempo.SetStringDateTime(query["cierrereal"]);
+				tiempo.SetStringDateTime(query["aperturareal"]);
 				m_LCPropuestas.Text[pos][18]= tiempo.GetFecha();
-				m_LCPropuestas.Text[pos][19]= query["observaciones"];
+				tiempo.SetStringDateTime(query["cierrereal"]);
+				m_LCPropuestas.Text[pos][19]= tiempo.GetFecha();
+				m_LCPropuestas.Text[pos][20]= query["observaciones"];
 
 			} else if(query.GetID()==query_tipo) {
 				m_CBTipo.SetItemData(m_CBTipo.AddString(query["nombre"]), atoi(query["id"]));
@@ -396,23 +406,27 @@ void CRelacionDePropuestasView::OnEditar() {
 	m_CBUG.Text= m_LCPropuestas.Text[pos][4];
 	m_ECodigo.Text= m_LCPropuestas.Text[pos][5];
 	m_CBProducto.Text= m_LCPropuestas.Text[pos][6];
-	m_EPosibilidad.Text= m_LCPropuestas.Text[pos][7];
-	m_ECiudad.Text= m_LCPropuestas.Text[pos][8];
+	m_ECiudad.Text= m_LCPropuestas.Text[pos][7];
+	m_EEjecucion.Text= m_LCPropuestas.Text[pos][8];
 	m_EEntidad.Text= m_LCPropuestas.Text[pos][9];
 	m_EProceso.Text= m_LCPropuestas.Text[pos][10];
 	m_EObjeto.Text= m_LCPropuestas.Text[pos][11];
-	m_EValorPliego.Text= m_LCPropuestas.Text[pos][12];
-	m_EValorAproximado.Text= m_LCPropuestas.Text[pos][13];
-	m_EEjecucion.Text= m_LCPropuestas.Text[pos][14];
-	m_ELugarCierre.Text= m_LCPropuestas.Text[pos][15];
+	m_EValorPliego.SetNumero(CEditFloat::GetNormal(m_LCPropuestas.Text[pos][12]));
+	m_EValorAproximado.SetNumero(CEditFloat::GetNormal(m_LCPropuestas.Text[pos][13]));
+	
+	m_ELugarCierre.Text= m_LCPropuestas.Text[pos][14];
 
-	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][16]);
+	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][15]);
 	m_DTFechaCierre.SetTime(tiempo);
+	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][16]);
+	m_DTExpresionInteres.SetTime(tiempo);
 	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][17]);
-	m_DTAperturaReal.SetTime(tiempo);
+	m_DTListaCorta.SetTime(tiempo);
 	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][18]);
+	m_DTAperturaReal.SetTime(tiempo);
+	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][19]);
 	m_DTCierreReal.SetTime(tiempo);
-	m_EObservaciones.Text= m_LCPropuestas.Text[pos][19];
+	m_EObservaciones.Text= m_LCPropuestas.Text[pos][20];
 
 	m_BAgregar.SetWindowText("Editar");
 }

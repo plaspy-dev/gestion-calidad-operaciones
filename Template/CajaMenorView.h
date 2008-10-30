@@ -14,6 +14,7 @@ protected:
 	CCajaMenorView();           // protected constructor used by dynamic creation
 	virtual ~CCajaMenorView();
 	DWORD_PTR	m_dwCurrentCaja;
+	CMiscelaneosEx	m_pIDS;
 	enum {
 		query_cajamenor=1,
 		query_insertar,
@@ -49,6 +50,10 @@ public:
 	void OnEditar();
 	void OnEliminar();
 	CComboBoxXP m_CBTipo;
+	CButton m_CAprobado;
+	afx_msg void OnNMClickLcajamenor(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLcajamenor(NMHDR *pNMHDR, LRESULT *pResult);
+	void UpdateAutorizacion(int index);
 };
 
 

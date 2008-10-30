@@ -72,7 +72,7 @@
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <AdditionalOptions>/Zc:forScope- /wd4430 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
     </ClCompile>
     <ResourceCompile>
@@ -106,7 +106,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <AdditionalOptions>/Zc:forScope- /wd4430 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
     </ClCompile>
     <ResourceCompile>
@@ -162,7 +162,7 @@
     <ClCompile Include="InformeAuditoriaCalidad.cpp" />
     <ClCompile Include="ItinerarioDlg.cpp" />
     <ClCompile Include="ListaVerificacionAuditoriaView.cpp" />
-    <ClCompile Include="LocalStartupBuild.cpp" />
+    <ClCompile Include="MainFrm.cpp" />
     <ClCompile Include="ManualDeFuncionesView.cpp" />
     <ClCompile Include="MovimientoBancos.cpp" />
     <ClCompile Include="NoConformidadesView.cpp" />
@@ -173,6 +173,7 @@
     <ClCompile Include="PerfilDeCargoView.cpp" />
     <ClCompile Include="ProgramaAuditoriaDlg.cpp" />
     <ClCompile Include="ProgramaDeAuditoriaView.cpp" />
+    <ClCompile Include="ProveedorDlg.cpp" />
     <ClCompile Include="RelacionDePropuestasView.cpp" />
     <ClCompile Include="RequisicionView.cpp" />
     <ClCompile Include="RevisionPorLaDireccionView.cpp" />
@@ -233,6 +234,7 @@
     <ClInclude Include="PerfilDeCargoView.h" />
     <ClInclude Include="ProgramaAuditoriaDlg.h" />
     <ClInclude Include="ProgramaDeAuditoriaView.h" />
+    <ClInclude Include="ProveedorDlg.h" />
     <ClInclude Include="RelacionDePropuestasView.h" />
     <ClInclude Include="RequisicionView.h" />
     <ClInclude Include="Resource.h" />

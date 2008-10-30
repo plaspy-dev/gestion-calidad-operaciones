@@ -80,10 +80,9 @@ void CRequisicionView::OnInitialUpdate()
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
 	m_LCSolicitudes.SetImageList(&m_imageList2,LVSIL_SMALL);
 
-	CEdit *edit=m_LCSolicitudes.SetEdit(0);
-	edit->ModifyStyle(0, ES_NUMBER | ES_RIGHT);
+	m_LCSolicitudes.SetEdit(0, CListCtrlXP::tipocol_numero);
 	m_LCSolicitudes.SetEdit(1);
-	edit=m_LCSolicitudes.SetEdit(2);
+	m_LCSolicitudes.SetEdit(2);
 
 	m_LCSolicitudes.AutoSizeColumns();
 	m_LCSolicitudes.Mensaje="No hay solicitudes";

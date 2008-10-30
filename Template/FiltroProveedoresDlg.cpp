@@ -109,6 +109,8 @@ LRESULT CFiltroProveedoresDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCProveedores.Mensaje="No se encontraron evaluaciones";
 				m_LCProveedores.AutoSizeColumns();
 				m_BAceptar.EnableWindow(m_LCProveedores.GetItemCount()>0);
+				if(m_LCProveedores.GetItemCount()>0)
+					m_LCProveedores.SelectedIndex=0;
 			}
 			break;
 	}

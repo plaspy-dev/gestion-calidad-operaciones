@@ -31,6 +31,7 @@ void CCajaMenorView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_LCAJAMENOR, m_LCCaja);
 	DDX_Control(pDX, IDC_CTIPO, m_CBTipo);
+	DDX_Control(pDX, IDC_CAPROBADO, m_CAprobado);
 }
 
 BEGIN_MESSAGE_MAP(CCajaMenorView, CConectorFormView)
@@ -41,8 +42,9 @@ BEGIN_MESSAGE_MAP(CCajaMenorView, CConectorFormView)
 	ON_COMMAND(2000, OnEditar)
 	ON_COMMAND(2001, OnEliminar)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_NOTIFY(NM_CLICK, IDC_LCAJAMENOR, &CCajaMenorView::OnNMClickLcajamenor)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LCAJAMENOR, &CCajaMenorView::OnLvnKeydownLcajamenor)
 END_MESSAGE_MAP()
-
 
 // CCajaMenorView diagnostics
 
@@ -68,6 +70,7 @@ void CCajaMenorView::OnInitialUpdate()
 	AddAnchor(IDC_EVALOR, TOP_LEFT);
 	AddAnchor(IDC_ECONCEPTO, TOP_LEFT);
 	AddAnchor(IDC_DFECHA, TOP_LEFT);
+	AddAnchor(IDC_CAPROBADO, TOP_LEFT);
 	AddAnchor(IDC_SCODIGO, TOP_LEFT);
 	AddAnchor(IDC_SVALOR, TOP_LEFT);
 	AddAnchor(IDC_SCONCEPTO, TOP_LEFT);
@@ -91,6 +94,7 @@ void CCajaMenorView::OnInitialUpdate()
 	m_LCCaja.AddColumn("Débito", CListCtrlXP::tipocol_double);
 	m_LCCaja.AddColumn("Crédito", CListCtrlXP::tipocol_double);
 	m_LCCaja.AddColumn("Saldo", CListCtrlXP::tipocol_double);
+	m_LCCaja.SetExtendedStyle(LVS_EX_GRIDLINES | LVS_EX_CHECKBOXES);
 
 	m_LCCaja.SetOrdenable(true);
 	m_LCCaja.Mensaje="Cargando caja menor";
@@ -102,6 +106,7 @@ void CCajaMenorView::OnInitialUpdate()
 	query+="fecha";
 	query+="codigo";
 	query+="concepto";
+	query+="aprobado";
 	query+="valor";
 
 	m_pConector->Query(query.GetSelect("", "ORDER BY fecha ASC"), query_cajamenor, this);
@@ -130,6 +135,9 @@ void CCajaMenorView::OnBnClickedOk()
 	query["fecha"]= tiempo.GetFormatoMysql();
 	query["codigo"]= m_ECodigo.Text;
 	query["concepto"]= m_EConcepto.Text;
+	CString temp;
+	temp.Format("%d", m_CAprobado.GetCheck());
+	query["aprobado"]= temp;
 
 	if(m_CBTipo.SelectedData==1)
 		query["valor"]= m_EValor.GetCleanNumero();
@@ -147,6 +155,10 @@ void CCajaMenorView::OnBnClickedOk()
 			}
 		}
 		m_pConector->Query(query.GetUpdate(temp));
+		CMiscelaneosEx *info= m_pIDS.Find(m_dwCurrentCaja);
+		if(info) 
+			info->SetNombre(m_CAprobado.GetCheck() ? "1" : "0");
+		else m_pIDS.Add(m_CAprobado.GetCheck() ? "1" : "0", m_dwCurrentCaja);
 	} else {
 		pos=m_LCCaja.InsertItem(0,tiempo.GetFecha());
 		m_pConector->Query(query.GetInsert(), query_insertar, this);
@@ -154,6 +166,8 @@ void CCajaMenorView::OnBnClickedOk()
 	m_LCCaja.SetItemText(pos, 1, m_ECodigo.Text);
 	m_LCCaja.SetItemText(pos, 2, m_EConcepto.Text);
 	m_LCCaja.SetItemText(pos, 5, "");
+	m_LCCaja.SetCheck(pos, m_CAprobado.GetCheck());
+
 	if(m_CBTipo.SelectedData==1) {
 		m_LCCaja.SetItemText(pos, 3, m_EValor.Text);
 		m_LCCaja.SetItemText(pos, 4, "");
@@ -177,6 +191,7 @@ void CCajaMenorView::OnBnClickedCancel()
 	m_EConcepto.Text="";
 	m_EValor.Text="";
 	m_CBTipo.Text="";
+	m_CAprobado.SetCheck(0);
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
 	m_BAceptar.SetWindowText("Agregar");
@@ -194,6 +209,8 @@ LRESULT CCajaMenorView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				int pos= m_LCCaja.InsertItem(0, tiempo.GetFecha());
 				m_LCCaja.SetItemText(pos, 1, query["codigo"]);
 				m_LCCaja.SetItemText(pos, 2, query["concepto"]);
+				m_LCCaja.SetCheck(pos, atoi(query["aprobado"]));
+				m_pIDS.Add(query["aprobado"].IsEmpty() ? "0" : query["aprobado"] ,atoi(query["id"]));
 				double valor= atof(query["valor"]);
 				if(valor>0)
 					m_LCCaja.SetItemText(pos, 3, CEditFloat::GetFormatNumber(query["valor"]));
@@ -206,6 +223,7 @@ LRESULT CCajaMenorView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				for(int i=0; i<m_LCCaja.GetItemCount(); i++) {
 					if(!m_LCCaja.GetItemData(i)) {
 						m_LCCaja.SetItemData(i, atoi(query[0]));
+						m_pIDS.Add(m_LCCaja.GetCheck(i) ? "1" : "0", atoi(query[0]));
 						break;
 					}
 				}
@@ -234,6 +252,7 @@ void CCajaMenorView::OnNMRClickLcajamenor(NMHDR *pNMHDR, LRESULT *pResult)
 	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
 	if(pNMItemActivate->iItem==-1)
 		return;
+
 	CNewMenu menu;
 	menu.CreatePopupMenu();
 	
@@ -256,6 +275,7 @@ void CCajaMenorView::OnEditar() {
 	m_DTFecha.SetTime(tiempo);
 	m_ECodigo.Text= m_LCCaja.GetItemText(pos, 1);
 	m_EConcepto.Text= m_LCCaja.GetItemText(pos, 2);
+
 	if(m_LCCaja.GetItemText(pos, 3).IsEmpty()) {
 		m_EValor.SetNumero(CEditFloat::GetNormal(m_LCCaja.GetItemText(pos,4)));
 		m_CBTipo.SelectedData=2;
@@ -264,6 +284,10 @@ void CCajaMenorView::OnEditar() {
 		m_CBTipo.SelectedData=1;
 	}
 	m_dwCurrentCaja= m_LCCaja.GetItemData(pos);
+	CMiscelaneosEx *info= m_pIDS.Find(m_dwCurrentCaja);
+	if(info) 
+		m_CAprobado.SetCheck(atoi(info->GetNombre()));
+	else m_CAprobado.SetCheck(m_LCCaja.GetCheck(pos));
 	m_BAceptar.SetWindowText("Editar");
 }
 
@@ -279,4 +303,47 @@ void CCajaMenorView::OnEliminar() {
 		m_pConector->Query(temp);
 	}
 	m_LCCaja.DeleteItem(m_LCCaja.SelectedIndex);
+}
+
+void CCajaMenorView::UpdateAutorizacion(int index) {
+
+	if(!m_pUsuario->Pertenece(GRUPO_ADMINISTRADOR)) 
+		return;
+	CMiscelaneosEx *info= m_pIDS.Find(m_LCCaja.GetItemData(index));
+	if(info && atoi(info->GetNombre())!=m_LCCaja.GetCheck(index)) {
+		if(m_LCCaja.GetCheck(index)) {
+			if( MessageBox("¿Esta seguro de autorizar este item?", NULL, MB_YESNO)==IDNO) {
+				m_LCCaja.SetCheck(index, !m_LCCaja.GetCheck(index));
+				return;	
+			}
+		} else {
+			if( MessageBox("¿Esta seguro de desautorizar este item?", NULL, MB_YESNO)==IDNO) {
+				m_LCCaja.SetCheck(index, !m_LCCaja.GetCheck(index));
+				return;
+			}
+		}
+		CString query;
+		query.Format("UPDATE caja_menor SET aprobado='%d' WHERE id='%d'", m_LCCaja.GetCheck(index), m_LCCaja.GetItemData(index));
+		m_pConector->Query(query);
+		info->SetNombre(m_LCCaja.GetCheck(index) ? "1" : "0");
+	}
+}
+
+void CCajaMenorView::OnNMClickLcajamenor(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) 
+		UpdateAutorizacion(pNMItemActivate->iItem);
+	*pResult = 0;
+}
+
+void CCajaMenorView::OnLvnKeydownLcajamenor(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_SPACE && m_LCCaja.SelectedIndex!=-1) { // me interesa los espacios
+		m_LCCaja.SetCheck(m_LCCaja.SelectedIndex, !m_LCCaja.GetCheck(m_LCCaja.SelectedIndex));
+		UpdateAutorizacion(m_LCCaja.SelectedIndex);
+		m_LCCaja.SetCheck(m_LCCaja.SelectedIndex, !m_LCCaja.GetCheck(m_LCCaja.SelectedIndex));
+	}
+	*pResult = 0;
 }

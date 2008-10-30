@@ -13,6 +13,7 @@ class CEvaluacionProveedoresView : public CConectorFormView
 
 protected:
 	CEvaluacionProveedoresView();           // protected constructor used by dynamic creation
+	CString			m_szNumero;
 	CString			m_szCurrentNumero;
 	CString			m_szCurrentID;
 	CStringArray	m_saServicios;
@@ -44,7 +45,6 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	virtual void OnInitialUpdate();
-	CEditXP m_ENumero;
 	CComboBoxXP m_CBProveedor;
 	CButtonXP m_BFiltrar;
 	CEditXP m_EServicios;
@@ -69,6 +69,7 @@ public:
 	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
 	void Clean();
 	afx_msg void OnDestroy();
+	virtual BOOL PreTranslateMessage(MSG* pMsg);
 };
 
 

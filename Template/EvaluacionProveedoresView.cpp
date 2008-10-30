@@ -5,7 +5,7 @@
 #include "Template.h"
 #include "EvaluacionProveedoresView.h"
 #include "FiltroProveedoresDlg.h"
-
+# include "ProveedorDlg.h"
 // CEvaluacionProveedoresView
 
 IMPLEMENT_DYNCREATE(CEvaluacionProveedoresView, CConectorFormView)
@@ -23,7 +23,6 @@ CEvaluacionProveedoresView::~CEvaluacionProveedoresView()
 void CEvaluacionProveedoresView::DoDataExchange(CDataExchange* pDX)
 {
 	CConectorFormView::DoDataExchange(pDX);
-	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_CPROVEEDOR, m_CBProveedor);
 	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
 	DDX_Control(pDX, IDC_ESERVICIOS, m_EServicios);
@@ -89,8 +88,7 @@ void CEvaluacionProveedoresView::OnInitialUpdate()
 	m_LCEvaluacion.SetImageList(&m_imageList2,LVSIL_SMALL);
 
 	m_LCEvaluacion.SetEdit(0);
-	CmEdit *edit=(CmEdit *)m_LCEvaluacion.SetEdit(1);
-	edit->ModifyStyle(0, ES_NUMBER | ES_RIGHT);
+	CEdit *edit= m_LCEvaluacion.SetEdit(1, CListCtrlXP::tipocol_numero);
 	edit->SetLimitText(1);
 	m_LCEvaluacion.SetEdit(2);
 
@@ -111,7 +109,7 @@ void CEvaluacionProveedoresView::OnInitialUpdate()
 
 void CEvaluacionProveedoresView::OnEnKillfocusEnumero()
 {
-	CString temp= m_ENumero.Text;
+	CString temp= m_szNumero;
 	if(temp.IsEmpty() || temp==m_szCurrentNumero) 
 		return;
 	m_szCurrentNumero=temp;
@@ -143,11 +141,26 @@ void CEvaluacionProveedoresView::OnCbnSelchangeCproveedor()
 
 void CEvaluacionProveedoresView::OnBnClickedBfiltrar()
 {
+	if(m_CBProveedor.SelectedIndex==-1) {
+		if(m_CBProveedor.Text.IsEmpty())
+			return;
+		// aqui lo creamos nuevo
+		if(MessageBox("El proveedor '" + m_CBProveedor.Text + "' no existe.\n¿Desea crearlo?", NULL, MB_YESNO)==IDNO)
+			return;
+		CProveedorDlg dlg(m_CBProveedor.Text, m_pConector);
+		if(dlg.DoModal()==IDOK) {
+			m_CBProveedor.ResetContent(false);
+			CQuery query("proveedores");
+			query+="id";
+			query+="nombre";
+			m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_proveedores, this);
+		}
+		return;
+	}
 	CFiltroProveedoresDlg dlg(m_pConector, m_CBProveedor.SelectedData);
 	if(dlg.DoModal()==IDOK) {
 		OnBnClickedCancel();
-		m_pConector->KillQuery(query_numero, this);
-		m_ENumero.Text= dlg.m_szSeleccion;
+		m_szNumero= dlg.m_szSeleccion;
 		OnEnKillfocusEnumero();
 	}
 }
@@ -250,9 +263,8 @@ void CEvaluacionProveedoresView::OnBnClickedCancel()
 {
 	Clean();
 	m_szCurrentNumero="";
-	m_ENumero.Text="";
-	m_ENumero.SetFocus();
-	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM evaluacion_proveedor", query_numero, this);
+	m_szNumero="";
+	m_CBProveedor.SetFocus();
 }
 
 LRESULT CEvaluacionProveedoresView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -260,9 +272,7 @@ LRESULT CEvaluacionProveedoresView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 	CMySQLMessage query(lParam);
 	switch(wParam) {
 		case QUERY_RESULT:
-			if(query.GetID()==query_numero) {
-				m_ENumero.Text=m_szCurrentNumero=query[0];
-			} else if(query.GetID()==query_proveedor) {
+			if(query.GetID()==query_proveedor) {
 				m_EServicios.Text= query["servicios"];
 				if(m_szCurrentID.IsEmpty()) {
 					int tipo= atoi(query["tipo"]);
@@ -322,6 +332,8 @@ LRESULT CEvaluacionProveedoresView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 					total+=atoi(m_LCEvaluacion.GetItemText(i, 1));
 				temp.Format("%d",total);
 				m_ETotal.Text=temp;
+			} else if(query.GetID()==query_proveedores) {
+				m_CBProveedor.Text= m_CBProveedor.Text;
 			}
 			break;
 	}
@@ -330,7 +342,7 @@ LRESULT CEvaluacionProveedoresView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 
 void CEvaluacionProveedoresView::OnDestroy()
 {
-	m_ENumero.Text="";
+	m_szNumero="";
 	m_CBProveedor.Text="";
 	CConectorFormView::OnDestroy();
 }
@@ -352,4 +364,18 @@ LRESULT CEvaluacionProveedoresView::OnListaNotificacion(WPARAM wParam, LPARAM lP
 		m_ETotal.Text=valor;
 	}
 	return 0;
+}
+
+BOOL CEvaluacionProveedoresView::PreTranslateMessage(MSG* pMsg)
+{
+	if(pMsg->message == WM_KEYDOWN || pMsg->message==WM_KEYUP) {
+		if( pMsg->wParam== VK_RETURN) {
+			CWnd *foco= GetFocus();
+			if( foco && (foco==&m_CBProveedor || foco==m_CBProveedor.GetEdit())) {
+				OnBnClickedBfiltrar();
+				return FALSE;
+			}
+		}
+	}
+	return CConectorFormView::PreTranslateMessage(pMsg);
 }

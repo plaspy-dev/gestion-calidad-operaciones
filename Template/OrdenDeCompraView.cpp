@@ -38,6 +38,9 @@ void COrdenDeCompraView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
+	DDX_Control(pDX, IDC_EGARANTIA, m_EGarantia);
+	DDX_Control(pDX, IDC_DENTREGA, m_DTEntrega);
+	DDX_Control(pDX, IDC_CAPROBADO, m_CAprobado);
 }
 
 BEGIN_MESSAGE_MAP(COrdenDeCompraView, CConectorFormView)
@@ -91,13 +94,14 @@ void COrdenDeCompraView::OnInitialUpdate()
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
 	m_LCCompra.SetImageList(&m_imageList2,LVSIL_SMALL);
 
-	CmEdit *edit=(CmEdit *)m_LCCompra.SetEdit(0);
-	edit->ModifyStyle(0, ES_NUMBER | ES_RIGHT);
+	m_LCCompra.SetEdit(0, CListCtrlXP::tipocol_numero);
 	m_LCCompra.SetEdit(1);
-	m_LCCompra.SetEdit(2);
+	m_LCCompra.SetEdit(2, CListCtrlXP::tipocol_double);
 
 	m_LCCompra.AutoSizeColumns();
 	m_LCCompra.Mensaje="No hay objetos";
+
+	m_LCCompra.Init();
 
 	CQuery query("proveedores");
 	query+="id";
@@ -124,6 +128,9 @@ void COrdenDeCompraView::OnEnKillfocusEnumero()
 	query+="descuento";
 	query+="iva";
 	query+="total";
+	query+="garantia";
+	query+="entrega";
+	query+="aprobado";
 	
 	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_orden, this);
 }
@@ -160,6 +167,9 @@ LRESULT COrdenDeCompraView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EDescuento.SetNumero(query["descuento"]);
 				m_EIVA.SetNumero(query["iva"]);
 				m_ETotal.SetNumero(query["total"]);
+				m_EGarantia.Text= query["garantia"];
+				m_DTEntrega.SetTime(CMyTime(query["entrega"]));
+				m_CAprobado.SetCheck(atoi(query["aprobado"]));
 
 				m_LCCompra.Mensaje="Cargando objetos";
 				CQuery descripcion("descripcion_orden_de_compra");
@@ -208,6 +218,10 @@ void COrdenDeCompraView::Clean() {
 	m_EDescuento.Text="";
 	m_EIVA.Text="";
 	m_ETotal.Text="";
+	m_EGarantia.Text="";
+	m_CAprobado.SetCheck(0);
+	tiempo.m_status= COleDateTime::error;
+	m_DTEntrega.SetTime(tiempo);
 	m_szCurrentID="";
 
 	m_LCCompra.DeleteAllItems();
@@ -241,6 +255,11 @@ void COrdenDeCompraView::OnBnClickedOk()
 	query["descuento"]= m_EDescuento.GetCleanNumero();
 	query["iva"]= m_EIVA.GetCleanNumero();
 	query["total"]= m_ETotal.GetCleanNumero();
+	query["garantia"]=m_EGarantia.Text;
+	m_DTEntrega.GetTime(tiempo);
+	query["entrega"]= tiempo.GetFormatoMysql();
+	temp.Format("%d", m_CAprobado.GetCheck());
+	query["aprobado"]=temp;
 	
 	if(m_szCurrentID.IsEmpty()) {
 
@@ -285,11 +304,11 @@ LRESULT COrdenDeCompraView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
 
 	if(lParam==0 || lParam==2) {
 		m_LCCompra.SetItemText(wParam, 3, CEditFloat::GetFormatNumber(
-			atof(m_LCCompra.GetItemText(wParam, 0))*atof(m_LCCompra.GetItemText(wParam, 2))));
+			atof(m_LCCompra.GetItemText(wParam, 0))*atof(CEditFloat::GetNormal(m_LCCompra.GetItemText(wParam, 2)))));
 
 		double total=0;
 		for(int i=0; i<m_LCCompra.GetItemCount(); i++) {
-			total+= atof(m_LCCompra.GetItemText(i, 0))*atof(m_LCCompra.GetItemText(i, 2));
+			total+= atof(m_LCCompra.GetItemText(i, 0))*atof(CEditFloat::GetNormal(m_LCCompra.GetItemText(i, 2)));
 		}
 		m_ESubTotal.SetNumero(total);
 		total-=atof(m_EDescuento.GetCleanNumero());

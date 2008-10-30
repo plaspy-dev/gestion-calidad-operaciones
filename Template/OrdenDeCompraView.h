@@ -42,7 +42,7 @@ public:
 	CComboBoxXP m_CBProveedor;
 	CEditXP m_EDireccion;
 	CEditXP m_ENoCotizacion;
-	CListCtrlXP m_LCCompra;
+	CListCtrlSize m_LCCompra;
 	CEditXP m_EObservaciones;
 	CEditFloat m_ESubTotal;
 	CEditFloat m_EDescuento;
@@ -65,6 +65,9 @@ public:
 	afx_msg void OnBnClickedBmenos();
 	afx_msg void OnEnChangeEdescuento();
 	afx_msg void OnEnChangeEiva();
+	CEditXP m_EGarantia;
+	CDateTimeCtrl m_DTEntrega;
+	CButton m_CAprobado;
 };
 
 

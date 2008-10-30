@@ -56,6 +56,7 @@ BOOL CFiltroDlg::OnInitDialog()
 	SetWindowText(m_szTitulo);
 	m_pConector->Query(m_szQuery, 1, this);
 	m_szTitulo.Empty();
+	m_BAceptar.EnableWindow(false);
 	return TRUE;
 }
 
@@ -100,6 +101,9 @@ LRESULT CFiltroDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 		case QUERY_END:
 			m_LCListado.Mensaje="No se encontraron elementos";
 			m_LCListado.AutoSizeColumns();
+			m_BAceptar.EnableWindow(m_LCListado.GetItemCount()>0);
+			if(m_LCListado.GetItemCount()>0)
+				m_LCListado.SelectedIndex=0;
 			break;
 	}
 	return 0;

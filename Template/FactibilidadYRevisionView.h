@@ -28,6 +28,7 @@ public:
 		query_varios,
 		query_sharedpresupuesto,
 		query_sharedcostosprevios,
+		query_aiu,
 	};
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
@@ -86,6 +87,17 @@ public:
 	afx_msg void OnEditarCostosPrevios();
 	afx_msg void OnEditarPersonal();
 	afx_msg void OnEditarVarios();
+	CListCtrlSize m_LCAIU;
+	CListCtrlSize m_LCSubtotal;
+	CListCtrlSize m_LCResultados;
+	LRESULT OnEditLista(WPARAM wParam, LPARAM lParam);
+	void UpdateTotal();
+	afx_msg void OnEnKillfocusEduracion();
+	CStaticSeparator m_SSubTotal;
+	CStaticSeparator m_SAIU;
+	CStaticSeparator m_SResultados;
+	afx_msg void OnBnClickedCuniontemporal();
+	afx_msg void OnEnKillfocusEconsorciados();
 };
 
 

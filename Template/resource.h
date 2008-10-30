@@ -54,6 +54,7 @@
 #define IDD_FACTIBILIDADYREVISIONVIEW   148
 #define IDD_VERIFICACIONDEOPCIONESDECONTRATACIONVIEW 149
 #define IDD_AUDITORIADELAPROPUESTAVIEW  150
+#define IDD_PROVEEDORDLG                151
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
 #define IDC_CSECTOR                     1002
@@ -345,7 +346,6 @@
 #define IDC_DAPERTURAREAL               1475
 #define IDC_DCIERREREAL                 1476
 #define IDC_DEXPRESIONINTERES           1477
-#define IDC_DCIERREREAL2                1478
 #define IDC_DLISTACORTA                 1478
 #define IDC_EEJECUCION                  1480
 #define IDC_EMEDIOCONSULTA              1485
@@ -387,6 +387,18 @@
 #define IDC_DEPROPUESTA                 1537
 #define IDC_EOBSERVACIONESADICIONALES   1540
 #define IDC_BUTTON3                     1541
+#define IDC_LAIU                        1543
+#define IDC_LSUBTOTAL                   1544
+#define IDC_LRESULTADOS                 1545
+#define IDC_SSUBTOTAL                   1547
+#define IDC_SAIU                        1548
+#define IDC_SRESULTADOS                 1549
+#define IDC_CPROVEEDORDE                1552
+#define IDC_ENIT                        1553
+#define IDC_EGARANTIA                   1556
+#define IDC_DENTREGA                    1557
+#define IDC_CAPROBADO                   1558
+#define IDC_CHECK1                      1559
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -400,7 +412,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1543
-#define _APS_NEXT_SYMED_VALUE           151
+#define _APS_NEXT_CONTROL_VALUE         1560
+#define _APS_NEXT_SYMED_VALUE           152
 #endif
 #endif

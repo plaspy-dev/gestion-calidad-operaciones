@@ -88,6 +88,8 @@ LRESULT CFiltroFichaTecnicaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCContratos.Mensaje="No se encontraron contratos";
 				m_LCContratos.AutoSizeColumns();
 				m_BAceptar.EnableWindow(m_LCContratos.GetItemCount()>0);
+				if(m_LCContratos.GetItemCount()>0)
+					m_LCContratos.SelectedIndex=0;
 			}
 			break;
 	}

@@ -41,6 +41,9 @@ void CBaseDeDatosRecusosHumanosView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_LLISTADO, m_LCListado);
 	DDX_Control(pDX, IDC_EMOVIL, m_EMovil);
 	DDX_Control(pDX, IDC_SEDAD, m_SEdad);
+	DDX_Control(pDX, IDC_ETARJETAPROFESIONAL, m_ETarjetaProfesional);
+	DDX_Control(pDX, IDC_DEXPEDICION, m_DTFechaExpedición);
+	DDX_Control(pDX, IDC_CACTIVO, m_CActivo);
 }
 
 BEGIN_MESSAGE_MAP(CBaseDeDatosRecusosHumanosView, CConectorFormView)
@@ -79,21 +82,24 @@ void CBaseDeDatosRecusosHumanosView::Dump(CDumpContext& dc) const
 void CBaseDeDatosRecusosHumanosView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
-	GetDocument()->SetTitle("Base de datos de recursos humanos");
+	GetDocument()->SetTitle("Base de datos de prestación de servicios");
 	m_LCListado.AddColumn("Cargo");
 	m_LCListado.AddColumn("Nombre");
-	m_LCListado.SetType(m_LCListado.AddColumn("Nacimiento"), CListCtrlXP::tipocol_fechahora);
+	m_LCListado.AddColumn("Nacimiento", CListCtrlXP::tipocol_fechahora);
 	m_LCListado.AddColumn("Sexo");
 	m_LCListado.AddColumn("Movil");
 	m_LCListado.AddColumn("Correo electrónico");
 	m_LCListado.AddColumn("Teléfono");
 	m_LCListado.AddColumn("Pregrado");
 	m_LCListado.AddColumn("Universidad");
+	m_LCListado.AddColumn("Tarjeta profesional");
+	m_LCListado.AddColumn("Expedición tarjeta");
 	m_LCListado.AddColumn("Postgrado 1");
 	m_LCListado.AddColumn("Postgrado 2");
 	m_LCListado.AddColumn("Mayor experiencia laboral");
 	m_LCListado.AddColumn("Años de experiencia");
 	m_LCListado.AddColumn("Carpeta de H.V.");
+	m_LCListado.AddColumn("Activo");
 
 	m_LCListado.Mensaje="Cargando recursos humanos";
 	m_LCListado.SetOrdenable();
@@ -121,6 +127,9 @@ void CBaseDeDatosRecusosHumanosView::OnInitialUpdate()
 	query+="mayorexperiencialaboral";
 	query+="anosexpespecifica";
 	query+="carpeta";
+	query+="tarjeta";
+	query+="expedicion";
+	query+="activo";
 
 	m_pConector->Query(query.GetSelect(), query_recusoshumanos, this);
 }
@@ -169,6 +178,11 @@ void CBaseDeDatosRecusosHumanosView::OnBnClickedOk()
 	query["mayorexperiencialaboral"]=m_EExperiencia.Text;
 	query["anosexpespecifica"]=m_EAnos.Text;
 	query["carpeta"]=m_ECarpeta.Text;
+	query["tarjeta"]= m_ETarjetaProfesional.Text;
+	m_DTFechaExpedición.GetTime(tiempo);
+	query["expedicion"]= tiempo.GetFormatoMysql();
+	temp.Format("%d", m_CActivo.GetCheck());
+	query["activo"]= temp;
 
 	int pos=-1;
 	if(m_dwCurrentID) {
@@ -195,11 +209,15 @@ void CBaseDeDatosRecusosHumanosView::OnBnClickedOk()
 	m_LCListado.SetItemText(pos, 6, m_ETelefono.Text);
 	m_LCListado.SetItemText(pos, 7, m_EPregrado.Text);
 	m_LCListado.SetItemText(pos, 8, m_EUniversidad.Text);
-	m_LCListado.SetItemText(pos, 9, m_EPostgrado1.Text);
-	m_LCListado.SetItemText(pos, 10, m_EPostgrado2.Text);
-	m_LCListado.SetItemText(pos, 11, m_EExperiencia.Text);
-	m_LCListado.SetItemText(pos, 12, m_EAnos.Text);
-	m_LCListado.SetItemText(pos, 13, m_ECarpeta.Text);
+	m_LCListado.SetItemText(pos, 9, m_ETarjetaProfesional.Text);
+	m_DTFechaExpedición.GetTime(tiempo);
+	m_LCListado.SetItemText(pos, 10, tiempo.GetFecha());
+	m_LCListado.SetItemText(pos, 11, m_EPostgrado1.Text);
+	m_LCListado.SetItemText(pos, 12, m_EPostgrado2.Text);
+	m_LCListado.SetItemText(pos, 13, m_EExperiencia.Text);
+	m_LCListado.SetItemText(pos, 14, m_EAnos.Text);
+	m_LCListado.SetItemText(pos, 15, m_ECarpeta.Text);
+	m_LCListado.SetItemText(pos, 16, m_CActivo.GetCheck() ? "Si" : "No");
 
 	OnBnClickedCancel();
 }
@@ -222,6 +240,10 @@ void CBaseDeDatosRecusosHumanosView::Clean() {
 	m_EExperiencia.Text="";
 	m_EAnos.Text="";
 	m_ECarpeta.Text="";
+	m_ETarjetaProfesional.Text="";
+	m_DTFechaExpedición.SetTime(CMyTime());
+	m_CActivo.SetCheck(0);
+
 	m_BAceptar.SetWindowText("Agregar");
 }
 
@@ -272,11 +294,14 @@ LRESULT CBaseDeDatosRecusosHumanosView::OnMySQLMessage(WPARAM wParam, LPARAM lPa
 				m_LCListado.SetItemText(pos, 6, query["telefono"]);
 				m_LCListado.SetItemText(pos, 7, query["pregrado"]);
 				m_LCListado.SetItemText(pos, 8, query["universidad"]);
-				m_LCListado.SetItemText(pos, 9, query["postgrado"]);
-				m_LCListado.SetItemText(pos, 10, query["postgrado2"]);
-				m_LCListado.SetItemText(pos, 11, query["mayorexperiencialaboral"]);
-				m_LCListado.SetItemText(pos, 12, query["anosexpespecifica"]);
-				m_LCListado.SetItemText(pos, 13, query["carpeta"]);
+				m_LCListado.SetItemText(pos, 9, query["tarjeta"]);
+				m_LCListado.SetItemText(pos, 10, CMyTime(query["expedicion"]).GetFecha());
+				m_LCListado.SetItemText(pos, 11, query["postgrado"]);
+				m_LCListado.SetItemText(pos, 12, query["postgrado2"]);
+				m_LCListado.SetItemText(pos, 13, query["mayorexperiencialaboral"]);
+				m_LCListado.SetItemText(pos, 14, query["anosexpespecifica"]);
+				m_LCListado.SetItemText(pos, 15, query["carpeta"]);
+				m_LCListado.SetItemText(pos, 16, query["activo"]=="1" ? "Si" : "No");
 			} else if(query_insertar) {
 				for(int i=0;i<m_LCListado.GetItemCount(); i++) {
 					if(!m_LCListado.GetItemData(i)) {
@@ -314,11 +339,15 @@ void CBaseDeDatosRecusosHumanosView::OnEditar() {
 	m_ETelefono.Text= m_LCListado.GetItemText(pos, 6);
 	m_EPregrado.Text= m_LCListado.GetItemText(pos, 7);
 	m_EUniversidad.Text= m_LCListado.GetItemText(pos, 8);
-	m_EPostgrado1.Text= m_LCListado.GetItemText(pos, 9);
-	m_EPostgrado2.Text= m_LCListado.GetItemText(pos, 10);
-	m_EExperiencia.Text= m_LCListado.GetItemText(pos, 11);
-	m_EAnos.Text= m_LCListado.GetItemText(pos, 12);
-	m_ECarpeta.Text= m_LCListado.GetItemText(pos, 13);
+	m_ETarjetaProfesional.Text= m_LCListado.GetItemText(pos, 9);
+	tiempo.ParseDateTime(m_LCListado.GetItemText(pos, 10));
+	m_DTFechaExpedición.SetTime(tiempo);
+	m_EPostgrado1.Text= m_LCListado.GetItemText(pos, 11);
+	m_EPostgrado2.Text= m_LCListado.GetItemText(pos, 12);
+	m_EExperiencia.Text= m_LCListado.GetItemText(pos, 13);
+	m_EAnos.Text= m_LCListado.GetItemText(pos, 14);
+	m_ECarpeta.Text= m_LCListado.GetItemText(pos, 15);
+	m_CActivo.SetCheck(m_LCListado.GetItemText(pos, 16)=="Si");
 
 	m_BAceptar.SetWindowText("Editar");
 }

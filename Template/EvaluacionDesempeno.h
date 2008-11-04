@@ -16,6 +16,7 @@ protected:
 	CString		m_szCurrentID;
 	CString		m_szOldNumero;
 	CStringArray	m_saAspectos;
+	CStringArray	m_saPesos;
 
 public:
 	enum { IDD = IDD_EVALUACIONDESEMPENO };
@@ -24,6 +25,7 @@ public:
 		query_evaluacion,
 		query_aspectos,
 		query_aspectosevaluacion,
+		query_nombres,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -40,14 +42,13 @@ public:
 	virtual void OnInitialUpdate();
 	afx_msg void OnDestroy();
 	CEditXP m_ENumero;
-	CEditXP m_ENombre;
 	CEditXP m_ECargo;
 	CEditXP m_EArea;
 	CEditXP m_EEvaluador;
 	CEditXP m_EPeriodo;
 	CButton m_CPrueba;
 	CEditXP m_EProyecto;
-	CListCtrlXP m_LCEvaluacion;
+	CListCtrlSize m_LCEvaluacion;
 	CEditXP m_EFortalezas;
 	CEditXP m_EOportunidades;
 	CEditXP m_ECapacitacion;
@@ -59,6 +60,11 @@ public:
 	afx_msg void OnBnClickedCancel();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	void Clean();
+	CComboBoxXP m_CBNombre;
+	CButtonXP m_BFiltro;
+	afx_msg void OnBnClickedButton1();
+	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
+	CButton m_CAprobado;
 };
 
 

@@ -1,8 +1,2 @@
-"/vendor/include/Componentes/ColorButton.h" -text
-"/vendor/include/IOFile/XUnzip.h" -text
-"/vendor/include/IOFile/XZip.h" -text
-"/vendor/src/Componentes/ColorButton.cpp" -text
-"/vendor/src/IOFile/XZip.cpp" -text
-"/vendor/src/IOFile/xunzip.cpp" -text
 /vendor/include/Componentes/newmenu/NewMenu.h -text
 /vendor/src/Componentes/newmenu/NewMenu.cpp -text

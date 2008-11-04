@@ -23,6 +23,8 @@ void CArchivosID::SetID(DWORD id) {
 }
 
 void CArchivosID::SetFile(const CString &archivo) {
+	
+	m_baArchivo.RemoveAll();
 	CFile file;
 	if(file.Open(archivo, CFile::modeRead)) {
 		

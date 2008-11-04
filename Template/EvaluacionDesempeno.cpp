@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "EvaluacionDesempeno.h"
-
+# include "FiltroDlg.h"
 
 // CEvaluacionDesempeno
 
@@ -24,7 +24,6 @@ void CEvaluacionDesempeno::DoDataExchange(CDataExchange* pDX)
 {
 	CConectorFormView::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
-	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
 	DDX_Control(pDX, IDC_ECARGO, m_ECargo);
 	DDX_Control(pDX, IDC_EAREA, m_EArea);
 	DDX_Control(pDX, IDC_EEVALUADOR, m_EEvaluador);
@@ -38,6 +37,9 @@ void CEvaluacionDesempeno::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservaciones);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDC_CNOMBRE, m_CBNombre);
+	DDX_Control(pDX, IDC_BUTTON1, m_BFiltro);
+	DDX_Control(pDX, IDC_CAPROBADO, m_CAprobado);
 }
 
 BEGIN_MESSAGE_MAP(CEvaluacionDesempeno, CConectorFormView)
@@ -46,6 +48,8 @@ BEGIN_MESSAGE_MAP(CEvaluacionDesempeno, CConectorFormView)
 	ON_BN_CLICKED(IDOK, &CEvaluacionDesempeno::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CEvaluacionDesempeno::OnBnClickedCancel)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_BN_CLICKED(IDC_BUTTON1, &CEvaluacionDesempeno::OnBnClickedButton1)
+	ON_MESSAGE(WM_LISTANOTIFICACION, OnListaNotificacion)
 END_MESSAGE_MAP()
 
 
@@ -79,16 +83,25 @@ void CEvaluacionDesempeno::OnInitialUpdate()
 	m_EObservaciones.InitMultiline();
 
 	m_LCEvaluacion.AddColumn("Aspectos a evaluar");
-	m_LCEvaluacion.SetEdit(m_LCEvaluacion.AddColumn("Peso"));
-	m_LCEvaluacion.SetEdit(m_LCEvaluacion.AddColumn("Valor"));
+	m_LCEvaluacion.AddColumn("Peso", CListCtrlXP::tipocol_numero);
+	m_LCEvaluacion.SetEdit(m_LCEvaluacion.AddColumn("Valor", CListCtrlXP::tipocol_numero), CListCtrlXP::tipocol_numero);
+
+	CImageList m_imageList2;
+	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
+	m_LCEvaluacion.SetImageList(&m_imageList2,LVSIL_SMALL);
 
 	m_LCEvaluacion.AutoSizeColumns();
 	m_LCEvaluacion.Mensaje="No hay aspectos";
+	m_LCEvaluacion.Init();
 
+	m_CAprobado.EnableWindow(m_pUsuario->Pertenece(GRUPO_ADMINISTRADOR));
 
 	CQuery query("shared");
 	query+="nombre";
+	query+="descripcion";
 	m_pConector->Query(query.GetSelect("nReservado=12 AND (szReservado IS NULL OR szReservado!=-1)"), query_aspectosevaluacion, this);
+
+	m_pConector->Query("SELECT nombre FROM evaluacion_desempeno GROUP BY nombre" , query_nombres, this);
 
 	OnBnClickedCancel();
 }
@@ -120,6 +133,7 @@ void CEvaluacionDesempeno::OnEnKillfocusEnumero()
 	evaluacion+="oportunidades";
 	evaluacion+="capacitacion";
 	evaluacion+="observaciones";
+	evaluacion+="aprobado";
 
 	m_pConector->Query(evaluacion.GetSelect("id='" + temp + "'"),query_evaluacion, this);
 }
@@ -129,8 +143,8 @@ void CEvaluacionDesempeno::OnBnClickedOk()
 	CQuery evaluacion("evaluacion_desempeno");
 	CString temp;
 
-	if(m_ENombre.Text.IsEmpty()) {
-		SetErrorEx(&m_ENombre, "Debe ingresar un nombre", 2, "evualacion desempeño");
+	if(m_CBNombre.Text.IsEmpty()) {
+		SetErrorEx(&m_CBNombre, "Debe ingresar un nombre", 2, "evualacion desempeño");
 		return;
 	}
 	if(m_ECargo.Text.IsEmpty()) {
@@ -138,7 +152,7 @@ void CEvaluacionDesempeno::OnBnClickedOk()
 		return;
 	}
 
-	evaluacion["nombre"]=m_ENombre.Text;
+	evaluacion["nombre"]=m_CBNombre.Text;
 	evaluacion["cargo"]= m_ECargo.Text;
 	evaluacion["area"]=m_EArea.Text;
 	evaluacion["evaluador"]=m_EEvaluador.Text;
@@ -150,6 +164,8 @@ void CEvaluacionDesempeno::OnBnClickedOk()
 	evaluacion["oportunidades"]=m_EOportunidades.Text;
 	evaluacion["capacitacion"]= m_ECapacitacion.Text;
 	evaluacion["observaciones"]= m_EObservaciones.Text;
+	temp.Format("%d", m_CAprobado.GetCheck());
+	evaluacion["aprobado"]= temp;
 	
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
@@ -177,6 +193,8 @@ void CEvaluacionDesempeno::OnBnClickedOk()
 			m_pConector->Query(evaluaciones.GetInsert());
 		}
 	}
+	if(m_CBNombre.SelectedIndex==-1) 
+		m_CBNombre.AddString(m_CBNombre.Text);
 	OnBnClickedCancel();
 }
 
@@ -193,7 +211,7 @@ void CEvaluacionDesempeno::OnBnClickedCancel()
 void CEvaluacionDesempeno::Clean()
 {
 	m_szCurrentID="";
-	m_ENombre.Text="";
+	m_CBNombre.Text="";
 	m_ECargo.Text="";
 	m_EArea.Text="";
 	m_EEvaluador.Text="";
@@ -206,8 +224,9 @@ void CEvaluacionDesempeno::Clean()
 	m_EObservaciones.Text="";
 
 	m_LCEvaluacion.DeleteAllItems();
-	for(int i=0;i<m_saAspectos.GetCount(); i++)
-		m_LCEvaluacion.AddItem(m_saAspectos[i]);
+	for(int i=0;i<m_saAspectos.GetCount(); i++) {
+		m_LCEvaluacion.SetItemText(m_LCEvaluacion.AddItem(m_saAspectos[i]), 1, m_saPesos[i]);
+	}
 }
 
 LRESULT CEvaluacionDesempeno::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -220,7 +239,7 @@ LRESULT CEvaluacionDesempeno::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			} else if(query.GetID()==query_evaluacion) {
 
 				m_szCurrentID= m_szOldNumero;
-				m_ENombre.Text= query["nombre"];
+				m_CBNombre.Text= query["nombre"];
 				m_ECargo.Text= query["cargo"];
 				m_EArea.Text= query["area"];
 				m_EEvaluador.Text= query["evaluador"];
@@ -231,6 +250,7 @@ LRESULT CEvaluacionDesempeno::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EOportunidades.Text= query["oportunidades"];
 				m_ECapacitacion.Text= query["capacitacion"];
 				m_EObservaciones.Text= query["observaciones"];
+				m_CAprobado.SetCheck(atoi(query["aprobado"]));
 
 				CQuery evaluaciones("aspectosdesempeno");
 
@@ -256,14 +276,68 @@ LRESULT CEvaluacionDesempeno::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCEvaluacion.SetItemText(pos, 2, query["valor"]);
 			} else if(query.GetID()==query_aspectosevaluacion) {
 				m_saAspectos.Add(query["nombre"]);
-				m_LCEvaluacion.AddItem(query["nombre"]);
+				m_saPesos.Add(query["descripcion"]);
+				m_LCEvaluacion.SetItemText(m_LCEvaluacion.AddItem(query["nombre"]), 1, query["descripcion"]);
+			} else if(query.GetID()==query_nombres) {
+				m_CBNombre.AddString(query[0]);
 			}
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_aspectos || query.GetID()==query_aspectosevaluacion) {
+				if(query.GetID()==query_aspectosevaluacion) {
+					m_saAspectos.Add("Total");
+					m_saPesos.Add("");
+					m_LCEvaluacion.AddItem("Total");
+				}
 				m_LCEvaluacion.AutoSizeColumns();
 			}
 			break;
+	}
+	return 0;
+}
+
+void CEvaluacionDesempeno::OnBnClickedButton1()
+{
+	if(m_CBNombre.Text.IsEmpty()) {
+		SetErrorEx(&m_CBNombre, "Por favor ingrese un nombre", 2, "evaluaciondesempeno");
+		return ;
+	}
+
+	CQuery query("evaluacion_desempeno");
+
+	query["Número"]="id";
+	query["Nombre"]="nombre";
+	query["Cargo"]="cargo";
+	query["Periodo"]="periodo";
+
+	CFiltroDlg dlg(m_pConector, query.GetSelect("nombre LIKE '%" + m_CBNombre.Text + "%'"), "Nombre " + m_CBNombre.Text);
+	if(dlg.DoModal()==IDOK) {
+		m_szOldNumero="";
+		m_ENumero.Text= dlg.GetSeleccion();
+		OnEnKillfocusEnumero();
+	}	
+}
+
+LRESULT CEvaluacionDesempeno::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
+
+	if(wParam!=-1) {
+		if(lParam==2) {
+			CString temp;
+			if(wParam!=m_LCEvaluacion.GetItemCount()-1) { // diferente al que tiene el total
+				temp= m_LCEvaluacion.GetItemText(wParam, lParam);
+				if(atoi(temp)>5) {
+					SetErrorEx(NULL, "Por favor ingrese un valor menor o igual a 5", 2, "EvaluacionDesempeno");
+					m_LCEvaluacion.SetItemText(wParam, lParam, "5");
+					m_LCEvaluacion.EditCampo(lParam,wParam);
+					return 0;
+				}
+			}
+			int total=0;
+			for(int i=0; i<m_LCEvaluacion.GetItemCount()-1; i++) 
+				total+= atoi(m_LCEvaluacion.GetItemText(i, 2))*atoi(m_LCEvaluacion.GetItemText(i, 1));
+			temp.Format("%g", (double)total/100);
+			m_LCEvaluacion.SetItemText(m_LCEvaluacion.GetItemCount()-1, 2, temp);
+		}
 	}
 	return 0;
 }

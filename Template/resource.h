@@ -299,6 +299,7 @@
 #define IDC_BUTTON2                     1415
 #define IDC_BADDRUP                     1416
 #define IDC_BMASCOSTOSPREVIOS           1416
+#define IDC_BUTTON4                     1416
 #define IDC_BMENOSRUP                   1417
 #define IDC_BMENOSCOSTOSPREVIOS         1417
 #define IDC_BMASINDICES                 1418
@@ -388,7 +389,6 @@
 #define IDC_DEPROPUESTA                 1537
 #define IDC_EOBSERVACIONESADICIONALES   1540
 #define IDC_BUTTON3                     1541
-#define IDC_BUTTON4                     1542
 #define IDC_LAIU                        1543
 #define IDC_LSUBTOTAL                   1544
 #define IDC_LRESULTADOS                 1545
@@ -402,6 +402,11 @@
 #define IDC_CAPROBADO                   1558
 #define IDC_CSOLICITANTE                1560
 #define IDC_LCONCEPTO                   1564
+#define IDC_CNOMBRE                     1569
+#define IDC_ETARJETAPROFESIONAL         1571
+#define IDC_DEXPEDICION                 1572
+#define IDC_CACTIVO                     1573
+#define IDC_BFILTRO                     1576
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -415,7 +420,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1569
+#define _APS_NEXT_CONTROL_VALUE         1578
 #define _APS_NEXT_SYMED_VALUE           153
 #endif
 #endif

@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "NovedadesPersonalView.h"
-
+# include "FiltroDlg.h"
 
 // CNovedadesPersonalView
 
@@ -25,7 +25,6 @@ void CNovedadesPersonalView::DoDataExchange(CDataExchange* pDX)
 	CConectorFormView::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
-	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
 	DDX_Control(pDX, IDC_ECARGO, m_ECargo);
 	DDX_Control(pDX, IDC_EPROYECTO, m_EProyecto);
 	DDX_Control(pDX, IDC_CTIPO, m_CBTipo);
@@ -33,9 +32,11 @@ void CNovedadesPersonalView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_DHASTA, m_DTHasta);
 	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservaciones);
 	DDX_Control(pDX, IDC_EINFORMADOR, m_EInformador);
-	DDX_Control(pDX, IDC_EAPROBADOR, m_EAprobador);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDC_CAPROBADO, m_CAprobado);
+	DDX_Control(pDX, IDC_CNOMBRE, m_CBNombre);
+	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
 }
 
 BEGIN_MESSAGE_MAP(CNovedadesPersonalView, CConectorFormView)
@@ -44,6 +45,7 @@ BEGIN_MESSAGE_MAP(CNovedadesPersonalView, CConectorFormView)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CNovedadesPersonalView::OnEnKillfocusEnumero)
 	ON_BN_CLICKED(IDOK, &CNovedadesPersonalView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CNovedadesPersonalView::OnBnClickedCancel)
+	ON_BN_CLICKED(IDC_BFILTRO, &CNovedadesPersonalView::OnBnClickedBfiltro)
 END_MESSAGE_MAP()
 
 
@@ -72,11 +74,14 @@ void CNovedadesPersonalView::OnInitialUpdate()
 	GetDocument()->SetTitle("Novedades de personal");
 
 	m_EObservaciones.InitMultiline();
+	m_CAprobado.SetCheck(m_pUsuario->Pertenece(GRUPO_ADMINISTRADOR));
 
 	CQuery query("shared");
 	query+="id";
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("nReservado=15 AND (szReservado IS NULL OR szReservado!=-1)"), query_tipos, this);
+
+	m_pConector->Query("SELECT nombre FROM recurso_humano WHERE activo=1 GROUP BY nombre", query_nombres, this);
 
 	OnBnClickedCancel();
 }
@@ -92,7 +97,7 @@ void CNovedadesPersonalView::Clean() {
 	m_szCurrentID="";
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
-	m_ENombre.Text="";
+	m_CBNombre.Text="";
 	m_ECargo.Text="";
 	m_EProyecto.Text="";
 	m_CBTipo.Text="";
@@ -100,7 +105,8 @@ void CNovedadesPersonalView::Clean() {
 	m_DTHasta.SetTime(tiempo);
 	m_EObservaciones.Text="";
 	m_EInformador.Text="";
-	m_EAprobador.Text="";
+	m_CAprobado.SetWindowText("Aprobado");
+	m_CAprobado.SetCheck(0);
 }
 
 LRESULT CNovedadesPersonalView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -117,7 +123,7 @@ LRESULT CNovedadesPersonalView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_szCurrentID= m_szOldNumero;
 				CMyTime tiempo(query["fecha"]);
 				m_DTFecha.SetTime(tiempo);
-				m_ENombre.Text= query["nombre"];
+				m_CBNombre.Text= query["nombre"];
 				m_ECargo.Text= query["cargo"];
 				m_EProyecto.Text= query["proyecto"];
 				m_EObservaciones.Text= query["observaciones"];
@@ -126,7 +132,11 @@ LRESULT CNovedadesPersonalView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_DTDesde.SetTime(tiempo);
 				tiempo.SetStringDateTime(query["hasta"]);
 				m_EInformador.Text= query["informador"];
-				m_EAprobador.Text= query["aprobador"];
+				m_CAprobado.SetCheck(!query["aprobador"].IsEmpty());
+				if(!query["aprobador"].IsEmpty())
+					m_CAprobado.SetWindowText("Aprobado por " + query["aprobador"]);
+			} else if(query.GetID()==query_nombres) {
+				m_CBNombre.AddString(query[0]);
 			}
 			break;
 		case QUERY_END:
@@ -165,8 +175,8 @@ void CNovedadesPersonalView::OnBnClickedOk()
 	CMyTime tiempo;
 	CString temp;
 
-	if(m_ENombre.Text.IsEmpty()) {
-		SetErrorEx(&m_ENombre, "Por favor ingrese un nombre", 2, "novedades");
+	if(m_CBNombre.Text.IsEmpty()) {
+		SetErrorEx(&m_CBNombre, "Por favor ingrese un nombre", 2, "novedades");
 		return;
 	}
 	if(m_ECargo.Text.IsEmpty()) {
@@ -180,7 +190,7 @@ void CNovedadesPersonalView::OnBnClickedOk()
 
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]= tiempo.GetFormatoMysql();
-	query["nombre"]= m_ENombre.Text;
+	query["nombre"]= m_CBNombre.Text;
 	query["cargo"]= m_ECargo.Text;
 	query["proyecto"]= m_EProyecto.Text;
 	query["observaciones"]= m_EObservaciones.Text;
@@ -191,7 +201,7 @@ void CNovedadesPersonalView::OnBnClickedOk()
 	m_DTHasta.GetTime(tiempo);
 	query["hasta"]= tiempo.GetFormatoMysql();
 	query["informador"]= m_EInformador.Text;
-	query["aprobador"]= m_EAprobador.Text;
+	query["aprobador"]= m_CAprobado.GetCheck() ? m_pUsuario->GetNombre() : "";
 
 	if(m_szCurrentID.IsEmpty()) {
 		m_pConector->Query(query.GetInsert());
@@ -211,4 +221,26 @@ void CNovedadesPersonalView::OnBnClickedCancel()
 	m_szCurrentID="";
 	m_ENumero.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM novedad", query_numero, this);	
+}
+
+void CNovedadesPersonalView::OnBnClickedBfiltro()
+{
+	if(m_CBNombre.Text.IsEmpty()) {
+		SetErrorEx(&m_CBNombre, "Por favor ingrese un nombre", 2, "novedadespersonal");
+		return ;
+	}
+
+	CQuery query("novedad");
+
+	query["Número"]="id";
+	query["Nombre"]="nombre";
+	query["Cargo"]="cargo";
+	query["Fecha"]="DATE_FORMAT(fecha, '%Y/%m/%d')";
+
+	CFiltroDlg dlg(m_pConector, query.GetSelect("nombre LIKE '%" + m_CBNombre.Text + "%'"), "Nombre " + m_CBNombre.Text);
+	if(dlg.DoModal()==IDOK) {
+		m_szOldNumero="";
+		m_ENumero.Text= dlg.GetSeleccion();
+		OnEnKillfocusEnumero();
+	}	
 }

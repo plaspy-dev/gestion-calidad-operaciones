@@ -22,6 +22,7 @@ public:
 		query_novedades=1,
 		query_tipos,
 		query_numero,
+		query_nombres,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -41,7 +42,6 @@ public:
 	void Clean();
 	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
-	CEditXP m_ENombre;
 	CEditXP m_ECargo;
 	CEditXP m_EProyecto;
 	CComboBoxXP m_CBTipo;
@@ -49,12 +49,15 @@ public:
 	CDateTimeCtrl m_DTHasta;
 	CEditXP m_EObservaciones;
 	CEditXP m_EInformador;
-	CEditXP m_EAprobador;
 	CButtonXP m_BCancelar;
 	CButtonXP m_BAceptar;
 	afx_msg void OnEnKillfocusEnumero();
 	afx_msg void OnBnClickedOk();
 	afx_msg void OnBnClickedCancel();
+	CButton m_CAprobado;
+	CComboBoxXP m_CBNombre;
+	CButtonXP m_BFiltro;
+	afx_msg void OnBnClickedBfiltro();
 };
 
 

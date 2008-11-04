@@ -63,6 +63,9 @@ public:
 	CEditXP m_EMovil;
 	CStatic m_SEdad;
 	afx_msg void OnDtnDatetimechangeDnacimiento(NMHDR *pNMHDR, LRESULT *pResult);
+	CEditXP m_ETarjetaProfesional;
+	CDateTimeCtrl m_DTFechaExpedición;
+	CButton m_CActivo;
 };
 
 

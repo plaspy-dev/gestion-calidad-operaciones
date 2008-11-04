@@ -384,7 +384,7 @@ bool CMainFrame::LoadDocumentos() {
 
 	LoadDocument(mimenu, hRoot, "Nómina", IDR_TemplateTYPE ,RUNTIME_CLASS(CNominaView));
 	LoadDocument(mimenu, hRoot, "Evaluación de desempeño", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionDesempeno));
-	LoadDocument(mimenu, hRoot, "Base de datos de recursos humanos", IDR_TemplateTYPE ,RUNTIME_CLASS(CBaseDeDatosRecusosHumanosView));
+	LoadDocument(mimenu, hRoot, "Base de datos de prestación de servicios", IDR_TemplateTYPE ,RUNTIME_CLASS(CBaseDeDatosRecusosHumanosView));
 	LoadDocument(mimenu, hRoot, "Novedades de personal", IDR_TemplateTYPE ,RUNTIME_CLASS(CNovedadesPersonalView));
 	LoadDocument(mimenu, hRoot, "Hoja de vida", IDR_TemplateTYPE ,RUNTIME_CLASS(CHojaDeVidaView));
 	LoadDocument(mimenu, hRoot, "Control y eficacia de capacitación", IDR_TemplateTYPE ,RUNTIME_CLASS(CControlyEficaciaCapacitacionesView));

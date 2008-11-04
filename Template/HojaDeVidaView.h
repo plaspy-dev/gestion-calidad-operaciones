@@ -26,6 +26,8 @@ public:
 		query_numero,
 		query_experiencia,
 		query_estudios,
+		query_documentos,
+		query_file,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -65,7 +67,7 @@ public:
 	CEditXP m_EOtrosExperiencia;
 	CButtonXP m_BAgregar;
 	CButtonXP m_BCancelarExperiencia;
-	CListCtrlXP m_LCExperiencia;
+	CListCtrlSize m_LCExperiencia;
 	CEditXP m_EObservaciones;
 	CButtonXP m_BAceptar;
 	CButtonXP m_BCancelar;
@@ -81,6 +83,17 @@ public:
 	afx_msg void OnNMRClickLexperiencia(NMHDR *pNMHDR, LRESULT *pResult);
 	void OnEditar();
 	void OnEliminar();
+	CButtonXP m_BFiltrar;
+	afx_msg void OnBnClickedBfiltro();
+	CListCtrlXP m_LCDocumentos;
+	CButtonXP m_BMas;
+	CButtonXP m_BMenos;
+	afx_msg void OnBnClickedBmas();
+	afx_msg void OnBnClickedBmenos();
+	afx_msg void OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnEditarDocumento();
+	void OnVerDocumento();
 };
 
 

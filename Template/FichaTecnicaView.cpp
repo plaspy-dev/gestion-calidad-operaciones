@@ -448,7 +448,7 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				documentos+="ubicacion";
 
 				m_LCDocumentos.DeleteAllItems();
-				m_LCDocumentos.Mensaje="Cargando polizas";
+				m_LCDocumentos.Mensaje="Cargando documentos";
 
 				m_pConector->Query(documentos.GetSelect("contrato='" +  m_szID + "'"), query_documentos, this);
 
@@ -513,7 +513,7 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_LCDocumentos.SetItemData(pos, ( DWORD_PTR) info);
 				m_LCDocumentos.SetItemText(pos, 1, query["nombre"]);
-				m_LCDocumentos.SetItemText(pos, 2, query["fecha"]);
+				m_LCDocumentos.SetItemText(pos, 2, CMyTime(query["fecha"]).GetFecha());
 				m_LCDocumentos.SetItemText(pos, 3, query["ubicacion"]);
 			} else if(query.GetID()==query_file) {
 				CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);

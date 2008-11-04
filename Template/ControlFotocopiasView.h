@@ -19,7 +19,8 @@ public:
 	enum {
 		query_fotocopias=1, 
 		query_nueva,
-		query_contratos
+		query_contratos,
+		query_solicitante,
 	};
 	enum { IDD = IDD_CONTROLFOTOCOPIASVIEW };
 #ifdef _DEBUG
@@ -34,7 +35,6 @@ protected:
 
 	DECLARE_MESSAGE_MAP()
 public:
-	CEditXP m_ESolicitante;
 	CDateTimeCtrl m_DTFecha;
 	CComboBoxXP m_CBContrato;
 	CEditXP m_EPorDocumento;
@@ -54,6 +54,8 @@ public:
 	afx_msg void OnNMRClickLfotocopias(NMHDR *pNMHDR, LRESULT *pResult);
 	void OnEliminar();
 	void OnEditar();
+	CComboBoxXP m_CBSolicitante;
+	afx_msg void OnCbnSelchangeCsolicitante();
 };
 
 

@@ -43,6 +43,7 @@ BEGIN_MESSAGE_MAP(CNominaView, CConectorFormView)
 	ON_BN_CLICKED(IDC_BMENOS, &CNominaView::OnBnClickedBmenos)
 	ON_BN_CLICKED(IDC_BMAS, &CNominaView::OnBnClickedBmas)
 	ON_BN_CLICKED(IDC_BVER, &CNominaView::OnBnClickedBver)
+	ON_WM_DESTROY()
 END_MESSAGE_MAP()
 
 
@@ -70,34 +71,21 @@ void CNominaView::OnInitialUpdate()
 	CConectorFormView::OnInitialUpdate();
 	GetDocument()->SetTitle("Nómina");
 
-	m_LCNomina.AddColumn("Nombre");
-	m_LCNomina.AddColumn("Valor quincena", CListCtrlXP::tipocol_double);
-	m_LCNomina.AddColumn("Retroactividad", CListCtrlXP::tipocol_double);
-	m_LCNomina.AddColumn("Retención en la fuente", CListCtrlXP::tipocol_double);
-	m_LCNomina.AddColumn("Subsidio de transporte", CListCtrlXP::tipocol_double);
+	m_LCNomina.SetEdit(m_LCNomina.AddColumn("Nombre"));
+	m_LCNomina.SetEdit(m_LCNomina.AddColumn("Valor quincena", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
+	m_LCNomina.SetEdit(m_LCNomina.AddColumn("Retención en la fuente", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
+	m_LCNomina.SetEdit(m_LCNomina.AddColumn("Subsidio de transporte", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
 	m_LCNomina.AddColumn("Pensión", CListCtrlXP::tipocol_double);
 	m_LCNomina.AddColumn("EPS", CListCtrlXP::tipocol_double);
-	m_LCNomina.AddColumn("Neto", CListCtrlXP::tipocol_double);
+	m_LCNomina.AddColumn("Parafiscales", CListCtrlXP::tipocol_double);
+	m_LCNomina.AddColumn("ARP", CListCtrlXP::tipocol_double);
+	m_LCNomina.SetEdit(m_LCNomina.AddColumn("Neto empleado", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
+	m_LCNomina.AddColumn("Neto empresa", CListCtrlXP::tipocol_double);
+	m_LCNomina.AddColumn("Reserva", CListCtrlXP::tipocol_double);
 
 	m_LCNomina.Mensaje="No hay empleados";
 	m_LCNomina.AutoSizeColumns();
-
-	m_LCNomina.SetEdit(0);
-	CmEdit *edit= (CmEdit *)m_LCNomina.SetEdit(1);
-	edit->ModifyStyle(0, ES_NUMBER);
-	edit= (CmEdit *)m_LCNomina.SetEdit(2);
-	edit->ModifyStyle(0, ES_NUMBER);
-	edit= (CmEdit *)m_LCNomina.SetEdit(3);
-	edit->ModifyStyle(0, ES_NUMBER);
-	edit= (CmEdit *)m_LCNomina.SetEdit(4);
-	edit->ModifyStyle(0, ES_NUMBER);
-	edit= (CmEdit *)m_LCNomina.SetEdit(5);
-	edit->ModifyStyle(0, ES_NUMBER);
-	edit= (CmEdit *)m_LCNomina.SetEdit(6);
-	edit->ModifyStyle(0, ES_NUMBER);
-	edit= (CmEdit *)m_LCNomina.SetEdit(7);
-	edit->ModifyStyle(0, ES_NUMBER);
-
+	m_LCNomina.Init();
 
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
@@ -138,13 +126,17 @@ void CNominaView::OnBnClickedOk()
 		
 		CQuery empleados("empleado_nomina");
 		empleados["nombre"]=m_LCNomina.GetItemText(i, 0);
-		empleados["valor"]=m_LCNomina.GetItemText(i, 1);
-		empleados["retroactividad"]=m_LCNomina.GetItemText(i,2);
-		empleados["retencion"]=m_LCNomina.GetItemText(i,3);
-		empleados["transporte"]=m_LCNomina.GetItemText(i,4);
-		empleados["iss"]=m_LCNomina.GetItemText(i,5);
-		empleados["eps"]=m_LCNomina.GetItemText(i,6);
-		empleados["neto"]=m_LCNomina.GetItemText(i,7);
+		empleados["valor"]=CEditFloat::GetNormal(m_LCNomina.GetItemText(i, 1));
+		empleados["retencion"]=CEditFloat::GetNormal(m_LCNomina.GetItemText(i,2));
+		empleados["transporte"]=CEditFloat::GetNormal(m_LCNomina.GetItemText(i,3));
+		empleados["iss"]=CEditFloat::GetNormal(m_LCNomina.GetItemText(i,4));
+		empleados["eps"]=CEditFloat::GetNormal(m_LCNomina.GetItemText(i,5));
+		empleados["parafiscales"]=CEditFloat::GetNormal(m_LCNomina.GetItemText(i,6));
+		empleados["ARP"]=CEditFloat::GetNormal(m_LCNomina.GetItemText(i,7));
+		empleados["neto"]=CEditFloat::GetNormal(m_LCNomina.GetItemText(i,8));
+		empleados["netoempresa"]=CEditFloat::GetNormal(m_LCNomina.GetItemText(i,9));
+		empleados["reserva"]=CEditFloat::GetNormal(m_LCNomina.GetItemText(i,10));
+
 		if(m_LCNomina.GetItemData(i)) {
 
 			temp.Format("id='%d'", m_LCNomina.GetItemData(i));
@@ -181,6 +173,23 @@ LRESULT CNominaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 	CMySQLMessage query(lParam);
 	switch(wParam) {
+		case QUERY_EMPTY:
+			if(query.GetID()==query_nomina) {
+				CMyTime tiempo(m_szOldTime);
+				m_DTDesde.SetTime(tiempo);
+				if(MessageBox("No se encontro la nómina en esa fecha.\n¿Desea agregar los empleados de la última nómina?", NULL, MB_YESNOCANCEL)==IDYES) {
+
+					CQuery query("empleado_nomina");
+
+					query+="nombre";
+					query+="valor";
+					query+="retencion";
+					query+="transporte";
+
+					m_pConector->Query(query.GetSelect("nomina=(SELECT MAX(nomina) FROM empleado_nomina)"), query_antigua, this);
+				}
+			}
+			break;
 		case QUERY_RESULT:
 			if(query.GetID()==query_nomina) {
 
@@ -196,26 +205,39 @@ LRESULT CNominaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				empleados+="id";
 				empleados+="nombre";
 				empleados+="valor";
-				empleados+="retroactividad";
 				empleados+="retencion";
 				empleados+="transporte";
 				empleados+="iss";
 				empleados+="eps";
+				empleados+="parafiscales";
+				empleados+="ARP";
 				empleados+="neto";
+				empleados+="netoempresa";
+				empleados+="reserva";
 				m_pConector->Query(empleados.GetSelect("nomina='" + m_szCurrentID + "'"), query_empleados, this);
 				m_LCNomina.Mensaje="Cargando nómina";
 
 			} else if(query.GetID()==query_empleados) {
 
 				int i= m_LCNomina.AddItem(query["nombre"]);
-				m_LCNomina.SetItemText(i, 1, query["valor"]);
-				m_LCNomina.SetItemText(i,2, query["retroactividad"]);
-				m_LCNomina.SetItemText(i,3,query["retencion"]);
-				m_LCNomina.SetItemText(i,4,query["transporte"]);
-				m_LCNomina.SetItemText(i,5,query["iss"]);
-				m_LCNomina.SetItemText(i,6,query["eps"]);
-				m_LCNomina.SetItemText(i,7,query["neto"]);
+				m_LCNomina.SetItemText(i, 1, CEditFloat::GetFormatNumber(query["valor"]));
+				m_LCNomina.SetItemText(i,2,CEditFloat::GetFormatNumber(query["retencion"]));
+				m_LCNomina.SetItemText(i,3,CEditFloat::GetFormatNumber(query["transporte"]));
+				m_LCNomina.SetItemText(i,4,CEditFloat::GetFormatNumber(query["iss"]));
+				m_LCNomina.SetItemText(i,5,CEditFloat::GetFormatNumber(query["eps"]));
+				m_LCNomina.SetItemText(i,6,CEditFloat::GetFormatNumber(query["parafiscales"]));
+				m_LCNomina.SetItemText(i,7,CEditFloat::GetFormatNumber(query["ARP"]));
+				m_LCNomina.SetItemText(i,8,CEditFloat::GetFormatNumber(query["neto"]));
+				m_LCNomina.SetItemText(i,9,CEditFloat::GetFormatNumber(query["netoempresa"]));
+				m_LCNomina.SetItemText(i,10,CEditFloat::GetFormatNumber(query["reserva"]));
 				m_LCNomina.SetItemData(i, atoi(query["id"]));
+			} else if(query.GetID()==query_antigua) {
+
+				int i= m_LCNomina.AddItem(query["nombre"]);
+				m_LCNomina.SetItemText(i, 1, CEditFloat::GetFormatNumber(query["valor"]));
+				m_LCNomina.SetItemText(i,2,CEditFloat::GetFormatNumber(query["retencion"]));
+				m_LCNomina.SetItemText(i,3,CEditFloat::GetFormatNumber(query["transporte"]));
+				OnListaNotificacion(i, 0);
 			}
 			break;
 		case QUERY_END:
@@ -233,10 +255,12 @@ void CNominaView::OnNMKillfocusDdesde(NMHDR *pNMHDR, LRESULT *pResult)
 	CMyTime tiempo;
 	m_DTDesde.GetTime(tiempo);
 	CString temp=tiempo.GetFormatoMysql();
-	if(temp.IsEmpty() || tiempo==m_szOldTime)
+	if(temp.IsEmpty() || temp==m_szOldTime)
 		return;
 	m_szOldTime= temp;
+	m_pConector->KillQuery(query_antigua, this);
 	Clean();
+
 	CQuery query("nomina");
 	query+="desde";
 	query+="hasta";
@@ -249,30 +273,38 @@ void CNominaView::OnNMKillfocusDdesde(NMHDR *pNMHDR, LRESULT *pResult)
 
 LRESULT CNominaView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
 
-	int total=0;
+	double total=0, salario=0, totalempresa=0;
 	CString temp;
-	switch(lParam) {
-		case 1:
-			total=(int) atoi(m_LCNomina.GetItemText(wParam, 1))*0.03875;
-			temp.Format("%d",total);
-			m_LCNomina.SetItemText(wParam, 5, temp);
-			total= (int) atoi(m_LCNomina.GetItemText(wParam, 1))*0.04;
-			temp.Format("%d",total);
-			m_LCNomina.SetItemText(wParam, 6, temp);
-		case 2:
-		case 3:
-		case 4:
-		case 5:
-		case 6:
-			total= atoi(m_LCNomina.GetItemText(wParam, 1));
-			total+= atoi(m_LCNomina.GetItemText(wParam, 2));
-			total-= atoi(m_LCNomina.GetItemText(wParam, 3));
-			total+= atoi(m_LCNomina.GetItemText(wParam, 4));
-			total-= atoi(m_LCNomina.GetItemText(wParam, 5));
-			total-= atoi(m_LCNomina.GetItemText(wParam, 6));
-			temp.Format("%d", total);
-			m_LCNomina.SetItemText(wParam, 7, temp);
-			break;
+	if(wParam!=-1) {
+		totalempresa= total= salario=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(wParam, 1)));
+		total-=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(wParam, 2)));
+		totalempresa+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(wParam, 3)));
+		total+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(wParam, 3)));
+
+		// pension
+		total-=salario*4/100;
+		totalempresa+=salario*12/100;
+		m_LCNomina.SetItemText(wParam, 4, CEditFloat::GetFormatNumber(salario*16/100));
+
+		// eps
+		total-=salario*4/100;
+		totalempresa+=salario*8.5/100;
+		m_LCNomina.SetItemText(wParam, 5, CEditFloat::GetFormatNumber(salario*12.5/100));
+
+		// Parafiscales
+		totalempresa+=salario*9/100;
+		m_LCNomina.SetItemText(wParam, 6, CEditFloat::GetFormatNumber(salario*9/100));
+
+		// ARP
+		totalempresa+=salario*0.522/100;
+		m_LCNomina.SetItemText(wParam, 7, CEditFloat::GetFormatNumber(salario*0.522/100));
+
+		// neto empleado
+		m_LCNomina.SetItemText(wParam, 8, CEditFloat::GetFormatNumber(total));
+		// neto empresa
+		totalempresa+=salario*21.83/100;
+		m_LCNomina.SetItemText(wParam, 9, CEditFloat::GetFormatNumber(totalempresa));
+		m_LCNomina.SetItemText(wParam, 10, CEditFloat::GetFormatNumber(salario*21.83/100));
 	}
 	return 0;
 }
@@ -306,4 +338,12 @@ void CNominaView::OnBnClickedBver()
 		LRESULT resultado;
 		OnNMKillfocusDdesde(NULL,&resultado);
 	}
+}
+
+void CNominaView::OnDestroy()
+{
+	CMyTime tiempo;
+	m_DTDesde.GetTime(tiempo);
+	m_szOldTime=tiempo.GetFormatoMysql();
+	CConectorFormView::OnDestroy();
 }

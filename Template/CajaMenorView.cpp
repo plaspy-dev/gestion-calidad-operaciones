@@ -99,6 +99,7 @@ void CCajaMenorView::OnInitialUpdate()
 	m_LCCaja.SetOrdenable(true);
 	m_LCCaja.Mensaje="Cargando caja menor";
 
+	m_CAprobado.EnableWindow(m_pUsuario->Pertenece(GRUPO_ADMINISTRADOR));
 
 	CQuery query("caja_menor");
 

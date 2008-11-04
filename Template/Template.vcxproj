@@ -152,6 +152,7 @@
     <ClCompile Include="EvaluacionDesempeno.cpp" />
     <ClCompile Include="EvaluacionProveedoresView.cpp" />
     <ClCompile Include="FactibilidadYRevisionView.cpp" />
+    <ClCompile Include="FacturaView.cpp" />
     <ClCompile Include="FichaTecnicaDocumentoDlg.cpp" />
     <ClCompile Include="FichaTecnicaView.cpp" />
     <ClCompile Include="FiltroDlg.cpp" />
@@ -213,6 +214,7 @@
     <ClInclude Include="EvaluacionProveedoresView.h" />
     <ClInclude Include="FactibilidadYRevision1.h" />
     <ClInclude Include="FactibilidadYRevisionView.h" />
+    <ClInclude Include="FacturaView.h" />
     <ClInclude Include="FichaTecnicaDocumentoDlg.h" />
     <ClInclude Include="FichaTecnicaView.h" />
     <ClInclude Include="FiltroDlg.h" />

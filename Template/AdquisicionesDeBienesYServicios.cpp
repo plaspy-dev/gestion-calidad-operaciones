@@ -5,6 +5,8 @@
 #include "Template.h"
 #include "AdquisicionesDeBienesYServicios.h"
 # include "FichaTecnicaDocumentoDlg.h"
+# include "FiltroDlg.h"
+
 # define TAMANO_DATECTRL	100
 
 // CAdquisicionesDeBienesYServicios
@@ -38,6 +40,7 @@ void CAdquisicionesDeBienesYServicios::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_LDOCUMENTOS, m_LCDocumentos);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
+	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
 }
 
 BEGIN_MESSAGE_MAP(CAdquisicionesDeBienesYServicios, CConectorFormView)
@@ -56,6 +59,7 @@ BEGIN_MESSAGE_MAP(CAdquisicionesDeBienesYServicios, CConectorFormView)
 	ON_COMMAND(4000, OnVerDocumento)
 	ON_COMMAND(4001, OnEditarDocumento)
 	ON_COMMAND(4002, OnBnClickedBmenos)
+	ON_BN_CLICKED(IDC_BFILTRAR, &CAdquisicionesDeBienesYServicios::OnBnClickedBfiltrar)
 END_MESSAGE_MAP()
 
 
@@ -637,4 +641,27 @@ void CAdquisicionesDeBienesYServicios::OnDestroy()
 	}
 	m_LCDocumentos.DeleteAllItems();
 	CConectorFormView::OnDestroy();
+}
+
+void CAdquisicionesDeBienesYServicios::OnBnClickedBfiltrar()
+{
+	if(m_CBProveedorContrato.SelectedIndex==-1) {
+		SetErrorEx(&m_CBProveedorContrato, "Por favor seleccione un proveedor", 2, "adquisiciondebienesyservicios");
+		return ;
+	}
+	
+	CQuery query("adquisicion");
+
+	query["Número"]="id";
+	query["Fecha"]="DATE_FORMAT(fecha, '%d/%m/%Y')";
+
+	CString temp;
+	temp.Format("%d", m_CBProveedorContrato.SelectedData);
+
+	CFiltroDlg dlg(m_pConector, query.GetSelect("proveedor='" + temp + "'"), "Proveedor " + m_CBProveedorContrato.Text);
+	if(dlg.DoModal()==IDOK) {
+		m_szCurrentNumero="";
+		m_ENumero.Text= dlg.GetSeleccion();
+		OnEnKillfocusEnumero();
+	}
 }

@@ -72,6 +72,8 @@ public:
 	void OnVerDocumento();
 	void OnEditarDocumento();
 	afx_msg void OnDestroy();
+	CButtonXP m_BFiltrar;
+	afx_msg void OnBnClickedBfiltrar();
 };
 
 

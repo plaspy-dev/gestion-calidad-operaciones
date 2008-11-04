@@ -17,7 +17,8 @@ protected:
 	CString		m_szCurrentID;
 	enum {
 		query_nomina=1,
-		query_empleados
+		query_empleados,
+		query_antigua,
 	};
 
 public:
@@ -37,7 +38,7 @@ public:
 	virtual void OnInitialUpdate();
 	CDateTimeCtrl m_DTDesde;
 	CDateTimeCtrl m_DTHasta;
-	CListCtrlXP m_LCNomina;
+	CListCtrlSize m_LCNomina;
 	CButtonXP m_BCancelar;
 	CButtonXP m_BAceptar;
 	afx_msg void OnBnClickedOk();
@@ -53,6 +54,7 @@ public:
 	afx_msg void OnBnClickedBmas();
 	CButtonXP m_BVerTodas;
 	afx_msg void OnBnClickedBver();
+	afx_msg void OnDestroy();
 };
 
 

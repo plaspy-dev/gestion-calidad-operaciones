@@ -88,8 +88,8 @@ void CMovimientoBancos::OnInitialUpdate()
 	m_LCCheques.Mensaje="Cargando movimiento";
 	m_LCCheques.SetOrdenable();
 
-	m_CBTipo.SetItemData(m_CBTipo.AddString("Débito"), 1);
-	m_CBTipo.SetItemData(m_CBTipo.AddString("Crédito"), 2);
+	m_CBTipo.SetItemData(m_CBTipo.AddString("Nota débito"), 1);
+	m_CBTipo.SetItemData(m_CBTipo.AddString("Nota crédito"), 2);
 
 	CQuery query("shared");
 	query+="id";
@@ -332,7 +332,7 @@ LRESULT CMovimientoBancos::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCCheques.SetItemText(pos, 3, query["cheque"]);
 				m_LCCheques.SetItemText(pos, 4, query["concepto"]);
 				m_LCCheques.SetItemText(pos, 5, query["beneficiario"]);
-				m_LCCheques.SetItemText(pos, 6, query["credito"].IsEmpty() ? "Débito" : "Crédito");
+				m_LCCheques.SetItemText(pos, 6, query["credito"].IsEmpty() ? "Nota débito" : "Nota crédito");
 				
 				double valor=0;
 				if(m_LCCheques.GetItemCount()>1)

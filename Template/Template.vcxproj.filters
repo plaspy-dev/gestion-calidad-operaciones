@@ -6,14 +6,14 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{d363365f-b518-4a9f-a686-74d5e3b49d4a}</UniqueIdentifier>
+      <UniqueIdentifier>{ddcdc48c-ee29-4852-9355-7836f448f9a1}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{2fded341-ff64-468d-b36b-870d26116cd5}</UniqueIdentifier>
+      <UniqueIdentifier>{2e38f425-16fb-4853-b0a5-e9491cf1041c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -79,6 +79,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="FactibilidadYRevisionView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="FacturaView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="FichaTecnicaDocumentoDlg.cpp">
@@ -248,6 +251,9 @@
     <ClInclude Include="FactibilidadYRevisionView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="FacturaView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="FichaTecnicaDocumentoDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -400,10 +406,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

@@ -93,6 +93,7 @@ void CAuditoriaDeLaPropuestaView::OnInitialUpdate()
 	m_LCRequisitos.SetEdit(m_LCRequisitos.AddColumn("Sí/No"));
 	m_LCRequisitos.Mensaje="No hay requisitos";
 	m_LCRequisitos.AutoSizeColumns();
+	m_LCRequisitos.SetImageList(&m_imageList2, 0);
 	
 	CQuery query("shared");
 	query+="id";

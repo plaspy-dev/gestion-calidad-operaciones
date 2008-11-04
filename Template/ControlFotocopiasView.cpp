@@ -23,7 +23,6 @@ CControlFotocopiasView::~CControlFotocopiasView()
 void CControlFotocopiasView::DoDataExchange(CDataExchange* pDX)
 {
 	CConectorFormView::DoDataExchange(pDX);
-	DDX_Control(pDX, IDC_ESOLICITANTE, m_ESolicitante);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
 	DDX_Control(pDX, IDC_EPORDOCUMENTO, m_EPorDocumento);
@@ -32,6 +31,7 @@ void CControlFotocopiasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_LFOTOCOPIAS, m_LCFotocopiar);
+	DDX_Control(pDX, IDC_CSOLICITANTE, m_CBSolicitante);
 }
 
 BEGIN_MESSAGE_MAP(CControlFotocopiasView, CConectorFormView)
@@ -44,6 +44,7 @@ BEGIN_MESSAGE_MAP(CControlFotocopiasView, CConectorFormView)
 	ON_NOTIFY(NM_RCLICK, IDC_LFOTOCOPIAS, &CControlFotocopiasView::OnNMRClickLfotocopias)
 	ON_COMMAND(2000,OnEditar)
 	ON_COMMAND(2001,OnEliminar)
+	ON_CBN_SELCHANGE(IDC_CSOLICITANTE, &CControlFotocopiasView::OnCbnSelchangeCsolicitante)
 END_MESSAGE_MAP()
 
 
@@ -86,24 +87,19 @@ void CControlFotocopiasView::OnInitialUpdate()
 	m_EObservaciones.InitMultiline();
 	m_EObservaciones.Mensaje="Observaciones";
 
+	m_CBSolicitante.EnableWindow(m_pUsuario->Pertenece(GRUPO_ADMINISTRADOR));
+
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 														LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
-
-	CQuery query("control_fotocopias");
-
-	query["id"]="id";
-	query["solicitante"]="solicitante";
-	query["fecha"]="fecha";
-	query["contrato"]="contrato";
-	query["numeropordocumento"]="numeropordocumento";
-	query["total"]="total";
-	query["observaciones"]="observaciones";
-
-	m_pConector->Query(query.GetSelect("", "ORDER BY fecha DESC"), query_fotocopias, this);
-	m_BAceptar.SetWindowText("&Agregar");	
+	
+	CQuery solicitante("shared");
+	solicitante+="id";
+	solicitante+="nombre";
+	m_pConector->Query(solicitante.GetSelect("nReservado=2 AND (szReservado IS NULL OR szReservado!=-1)"), query_solicitante, this);
+	m_BAceptar.SetWindowText("&Agregar");
 }
 
 void CControlFotocopiasView::OnDestroy()
@@ -129,8 +125,8 @@ void CControlFotocopiasView::OnBnClickedOk()
 	CMyTime tiempo;
 	CString temp;
 
-	if(m_ESolicitante.Text.IsEmpty()) {
-		SetErrorEx(&m_ESolicitante, "Debe ingresar un solicitante.", 2, "controlfotocopias");
+	if(m_CBSolicitante.SelectedIndex==-1) {
+		SetErrorEx(&m_CBSolicitante, "Debe ingresar seleccionar un solicitante.", 2, "controlfotocopias");
 		return;
 	}
 	if(m_CBContrato.SelectedIndex==-1) {
@@ -145,7 +141,7 @@ void CControlFotocopiasView::OnBnClickedOk()
 
 	CQuery query("control_fotocopias");
 
-	query["solicitante"]=m_ESolicitante.Text;
+	query["solicitante"]=m_CBSolicitante.Text;
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]=tiempo.GetFormatoMysql();
 	temp.Format("%d", m_CBContrato.SelectedData);
@@ -169,7 +165,7 @@ void CControlFotocopiasView::OnBnClickedOk()
 		m_pConector->Query(query.GetInsert(), query_nueva, this);
 		pos= m_LCFotocopiar.InsertItem(0, "");
 	}
-	m_LCFotocopiar.Items[pos][0]=m_ESolicitante.Text;
+	m_LCFotocopiar.Items[pos][0]=m_CBSolicitante.Text;
 	m_LCFotocopiar.Items[pos][1]=tiempo.GetFecha();
 	m_LCFotocopiar.Items[pos][2]=m_CBContrato.Text;
 	m_LCFotocopiar.Items[pos][3]=m_EPorDocumento.Text;
@@ -181,7 +177,6 @@ void CControlFotocopiasView::OnBnClickedOk()
 
 void CControlFotocopiasView::OnBnClickedCancel()
 {
-	m_ESolicitante.Text="";
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
 	m_CBContrato.Text="";
@@ -190,7 +185,7 @@ void CControlFotocopiasView::OnBnClickedCancel()
 	m_EObservaciones.Text="";
 	m_dwCurrentID=0;
 	m_BAceptar.SetWindowText("&Agregar");
-	m_ESolicitante.SetFocus();
+	m_CBSolicitante.SetFocus();
 }
 
 LRESULT CControlFotocopiasView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -222,12 +217,16 @@ LRESULT CControlFotocopiasView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				}
 			} else if(query.GetID()==query_contratos) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]),atoi(query["id"]));
+			} else if(query.GetID()==query_solicitante) {
+				m_CBSolicitante.SetItemData(m_CBSolicitante.AddString(query["nombre"]), atoi(query["id"]));
 			}
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_fotocopias) {
 				m_LCFotocopiar.AutoSizeColumns();
 				m_LCFotocopiar.Mensaje="No se encontraron fotocopias";
+			} else if(query.GetID()==query_solicitante) {
+				m_CBSolicitante.SelectedData= m_pUsuario->GetID();
 			}
 			break;
 	}
@@ -255,7 +254,7 @@ void CControlFotocopiasView::OnEditar() {
 
 	int pos= m_LCFotocopiar.SelectedIndex;
 	m_dwCurrentID= m_LCFotocopiar.GetItemData(pos);
-	m_ESolicitante.Text= m_LCFotocopiar.GetItemText(pos, 0);
+	m_CBSolicitante.Text= m_LCFotocopiar.GetItemText(pos, 0);
 	CMyTime tiempo;
 	tiempo.ParseDateTime(m_LCFotocopiar.GetItemText(pos, 1));
 	m_DTFecha.SetTime(tiempo);
@@ -288,4 +287,28 @@ void CControlFotocopiasView::OnNMRClickLfotocopias(NMHDR *pNMHDR, LRESULT *pResu
 	menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
 
 	*pResult = 0;
+}
+
+void CControlFotocopiasView::OnCbnSelchangeCsolicitante()
+{
+	m_pConector->KillQuery(query_fotocopias, this);
+
+	CQuery query("control_fotocopias");
+
+	query["id"]="id";
+	query["solicitante"]="solicitante";
+	query["fecha"]="fecha";
+	query["contrato"]="contrato";
+	query["numeropordocumento"]="numeropordocumento";
+	query["total"]="total";
+	query["observaciones"]="observaciones";
+
+	CString where, order;
+	if(m_CBSolicitante.SelectedIndex==-1) {
+		order= "ORDER BY fecha DESC";
+	} else {
+		where= "solicitante='" + m_CBSolicitante.Text + "'";
+	}
+	m_LCFotocopiar.DeleteAllItems();
+	m_pConector->Query(query.GetSelect(where, order), query_fotocopias, this);
 }

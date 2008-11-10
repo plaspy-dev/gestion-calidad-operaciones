@@ -117,7 +117,7 @@ void CActaComiteView::OnInitialUpdate()
 	m_LCDesarrollo.SetEdit(m_LCDesarrollo.AddColumn("Temas tratados"));
 	m_LCDesarrollo.SetEdit(m_LCDesarrollo.AddColumn("Compromisos pactados"));
 	m_LCDesarrollo.SetEdit(m_LCDesarrollo.AddColumn("Responsable"));
-	m_LCDesarrollo.SetEdit(m_LCDesarrollo.AddColumn("Fecha cumplimiento"));
+	m_LCDesarrollo.SetDateTimePicker(m_LCDesarrollo.AddColumn("Fecha cumplimiento", CListCtrlXP::tipocol_fechahora), true);
 	m_LCDesarrollo.AutoSizeColumns();
 	m_LCDesarrollo.Mensaje="No hay temas";
 	
@@ -161,13 +161,13 @@ LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_DTProxima.SetTime(tiempo);
 
 				m_LCParticipante.Mensaje="Cargando participantes";
-				CQuery participantes("participantes_acta_comite");
+				CQuery participantes("participantes_acta_comite_" + m_szProceso);
 				participantes+="id";
 				participantes+="nombre";
 				m_pConector->Query(participantes.GetSelect("actacomite='" + m_szCurrentID +"'"), query_participantes, this);
 
 				m_LCAgenda.Mensaje="Cargando actividades";
-				CQuery agenda("actividades_acta_comite");
+				CQuery agenda("actividades_acta_comite_" + m_szProceso);
 				agenda+="id";
 				agenda+="actividad";
 				agenda+="inicio";
@@ -175,7 +175,7 @@ LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_pConector->Query(agenda.GetSelect("actacomite='" + m_szCurrentID +"'"), query_agenda, this);
 
 				m_LCDesarrollo.Mensaje="Cargando temas";
-				CQuery desarrollo("desarrollo_acta_comite");
+				CQuery desarrollo("desarrollo_acta_comite_" + m_szProceso);
 				desarrollo+="id";
 				desarrollo+="tema";
 				desarrollo+="compromisos";
@@ -202,7 +202,7 @@ LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				int pos= m_LCDesarrollo.AddItem(query["tema"]);
 				m_LCDesarrollo.SetItemText(pos, 1, query["compromisos"]);
 				m_LCDesarrollo.SetItemText(pos, 2, query["responsable"]);
-				m_LCDesarrollo.SetItemText(pos, 3, query["fechacumplimiento"]);
+				m_LCDesarrollo.SetItemText(pos, 3, CMyTime(query["fechacumplimiento"]).GetFecha());
 				m_LCDesarrollo.SetItemData(pos, atoi(query["id"]));
 			}
 			break;
@@ -233,7 +233,7 @@ void CActaComiteView::OnBnClickedBdelparticipante()
 		return;
 	if(m_LCParticipante.GetItemData(m_LCParticipante.SelectedIndex)) {
 		CString temp;
-		temp.Format("DELETE FROM participantes_acta_comite WHERE id='%d'", m_LCParticipante.GetItemData(m_LCParticipante.SelectedIndex));
+		temp.Format("DELETE FROM participantes_acta_comite_" + m_szProceso + " WHERE id='%d'", m_LCParticipante.GetItemData(m_LCParticipante.SelectedIndex));
 		m_pConector->Query(temp);
 	}
 	m_LCParticipante.DeleteItem(m_LCParticipante.SelectedIndex);
@@ -255,7 +255,7 @@ void CActaComiteView::OnBnClickedBdelagenda()
 		return;
 	if(m_LCAgenda.GetItemData(m_LCAgenda.SelectedIndex)) {
 		CString temp;
-		temp.Format("DELETE FROM actividades_acta_comite WHERE id='%d'", m_LCAgenda.GetItemData(m_LCAgenda.SelectedIndex));
+		temp.Format("DELETE FROM actividades_acta_comite_" + m_szProceso + "  WHERE id='%d'", m_LCAgenda.GetItemData(m_LCAgenda.SelectedIndex));
 		m_pConector->Query(temp);
 	}
 	m_LCAgenda.DeleteItem(m_LCAgenda.SelectedIndex);
@@ -272,7 +272,7 @@ void CActaComiteView::OnBnClickedBdeldesarrollo()
 		return;
 	if(m_LCDesarrollo.GetItemData(m_LCDesarrollo.SelectedIndex)) {
 		CString temp;
-		temp.Format("DELETE FROM desarrollo_acta_comite WHERE id='%d'", m_LCDesarrollo.GetItemData(m_LCDesarrollo.SelectedIndex));
+		temp.Format("DELETE FROM desarrollo_acta_comite_" + m_szProceso + " WHERE id='%d'", m_LCDesarrollo.GetItemData(m_LCDesarrollo.SelectedIndex));
 		m_pConector->Query(temp);
 	}
 	m_LCDesarrollo.DeleteItem(m_LCDesarrollo.SelectedIndex);
@@ -302,12 +302,12 @@ void CActaComiteView::OnBnClickedCancel()
 	m_szOldNumero="";
 	m_ENumero.Text="";
 	m_ENumero.SetFocus();
-	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM acta_comite", query_numero, this);	
+	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM acta_comite_" + m_szProceso, query_numero, this);	
 }
 
 void CActaComiteView::OnBnClickedOk()
 {
-	CQuery query("acta_comite");
+	CQuery query("acta_comite_" + m_szProceso);
 	CMyTime tiempo;
 	m_DTFecha.GetTime(tiempo);
 	CString temp;
@@ -340,7 +340,7 @@ void CActaComiteView::OnBnClickedOk()
 
 	for(int i=0; i<m_LCParticipante.GetItemCount(); i++) {
 
-		CQuery participantes("participantes_acta_comite");	
+		CQuery participantes("participantes_acta_comite_" + m_szProceso);	
 		participantes["nombre"]=m_LCParticipante.GetItemText(i, 0);
 		if(!m_LCParticipante.GetItemData(i)) {
 			participantes["actacomite"]= m_szCurrentID;
@@ -353,7 +353,7 @@ void CActaComiteView::OnBnClickedOk()
 
 	for(int i=0; i<m_LCAgenda.GetItemCount(); i++) {
 
-		CQuery agenda("actividades_acta_comite");
+		CQuery agenda("actividades_acta_comite_" + m_szProceso);
 		agenda["actividad"]=m_LCAgenda.GetItemText(i, 0);
 		CMyTime tiempo;
 		tiempo.ParseDateTime(m_LCAgenda.GetItemText(i, 1));
@@ -372,11 +372,13 @@ void CActaComiteView::OnBnClickedOk()
 
 	for(int i=0; i<m_LCDesarrollo.GetItemCount(); i++) {
 
-		CQuery desarrollo("desarrollo_acta_comite");
+		CQuery desarrollo("desarrollo_acta_comite_" + m_szProceso);
 		desarrollo["tema"]=m_LCDesarrollo.GetItemText(i, 0);
 		desarrollo["compromisos"]=m_LCDesarrollo.GetItemText(i, 1);
 		desarrollo["responsable"]=m_LCDesarrollo.GetItemText(i, 2);
-		desarrollo["fechacumplimiento"]=m_LCDesarrollo.GetItemText(i, 3);
+		CMyTime tiempo;
+		tiempo.ParseDateTime(m_LCDesarrollo.GetItemText(i, 3));
+		desarrollo["fechacumplimiento"]= tiempo.GetFormatoMysql();
 		
 		if(!m_LCDesarrollo.GetItemData(i)) {
 			desarrollo["actacomite"]= m_szCurrentID;
@@ -396,7 +398,7 @@ void CActaComiteView::OnEnKillfocusEnumero()
 		return;
 	m_szOldNumero=temp;
 	Clean();
-	CQuery query("acta_comite");
+	CQuery query("acta_comite_" + m_szProceso);
 
 	query+="fecha";
 	query+="contrato";

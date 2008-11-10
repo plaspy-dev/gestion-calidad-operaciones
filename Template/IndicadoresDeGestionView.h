@@ -1,7 +1,8 @@
 #pragma once
 #include "afxwin.h"
 #include "afxcmn.h"
-
+# include <Conector/Conector.h>
+# include "resource.h"
 
 
 // CIndicadoresDeGestionView form view
@@ -14,14 +15,16 @@ protected:
 	CIndicadoresDeGestionView();           // protected constructor used by dynamic creation
 	virtual ~CIndicadoresDeGestionView();
 	CString		m_szCurrentID;
+	CString		m_szOldContrato;
+	CString		m_szOldProceso;
 	CString		m_szOldNumero;
 	DWORD_PTR	m_dwCurrentID;
+	CString		m_szProceso;
 
 public:
 	enum { IDD = IDD_INDICADORESDEGESTIONVIEW };
 	enum {
-		query_numero=1,
-		query_contratos,
+		query_contratos=1,
 		query_indicadores,
 		query_objetivos,
 	};
@@ -38,7 +41,6 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	virtual void OnInitialUpdate();
-	CEditXP m_ENumero;
 	CComboBoxXP m_CBContrato;
 	CEditXP m_EResponsable;
 	CEditXP m_ECodigo;
@@ -71,6 +73,11 @@ public:
 	afx_msg void OnDestroy();
 	CButtonXP m_BCancelarObjetivo;
 	afx_msg void OnBnClickedBcancelar();
+	CComboBoxXP m_CBProceso;
+	CButtonXP m_BFiltrar;
+	afx_msg void OnBnClickedBfiltrar();
+	afx_msg void OnCbnKillfocusCcontrato();
+	afx_msg void OnCbnKillfocusCproceso();
 };
 
 

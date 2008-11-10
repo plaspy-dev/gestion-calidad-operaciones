@@ -15,9 +15,7 @@
 #include "MovimientoBancos.h"
 #include "CuentasPorView.h"
 #include "RequisicionView.h"
-#include "ActaComiteView.h"
 #include "NoConformidadesView.h"
-#include "IndicadoresDeGestionView.h"
 #include "EvaluacionDesempeno.h"
 #include "RevisionPorLaDireccionView.h"
 #include "AuditoriaInternaView.h"
@@ -45,6 +43,22 @@
 #include "AccionesPreventivasFinanciero.h"
 #include "AccionesPreventivasRecursosHumanosView.h"
 #include "AccionesPreventivasGerenciaView.h"
+
+// actas de comite
+#include "ActaComitePropuestasView.h"
+#include "ActaComiteRealizacionView.h"
+#include "ActaComiteComprasView.h"
+#include "ActaComiteFinancieroView.h"
+#include "ActaComiteRecursosHumanosView.h"
+#include "ActaComiteGerenciaView.h"
+
+// indicadores de gestion
+#include "IndicadoresDeGestionPropuestasView.h"
+#include "IndicadoresDeGestionRealizacionView.h"
+#include "IndicadoresDeGestionComprasView.h"
+#include "IndicadoresDeGestionFinancieroView.h"
+#include "IndicadoresDeGestionRecursosHumanosView.h"
+#include "IndicadoresDeGestionGerenciaView.h"
 
 #include "MainFrm.h"
 
@@ -330,8 +344,8 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Auditoria de la propuesta", IDR_TemplateTYPE ,RUNTIME_CLASS(CAuditoriaDeLaPropuestaView));
 
 	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasPropuestasYLicitacionesView));
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComitePropuestasView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionPropuestasView));
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Realización de producto");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
@@ -342,8 +356,8 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Correspondencia", IDR_TemplateTYPE ,RUNTIME_CLASS(CCorrespondenciaRecibidaView));
 
 	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasRealizacionDeProductoView));
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteRealizacionView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionRealizacionView));
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Compras y servicios");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
@@ -358,8 +372,8 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Requisición", IDR_TemplateTYPE ,RUNTIME_CLASS(CRequisicionView));
 
 	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasComprasYServiciosView));
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteComprasView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionComprasView));
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Financiero");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
@@ -371,8 +385,8 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Facturación", IDR_TemplateTYPE ,RUNTIME_CLASS(CFacturaView));
 
 	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasFinanciero));
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteFinancieroView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionFinancieroView));
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Gestión de recursos humanos");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
@@ -390,8 +404,8 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Verificación de competencias", IDR_TemplateTYPE ,RUNTIME_CLASS(CVerificacionDeCompetenciasView));
 
 	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasRecursosHumanosView));
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteRecursosHumanosView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionRecursosHumanosView));
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Gerencia");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
@@ -401,8 +415,8 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Revisión por la dirección", IDR_TemplateTYPE ,RUNTIME_CLASS(CRevisionPorLaDireccionView));
 
 	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasGerenciaView));
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionView));
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteGerenciaView));
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionGerenciaView));
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Calidad");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);

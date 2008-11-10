@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "IndicadoresDeGestionView.h"
-
+# include "FiltroDlg.h"
 
 // CIndicadoresDeGestionView
 
@@ -23,7 +23,6 @@ CIndicadoresDeGestionView::~CIndicadoresDeGestionView()
 void CIndicadoresDeGestionView::DoDataExchange(CDataExchange* pDX)
 {
 	CConectorFormView::DoDataExchange(pDX);
-	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
 	DDX_Control(pDX, IDC_ERESPONSABLE, m_EResponsable);
 	DDX_Control(pDX, IDC_ECODIGO, m_ECodigo);
@@ -44,10 +43,11 @@ void CIndicadoresDeGestionView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDC_BCANCELAR, m_BCancelarObjetivo);
+	DDX_Control(pDX, IDC_CPROCESO, m_CBProceso);
+	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
 }
 
 BEGIN_MESSAGE_MAP(CIndicadoresDeGestionView, CConectorFormView)
-	ON_EN_KILLFOCUS(IDC_ENUMERO, &CIndicadoresDeGestionView::OnEnKillfocusEnumero)
 	ON_BN_CLICKED(IDC_BAGREGAR, &CIndicadoresDeGestionView::OnBnClickedBagregar)
 	ON_BN_CLICKED(IDOK, &CIndicadoresDeGestionView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CIndicadoresDeGestionView::OnBnClickedCancel)
@@ -58,6 +58,9 @@ BEGIN_MESSAGE_MAP(CIndicadoresDeGestionView, CConectorFormView)
 	ON_COMMAND(2001, OnEliminar)
 	ON_WM_DESTROY()
 	ON_BN_CLICKED(IDC_BCANCELAR, &CIndicadoresDeGestionView::OnBnClickedBcancelar)
+	ON_BN_CLICKED(IDC_BFILTRAR, &CIndicadoresDeGestionView::OnBnClickedBfiltrar)
+	ON_CBN_KILLFOCUS(IDC_CCONTRATO, &CIndicadoresDeGestionView::OnCbnKillfocusCcontrato)
+	ON_CBN_KILLFOCUS(IDC_CPROCESO, &CIndicadoresDeGestionView::OnCbnKillfocusCproceso)
 END_MESSAGE_MAP()
 
 
@@ -95,6 +98,13 @@ void CIndicadoresDeGestionView::OnInitialUpdate()
 	m_EResponsableEjecucion.InitMultiline();
 	m_EResponsableSupervision.InitMultiline();
 
+	m_CBProceso.AddString("Propuestas y licitaciones");
+	m_CBProceso.AddString("Realización de producto");
+	m_CBProceso.AddString("Compras y servicios");
+	m_CBProceso.AddString("Financiero");
+	m_CBProceso.AddString("Gestión de recursos humanos");
+	m_CBProceso.AddString("Gerencia");
+
 	m_LCDefiniciones.AddColumn("Código");
 	m_LCDefiniciones.AddColumn("T.R.");
 	m_LCDefiniciones.AddColumn("Objetivo estrategico");
@@ -121,20 +131,48 @@ void CIndicadoresDeGestionView::OnInitialUpdate()
 	OnBnClickedCancel();
 }
 
+void CIndicadoresDeGestionView::OnCbnKillfocusCcontrato()
+{
+	CString temp;
+	if(m_CBContrato.SelectedIndex==-1 || m_CBProceso.SelectedIndex==-1) 
+		return;
+	if(m_CBContrato.Text==m_szOldContrato && m_CBProceso.Text==m_szOldProceso)
+		return;
+	
+	m_szOldContrato= m_CBContrato.Text;
+	m_szOldProceso= m_CBProceso.Text;
+	temp.Format("contrato='%d' AND proceso='%s'", m_CBContrato.SelectedData, m_CBProceso.Text);
+
+	Clean();
+	
+
+	CQuery indicadores("indicadores_gestion");
+
+	indicadores+="id";
+	indicadores+="contrato";
+	indicadores+="responsable";
+	indicadores+="proceso";
+	
+	m_pConector->Query(indicadores.GetSelect(temp),query_indicadores, this);
+}
+
+void CIndicadoresDeGestionView::OnCbnKillfocusCproceso()
+{
+	OnCbnKillfocusCcontrato();
+}
+
 void CIndicadoresDeGestionView::OnEnKillfocusEnumero()
 {
-	CString temp= m_ENumero.Text;
-	if(temp.IsEmpty() || temp==m_szOldNumero) 
-		return;
-	m_szOldNumero=temp;
 	Clean();
 
 	CQuery indicadores("indicadores_gestion");
 
+	indicadores+="id";
 	indicadores+="contrato";
 	indicadores+="responsable";
+	indicadores+="proceso";
 	
-	m_pConector->Query(indicadores.GetSelect("id='" + temp + "'"),query_indicadores, this);
+	m_pConector->Query(indicadores.GetSelect("id='" + m_szOldNumero + "'"),query_indicadores, this);
 }
 
 void CIndicadoresDeGestionView::OnBnClickedBagregar()
@@ -178,10 +216,15 @@ void CIndicadoresDeGestionView::OnBnClickedOk()
 		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "indicadores de gestion");
 		return;
 	}
+	if(m_CBProceso.SelectedIndex==-1) {
+		SetErrorEx(&m_CBProceso, "Por favor seleccione un proceso", 2, "indicadores de gestion");
+		return;
+	}
 
 	temp.Format("%d", m_CBContrato.SelectedData);
 	indicadores["contrato"]=temp;
 	indicadores["responsable"]=m_EResponsable.Text;
+	indicadores["proceso"]= m_CBProceso.Text;
 	
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
@@ -229,17 +272,18 @@ void CIndicadoresDeGestionView::Clean() {
 	m_szCurrentID="";
 	m_CBContrato.Text="";
 	m_EResponsable.Text="";
+	m_CBProceso.Text=m_szProceso;
 	OnBnClickedBcancelar();
 	m_LCDefiniciones.DeleteAllItems();
 }
 
 void CIndicadoresDeGestionView::OnBnClickedCancel()
 {
-	m_ENumero.Text="";
 	m_szCurrentID="";
+	m_szOldContrato="";
+	m_szOldProceso="";
 	m_szOldNumero="";
-	m_ENumero.SetFocus();
-	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM indicadores_gestion", query_numero, this);	
+	m_CBContrato.SetFocus();
 	Clean();
 }
 
@@ -271,16 +315,21 @@ LRESULT CIndicadoresDeGestionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) 
 
 	CMySQLMessage query(lParam);
 	switch(wParam) {
+		case QUERY_EMPTY:
+			if(query.GetID()==query_indicadores) {
+				m_CBContrato.Text=m_szOldContrato;
+				m_CBProceso.Text= m_szOldProceso;
+			}
+			break;
 		case QUERY_RESULT:
-			if(query.GetID()==query_numero) {
-				m_ENumero.Text = m_szOldNumero= query[0];
-			} else if(query.GetID()==query_contratos) {
+			if(query.GetID()==query_contratos) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
 			} else if(query.GetID()==query_indicadores) {
 
-				m_szCurrentID= m_szOldNumero;
+				m_szCurrentID= query["id"];
 				m_CBContrato.SelectedData=atoi(query["contrato"]);
 				m_EResponsable.Text=query["responsable"];
+				m_CBProceso.Text= query["proceso"];
 
 				m_LCDefiniciones.Mensaje="Cargando objetivos";
 
@@ -368,7 +417,6 @@ void CIndicadoresDeGestionView::OnEliminar() {
 
 void CIndicadoresDeGestionView::OnDestroy()
 {
-	m_ENumero.Text="";
 	CConectorFormView::OnDestroy();
 }
 
@@ -388,5 +436,29 @@ void CIndicadoresDeGestionView::OnBnClickedBcancelar()
 	m_EResponsableEjecucion.Text="";
 	m_EResponsableSupervision.Text="";
 	m_dwCurrentID=0;
-	m_BAgregar.SetWindowText("Agregar");	
+	m_BAgregar.SetWindowText("Agregar");
+}
+
+void CIndicadoresDeGestionView::OnBnClickedBfiltrar()
+{
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "indicadores de gestion");
+		return ;
+	}
+
+	CQuery query("indicadores_gestion");
+
+	query["Número"]="indicadores_gestion.id";
+	query["Contrato"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	query["Responsable"]="indicadores_gestion.responsable";
+	query["Proceso"]="indicadores_gestion.proceso";
+
+	CString temp;
+	temp.Format("%d", m_CBContrato.SelectedData);
+
+	CFiltroDlg dlg(m_pConector, query.GetSelect("indicadores_gestion.contrato='" + temp + "'", "LEFT JOIN contratos ON (contratos.id=indicadores_gestion.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), "Contrato " + m_CBContrato.Text);
+	if(dlg.DoModal()==IDOK) {
+		m_szOldNumero= dlg.GetSeleccion();
+		OnEnKillfocusEnumero();
+	}
 }

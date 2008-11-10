@@ -42,7 +42,7 @@ public:
 	CEditXP m_EObjetivo;
 	CEditXP m_EDocumento;
 	CEditXP m_EAlcance;
-	CListCtrlXP m_LCItinerario;
+	CListCtrlSize m_LCItinerario;
 	CButtonXP m_BMas;
 	CButtonXP m_BMenos;
 	CButtonXP m_BCancelar;
@@ -59,6 +59,8 @@ public:
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	void OnEditar();
+	CButtonXP m_BFiltro;
+	afx_msg void OnBnClickedBfiltro();
 };
 
 

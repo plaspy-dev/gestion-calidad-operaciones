@@ -62,6 +62,8 @@ public:
 	void Clean();
 	void OnEditar();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	CButtonXP m_BFiltro;
+	afx_msg void OnBnClickedBfiltro();
 };
 
 

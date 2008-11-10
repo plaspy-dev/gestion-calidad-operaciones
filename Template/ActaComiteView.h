@@ -2,7 +2,8 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include <Conector/Conector.h>
+# include "resource.h"
 
 
 // CActaComiteView form view
@@ -13,6 +14,8 @@ class CActaComiteView : public CConectorFormView
 	CString		m_szCurrentID;
 	CString		m_szOldNumero;
 
+protected:
+	CString		m_szProceso;
 protected:
 	CActaComiteView();           // protected constructor used by dynamic creation
 	virtual ~CActaComiteView();

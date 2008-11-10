@@ -13,6 +13,7 @@ class CEncuentaSatisfaccionAuditadoView : public CConectorFormView
 
 	CString m_szCurrentID;
 	CString m_szOldNumero;
+	CStringArray m_saPreguntas;
 protected:
 	CEncuentaSatisfaccionAuditadoView();           // protected constructor used by dynamic creation
 	virtual ~CEncuentaSatisfaccionAuditadoView();
@@ -23,6 +24,7 @@ public:
 		query_encuesta=1,
 		query_numero,
 		query_preguntas,
+		query_sharedpreguntas,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -41,7 +43,7 @@ public:
 	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
 	CEditXP m_EAuditado;
-	CListCtrlXP m_LCPreguntas;
+	CListCtrlSize m_LCPreguntas;
 	CButtonXP m_BMAs;
 	CButtonXP m_BMenos;
 	CEditXP m_EDebilidades;

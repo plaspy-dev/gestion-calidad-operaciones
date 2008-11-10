@@ -5,7 +5,7 @@
 #include "Template.h"
 #include "AuditoriaInternaView.h"
 #include "ItinerarioDlg.h"
-
+# include "FiltroDlg.h"
 // CAuditoriaInternaView
 
 IMPLEMENT_DYNCREATE(CAuditoriaInternaView, CConectorFormView)
@@ -34,6 +34,7 @@ void CAuditoriaInternaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
 }
 
 BEGIN_MESSAGE_MAP(CAuditoriaInternaView, CConectorFormView)
@@ -48,6 +49,7 @@ BEGIN_MESSAGE_MAP(CAuditoriaInternaView, CConectorFormView)
 	ON_COMMAND(2000,OnEditar)
 	ON_COMMAND(2001, OnBnClickedBmenos)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_BN_CLICKED(IDC_BFILTRO, &CAuditoriaInternaView::OnBnClickedBfiltro)
 END_MESSAGE_MAP()
 
 
@@ -78,15 +80,16 @@ void CAuditoriaInternaView::OnInitialUpdate()
 	m_EDocumento.InitMultiline();
 	m_EAlcance.InitMultiline();
 	
-	m_LCItinerario.SetType(m_LCItinerario.AddColumn("Inicio"), CMyListCtrl::tipocol_fechahora);
-	m_LCItinerario.SetType(m_LCItinerario.AddColumn("Final"), CMyListCtrl::tipocol_fechahora);
+	m_LCItinerario.AddColumn("Inicio", CMyListCtrl::tipocol_fechahora);
+	m_LCItinerario.AddColumn("Final", CMyListCtrl::tipocol_fechahora);
 	m_LCItinerario.AddColumn("Auditor");
 	m_LCItinerario.AddColumn("Proceso");
 	m_LCItinerario.AddColumn("Responsable");
-	m_LCItinerario.AddColumn("Requisito Normativo");
+	m_LCItinerario.AddColumn("Requisito Normativo o documento asociado");
 
 	m_LCItinerario.AutoSizeColumns();
 	m_LCItinerario.Mensaje="No hay itinerario";
+	m_LCItinerario.Init();
 
 	OnBnClickedCancel();
 }
@@ -310,3 +313,22 @@ void CAuditoriaInternaView::OnDestroy()
 	CConectorFormView::OnDestroy();
 }
 
+void CAuditoriaInternaView::OnBnClickedBfiltro()
+{
+	CQuery query("auditoria_interna_calidad");
+
+	query["Número"]="id";
+	query["Fecha"]="DATE_FORMAT(fecha, '%d/%m/%Y')";
+	query["Criterios"]="criterios";
+	query["Objetivos"]="objetivos";
+
+	COleDateTime tiempo;
+	m_DTFecha.GetTime(tiempo);
+
+	CFiltroDlg dlg(m_pConector, query.GetSelect(tiempo.Format("YEAR(fecha)='%Y'")), "Año " + tiempo.Format("%Y"));
+	if(dlg.DoModal()==IDOK) {
+		m_szOldNumero="";
+		m_ENumero.Text= dlg.GetSeleccion();
+		OnEnKillfocusEnumero();
+	}
+}

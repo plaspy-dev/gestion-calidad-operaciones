@@ -193,10 +193,6 @@
 			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
 			>
 			<File
-				RelativePath=".\ActaComiteView.cpp"
-				>
-			</File>
-			<File
 				RelativePath=".\AdquisicionesDeBienesYServicios.cpp"
 				>
 			</File>
@@ -294,6 +290,30 @@
 			</File>
 			<File
 				RelativePath=".\HojaDeVidaView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\IndicadoresDeGestionComprasView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\IndicadoresDeGestionFinancieroView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\IndicadoresDeGestionGerenciaView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\IndicadoresDeGestionPropuestasView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\IndicadoresDeGestionRealizacionView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\IndicadoresDeGestionRecursosHumanosView.cpp"
 				>
 			</File>
 			<File
@@ -460,16 +480,48 @@
 					>
 				</File>
 			</Filter>
+			<Filter
+				Name="acta de comite"
+				>
+				<File
+					RelativePath=".\ActaComiteComprasView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComiteFinancieroView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComiteGerenciaView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComitePropuestasView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComiteRealizacionView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComiteRecursosHumanosView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComiteView.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Indicadores de gestion"
+				>
+			</Filter>
 		</Filter>
 		<Filter
 			Name="Header Files"
 			Filter="h;hpp;hxx;hm;inl;inc;xsd"
 			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
 			>
-			<File
-				RelativePath=".\ActaComiteView.h"
-				>
-			</File>
 			<File
 				RelativePath=".\AdquisicionesDeBienesYServicios.h"
 				>
@@ -572,6 +624,30 @@
 			</File>
 			<File
 				RelativePath=".\HojaDeVidaView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\IndicadoresDeGestionComprasView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\IndicadoresDeGestionFinancieroView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\IndicadoresDeGestionGerenciaView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\IndicadoresDeGestionPropuestasView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\IndicadoresDeGestionRealizacionView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\IndicadoresDeGestionRecursosHumanosView.h"
 				>
 			</File>
 			<File
@@ -730,6 +806,42 @@
 					>
 				</File>
 			</Filter>
+			<Filter
+				Name="acta de comite"
+				>
+				<File
+					RelativePath=".\ActaComiteComprasView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComiteFinancieroView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComiteGerenciaView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComitePropuestasView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComiteRealizacionView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComiteRecursosHumanosView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComiteView.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Indicadores de  gestion"
+				>
+			</Filter>
 		</Filter>
 		<Filter
 			Name="Resource Files"
@@ -801,11 +913,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

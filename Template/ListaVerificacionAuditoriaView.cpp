@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "ListaVerificacionAuditoriaView.h"
-
+# include "FiltroDlg.h"
 
 // CListaVerificacionAuditoriaView
 
@@ -37,6 +37,7 @@ void CListaVerificacionAuditoriaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
 }
 
 BEGIN_MESSAGE_MAP(CListaVerificacionAuditoriaView, CConectorFormView)
@@ -50,6 +51,7 @@ BEGIN_MESSAGE_MAP(CListaVerificacionAuditoriaView, CConectorFormView)
 	ON_COMMAND(2000, OnEditar)
 	ON_COMMAND(2001, OnBnClickedBmenos)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_BN_CLICKED(IDC_BFILTRO, &CListaVerificacionAuditoriaView::OnBnClickedBfiltro)
 END_MESSAGE_MAP()
 
 
@@ -77,7 +79,7 @@ void CListaVerificacionAuditoriaView::OnInitialUpdate()
 	GetDocument()->SetTitle("Lista de verificación de auditoria interna");
 	m_LCLista.SetEdit(m_LCLista.AddColumn("Item"));
 	m_LCLista.SetEdit(m_LCLista.AddColumn("Requisito"));
-	m_LCLista.SetEdit(m_LCLista.AddColumn("Cumple"));
+	m_LCLista.SetEdit(m_LCLista.AddColumn("Cumple si/no"));
 	m_LCLista.SetEdit(m_LCLista.AddColumn("Hallazgos"));
 	
 	CImageList m_imageList2;
@@ -296,3 +298,36 @@ void CListaVerificacionAuditoriaView::OnBnClickedCancel()
 	Clean();
 }
 
+
+void CListaVerificacionAuditoriaView::OnBnClickedBfiltro()
+{
+	if(m_EProceso.Text.IsEmpty()) {
+		SetErrorEx(&m_EProceso, "Por favor ingrese un proceso", 2, "lista de verificacion");
+		return ;
+	}
+
+	CQuery listaverificacion("lista_verificacion");
+
+	listaverificacion+="fecha";
+	listaverificacion+="contrato";
+	listaverificacion+="proceso";
+	listaverificacion+="numerales";
+	listaverificacion+="auditor";
+	listaverificacion+="auditado";
+	listaverificacion+="horai";
+	listaverificacion+="horaf";
+
+	CQuery query("lista_verificacion");
+
+	query["Número"]="lista_verificacion.id";
+	query["Fecha"]="DATE_FORMAT(lista_verificacion.fecha, '%d/%m/%Y')";
+	query["Contrato"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	query["Proceso"]="lista_verificacion.proceso";
+
+	CFiltroDlg dlg(m_pConector, query.GetSelect("lista_verificacion.proceso LIKE '%" + m_EProceso.Text + "%'", " LEFT JOIN contratos ON (contratos.id=lista_verificacion.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), "Proceso " + m_EProceso.Text);
+	if(dlg.DoModal()==IDOK) {
+		m_szOldNumero="";
+		m_ENumero.Text= dlg.GetSeleccion();
+		OnEnKillfocusEnumero();
+	}	
+}

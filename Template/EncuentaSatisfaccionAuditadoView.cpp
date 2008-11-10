@@ -90,6 +90,12 @@ void CEncuentaSatisfaccionAuditadoView::OnInitialUpdate()
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
 	m_LCPreguntas.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCPreguntas.Init();
+
+	CQuery query("shared");
+	query+="id";
+	query+="nombre";
+	m_pConector->Query(query.GetSelect("nReservado=25 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedpreguntas, this);
 
 	OnBnClickedCancel();
 }
@@ -100,6 +106,8 @@ void CEncuentaSatisfaccionAuditadoView::Clean() {
 	m_DTFecha.SetTime(CMyTime(true));
 	m_EAuditado.Text="";
 	m_LCPreguntas.DeleteAllItems();
+	for(int i=0; i<m_saPreguntas.GetCount(); i++)
+		m_LCPreguntas.AddItem(m_saPreguntas[i]);
 	m_EDebilidades.Text="";
 	m_EFortalezas.Text="";
 }
@@ -149,14 +157,27 @@ LRESULT CEncuentaSatisfaccionAuditadoView::OnMySQLMessage(WPARAM wParam, LPARAM 
 
 			} else if(query.GetID()==query_preguntas) {
 
-				int pos= m_LCPreguntas.AddItem(query["pregunta"]);
+				int pos=-1;
+				for(int i=0; i<m_LCPreguntas.GetItemCount(); i++) {
+					if(m_LCPreguntas.GetItemText(i,0)==query["pregunta"]) {
+						pos=i;
+						break;
+					}
+				}
+				if(pos==-1)
+					pos= m_LCPreguntas.AddItem(query["pregunta"]);
 				m_LCPreguntas.SetItemText(pos, 1, query["respuesta"]);
 				m_LCPreguntas.SetItemData(pos, atoi(query["id"]));
+			} else if(query.GetID()==query_sharedpreguntas) {
+				m_LCPreguntas.AddItem(query["nombre"]);
+				m_saPreguntas.Add(query["nombre"]);
 			}
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_preguntas) {
 				m_LCPreguntas.Mensaje="No hay preguntas";
+				m_LCPreguntas.AutoSizeColumns();
+			} else if(query.GetID()==query_sharedpreguntas) {
 				m_LCPreguntas.AutoSizeColumns();
 			}
 			break;

@@ -108,6 +108,7 @@ void CMiscelaneosView::OnInitialUpdate()
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Presupuesto oficial"), 22);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Costos previos"), 23);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Requisitos propuesta"), 24);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Preguntas auditoria"), 25);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");

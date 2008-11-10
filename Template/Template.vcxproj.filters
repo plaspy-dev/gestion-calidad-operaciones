@@ -6,20 +6,32 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{38736522-d643-40ab-84a0-c9f21639928d}</UniqueIdentifier>
+      <UniqueIdentifier>{c2d8d16b-c838-49dd-b200-195d582c8f2a}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Acciones preventivas">
-      <UniqueIdentifier>{ec78b3a4-ae0a-47e5-a489-691a65c0eb83}</UniqueIdentifier>
+      <UniqueIdentifier>{d5c35a93-d835-4382-bf20-d710fa8b91ae}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\acta de comite">
+      <UniqueIdentifier>{9e2cedbc-fbfd-45c4-830a-63caccc62f4c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Indicadores de gestion">
+      <UniqueIdentifier>{6ad65070-437d-4d31-b15f-206cebfd8b88}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{eb8c303d-99ad-45da-a08c-66987b59d2f3}</UniqueIdentifier>
+      <UniqueIdentifier>{d2d1753d-b426-44fe-b7d6-ec47cd082ca2}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\acciones preventivas">
-      <UniqueIdentifier>{881dcd29-bc8b-49a7-8e26-0b9e27fb5171}</UniqueIdentifier>
+      <UniqueIdentifier>{4418487b-d05c-4103-99b1-e46066c94933}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\acta de comite">
+      <UniqueIdentifier>{c0dc906f-2392-485f-99c4-ed80ea1e1c38}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Indicadores de  gestion">
+      <UniqueIdentifier>{47097926-9e50-4321-b21e-794bc98208bf}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -27,9 +39,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="ActaComiteView.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="AdquisicionesDeBienesYServicios.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -103,6 +112,24 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="HojaDeVidaView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionComprasView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionFinancieroView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionGerenciaView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionPropuestasView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionRealizacionView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionRecursosHumanosView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="IndicadoresDeGestionView.cpp">
@@ -210,11 +237,29 @@
     <ClCompile Include="AccionesPreventivasRecursosHumanosView.cpp">
       <Filter>Source Files\Acciones preventivas</Filter>
     </ClCompile>
+    <ClCompile Include="ActaComiteComprasView.cpp">
+      <Filter>Source Files\acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComiteFinancieroView.cpp">
+      <Filter>Source Files\acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComiteGerenciaView.cpp">
+      <Filter>Source Files\acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComitePropuestasView.cpp">
+      <Filter>Source Files\acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComiteRealizacionView.cpp">
+      <Filter>Source Files\acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComiteRecursosHumanosView.cpp">
+      <Filter>Source Files\acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComiteView.cpp">
+      <Filter>Source Files\acta de comite</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ActaComiteView.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="AdquisicionesDeBienesYServicios.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -291,6 +336,24 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="HojaDeVidaView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionComprasView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionFinancieroView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionGerenciaView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionPropuestasView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionRealizacionView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionRecursosHumanosView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="IndicadoresDeGestionView.h">
@@ -404,6 +467,27 @@
     <ClInclude Include="AccionesPreventivasRecursosHumanosView.h">
       <Filter>Header Files\acciones preventivas</Filter>
     </ClInclude>
+    <ClInclude Include="ActaComiteComprasView.h">
+      <Filter>Header Files\acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComiteFinancieroView.h">
+      <Filter>Header Files\acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComiteGerenciaView.h">
+      <Filter>Header Files\acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComitePropuestasView.h">
+      <Filter>Header Files\acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComiteRealizacionView.h">
+      <Filter>Header Files\acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComiteRecursosHumanosView.h">
+      <Filter>Header Files\acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComiteView.h">
+      <Filter>Header Files\acta de comite</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="res\loading\loading0001.bmp">
@@ -448,10 +532,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

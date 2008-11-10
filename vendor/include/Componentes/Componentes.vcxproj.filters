@@ -2,39 +2,39 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{5936a3bb-1dc3-4419-a852-3b47fe600024}</UniqueIdentifier>
+      <UniqueIdentifier>{e1e1987f-0554-4c80-960a-1b352a082743}</UniqueIdentifier>
       <Extensions>cpp;c;cxx;def;odl;idl;hpj;bat;asm</Extensions>
     </Filter>
     <Filter Include="Source Files\menu">
-      <UniqueIdentifier>{4ca26378-0fc0-4a83-82df-2b0e04ee34de}</UniqueIdentifier>
+      <UniqueIdentifier>{5f227a0b-3ca2-432b-acf4-87558f2cb202}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\treelist">
-      <UniqueIdentifier>{00a1223d-628b-4133-968b-96aa6185f72b}</UniqueIdentifier>
+      <UniqueIdentifier>{a4b7aaa8-1b11-4e09-b79b-d9c73c0c65b3}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\hilos">
-      <UniqueIdentifier>{7ff19364-5044-4564-a411-5282119fba03}</UniqueIdentifier>
+      <UniqueIdentifier>{15fb131e-e832-4389-a848-e4b1f7103a2a}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\resize">
-      <UniqueIdentifier>{8720a0e5-cc4c-4a4d-ba50-e95723d6018b}</UniqueIdentifier>
+      <UniqueIdentifier>{99197f29-1516-42f2-add6-57be99747cec}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
-      <UniqueIdentifier>{4f14e1eb-fed8-4806-ab20-6ad771e35540}</UniqueIdentifier>
+      <UniqueIdentifier>{ecec326a-3ae8-40ee-a951-b7bec7a2019d}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc</Extensions>
     </Filter>
     <Filter Include="Header Files\menu">
-      <UniqueIdentifier>{6944cd94-bd98-49a7-a574-e61ab7247c6d}</UniqueIdentifier>
+      <UniqueIdentifier>{21fc9fba-613f-4a7c-8b09-07c541322e97}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\treelist">
-      <UniqueIdentifier>{dab14bbc-dec9-4db2-893b-84465211510f}</UniqueIdentifier>
+      <UniqueIdentifier>{865483b9-e6a0-4c13-be57-f3d3cc2d9054}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\hilos">
-      <UniqueIdentifier>{fbb02f62-049c-406e-a14e-02e09bec51f5}</UniqueIdentifier>
+      <UniqueIdentifier>{feb718bc-3b3f-4be0-84b9-4be51e5fe53f}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\resize">
-      <UniqueIdentifier>{746becee-4479-4d76-a785-9fd9baf1ac24}</UniqueIdentifier>
+      <UniqueIdentifier>{7828d395-708d-4cb8-b97c-92057c93b6ab}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
-      <UniqueIdentifier>{ddb42bcf-773b-46d3-8ede-e15a0987fece}</UniqueIdentifier>
+      <UniqueIdentifier>{38386764-f0b3-4511-98eb-8d1feb45dea4}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe</Extensions>
     </Filter>
   </ItemGroup>

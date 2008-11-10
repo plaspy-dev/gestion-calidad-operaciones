@@ -193,10 +193,6 @@
 			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
 			>
 			<File
-				RelativePath=".\AccionesCorrectivasPreventivasView.cpp"
-				>
-			</File>
-			<File
 				RelativePath=".\ActaComiteView.cpp"
 				>
 			</File>
@@ -432,16 +428,44 @@
 					>
 				</File>
 			</Filter>
+			<Filter
+				Name="Acciones preventivas"
+				>
+				<File
+					RelativePath=".\AccionesCorrectivasPreventivasView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\AccionesPreventivasComprasYServiciosView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\AccionesPreventivasFinanciero.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\AccionesPreventivasGerenciaView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\AccionesPreventivasPropuestasYLicitacionesView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\AccionesPreventivasRealizacionDeProductoView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\AccionesPreventivasRecursosHumanosView.cpp"
+					>
+				</File>
+			</Filter>
 		</Filter>
 		<Filter
 			Name="Header Files"
 			Filter="h;hpp;hxx;hm;inl;inc;xsd"
 			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
 			>
-			<File
-				RelativePath=".\AccionesCorrectivasPreventivasView.h"
-				>
-			</File>
 			<File
 				RelativePath=".\ActaComiteView.h"
 				>
@@ -674,6 +698,38 @@
 					>
 				</File>
 			</Filter>
+			<Filter
+				Name="acciones preventivas"
+				>
+				<File
+					RelativePath=".\AccionesCorrectivasPreventivasView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\AccionesPreventivasComprasYServiciosView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\AccionesPreventivasFinanciero.h"
+					>
+				</File>
+				<File
+					RelativePath=".\AccionesPreventivasGerenciaView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\AccionesPreventivasPropuestasYLicitacionesView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\AccionesPreventivasRealizacionDeProductoView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\AccionesPreventivasRecursosHumanosView.h"
+					>
+				</File>
+			</Filter>
 		</Filter>
 		<Filter
 			Name="Resource Files"
@@ -745,11 +801,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

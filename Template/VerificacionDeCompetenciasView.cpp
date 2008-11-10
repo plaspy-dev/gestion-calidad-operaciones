@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "VerificacionDeCompetenciasView.h"
-
+# include "FiltroDlg.h"
 
 // CVerificacionDeCompetenciasView
 
@@ -24,7 +24,6 @@ void CVerificacionDeCompetenciasView::DoDataExchange(CDataExchange* pDX)
 {
 	CConectorFormView::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
-	DDX_Control(pDX, IDC_ECONTRATO, m_EContrato);
 	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
 	DDX_Control(pDX, IDC_ECARGO, m_ECargo);
 	DDX_Control(pDX, IDC_EACTIVIDADES, m_EActividades);
@@ -34,6 +33,8 @@ void CVerificacionDeCompetenciasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
+	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
+	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
 }
 
 BEGIN_MESSAGE_MAP(CVerificacionDeCompetenciasView, CConectorFormView)
@@ -42,6 +43,7 @@ BEGIN_MESSAGE_MAP(CVerificacionDeCompetenciasView, CConectorFormView)
 	ON_BN_CLICKED(IDOK, &CVerificacionDeCompetenciasView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CVerificacionDeCompetenciasView::OnBnClickedCancel)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_BN_CLICKED(IDC_BFILTRO, &CVerificacionDeCompetenciasView::OnBnClickedBfiltro)
 END_MESSAGE_MAP()
 
 
@@ -85,6 +87,12 @@ void CVerificacionDeCompetenciasView::OnInitialUpdate()
 
 	m_LCRequisitos.AutoSizeColumns();
 
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+
 	OnBnClickedCancel();
 }
 
@@ -96,7 +104,7 @@ void CVerificacionDeCompetenciasView::OnDestroy()
 
 void CVerificacionDeCompetenciasView::Clean() {
 
-	m_EContrato.Text="";
+	m_CBContrato.Text="";
 	m_ENombre.Text="";
 	m_ECargo.Text="";
 	m_DTFecha.SetTime(CMyTime(true));
@@ -122,7 +130,7 @@ LRESULT CVerificacionDeCompetenciasView::OnMySQLMessage(WPARAM wParam, LPARAM lP
 			} else if(query.GetID()==query_verficacion) {
 
 				m_szCurrentID= m_szOldNumero;
-				m_EContrato.Text=query["contrato"];
+				m_CBContrato.Text=query["contrato"];
 				m_ENombre.Text=query["nombre"];
 				m_ECargo.Text=query["cargo"];
 				m_EActividades.Text=query["actividades"];
@@ -158,6 +166,8 @@ LRESULT CVerificacionDeCompetenciasView::OnMySQLMessage(WPARAM wParam, LPARAM lP
 				m_LCRequisitos.SetItemText(pos, 3, query["cumple"]);
 				m_LCRequisitos.SetItemText(pos, 4, query["observaciones"]);
 				m_LCRequisitos.SetItemData(pos, atoi(query["id"]));
+			} else if(query.GetID()==query_contratos) {
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
 			}
 			break;
 		case QUERY_END:
@@ -196,9 +206,9 @@ void CVerificacionDeCompetenciasView::OnBnClickedOk()
 	CString temp;
 	CMyTime tiempo;
 	
-	if(m_EContrato.Text.IsEmpty()) {
+	if(m_CBContrato.SelectedIndex==-1) {
 		
-		SetErrorEx(&m_EContrato, "Por favor ingrese un contrato", 2, "verificacioncompetencias");
+		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "verificacioncompetencias");
 		return;
 	}
 	if(m_ENombre.Text.IsEmpty()) {
@@ -212,7 +222,7 @@ void CVerificacionDeCompetenciasView::OnBnClickedOk()
 		return;
 	}
 
-	query["contrato"]=m_EContrato.Text;
+	query["contrato"]=m_CBContrato.Text;
 	query["nombre"]=m_ENombre.Text;
 	query["cargo"]=m_ECargo.Text;
 	query["actividades"]=m_EActividades.Text;
@@ -263,4 +273,26 @@ void CVerificacionDeCompetenciasView::OnBnClickedCancel()
 	m_szCurrentID="";
 	m_ENumero.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM verificacion", query_numero, this);
+}
+
+void CVerificacionDeCompetenciasView::OnBnClickedBfiltro()
+{
+	if(m_ENombre.Text.IsEmpty()) {
+		SetErrorEx(&m_ENombre, "Por favor ingrese un nombre", 2, "CVerificacionDeCompetenciasView");
+		return ;
+	}
+
+	CQuery query("verificacion");
+
+	query["Número"]="id";
+	query["Nombre"]="nombre";
+	query["Cargo"]="cargo";
+	query["Contrato"]="contrato";	
+
+	CFiltroDlg dlg(m_pConector, query.GetSelect("nombre LIKE '%" + m_ENombre.Text + "%'"), "Nombre " + m_ENombre.Text);
+	if(dlg.DoModal()==IDOK) {
+		m_szOldNumero="";
+		m_ENumero.Text= dlg.GetSeleccion();
+		OnEnKillfocusEnumero();
+	}
 }

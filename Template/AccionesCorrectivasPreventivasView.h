@@ -2,14 +2,15 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
-
+# include <Conector/Conector.h>
+# include "resource.h"
 
 // CAccionesCorrectivasPreventivasView form view
 
 class CAccionesCorrectivasPreventivasView : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CAccionesCorrectivasPreventivasView)
+	CString		m_szProceso;
 
 protected:
 	CAccionesCorrectivasPreventivasView();           // protected constructor used by dynamic creation
@@ -62,6 +63,9 @@ public:
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	void Clean();
 	void OnEditar();
+	CComboBoxXP m_CBProceso;
+	CComboBoxXP m_CBEstado;
+	CEditXP m_ECierre;
 };
 
 

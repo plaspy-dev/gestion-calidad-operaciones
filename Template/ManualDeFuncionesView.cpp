@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "ManualDeFuncionesView.h"
-
+# include "FiltroDlg.h"
 
 // CManualDeFuncionesView
 
@@ -23,7 +23,6 @@ CManualDeFuncionesView::~CManualDeFuncionesView()
 void CManualDeFuncionesView::DoDataExchange(CDataExchange* pDX)
 {
 	CConectorFormView::DoDataExchange(pDX);
-	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
 	DDX_Control(pDX, IDC_EUNIDAD, m_EUnidad);
@@ -34,6 +33,7 @@ void CManualDeFuncionesView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EFUNCIONES, m_EFunciones);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
 }
 
 BEGIN_MESSAGE_MAP(CManualDeFuncionesView, CConectorFormView)
@@ -42,6 +42,7 @@ BEGIN_MESSAGE_MAP(CManualDeFuncionesView, CConectorFormView)
 	ON_BN_CLICKED(IDOK, &CManualDeFuncionesView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CManualDeFuncionesView::OnBnClickedCancel)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_BN_CLICKED(IDC_BFILTRO, &CManualDeFuncionesView::OnBnClickedBfiltro)
 END_MESSAGE_MAP()
 
 
@@ -77,16 +78,11 @@ void CManualDeFuncionesView::OnInitialUpdate()
 
 void CManualDeFuncionesView::OnDestroy()
 {
-	m_ENumero.Text="";
 	CConectorFormView::OnDestroy();
 }
 
 void CManualDeFuncionesView::OnEnKillfocusEnumero()
 {
-	CString temp= m_ENumero.Text;
-	if(temp.IsEmpty() || temp==m_szOldNumero) 
-		return;
-	m_szOldNumero=temp;
 	Clean();
 
 	CQuery query("funciones");
@@ -100,7 +96,7 @@ void CManualDeFuncionesView::OnEnKillfocusEnumero()
 	query+="propositos";
 	query+="funciones";
 
-	m_pConector->Query(query.GetSelect("id='" + temp + "'"),query_funciones, this);
+	m_pConector->Query(query.GetSelect("id='" + m_szOldNumero + "'"),query_funciones, this);
 }
 
 void CManualDeFuncionesView::OnBnClickedOk()
@@ -135,9 +131,8 @@ void CManualDeFuncionesView::OnBnClickedCancel()
 {
 	Clean();
 	m_szOldNumero="";
-	m_ENumero.Text="";
 	m_szCurrentID="";
-	m_ENumero.SetFocus();
+	m_ENombre.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM funciones", query_numero, this);
 }
 
@@ -160,7 +155,7 @@ LRESULT CManualDeFuncionesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 	switch(wParam) {
 		case QUERY_RESULT:
 			if(query.GetID()==query_numero) {
-				m_ENumero.Text=m_szCurrentID=query[0];
+				m_szOldNumero=query[0];
 			} else if(query.GetID()==query_funciones) {
 
 				m_szCurrentID= m_szOldNumero;
@@ -179,3 +174,24 @@ LRESULT CManualDeFuncionesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 	return 0;
 }
 
+
+void CManualDeFuncionesView::OnBnClickedBfiltro()
+{
+	if(m_ENombre.Text.IsEmpty()) {
+		SetErrorEx(&m_ENombre, "Por favor ingrese un nombre", 2, "CManualDeFuncionesView");
+		return ;
+	}
+
+	CQuery query("funciones");
+
+	query["Número"]="id";
+	query["Cargo"]="cargo";
+	query["Fecha"]="DATE_FORMAT(fecha,'%d/%m/%Y')";	
+
+	CFiltroDlg dlg(m_pConector, query.GetSelect("cargo LIKE '%"+ m_ENombre.Text + "%'"), "Nombre " + m_ENombre.Text);
+	if(dlg.DoModal()==IDOK) {
+		m_szOldNumero="";
+		m_szOldNumero= dlg.GetSeleccion();
+		OnEnKillfocusEnumero();
+	}	
+}

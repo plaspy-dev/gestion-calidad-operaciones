@@ -30,6 +30,9 @@ void CControlyEficaciaCapacitacionesView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EEFICACIA, m_EEficacia);
 	DDX_Control(pDX, IDC_BUTTON2, m_BCancelar);
 	DDX_Control(pDX, IDC_BUTTON1, m_BAceptar);
+	DDX_Control(pDX, IDC_LASISTENTES, m_LCAsistentes);
+	DDX_Control(pDX, IDC_BMAS, m_BMas);
+	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 }
 
 BEGIN_MESSAGE_MAP(CControlyEficaciaCapacitacionesView, CConectorFormView)
@@ -38,6 +41,11 @@ BEGIN_MESSAGE_MAP(CControlyEficaciaCapacitacionesView, CConectorFormView)
 	ON_BN_CLICKED(IDC_BUTTON1, &CControlyEficaciaCapacitacionesView::OnBnClickedAceptar)
 	ON_BN_CLICKED(IDC_BUTTON2, &CControlyEficaciaCapacitacionesView::OnBnClickedCancelar)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_BN_CLICKED(IDC_BMAS, &CControlyEficaciaCapacitacionesView::OnBnClickedBmas)
+	ON_BN_CLICKED(IDC_BMENOS, &CControlyEficaciaCapacitacionesView::OnBnClickedBmenos)
+	ON_NOTIFY(NM_RCLICK, IDC_LASISTENTES, &CControlyEficaciaCapacitacionesView::OnNMRClickLasistentes)
+	ON_COMMAND(2000, OnEditar)
+	ON_COMMAND(2001, OnBnClickedBmenos)
 END_MESSAGE_MAP()
 
 
@@ -68,6 +76,15 @@ void CControlyEficaciaCapacitacionesView::OnInitialUpdate()
 	m_EObjetivo.InitMultiline();
 	m_EPersonal.InitMultiline();
 	m_EEficacia.InitMultiline();
+
+	m_LCAsistentes.SetEdit(m_LCAsistentes.AddColumn("Asistente"));
+	m_LCAsistentes.SetEdit(m_LCAsistentes.AddColumn("Cargo"));
+	
+	CImageList m_imageList2;
+	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
+	m_LCAsistentes.SetImageList(&m_imageList2, LVSIL_SMALL);
+	m_LCAsistentes.AutoSizeColumns();
+	m_LCAsistentes.Init();
 
 	OnBnClickedCancelar();
 }
@@ -109,12 +126,33 @@ void CControlyEficaciaCapacitacionesView::OnBnClickedAceptar()
 
 	if(m_szCurrentID.IsEmpty()) {
 
-		m_pConector->Query(query.GetInsert());
+		CStringArray valores;
+		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+			return ;
+		m_szCurrentID=valores[0];
 	} else {
 
 		CString temp;
 		temp.Format("id='%s'", m_szCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
+	}
+
+	for(int i=0; i<m_LCAsistentes.GetItemCount(); i++) {
+
+		CQuery asistentes("asistente_capacitacion");
+
+		asistentes["asistente"]=m_LCAsistentes.GetItemText(i,0);
+		asistentes["cargo"]= m_LCAsistentes.GetItemText(i, 1);
+
+		if(m_LCAsistentes.GetItemData(i)) {
+
+			CString temp;
+			temp.Format("id='%d'", m_LCAsistentes.GetItemData(i));
+			m_pConector->Query(asistentes.GetUpdate(temp));
+		} else {
+			asistentes["capacitacion"]= m_szCurrentID;
+			m_pConector->Query(asistentes.GetInsert());
+		}
 	}
 	OnBnClickedCancelar();
 }
@@ -136,6 +174,7 @@ void CControlyEficaciaCapacitacionesView::Clean() {
 	m_EObjetivo.Text="";
 	m_EPersonal.Text="";
 	m_EEficacia.Text="";
+	m_LCAsistentes.DeleteAllItems();
 }
 
 LRESULT CControlyEficaciaCapacitacionesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -144,7 +183,7 @@ LRESULT CControlyEficaciaCapacitacionesView::OnMySQLMessage(WPARAM wParam, LPARA
 	switch(wParam) {
 		case QUERY_RESULT:
 			if(query.GetID()==query_numero) {
-				m_ENumero.Text=m_szCurrentID=query[0];
+				m_ENumero.Text=m_szOldNumero=query[0];
 			} else if(query.GetID()==query_capacitacion) {
 
 				m_szCurrentID= m_szOldNumero;
@@ -153,8 +192,73 @@ LRESULT CControlyEficaciaCapacitacionesView::OnMySQLMessage(WPARAM wParam, LPARA
 				m_EObjetivo.Text= query["objetivo"];
 				m_EPersonal.Text= query["personal"];
 				m_EEficacia.Text= query["eficacia"];
+
+				m_LCAsistentes.Mensaje="Cargando asistentes";
+
+				CQuery asistentes("asistente_capacitacion");
+
+				asistentes+="id";
+				asistentes+="asistente";
+				asistentes+="cargo";
+
+				m_pConector->Query(asistentes.GetSelect("capacitacion='" + m_szCurrentID + "'"), query_asistentes, this);
+			} else if(query.GetID()==query_asistentes) {
+
+				int pos= m_LCAsistentes.AddItem(query["asistente"]);
+				m_LCAsistentes.SetItemText(pos, 1, query["cargo"]);
+				m_LCAsistentes.SetItemData(pos, atoi(query["id"]));
+			}
+			break;
+		case QUERY_END:
+			if(query.GetID()==query_asistentes) {
+				m_LCAsistentes.Mensaje="No hay asistentes";
+				m_LCAsistentes.AutoSizeColumns();
 			}
 			break;
 	}
 	return 0;
+}
+
+void CControlyEficaciaCapacitacionesView::OnBnClickedBmas()
+{
+	m_LCAsistentes.EditCampo(0,m_LCAsistentes.AddItem(""));
+}
+
+void CControlyEficaciaCapacitacionesView::OnBnClickedBmenos()
+{
+	if(m_LCAsistentes.SelectedIndex==-1)
+		return;
+	if(m_LCAsistentes.GetItemData(m_LCAsistentes.SelectedIndex)) {
+		
+		CString query;
+		query.Format("DELETE FROM asistente_capacitacion WHERE id='%d'", m_LCAsistentes.GetItemData(m_LCAsistentes.SelectedIndex));
+
+		m_pConector->Query(query);
+	}
+	m_LCAsistentes.DeleteItem(m_LCAsistentes.SelectedIndex);
+}
+
+void CControlyEficaciaCapacitacionesView::OnEditar() {
+
+	if(m_LCAsistentes.SelectedIndex==-1)
+		return;
+	m_LCAsistentes.EditCampo(0, m_LCAsistentes.SelectedIndex);
+}
+
+void CControlyEficaciaCapacitacionesView::OnNMRClickLasistentes(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+		
+		CNewMenu menu;
+		menu.CreatePopupMenu();
+		menu.AppendMenu(MF_STRING, 2000, "&Editar");
+		menu.AppendMenu(MF_STRING, 2001, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
 }

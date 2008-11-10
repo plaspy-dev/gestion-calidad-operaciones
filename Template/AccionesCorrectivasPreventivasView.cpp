@@ -13,7 +13,7 @@ IMPLEMENT_DYNCREATE(CAccionesCorrectivasPreventivasView, CConectorFormView)
 CAccionesCorrectivasPreventivasView::CAccionesCorrectivasPreventivasView()
 	: CConectorFormView(CAccionesCorrectivasPreventivasView::IDD)
 {
-
+	
 }
 
 CAccionesCorrectivasPreventivasView::~CAccionesCorrectivasPreventivasView()
@@ -36,6 +36,9 @@ void CAccionesCorrectivasPreventivasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BDEL, m_BMenos);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDC_CPROCESO, m_CBProceso);
+	DDX_Control(pDX, IDC_CESTADO, m_CBEstado);
+	DDX_Control(pDX, IDC_ECIERRE, m_ECierre);
 }
 
 BEGIN_MESSAGE_MAP(CAccionesCorrectivasPreventivasView, CConectorFormView)
@@ -84,8 +87,22 @@ void CAccionesCorrectivasPreventivasView::OnInitialUpdate()
 	m_LCPlanes.SetEdit(m_LCPlanes.AddColumn("Cumplimiento"));
 	m_LCPlanes.SetEdit(m_LCPlanes.AddColumn("Verificado por"));
 	
+	CImageList m_imageList2;
+	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
+	m_LCPlanes.SetImageList(&m_imageList2,LVSIL_SMALL);
+
 	m_LCPlanes.AutoSizeColumns();
 	m_LCPlanes.Mensaje="No hay planes";
+
+	m_CBProceso.AddString("Propuestas y licitaciones");
+	m_CBProceso.AddString("Realización de producto");
+	m_CBProceso.AddString("Compras y servicios");
+	m_CBProceso.AddString("Financiero");
+	m_CBProceso.AddString("Gestión de recursos humanos");
+	m_CBProceso.AddString("Gerencia");
+
+	m_CBEstado.SetItemData(m_CBEstado.AddString("Abierta"), 1);
+	m_CBEstado.SetItemData(m_CBEstado.AddString("Cerrada"), 2);
 
 	CQuery query("shared");
 	query+="id";
@@ -105,12 +122,15 @@ void CAccionesCorrectivasPreventivasView::OnDestroy()
 void CAccionesCorrectivasPreventivasView::Clean()
 {
 	m_szCurrentID="";
+	m_CBProceso.Text=m_szProceso;
+	m_ECierre.Text="";
 	m_DTFecha.SetTime(CMyTime(true));
 	m_CBTipo.Text="";
 	m_CBFuente.Text="";
 	m_EDescripcion.Text="";
 	m_EAnalisis.Text="";
 	m_ERealizadoPor.Text="";
+	m_CBEstado.Text="";
 	m_LCPlanes.DeleteAllItems();
 	m_EPropuestoPor.Text="";
 }
@@ -132,6 +152,9 @@ void CAccionesCorrectivasPreventivasView::OnEnKillfocusEnumero()
 	accion+="formuladapor";
 	accion+="analisis";
 	accion+="analisispor";
+	accion+="proceso";
+	accion+="estado";
+	accion+="cierre";
 
 	m_pConector->Query(accion.GetSelect("id='" + temp + "'"),query_accion, this);
 }
@@ -159,6 +182,10 @@ void CAccionesCorrectivasPreventivasView::OnBnClickedOk()
 	CMyTime tiempo;
 	CString temp;
 
+	if(m_CBProceso.SelectedIndex==-1) {
+		SetErrorEx(&m_CBProceso, "Por favor seleccione un proceso", 2, "accionescorrectivas");
+		return;
+	}
 	if(m_CBFuente.SelectedIndex==-1) {
 		SetErrorEx(&m_CBFuente, "Por favor seleccione una fuente", 2, "accionescorrectivas");
 		return;
@@ -166,6 +193,11 @@ void CAccionesCorrectivasPreventivasView::OnBnClickedOk()
 
 	if(m_CBTipo.SelectedIndex==-1) {
 		SetErrorEx(&m_CBTipo, "Por favor seleccione un tipo", 2, "accionescorrectivas");
+		return;
+	}
+	if(m_CBEstado.SelectedIndex==-1) {
+
+		SetErrorEx(&m_CBEstado, "Por favor seleccione un estado", 2, "accionescorrectivas");
 		return;
 	}
 
@@ -179,6 +211,10 @@ void CAccionesCorrectivasPreventivasView::OnBnClickedOk()
 	accion["formuladapor"]=m_EPropuestoPor.Text;
 	accion["analisis"]=m_EAnalisis.Text;
 	accion["analisispor"]=m_ERealizadoPor.Text;
+	accion["proceso"]= m_CBProceso.Text;
+	temp.Format("%d", m_CBEstado.SelectedData);
+	accion["estado"]=temp;
+	accion["cierre"]=m_ECierre.Text;
 
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
@@ -265,6 +301,9 @@ LRESULT CAccionesCorrectivasPreventivasView::OnMySQLMessage(WPARAM wParam, LPARA
 				m_EPropuestoPor.Text= query["formuladapor"];
 				m_EAnalisis.Text= query["analisis"];
 				m_ERealizadoPor.Text= query["analisispor"];
+				m_CBProceso.Text=query["proceso"];
+				m_CBEstado.SelectedData=atoi(query["estado"]);
+				m_ECierre.Text= query["cierre"];
 
 				m_LCPlanes.Mensaje="Cargando acciones";
 				

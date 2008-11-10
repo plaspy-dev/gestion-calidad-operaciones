@@ -25,6 +25,7 @@ public:
 		query_habilidades,
 		query_numero,
 		query_habilidades_perfil,
+		query_contratos,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -51,9 +52,7 @@ public:
 	CEditXP m_ETipoSalario;
 	CEditXP m_EPlazo;
 	CEditXP m_EDescripcion;
-	CButton m_BDisponibilidadCompleta;
 	CButton m_BDisponibilidadParaViajar;
-	CEditXP m_EGenero;
 	CEditXP m_ENivelDeEstudio;
 	CEditXP m_EFormacion;
 	CEditXP m_EAnos;
@@ -71,6 +70,13 @@ public:
 	afx_msg void OnBnClickedOk();
 	afx_msg void OnBnClickedCancel();
 	afx_msg void OnNMRClickLhabilidades(NMHDR *pNMHDR, LRESULT *pResult);
+	CComboBoxXP m_CBContrato;
+	CButtonXP m_BFiltro;
+	afx_msg void OnBnClickedBfiltro();
+	CEditXP m_ETiempoEjecucion;
+	CComboBoxXP m_CBGenero;
+	CComboBoxXP m_CBDisponibilidad;
+	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
 };
 
 

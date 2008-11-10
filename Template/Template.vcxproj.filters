@@ -6,14 +6,20 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{eb579fb5-2db3-4447-b517-dcc1554c9c18}</UniqueIdentifier>
+      <UniqueIdentifier>{38736522-d643-40ab-84a0-c9f21639928d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Acciones preventivas">
+      <UniqueIdentifier>{ec78b3a4-ae0a-47e5-a489-691a65c0eb83}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{0a4a6ed9-57f9-4941-8694-7a65de305b1c}</UniqueIdentifier>
+      <UniqueIdentifier>{eb8c303d-99ad-45da-a08c-66987b59d2f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\acciones preventivas">
+      <UniqueIdentifier>{881dcd29-bc8b-49a7-8e26-0b9e27fb5171}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -21,9 +27,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="AccionesCorrectivasPreventivasView.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="ActaComiteView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -186,11 +189,29 @@
     <ClCompile Include="errorreport\MiniVersion.cpp">
       <Filter>Source Files\error</Filter>
     </ClCompile>
+    <ClCompile Include="AccionesCorrectivasPreventivasView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasComprasYServiciosView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasFinanciero.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasGerenciaView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasPropuestasYLicitacionesView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasRealizacionDeProductoView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasRecursosHumanosView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="AccionesCorrectivasPreventivasView.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="ActaComiteView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -362,6 +383,27 @@
     <ClInclude Include="errorreport\MiniVersion.h">
       <Filter>Header Files\error</Filter>
     </ClInclude>
+    <ClInclude Include="AccionesCorrectivasPreventivasView.h">
+      <Filter>Header Files\acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasComprasYServiciosView.h">
+      <Filter>Header Files\acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasFinanciero.h">
+      <Filter>Header Files\acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasGerenciaView.h">
+      <Filter>Header Files\acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasPropuestasYLicitacionesView.h">
+      <Filter>Header Files\acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasRealizacionDeProductoView.h">
+      <Filter>Header Files\acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasRecursosHumanosView.h">
+      <Filter>Header Files\acciones preventivas</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="res\loading\loading0001.bmp">
@@ -406,10 +448,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

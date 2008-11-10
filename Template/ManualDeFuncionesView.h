@@ -40,7 +40,6 @@ public:
 	afx_msg void OnBnClickedCancel();
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
-	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
 	CEditXP m_ENombre;
 	CEditXP m_EUnidad;
@@ -51,6 +50,8 @@ public:
 	CEditXP m_EFunciones;
 	CButtonXP m_BCancelar;
 	CButtonXP m_BAceptar;
+	CButtonXP m_BFiltro;
+	afx_msg void OnBnClickedBfiltro();
 };
 
 

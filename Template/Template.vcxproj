@@ -129,6 +129,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AccionesCorrectivasPreventivasView.cpp" />
+    <ClCompile Include="AccionesPreventivasComprasYServiciosView.cpp" />
+    <ClCompile Include="AccionesPreventivasFinanciero.cpp" />
+    <ClCompile Include="AccionesPreventivasGerenciaView.cpp" />
+    <ClCompile Include="AccionesPreventivasPropuestasYLicitacionesView.cpp" />
+    <ClCompile Include="AccionesPreventivasRealizacionDeProductoView.cpp" />
+    <ClCompile Include="AccionesPreventivasRecursosHumanosView.cpp" />
     <ClCompile Include="ActaComiteView.cpp" />
     <ClCompile Include="AdquisicionesDeBienesYServicios.cpp" />
     <ClCompile Include="ArchivosID.cpp" />
@@ -189,6 +195,12 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AccionesCorrectivasPreventivasView.h" />
+    <ClInclude Include="AccionesPreventivasComprasYServiciosView.h" />
+    <ClInclude Include="AccionesPreventivasFinanciero.h" />
+    <ClInclude Include="AccionesPreventivasGerenciaView.h" />
+    <ClInclude Include="AccionesPreventivasPropuestasYLicitacionesView.h" />
+    <ClInclude Include="AccionesPreventivasRealizacionDeProductoView.h" />
+    <ClInclude Include="AccionesPreventivasRecursosHumanosView.h" />
     <ClInclude Include="ActaComiteView.h" />
     <ClInclude Include="AdquisicionesDeBienesYServicios.h" />
     <ClInclude Include="ArchivosID.h" />

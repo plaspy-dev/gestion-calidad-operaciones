@@ -1,6 +1,7 @@
 #pragma once
 #include "afxwin.h"
 #include "afxdtctl.h"
+#include "afxcmn.h"
 
 
 
@@ -20,6 +21,7 @@ public:
 	enum {
 		query_capacitacion=1,
 		query_numero,
+		query_asistentes,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -47,6 +49,13 @@ public:
 	afx_msg void OnBnClickedCancelar();
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	CListCtrlSize m_LCAsistentes;
+	CButtonXP m_BMas;
+	CButtonXP m_BMenos;
+	afx_msg void OnBnClickedBmas();
+	afx_msg void OnBnClickedBmenos();
+	afx_msg void OnEditar();
+	afx_msg void OnNMRClickLasistentes(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

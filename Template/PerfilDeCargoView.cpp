@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "PerfilDeCargoView.h"
-
+# include "FiltroDlg.h"
 
 // CPerfilDeCargoView
 
@@ -34,9 +34,7 @@ void CPerfilDeCargoView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_ETIPOSALARIO, m_ETipoSalario);
 	DDX_Control(pDX, IDC_EPLAZOREQUERIMIENTO, m_EPlazo);
 	DDX_Control(pDX, IDC_EDESCRIPCION, m_EDescripcion);
-	DDX_Control(pDX, IDC_CDISPONIBILIDADCOMPLETA, m_BDisponibilidadCompleta);
 	DDX_Control(pDX, IDC_CDISPONIBILIDADPARAVIAJAR, m_BDisponibilidadParaViajar);
-	DDX_Control(pDX, IDC_EGENERO, m_EGenero);
 	DDX_Control(pDX, IDC_ENIVELESTUDIO, m_ENivelDeEstudio);
 	DDX_Control(pDX, IDC_EFORMACION, m_EFormacion);
 	DDX_Control(pDX, IDC_EANOS, m_EAnos);
@@ -47,6 +45,11 @@ void CPerfilDeCargoView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservaciones);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDC_CONTRATO, m_CBContrato);
+	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
+	DDX_Control(pDX, IDC_EEJECUCION, m_ETiempoEjecucion);
+	DDX_Control(pDX, IDC_CGENERO, m_CBGenero);
+	DDX_Control(pDX, IDC_CDISPONIBILIDAD, m_CBDisponibilidad);
 }
 
 BEGIN_MESSAGE_MAP(CPerfilDeCargoView, CConectorFormView)
@@ -56,6 +59,8 @@ BEGIN_MESSAGE_MAP(CPerfilDeCargoView, CConectorFormView)
 	ON_BN_CLICKED(IDCANCEL, &CPerfilDeCargoView::OnBnClickedCancel)
 	ON_NOTIFY(NM_RCLICK, IDC_LHABILIDADES, &CPerfilDeCargoView::OnNMRClickLhabilidades)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_BN_CLICKED(IDC_BFILTRO, &CPerfilDeCargoView::OnBnClickedBfiltro)
+	ON_MESSAGE(WM_LISTANOTIFICACION, OnListaNotificacion)
 END_MESSAGE_MAP()
 
 
@@ -88,14 +93,30 @@ void CPerfilDeCargoView::OnInitialUpdate()
 	m_EObservaciones.InitMultiline();
 
 	m_LCHabilidades.AddColumn("Habilidad");
-	m_LCHabilidades.SetEdit(m_LCHabilidades.AddColumn("Importancia"));
-
+	m_LCHabilidades.SetEdit(m_LCHabilidades.AddColumn("Calificación", CListCtrlXP::tipocol_numero), CListCtrlXP::tipocol_numero);
+	
+	CImageList m_imageList2;
+	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
+	m_LCHabilidades.SetImageList(&m_imageList2, LVSIL_SMALL);
 	m_LCHabilidades.AutoSizeColumns();
+
+	m_CBGenero.SetItemData(m_CBGenero.AddString("Masculino"), 1);
+	m_CBGenero.SetItemData(m_CBGenero.AddString("Femenino"), 2);
+	m_CBGenero.SetItemData(m_CBGenero.AddString("Indiferente"), 3);
+
+	m_CBDisponibilidad.SetItemData(m_CBDisponibilidad.AddString("Completa"), 1);
+	m_CBDisponibilidad.SetItemData(m_CBDisponibilidad.AddString("Medio tiempo"), 2);
 
 	CQuery query("shared");
 	query+="id";
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("nReservado=17 AND (szReservado IS NULL OR szReservado!=-1)"), query_habilidades, this);
+
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 
 	OnBnClickedCancel();
 }
@@ -111,6 +132,7 @@ void CPerfilDeCargoView::Clean() {
 	m_szCurrentID="";
 	m_DTFecha.SetTime(CMyTime(true));
 	m_ECargo.Text="";
+	m_CBContrato.Text="";
 	m_EPersonasACargo.Text="";
 	m_EReportaA.Text="";
 	m_ETipoDeContrato.Text="";
@@ -119,14 +141,15 @@ void CPerfilDeCargoView::Clean() {
 	m_ETipoSalario.Text="";
 	m_EPlazo.Text="";
 	m_EDescripcion.Text="";
-	m_BDisponibilidadCompleta.SetCheck(0);
+	m_CBDisponibilidad.Text="";
 	m_BDisponibilidadParaViajar.SetCheck(0);
-	m_EGenero.Text="";
+	m_CBGenero.Text="";
 	m_ENivelDeEstudio.Text="";
 	m_EFormacion.Text="";
 	m_EAnos.Text="";
 	m_ECargoDe.Text="";
 	m_EArea.Text="";
+	m_ETiempoEjecucion.Text="";
 	m_EAdicional.Text="";
 	m_LCHabilidades.DeleteAllItems();
 	for(int i=0; i<m_saHabilidades.GetCount(); i++) {
@@ -152,17 +175,19 @@ LRESULT CPerfilDeCargoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_szCurrentID= m_szOldNumero;
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
 				m_ECargo.Text=query["cargo"];
+				m_CBContrato.SelectedData=atoi(query["contrato"]);
 				m_EPersonasACargo.Text=query["personasacargo"];
 				m_EReportaA.Text=query["reportaa"];
 				m_ETipoDeContrato.Text=query["tipocontrato"];
 				m_EMonto.Text=query["monto"];
+				m_ETiempoEjecucion.Text=query["tejecucion"];
 				m_EVacantes.Text=query["vacantes"];
 				m_ETipoSalario.Text=query["tiposalario"];
 				m_EPlazo.Text=query["plazo"];
 				m_EDescripcion.Text=query["descripcion"];
-				m_BDisponibilidadCompleta.SetCheck(atoi(query["disponibilidadcompleta"]));
+				m_CBDisponibilidad.SelectedData= atoi(query["disponibilidadcompleta"]);
 				m_BDisponibilidadParaViajar.SetCheck(atoi(query["disponibilidadparaviajar"]));
-				m_EGenero.Text=query["genero"];
+				m_CBGenero.Text=query["genero"];
 				m_ENivelDeEstudio.Text=query["niveleducacional"];
 				m_EFormacion.Text=query["formacion"];
 				m_EAnos.Text=query["anos"];
@@ -191,6 +216,8 @@ LRESULT CPerfilDeCargoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 					pos= m_LCHabilidades.AddItem(query["habilidad"]);
 				m_LCHabilidades.SetItemText(pos, 1, query["importancia"]);
 				m_LCHabilidades.SetItemData(pos, atoi(query["id"]));
+			} else if(query.GetID()==query_contratos) {
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
 			}
 			break;
 		case QUERY_END:
@@ -213,6 +240,7 @@ void CPerfilDeCargoView::OnEnKillfocusEnumero()
 	CQuery query("perfil");
 
 	query+="fecha";
+	query+="contrato";
 	query+="cargo";
 	query+="personasacargo";
 	query+="reportaa";
@@ -221,6 +249,7 @@ void CPerfilDeCargoView::OnEnKillfocusEnumero()
 	query+="vacantes";
 	query+="tiposalario";
 	query+="plazo";
+	query+="tejecucion";
 	query+="descripcion";
 	query+="disponibilidadcompleta";
 	query+="disponibilidadparaviajar";
@@ -242,6 +271,10 @@ void CPerfilDeCargoView::OnBnClickedOk()
 	CString temp;
 	CMyTime tiempo;
 
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "perfildecargo");
+		return;
+	}
 	if(m_ECargo.Text.IsEmpty()) {
 		SetErrorEx(&m_ECargo, "Por favor ingrese un cargo", 2, "perfildecargo");
 		return;
@@ -258,23 +291,34 @@ void CPerfilDeCargoView::OnBnClickedOk()
 		SetErrorEx(&m_EDescripcion, "Por favor ingrese una descripción", 2, "perfildecargo");
 		return;
 	}
+	if(m_CBDisponibilidad.SelectedIndex==-1) {
+		SetErrorEx(&m_CBDisponibilidad, "Por favor seleccione una disponibilidad", 2, "perfildecargo");
+		return;
+	}
+	if(m_CBGenero.SelectedIndex==-1) {
+		SetErrorEx(&m_CBGenero, "Por favor seleccione un genero", 2, "perfildecargo");
+		return;
+	}
 
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]= tiempo.GetFormatoMysql();
+	temp.Format("%d", m_CBContrato.SelectedData);
+	query["contrato"]=temp;
 	query["cargo"]=m_ECargo.Text;
 	query["personasacargo"]=m_EPersonasACargo.Text;
 	query["reportaa"]=m_EReportaA.Text;
 	query["tipocontrato"]=m_ETipoDeContrato.Text;
 	query["monto"]=m_EMonto.Text;
+	query["tejecucion"]= m_ETiempoEjecucion.Text;
 	query["vacantes"]=m_EVacantes.Text;
 	query["tiposalario"]=m_ETipoSalario.Text;
 	query["plazo"]=m_EPlazo.Text;
 	query["descripcion"]=m_EDescripcion.Text;
-	temp.Format("%d",m_BDisponibilidadCompleta.GetCheck());
+	temp.Format("%d",m_CBDisponibilidad.SelectedData);
 	query["disponibilidadcompleta"]= temp;
 	temp.Format("%d", m_BDisponibilidadParaViajar.GetCheck());
 	query["disponibilidadparaviajar"]=temp;
-	query["genero"]=m_EGenero.Text;
+	query["genero"]=m_CBGenero.Text;
 	query["niveleducacional"]=m_ENivelDeEstudio.Text;
 	query["formacion"]=m_EFormacion.Text;
 	query["anos"]=m_EAnos.Text;
@@ -301,7 +345,7 @@ void CPerfilDeCargoView::OnBnClickedOk()
 		CQuery habilidades("habilidad");
 
 		habilidades["habilidad"]=m_LCHabilidades.GetItemText(i, 0);
-		habilidades["importacia"]= m_LCHabilidades.GetItemText(i, 1);
+		habilidades["importancia"]= m_LCHabilidades.GetItemText(i, 1);
 
 		if(m_LCHabilidades.GetItemData(i)) {
 			temp.Format("id='%d'", m_LCHabilidades.GetItemData(i));
@@ -328,4 +372,56 @@ void CPerfilDeCargoView::OnNMRClickLhabilidades(NMHDR *pNMHDR, LRESULT *pResult)
 {
 	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
 	*pResult = 0;
+}
+
+void CPerfilDeCargoView::OnBnClickedBfiltro()
+{
+	if(m_ECargo.Text.IsEmpty() && m_CBContrato.SelectedIndex==-1) {
+		SetErrorEx(&m_CBContrato, "Por favor ingrese un cargo o un seleccione un contrato", 2, "CPerfilDeCargoView");
+		return ;
+	}
+
+	CQuery query("perfil");
+
+	query["Número"]="perfil.id";
+	query["Cargo"]="perfil.cargo";
+	query["Contrato"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	query["Fecha"]="DATE_FORMAT(perfil.fecha,'%d/%m/%Y')";	
+	
+	CString temp, titulo;
+	if(m_CBContrato.SelectedIndex!=-1) {
+		temp.Format("perfil.contrato='%d'", m_CBContrato.SelectedData);
+		titulo="Contrato " + m_CBContrato.Text + " ";
+	}
+
+	if(!m_ECargo.Text.IsEmpty()) {
+		if(!temp.IsEmpty())
+			temp+=" AND ";
+		temp= "perfil.cargo LIKE '%" + m_ECargo.Text + "%' ";
+		titulo+="Cargo " + m_ECargo.Text;
+	}
+
+	CFiltroDlg dlg(m_pConector, query.GetSelect(temp, "LEFT JOIN contratos ON (contratos.id=perfil.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), titulo);
+	if(dlg.DoModal()==IDOK) {
+		m_szOldNumero="";
+		m_ENumero.Text= dlg.GetSeleccion();
+		OnEnKillfocusEnumero();
+	}	
+}
+
+LRESULT CPerfilDeCargoView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
+
+	if(wParam!=-1) {
+		if(lParam==1) {
+			CString temp;
+			temp= m_LCHabilidades.GetItemText(wParam, lParam);
+			if(atoi(temp)>10) {
+				SetErrorEx(NULL, "Por favor ingrese un valor menor o igual a 10", 2, "perfildecargo");
+				m_LCHabilidades.SetItemText(wParam, lParam, "10");
+				m_LCHabilidades.EditCampo(lParam,wParam);
+				return 0;
+			}
+		}
+	}
+	return 0;
 }

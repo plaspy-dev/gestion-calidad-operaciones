@@ -23,6 +23,7 @@ public:
 		query_verficacion=1,
 		query_numero,
 		query_requisitos,
+		query_contratos,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -37,7 +38,6 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	CEditXP m_ENumero;
-	CEditXP m_EContrato;
 	CEditXP m_ENombre;
 	CEditXP m_ECargo;
 	CEditXP m_EActividades;
@@ -54,6 +54,9 @@ public:
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	CDateTimeCtrl m_DTFecha;
+	CComboBoxXP m_CBContrato;
+	CButtonXP m_BFiltro;
+	afx_msg void OnBnClickedBfiltro();
 };
 
 

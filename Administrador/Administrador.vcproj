@@ -206,10 +206,6 @@
 				>
 			</File>
 			<File
-				RelativePath="ArrayUsuarios.cpp"
-				>
-			</File>
-			<File
 				RelativePath="DlgEditar.cpp"
 				>
 			</File>
@@ -223,6 +219,10 @@
 			</File>
 			<File
 				RelativePath="FormUser.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\GruposView.cpp"
 				>
 			</File>
 			<File
@@ -263,10 +263,6 @@
 				>
 			</File>
 			<File
-				RelativePath="ArrayUsuarios.h"
-				>
-			</File>
-			<File
 				RelativePath="DlgEditar.h"
 				>
 			</File>
@@ -280,6 +276,10 @@
 			</File>
 			<File
 				RelativePath="FormUser.h"
+				>
+			</File>
+			<File
+				RelativePath=".\GruposView.h"
 				>
 			</File>
 			<File

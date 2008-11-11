@@ -34,6 +34,7 @@
 #define IDC_STATICAYUDA                 1013
 #define ID_ARCHIVO_EXPORTAR             1014
 #define IDD_PROVEEDORESVIEW             1015
+#define IDD_GRUPOSVIEW                  1016
 #define ID_EDICION                      1017
 #define IDC_BUTTONCANCEL                1018
 #define IDC_STATICDESCIPCION            1020
@@ -42,7 +43,6 @@
 #define IDC_EDIT3                       1031
 #define IDC_EDIRECCION                  1031
 #define IDC_ETELEFONO                   1032
-#define IDC_EDIT5                       1033
 #define IDC_ENIT                        1033
 #define ID_VENTANA_CASCADA              1036
 #define ID_VENTANA_MOSAICO              1037
@@ -72,6 +72,7 @@
 #define IDD_DIALOGUSUARIO               1054
 #define IDC_LTIPO                       1054
 #define IDC_LENTIDADES                  1054
+#define IDC_LGRUPO                      1054
 #define IDC_CHECKCAC                    1055
 #define IDC_CHECK1                      1056
 #define IDC_BUTTON1                     1057
@@ -81,11 +82,13 @@
 #define IDC_EDIT1                       1060
 #define IDC_EDITCONTRASENA              1060
 #define IDC_ENOMBRE                     1060
+#define IDC_ENOMBRECOMPLETO             1060
 #define IDC_EDITCONFIRMA                1061
 #define IDC_EDESCRIPCION                1061
 #define IDC_LIST2                       1064
 #define IDC_LISTGRUPOS                  1064
 #define IDC_LELEMENTOS                  1064
+#define IDC_LPERMISOS                   1064
 #define IDC_EDIT2                       1065
 #define IDC_ESERVICIOS                  1065
 #define IDC_SNOMBRE                     1069
@@ -93,10 +96,12 @@
 #define IDC_SSERVICIOS                  1071
 #define IDC_COMBO1                      1072
 #define IDC_CTIPO                       1072
+#define IDC_CGRUPO                      1072
 #define IDC_SPROVEEDORDE                1073
 #define IDC_SNIT                        1074
 #define IDC_STELEFONO                   1075
 #define IDC_SDIRECCION                  1076
+#define IDC_SPERMISOS                   1077
 #define IDD_FORMVIEW1                   5005
 #define IDD_FORMVIEWUSER                5022
 #define ID_ARCHIVO_CERRAR               0xE102
@@ -113,7 +118,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        1056
 #define _APS_NEXT_COMMAND_VALUE         32775
-#define _APS_NEXT_CONTROL_VALUE         1077
-#define _APS_NEXT_SYMED_VALUE           1016
+#define _APS_NEXT_CONTROL_VALUE         1079
+#define _APS_NEXT_SYMED_VALUE           1017
 #endif
 #endif

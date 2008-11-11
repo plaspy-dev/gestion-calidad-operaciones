@@ -2,23 +2,20 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{1b5adc5e-a11c-44e6-b7e2-08aeed0cbb55}</UniqueIdentifier>
+      <UniqueIdentifier>{9cae42ca-3e1e-4430-a48a-aaafe6bd7f01}</UniqueIdentifier>
       <Extensions>cpp;c;cxx;def;odl;idl;hpj;bat;asm</Extensions>
     </Filter>
     <Filter Include="Header Files">
-      <UniqueIdentifier>{002acafd-0c1c-4403-8642-cbddefe5cdb8}</UniqueIdentifier>
+      <UniqueIdentifier>{4e918f01-95ac-437d-826b-502469214c38}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc</Extensions>
     </Filter>
     <Filter Include="Resource Files">
-      <UniqueIdentifier>{0319cd06-f8f5-44fd-a8f1-000dbd46b7e6}</UniqueIdentifier>
+      <UniqueIdentifier>{95fa2c03-641c-4844-bbb0-f4b6fa3e9615}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe</Extensions>
     </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Administrador.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ArrayUsuarios.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="DlgEditar.cpp">
@@ -31,6 +28,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="FormUser.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GruposView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="MiscelaneosView.cpp">
@@ -55,9 +55,6 @@
     <ClInclude Include="Administrador.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="ArrayUsuarios.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="DlgEditar.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -68,6 +65,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="FormUser.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GruposView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="MiscelaneosView.h">

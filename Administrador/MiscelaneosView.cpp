@@ -239,6 +239,7 @@ LRESULT CMiscelaneosView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				for(int i=0; i<m_LCTipo.GetItemCount(); i++) {
 					if(m_LCTipo.GetItemData(i)==m_nReservado) {
 						m_LCElementos.Mensaje="No se encontraron '" + m_LCTipo.GetItemText(i,0) + "'";
+						m_LCElementos.AutoSizeColumns();
 						break;
 					}
 				}

@@ -9,10 +9,10 @@
 # include "DlgPasswd.h"
 // CFormUser
 
-IMPLEMENT_DYNCREATE(CFormUser, CFormView)
+IMPLEMENT_DYNCREATE(CFormUser, CConectorFormView)
 
 CFormUser::CFormUser()
-	: CFormView(CFormUser::IDD)
+	: CConectorFormView(CFormUser::IDD)
 {
 	m_nCurrentGroup= -1;
 }
@@ -23,13 +23,13 @@ CFormUser::~CFormUser()
 
 void CFormUser::DoDataExchange(CDataExchange* pDX)
 {
-	CFormView::DoDataExchange(pDX);
+	CConectorFormView::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_LISTGRUPOS, m_LCGrupos);
 	DDX_Control(pDX, IDC_LISTUSUARIOS, m_LCUser);
 	DDX_Control(pDX, IDC_BUTTONNUEVO, m_BNuevo);
 }
 
-BEGIN_MESSAGE_MAP(CFormUser, CFormView)
+BEGIN_MESSAGE_MAP(CFormUser, CConectorFormView)
 	ON_BN_CLICKED(IDC_BUTTONNUEVO, OnBnClickedButtonnuevo)
 	ON_NOTIFY(NM_DBLCLK, IDC_LISTGRUPOS, OnNMDblclkListgrupos)
 	ON_NOTIFY(NM_DBLCLK, IDC_LISTUSUARIOS, OnNMDblclkListusuarios)
@@ -49,12 +49,12 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CFormUser::AssertValid() const
 {
-	CFormView::AssertValid();
+	CConectorFormView::AssertValid();
 }
 
 void CFormUser::Dump(CDumpContext& dc) const
 {
-	CFormView::Dump(dc);
+	CConectorFormView::Dump(dc);
 }
 #endif //_DEBUG
 
@@ -64,35 +64,35 @@ void CFormUser::Dump(CDumpContext& dc) const
 void CFormUser::OnBnClickedButtonnuevo()
 {
 	int sel;
-	sel= m_LCGrupos.GetNextItem(-1,LVIS_SELECTED);
+	sel= m_LCGrupos.SelectedIndex;
 	if( sel==-1)
-		sel= m_nCurrentGroup;
-	Editar(NULL, m_uaIDS.GetAt(sel));
+		sel=0;
+	Editar(NULL, m_nCurrentGroup);
 }
 
 void CFormUser::OnVer() 
 {
-	FillLista(m_LCGrupos.GetNextItem(-1, LVIS_SELECTED));
+	FillLista(m_LCGrupos.SelectedIndex);
 }
 
 void CFormUser::OnEditar()
 {
-	int pos= m_LCUser.GetNextItem(-1, LVIS_SELECTED);
+	int pos= m_LCUser.SelectedIndex;
 	if( pos!=-1) 
-		Editar(m_pUsuarios.FindUsuario(m_LCUser.GetItemData(pos)));
+		Editar((CUsuario *)m_LCUser.GetItemData(pos));
 }
 
 void CFormUser::OnEliminar()
 {
 	int pos= m_LCUser.GetNextItem(-1, LVIS_SELECTED);
 	if( pos!=-1) { // eliminar usuario
-		CUsuario *info= m_pUsuarios.FindUsuario(m_LCUser.GetItemData(pos));
+		CUsuario *info= (CUsuario *)m_LCUser.GetItemData(pos);
 		if( info) {
 			if( MessageBox("Esta seguro de eliminar a\r\n" + info->GetNombre(), NULL, MB_ICONQUESTION | MB_YESNO)==IDYES) {
 
 				EliminarUsuario(info->GetNombre());
 				CString temp;
-				temp.Format("UPDATE shared SET szReservado=\"-1\" WHERE id=%d", info->GetID());
+				temp.Format("UPDATE usuario SET estado=-1 WHERE id=%d", info->GetID());
 				m_pConector->Query(temp, 0, this);
 				info->SetId(0);
 				m_LCUser.DeleteItem(pos);
@@ -129,24 +129,27 @@ void CFormUser::EliminarUsuario(CString usuario) {
 void CFormUser::AgregarUsuario(CUsuario *usuario, CString passwd) {
 
 	CString metodo,realpasswd;
+	
 	for( int i=0; i<m_uaIDS.GetCount(); i++) {
 		if( usuario->GetGrupo()==m_uaIDS.GetAt(i)) {
-			metodo= m_saMetodos.GetAt(i);
+			if(m_uaMetodos[i]>15) { // administrador
+				metodo="GRANT ALL PRIVILEGES ON *.* TO '%0' %1 WITH GRANT OPTION";
+			} else if(m_uaMetodos[i]>7) { // borrado
+				metodo="GRANT SELECT,INSERT,UPDATE,DELETE,EXECUTE,CREATE TEMPORARY TABLES ON %2.* TO '%0' %1";
+			} else if(m_uaMetodos[i]>3) { // escritura
+				metodo="GRANT SELECT,INSERT,UPDATE,EXECUTE,CREATE TEMPORARY TABLES ON %2.* TO '%0' %1";
+			} else { // solo lectura e impresion
+				metodo="GRANT SELECT,EXECUTE,CREATE TEMPORARY TABLES ON %2.* TO '%0' %1";
+			}
 			break;
 		}
 	}
-	if( metodo.IsEmpty()) {
-		for( int i=0; i<m_uaIDS.GetCount(); i++) {
-			if( usuario->Pertenece(m_uaIDS.GetAt(i))) {
-				metodo= m_saMetodos.GetAt(i);
-				break;
-			}
-		}
-	}
+
 	if( metodo.IsEmpty())
 		return;
+
 	if( !passwd.IsEmpty()) // realizar grant con contrasena
-		realpasswd.Format(" IDENTIFIED BY \"%s\" ", passwd);
+		realpasswd.Format(" IDENTIFIED BY '%s' ", passwd);
 	// o simplemente grant sencillo
 
 	CString encriptado= usuario->GetCodificado();
@@ -166,7 +169,7 @@ void CFormUser::OnContrasena()
 		temp= dlg.m_szContrasena;
 		int pos= m_LCUser.GetNextItem(-1, LVIS_SELECTED);
 		if( pos!=-1) {
-			CUsuario *info= m_pUsuarios.FindUsuario(m_LCUser.GetItemData(pos));
+			CUsuario *info= (CUsuario *)m_LCUser.GetItemData(pos);
 			CambiarContrasena(info->GetNombre(), temp);
 		}
 	}
@@ -175,114 +178,51 @@ void CFormUser::OnContrasena()
 void CFormUser::Editar(CUsuario *usuario, int grupo) {
 	
 	CDlgEditar dlg;
-	dlg.m_pActual= usuario;
-	CString temp,final;
-	if( usuario) 
-		grupo= usuario->GetGrupo();
-	temp.Format("%d",grupo);
-	final= NumerosToMarcas(m_saGrupos, m_uaIDS, temp);
-	if( final==temp) {
-		temp= usuario->GetGrupos(grupo);
-		final= NumerosToMarcas(m_saGrupos, m_uaIDS, temp);
-	}
-	dlg.m_szGrupo= final;
-	if( usuario)
+
+	dlg.m_pActual= usuario;	
+	dlg.m_dwGrupo= usuario ? usuario->GetGrupo() : grupo;
+	if( usuario) {
 		dlg.m_szContrasena="-1";
-	dlg.m_saDescripciones= &m_saDescripciones;
+	}
+	dlg.m_szNombreCompleto= usuario ? usuario->GetDescripcion() : "";
 	dlg.m_saNombres= &m_saGrupos;
 	dlg.m_uaIDS= &m_uaIDS;
 
 	if(dlg.DoModal()==IDOK) {
 
-		CStringArray campos, valores;
+		CString temp;
 		int posicion;
+		CQuery query("usuario");
 
-		if( usuario) { // actualizacion de datos
+		query["login"]= dlg.m_szNombre;
+		query["nombre"]= dlg.m_szNombreCompleto;
+		temp.Format("%d", dlg.m_dwGrupo);
+		query["grupo"] =temp;
+
+		if(usuario) {
+
+			usuario->SetUser(dlg.m_szNombre);
+			usuario->SetDescripcion(dlg.m_szNombreCompleto);
+			usuario->SetGrupo(dlg.m_dwGrupo);
+
+			temp.Format("id='%d'", usuario->GetID());
+			m_pConector->Query(query.GetUpdate(temp));
+		} else {
 			
-			if(dlg.m_szNombre!=usuario->GetNombre()) { // cambio el nombre
-				EliminarUsuario(usuario->GetNombre());
-				campos.Add("nombre");
-				usuario->SetUser(dlg.m_szNombre);
-				campos.Add("descripcion");
-				usuario->SetDescripcion(dlg.m_szVendedor);
-				campos.Add("szReservado");
-				usuario->SetGrupo(dlg.m_dwGrupo);
-				valores.Add(usuario->GetNombre());
-				final = usuario->GetDescripcion();
-				valores.Add(final);
-				final.Format("%d", usuario->GetGrupo());
-				valores.Add(final);
-				final.Format("id=%d", usuario->GetID());
-				m_pConector->Query(CQuery::CreateUpdate("shared", campos, valores, final), 0, this);
-				// realizar un grant 
-				AgregarUsuario(usuario, dlg.m_szContrasena);
-				posicion= m_nCurrentGroup;
-				m_nCurrentGroup=-1;
-				FillLista(posicion);
-				return;
-			} else if( dlg.m_dwGrupo!= usuario->GetGrupo()) { // cambio algo
-
-				usuario->SetGrupo(dlg.m_dwGrupo);
-				campos.Add("descripcion");
-				usuario->SetDescripcion(dlg.m_szVendedor);
-				campos.Add("szReservado");
-				final=usuario->GetDescripcion();
-				valores.Add(final);
-				final.Format("%d", usuario->GetGrupo());
-				valores.Add(final);
-				final.Format("id=%d", usuario->GetID());
-				m_pConector->Query(CQuery::CreateUpdate("shared", campos, valores, final), 0, this);
-				// realizar un grant simple
-				AgregarUsuario(usuario, "");
-				posicion= m_nCurrentGroup;
-				m_nCurrentGroup=-1;
-				FillLista(posicion);
-			} else if(dlg.m_szVendedor!= usuario->GetDescripcion()) { // cambio solo el cac
-
-				campos.Add("descripcion");
-				usuario->SetDescripcion(dlg.m_szVendedor);
-				final= usuario->GetDescripcion();
-				valores.Add(final);
-				final.Format("id=%d", usuario->GetID());
-				// actualizacion simple de cac
-				m_pConector->Query(CQuery::CreateUpdate("shared", campos, valores, final), 0, this);
-				posicion= m_nCurrentGroup;
-				m_nCurrentGroup=-1;
-				FillLista(posicion);
-			}
-			if( dlg.m_szContrasena!="-1") { // cambio contrasena
-				CambiarContrasena(usuario->GetNombre(), dlg.m_szContrasena);
-			}
-		} else { // nuevo usuario
-			CUsuario nuevo;
-			nuevo.SetUser(dlg.m_szNombre);
-			nuevo.SetDescripcion(dlg.m_szVendedor);
-			nuevo.SetGrupo(dlg.m_dwGrupo);
-			// id
-			campos.Add("");
-			// nombre
-			campos.Add(nuevo.GetNombre());
-			// descripcion
-			final= nuevo.GetDescripcion();
-			campos.Add(final);
-			// nReservado
-			campos.Add("2");
-			// szReservado
-			final.Format("%d", nuevo.GetGrupo());
-			campos.Add(final);
-			m_pConector->Find(CQuery::CreateInsert("shared", campos), this, NULL);
-			if( m_pConector->Find("SELECT LAST_INSERT_ID()", this, &valores)) {
-
-				nuevo.SetId(atol(valores.GetAt(0)));
-				// realizamos el grant
-				AgregarUsuario(&nuevo, dlg.m_szContrasena);
-				m_pUsuarios.AddUsuario(nuevo.GetNombre(), nuevo.GetID(), nuevo.GetGrupo());
-				m_pUsuarios.FindUsuario(nuevo.GetID())->SetDescripcion(nuevo.GetDescripcion());
-				posicion= m_nCurrentGroup;
-				m_nCurrentGroup=-1;
-				FillLista(posicion);
+			CStringArray valores;
+			if( m_pConector->Find(query.GetInsert(), this, &valores)>0) {
+				
+				usuario= new CUsuario(dlg.m_szNombre, atoi(valores[0]), dlg.m_dwGrupo);
+				usuario->SetDescripcion(dlg.m_szNombreCompleto);
+				m_pUsuarios.Add(usuario);
 			}
 		}
+		
+		// este es el grant
+		AgregarUsuario(usuario, dlg.m_szContrasena);
+		posicion= m_nCurrentGroup;
+		m_nCurrentGroup=-1;
+		FillLista(posicion);
 	}
 }
 
@@ -292,20 +232,29 @@ LRESULT CFormUser::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 
 		case WM_MYSQL:
 			{
-				MySQLMessage	*message= (MySQLMessage *) lParam;
+				CMySQLMessage query(lParam);
+
 				if( wParam==QUERY_RESULT) {
 
-					if(message->GetID()== 1) {
-						CString nombre= message->GetAt(1);
-						DWORD	id= atol(message->GetAt(0));
-						m_pUsuarios.AddUsuario( nombre, id, atol(message->GetAt(2)));
-						CUsuario *info= m_pUsuarios.FindUsuario( id);
-						ASSERT(info);
-						info->SetDescripcion(message->GetAt(3));
-						// ya tengo todo en info
+					if(query.GetID()== query_usuarios) {
+
+						CString nombre= query["login"];
+						DWORD	id= atol(query["id"]);
+						CUsuario *info= new CUsuario(nombre, id, atol(query["grupo"]));
+						m_pUsuarios.Add(info);
+						info->SetDescripcion(query["nombre"]);
+
+					} else if(query.GetID()==query_grupos) {
+						int pos= m_LCGrupos.AddItem(query["nombre"]);
+						m_LCGrupos.SetItemText(pos, 1, query["descripcion"]);
+						m_LCGrupos.SetItemData(pos, atoi(query["id"]));
+
+						m_uaIDS.Add(atoi(query["id"]));
+						m_uaMetodos.Add(atoi(query["permiso"]));
+						m_saGrupos.Add(query["nombre"]);
 					}
 				} else if( wParam==THREAD_END) {
-					if( m_nCurrentGroup==-1) {
+					if(query.GetID()==query_usuarios) {
 						m_LCUser.SetMessageLista("No hay Usuarios");
 						FillLista(0);
 					}
@@ -314,61 +263,78 @@ LRESULT CFormUser::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 			}
 			return 0;
 	}
-	return CFormView::WindowProc(message, wParam, lParam);
+	return CConectorFormView::WindowProc(message, wParam, lParam);
 }
 
 void CFormUser::OnInitialUpdate()
 {
-	CFormView::OnInitialUpdate();
-	m_pConector= (CConector *)AfxGetMainWnd()->SendMessage( WM_QUERYCONECTOR);
+	CConectorFormView::OnInitialUpdate();
 	GetDocument()->SetTitle("Usuarios");
-	CUsuario::GetNombresGrupos( &m_saGrupos, &m_uaIDS, &m_saMetodos,&m_saDescripciones);
-	m_LCGrupos.InsertColumn(0, "Grupos");
-	for( int i=0; i<m_saGrupos.GetCount(); i++) 
-		m_LCGrupos.InsertItem(i, m_saGrupos.GetAt(i));
-	m_LCUser.InsertColumn(0, "Nombre", LVCFMT_LEFT, 100);
-	m_LCUser.InsertColumn(1, "Grupos", LVCFMT_LEFT, 100);
+
+	m_LCGrupos.InsertColumn(0, "Grupo");
+	m_LCGrupos.InsertColumn(1, "Descripción");
+	m_LCGrupos.SetItemText(m_LCGrupos.AddItem("Administradores"), 1, "Grupo de administradores");
+	m_LCGrupos.SelectedIndex=0;
+
+	m_uaIDS.Add(0);
+	m_uaMetodos.Add(35);
+	m_saGrupos.Add("Administradores");
+
+
+	m_LCUser.InsertColumn(0, "Usuario", LVCFMT_LEFT, 100);
+	m_LCUser.InsertColumn(1, "Nombre completo", LVCFMT_LEFT, 100);
+	m_LCUser.InsertColumn(2, "Grupo", LVCFMT_LEFT, 100);
 	m_LCUser.SetMessageLista("Cargando Usuarios");
 	m_LCUser.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
 	m_LCUser.SetOrdenable();
 	m_LCGrupos.AutoSizeColumns();
-	m_pConector->Query("SELECT id,nombre,szReservado,descripcion FROM shared WHERE nReservado=2 AND (szReservado!=\"-1\")", 1, this);
+
+	CQuery grupos("grupo");
+
+	grupos["id"]="grupo.id";
+	grupos["nombre"]="grupo.nombre";
+	grupos["descripcion"]="grupo.descripcion";
+	grupos["permiso"]="MAX(permisos.permiso)";
+
+	m_pConector->Query(grupos.GetSelect("", "LEFT JOIN permisos ON (permisos.grupo=grupo.id) GROUP BY grupo.id"), query_grupos, this);
+
+	// usuarios
+	CQuery query("usuario");
+
+	query+="id";
+	query+="nombre";
+	query+="login";
+	query+="grupo";
+
+	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_usuarios, this);
 }
 
 void CFormUser::AddLista(CUsuario *Usuario) {
 
 	int pos= m_LCUser.InsertItem(m_LCUser.GetItemCount(), Usuario->GetNombre());
-	
-	CString temp,final;
-	temp.Format("%d", Usuario->GetGrupo());
-	final= NumerosToMarcas(m_saGrupos, m_uaIDS, temp);
-	if( final==temp) {
-		temp= Usuario->GetGrupos();
-		final= NumerosToMarcas(m_saGrupos, m_uaIDS, temp);
+	m_LCUser.SetItemText(pos, 1, Usuario->GetDescripcion());
+	for(int i=0; i<m_LCGrupos.GetItemCount(); i++) {
+		if(m_LCGrupos.GetItemData(i)==Usuario->GetGrupo()) {
+			m_LCUser.SetItemText(pos, 2, m_LCGrupos.GetItemText(i, 0));
+			break;
+		}
 	}
-	m_LCUser.SetItemText(pos, 1, final);
-	m_LCUser.SetItemData(pos, Usuario->GetID());
+	m_LCUser.SetItemData(pos, (DWORD_PTR)Usuario);
 }
 
 void CFormUser::FillLista(int grupo) {
 
 	if( grupo==m_nCurrentGroup)
 		return;
+
 	m_nCurrentGroup=grupo;
-	if( m_uaIDS.GetCount()<=m_nCurrentGroup)
-		return;
-	int id= m_uaIDS.GetAt(m_nCurrentGroup);
 	CUsuario *info;
-	CString temp;
-	temp.Format("%d", id);
-	bool primario=false;
-	if( CUsuario::GetGrupos(id)==temp)
-		primario= true;
 
 	m_LCUser.DeleteAllItems();
+
 	for( int i=0; i<m_pUsuarios.GetCount(); i++) {
-		info= m_pUsuarios.GetAt(i);
-		if( info->GetID() && info && (info->GetGrupo()==id || (primario && info->Pertenece(id)))) 
+		info= (CUsuario *)m_pUsuarios[i];
+		if( info && info->GetID() && info->GetGrupo()==m_nCurrentGroup) 
 			AddLista(info);
 	}
 	m_LCUser.AutoSizeColumns();
@@ -377,10 +343,9 @@ void CFormUser::FillLista(int grupo) {
 void CFormUser::OnNMDblclkListgrupos(NMHDR *pNMHDR, LRESULT *pResult)
 {
 	NM_LISTVIEW* pNMListView = (NM_LISTVIEW*)pNMHDR;
-	if( pNMListView->iItem == -1 || pNMListView->iSubItem == -1) 
-
+	if( pNMListView->iItem == -1 || pNMListView->iSubItem == -1)
 		return;
-	FillLista(pNMListView->iItem);
+	FillLista(m_LCGrupos.GetItemData(pNMListView->iItem));
 	*pResult = 0;
 }
 
@@ -416,7 +381,7 @@ void CFormUser::OnNMRclickListusuarios(NMHDR *pNMHDR, LRESULT *pResult)
 
 void CFormUser::OnSize(UINT nType, int cx, int cy)
 {
-	CFormView::OnSize(nType, cx, cy);
+	CConectorFormView::OnSize(nType, cx, cy);
 	if(::IsWindow(m_LCGrupos.GetSafeHwnd())) {
 		CRect rect;
 		m_LCGrupos.MoveWindow(5, 5, cx/4-5, cy-5);
@@ -430,7 +395,6 @@ void CFormUser::OnNMRclickListgrupos(NMHDR *pNMHDR, LRESULT *pResult)
 {
 	NM_LISTVIEW* pNMListView = (NM_LISTVIEW*)pNMHDR;
 	if( pNMListView->iItem == -1 || pNMListView->iSubItem == -1) 
-
 		return;
 
 	CNewMenu menu;
@@ -452,5 +416,5 @@ void CFormUser::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDea
 		AfxGetMainWnd()->SendMessage(WM_USER+5000,3, (LPARAM) (const char *)"administrador\\usuarios.htm");
 		AfxGetMainWnd()->SendMessage(WM_USER+5000,4, (LPARAM) (const char *)"administrador\\nuevo.htm");
 	}
-	CFormView::OnActivateView(bActivate, pActivateView, pDeactiveView);
+	CConectorFormView::OnActivateView(bActivate, pActivateView, pDeactiveView);
 }

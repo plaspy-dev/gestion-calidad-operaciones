@@ -12,6 +12,7 @@ CDlgEditar::CDlgEditar(CWnd* pParent /*=NULL*/)
 	: CDialog(CDlgEditar::IDD, pParent)
 {
 	m_pActual= NULL;
+	m_dwGrupo=0;
 }
 
 CDlgEditar::~CDlgEditar()
@@ -22,20 +23,19 @@ void CDlgEditar::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_EDITNOMBRE, m_ENombre);
-	DDX_Control(pDX, IDC_EDITGRUPOS, m_EGrupos);
-	DDX_Control(pDX, IDC_BUTTONSELECCIONAR, m_BSeleccionar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_BUTTONCONTRASENA, m_BContrasena);
+	DDX_Control(pDX, IDC_CGRUPO, m_CBGrupo);
+	DDX_Control(pDX, IDC_ENOMBRECOMPLETO, m_ENombreCompleto);
 }
 
 
 BEGIN_MESSAGE_MAP(CDlgEditar, CDialog)
 	ON_EN_CHANGE(IDC_EDITNOMBRE, OnEnChangeEditnombre)
-	ON_EN_CHANGE(IDC_EDITGRUPOS, OnEnChangeEditgrupos)
-	ON_BN_CLICKED(IDC_BUTTONSELECCIONAR, OnBnClickedButtonseleccionar)
 	ON_BN_CLICKED(IDC_BUTTONCONTRASENA, OnBnClickedButtoncontrasena)
 	ON_BN_CLICKED(IDOK, OnBnClickedOk)
+	ON_CBN_SELCHANGE(IDC_CGRUPO, &CDlgEditar::OnCbnSelchangeCgrupo)
 END_MESSAGE_MAP()
 
 
@@ -44,23 +44,8 @@ END_MESSAGE_MAP()
 void CDlgEditar::OnEnChangeEditnombre()
 {
 	CString temp;
-	m_ENombre.GetWindowText(temp);
-	SetWindowText(temp);
-	m_EGrupos.GetWindowText(temp);
-	m_BAceptar.EnableWindow((m_ENombre.GetWindowTextLength() && CUsuario::GetGrupos(MarcasToNumeros( *m_saNombres, *m_uaIDS, temp))!=0));
-}
-
-void CDlgEditar::OnEnChangeEditgrupos()
-{
-	OnEnChangeEditnombre();
-}
-
-void CDlgEditar::OnBnClickedButtonseleccionar()
-{
-	CString temp;
-	m_EGrupos.GetWindowText(temp);
-	if( DlgListado( "Grupos", m_saNombres, &temp, m_saDescripciones)==IDOK) 
-		m_EGrupos.SetWindowText(temp);
+	SetWindowText(m_ENombre.Text);
+	m_BAceptar.EnableWindow((m_ENombre.GetWindowTextLength() && m_CBGrupo.SelectedIndex!=-1));
 }
 
 void CDlgEditar::OnBnClickedButtoncontrasena()
@@ -80,7 +65,11 @@ BOOL CDlgEditar::OnInitDialog()
 	} else {
 		SetWindowText("Nuevo Usuario");
 	}
-	m_EGrupos.SetWindowText(m_szGrupo);
+
+	for(int i=0; i<m_saNombres->GetCount(); i++) 
+		m_CBGrupo.SetItemData(m_CBGrupo.AddString(m_saNombres->GetAt(i)), m_uaIDS->GetAt(i));
+	m_CBGrupo.SelectedData= m_dwGrupo;
+	m_ENombreCompleto.Text=m_szNombreCompleto;
 	m_ENombre.SetLimitText(255);
 	OnEnChangeEditnombre();
 	return TRUE;
@@ -90,10 +79,8 @@ void CDlgEditar::OnBnClickedOk()
 {
 	CString temp;
 	m_ENombre.GetWindowText(m_szNombre);
-	m_EGrupos.GetWindowText(m_szGrupo);
-	m_dwGrupo= CUsuario::GetGrupos(MarcasToNumeros( *m_saNombres, *m_uaIDS, m_szGrupo));
-	if( m_szVendedor=="(Todos)")
-		m_szVendedor.Empty();
+	m_dwGrupo= m_CBGrupo.SelectedData;
+	m_szNombreCompleto= m_ENombreCompleto.Text;
 
 	if( m_szContrasena.IsEmpty() || (m_pActual && m_pActual->GetNombre()!=m_szNombre)) {
 		m_szContrasena.Empty();
@@ -102,4 +89,9 @@ void CDlgEditar::OnBnClickedOk()
 			return;
 	}
 	OnOK();
+}
+
+void CDlgEditar::OnCbnSelchangeCgrupo()
+{
+	OnEnChangeEditnombre();
 }

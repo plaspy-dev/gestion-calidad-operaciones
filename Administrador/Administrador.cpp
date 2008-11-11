@@ -8,6 +8,7 @@
 # include "miscelaneosview.h"
 # include "entidadesview.h"
 # include "ProveedoresView.h"
+# include "GruposView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -54,6 +55,7 @@ __declspec(dllexport) UINT LoadFunciones( CStringArray *funciones) {
 	(*funciones).Add("Miscelaneos");
 	(*funciones).Add("EntidadesView");
 	(*funciones).Add("ProveedoresView");
+	(*funciones).Add("GruposView");
 	return 1;
 }
 
@@ -183,4 +185,23 @@ __declspec(dllexport) CMultiDocTemplateXP *ProveedoresView(CString *strLabel, DW
 	return pDocTemplate;
 }
 
+__declspec(dllexport) CMultiDocTemplateXP *GruposView(CString *strLabel, DWORD dwGrupo, CString *parent)
+{
+	if( (dwGrupo & 1)==0)
+		return NULL;
+	HICON hIcon;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CGruposView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Grupos";
+	*parent= "Administrador";
+	return pDocTemplate;
+}
 

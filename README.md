@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2008-11-10 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2008-11-11 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -24,7 +24,6 @@ The 2008-11-10 snapshot contains the Win32 operator workspace. The navigator ope
 - Manage the résumé records used by human resources.
 - Consult job duties in the manual of functions.
 - Open the audit form for a proposal.
-- Open separate committee minutes and management-indicator views for Purchasing, Finance, Management, Proposals, Production and Human Resources. Each department has its own pair of views.
 - Open management reviews to examine the decisions and actions recorded for the quality system.
 - Use the correspondence views to review incoming and outgoing items and their replies.
 - Review the records used to evaluate contracting options.
@@ -65,6 +64,8 @@ MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Release /p:Platfor
 
 Use `demo/compose.yaml` with two fresh fictional passwords, `CALIDAD_DEMO_ROOT` and `CALIDAD_DEMO_PASSWORD`. The local client uses the `consulta_demo` account and the disposable database on `127.0.0.1:33361`.
 
+The archived third-party components are listed in [Third-party notices](THIRD-PARTY-NOTICES.md).
+
 ### Usage
 
 Start the local fixture with fresh fictional credentials. Put the SDK runtime beside the built executable and open the module navigator with the demonstration operator.
@@ -104,7 +105,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2008-11-10 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2008-11-11 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -117,7 +118,6 @@ El corte del 2008-11-10 conserva el entorno Win32 del operador. El navegador abr
 - Consulta y actualiza las hojas de vida que usa recursos humanos.
 - Consulta las responsabilidades de los cargos en el manual de funciones.
 - Abre el formulario de auditoría de una propuesta.
-- Abre vistas separadas de actas de comité e indicadores de gestión para Compras, Financiero, Gerencia, Propuestas, Producción y Recursos Humanos. Cada área tiene sus dos vistas.
 - Abre revisiones por la dirección para consultar las decisiones y acciones del sistema de calidad.
 - Usa las vistas de correspondencia para consultar los elementos recibidos y enviados junto a sus respuestas.
 - Consulta los registros con que se evalúan las opciones de contratación.
@@ -157,6 +157,8 @@ MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Release /p:Platfor
 ```
 
 Usa `demo/compose.yaml` con dos contraseñas ficticias nuevas, `CALIDAD_DEMO_ROOT` y `CALIDAD_DEMO_PASSWORD`. El cliente local usa la cuenta `consulta_demo` y la base desechable en `127.0.0.1:33361`.
+
+Los componentes archivados se atribuyen en los [avisos de terceros](THIRD-PARTY-NOTICES.md).
 
 ### Uso
 

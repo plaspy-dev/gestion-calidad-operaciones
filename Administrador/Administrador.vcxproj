@@ -134,11 +134,11 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Administrador.cpp" />
-    <ClCompile Include="ArrayUsuarios.cpp" />
     <ClCompile Include="DlgEditar.cpp" />
     <ClCompile Include="DlgPasswd.cpp" />
     <ClCompile Include="EntidadesView.cpp" />
     <ClCompile Include="FormUser.cpp" />
+    <ClCompile Include="GruposView.cpp" />
     <ClCompile Include="MiscelaneosView.cpp" />
     <ClCompile Include="ProveedoresView.cpp" />
     <ClCompile Include="stdafx.cpp">
@@ -152,11 +152,11 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Administrador.h" />
-    <ClInclude Include="ArrayUsuarios.h" />
     <ClInclude Include="DlgEditar.h" />
     <ClInclude Include="DlgPasswd.h" />
     <ClInclude Include="EntidadesView.h" />
     <ClInclude Include="FormUser.h" />
+    <ClInclude Include="GruposView.h" />
     <ClInclude Include="MiscelaneosView.h" />
     <ClInclude Include="ProveedoresView.h" />
     <ClInclude Include="Resource.h" />

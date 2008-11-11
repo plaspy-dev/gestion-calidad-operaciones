@@ -1,20 +1,19 @@
 #pragma once
 #include "afxcmn.h"
 #include "afxwin.h"
-#include "arrayusuarios.h"
 # include "resource.h"
 // CFormUser form view
 
-class CFormUser : public CFormView
+class CFormUser : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CFormUser)
 
-	CStringArray	m_saMetodos;
-	CStringArray	m_saGrupos;
-	CStringArray	m_saDescripciones;
+	// CStringArray	m_saDescripciones;
 	CUIntArray		m_uaIDS;
-	CArrayUsuarios	m_pUsuarios;
-	CConector		*m_pConector;
+	CUIntArray		m_uaMetodos;
+	CStringArray	m_saGrupos;
+
+	CPtrArray		m_pUsuarios;
 	DWORD			m_dwCurrentID;
 	void			AddLista(CUsuario *Usuario);
 	int				m_nCurrentGroup;
@@ -29,6 +28,10 @@ protected:
 
 public:
 	enum { IDD = IDD_FORMVIEWUSER };
+	enum {
+		query_grupos=2154,
+		query_usuarios
+	};
 
 #ifdef _DEBUG
 	virtual void AssertValid() const;

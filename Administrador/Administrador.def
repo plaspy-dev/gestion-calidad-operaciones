@@ -3,7 +3,7 @@
 LIBRARY      "Administrador"
 
 EXPORTS
-LoadFunciones		@1
+LoadFunciones3		@1
 InitAdministrador	@2
 Miscelaneos			@3
 EntidadesView		@4

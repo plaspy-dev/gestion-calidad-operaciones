@@ -99,7 +99,8 @@ void CCajaMenorView::OnInitialUpdate()
 	m_LCCaja.SetOrdenable(true);
 	m_LCCaja.Mensaje="Cargando caja menor";
 
-	m_CAprobado.EnableWindow(m_pUsuario->Pertenece(GRUPO_ADMINISTRADOR));
+	m_CAprobado.EnableWindow(m_pUsuario3->IsAdmin(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 
 	CQuery query("caja_menor");
 
@@ -293,12 +294,14 @@ void CCajaMenorView::OnEditar() {
 }
 
 void CCajaMenorView::OnEliminar() {
-	
+
 	if(m_LCCaja.SelectedIndex==-1)
 		return;
 
 	if(m_LCCaja.GetItemData(m_LCCaja.SelectedIndex)) {
 
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM caja_menor WHERE id='%d'", m_LCCaja.GetItemData(m_LCCaja.SelectedIndex));
 		m_pConector->Query(temp);
@@ -308,7 +311,7 @@ void CCajaMenorView::OnEliminar() {
 
 void CCajaMenorView::UpdateAutorizacion(int index) {
 
-	if(!m_pUsuario->Pertenece(GRUPO_ADMINISTRADOR)) 
+	if(!m_pUsuario3->IsAdmin(this)) 
 		return;
 	CMiscelaneosEx *info= m_pIDS.Find(m_LCCaja.GetItemData(index));
 	if(info && atoi(info->GetNombre())!=m_LCCaja.GetCheck(index)) {

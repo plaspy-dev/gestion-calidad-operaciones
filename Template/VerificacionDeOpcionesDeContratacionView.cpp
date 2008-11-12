@@ -159,6 +159,8 @@ void CVerificacionDeOpcionesDeContratacionView::OnInitialUpdate()
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("nReservado=21 AND (szReservado IS NULL OR szReservado!=-1)"), query_clases, this);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+
 	OnBnClickedCancel();
 }
 
@@ -435,6 +437,8 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmenosfechas()
 		return;
 	if(m_LCFechas.GetItemData(m_LCFechas.SelectedIndex)) {
 
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM fechas_verifiacion_opciones_contratacion WHERE id='%d'", m_LCFechas.GetItemData(m_LCFechas.SelectedIndex));
 		m_pConector->Query(temp);
@@ -452,7 +456,8 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmenosrup()
 	if(m_LCRUP.SelectedIndex==-1)
 		return;
 	if(m_LCRUP.GetItemData(m_LCRUP.SelectedIndex)) {
-
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM rup_verifiacion_opciones_contratacion WHERE id='%d'", m_LCRUP.GetItemData(m_LCRUP.SelectedIndex));
 		m_pConector->Query(temp);
@@ -471,6 +476,8 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmenosindices()
 		return;
 	if(m_LCIndices.GetItemData(m_LCIndices.SelectedIndex)) {
 
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM indices_verifiacion_opciones_contratacion WHERE id='%d'", m_LCIndices.GetItemData(m_LCIndices.SelectedIndex));
 		m_pConector->Query(temp);
@@ -489,6 +496,8 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmenosrequisitos()
 		return;
 	if(m_LCExperiencia.GetItemData(m_LCExperiencia.SelectedIndex)) {
 
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM experiencia_verifiacion_opciones_contratacion WHERE id='%d'", m_LCExperiencia.GetItemData(m_LCExperiencia.SelectedIndex));
 		m_pConector->Query(temp);
@@ -507,6 +516,8 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmenospersonal()
 		return;
 	if(m_LCPersonal.GetItemData(m_LCPersonal.SelectedIndex)) {
 
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM personal_verifiacion_opciones_contratacion WHERE id='%d'", m_LCPersonal.GetItemData(m_LCPersonal.SelectedIndex));
 		m_pConector->Query(temp);

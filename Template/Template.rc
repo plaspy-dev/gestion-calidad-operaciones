@@ -1441,9 +1441,9 @@ BEGIN
     EDITTEXT        IDC_ENOTASADICION,92,163,215,14,ES_MULTILINE | ES_AUTOVSCROLL
     EDITTEXT        IDC_ENOTASRECIBIR,92,177,215,14,ES_MULTILINE | ES_AUTOVSCROLL
     CONTROL         "",IDC_LCOSTOSPREVIOS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,203,306,49
-    PUSHBUTTON      "+",IDC_BMASCOSTOSPREVIOS,299,253,14,14
-    PUSHBUTTON      "-",IDC_BMENOSCOSTOSPREVIOS,285,253,14,14
-    CONTROL         "",IDC_LPERSONAL,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,268,306,49
+    PUSHBUTTON      "+",IDC_BMASCOSTOSPREVIOS,299,252,14,14
+    PUSHBUTTON      "-",IDC_BMENOSCOSTOSPREVIOS,285,252,14,14
+    CONTROL         "",IDC_LPERSONAL,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,269,306,49
     PUSHBUTTON      "+",IDC_BADDPERSONAL,299,319,14,14
     PUSHBUTTON      "-",IDC_BMENOSPERSONAL,285,319,14,14
     CONTROL         "",IDC_LVARIOS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,334,306,49
@@ -1459,7 +1459,7 @@ BEGIN
     LTEXT           "Valor de la adición",IDC_STATIC,12,166,58,8
     LTEXT           "Valor a recibir",IDC_STATIC,12,180,44,8
     LTEXT           "Costos previos",IDC_SCOSTOSPREVIOS,7,194,306,8
-    LTEXT           "Costos de personal y recursos humanos",IDC_SPERSONAL,7,256,275,8
+    LTEXT           "Costos de personal y recursos humanos",IDC_SPERSONAL,7,255,275,8
     LTEXT           "Costos varios",IDC_SVARIOS,7,322,274,8
     LTEXT           "A.I.U.",IDC_SAIU,7,451,306,8
     CONTROL         "",IDC_LAIU,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,460,306,50
@@ -1613,8 +1613,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,1,0,1
- PRODUCTVERSION 1,1,0,1
+ FILEVERSION 1,4,1,1
+ PRODUCTVERSION 1,4,1,1
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -1631,12 +1631,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "SDG (Software Developers Group)"
             VALUE "FileDescription", "Sistema Obra"
-            VALUE "FileVersion", "1.1.0.1"
+            VALUE "FileVersion", "1.4.1.1"
             VALUE "InternalName", "Template.exe"
             VALUE "LegalCopyright", "SDG (c). Reservados todos los derechos."
             VALUE "OriginalFilename", "OrganizationExample17.exe"
             VALUE "ProductName", "Sistema Obra"
-            VALUE "ProductVersion", "1.1.0.1"
+            VALUE "ProductVersion", "1.4.1.1"
         END
     END
     BLOCK "VarFileInfo"

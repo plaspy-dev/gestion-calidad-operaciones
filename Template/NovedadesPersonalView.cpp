@@ -74,7 +74,7 @@ void CNovedadesPersonalView::OnInitialUpdate()
 	GetDocument()->SetTitle("Novedades de personal");
 
 	m_EObservaciones.InitMultiline();
-	m_CAprobado.SetCheck(m_pUsuario->Pertenece(GRUPO_ADMINISTRADOR));
+	m_CAprobado.SetCheck(m_pUsuario3->IsAdmin(this));
 
 	CQuery query("shared");
 	query+="id";
@@ -83,6 +83,7 @@ void CNovedadesPersonalView::OnInitialUpdate()
 
 	m_pConector->Query("SELECT nombre FROM recurso_humano WHERE activo=1 GROUP BY nombre", query_nombres, this);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 

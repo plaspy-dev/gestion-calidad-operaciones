@@ -86,6 +86,7 @@ void CFacturaView::OnInitialUpdate()
 	m_LCConcepto.AutoSizeColumns();
 	m_LCConcepto.SetImageList(&m_imageList2, LVSIL_SMALL);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -206,6 +207,9 @@ void CFacturaView::OnBnClickedBmenos()
 		return;
 	if(m_LCConcepto.GetItemData(m_LCConcepto.SelectedIndex)) {
 
+		if(!m_pUsuario3->CanDelete(this))
+			return;
+		
 		CString temp;
 		temp.Format("DELETE FROM facturaitems WHERE id='%d'", m_LCConcepto.GetItemData(m_LCConcepto.SelectedIndex));
 		m_pConector->Query(temp);

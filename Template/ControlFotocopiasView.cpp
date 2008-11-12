@@ -87,7 +87,7 @@ void CControlFotocopiasView::OnInitialUpdate()
 	m_EObservaciones.InitMultiline();
 	m_EObservaciones.Mensaje="Observaciones";
 
-	m_CBSolicitante.EnableWindow(m_pUsuario->Pertenece(GRUPO_ADMINISTRADOR));
+	m_CBSolicitante.EnableWindow(m_pUsuario3->IsAdmin(this));
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
@@ -100,6 +100,7 @@ void CControlFotocopiasView::OnInitialUpdate()
 	solicitante+="nombre";
 	m_pConector->Query(solicitante.GetSelect("nReservado=2 AND (szReservado IS NULL OR szReservado!=-1)"), query_solicitante, this);
 	m_BAceptar.SetWindowText("&Agregar");
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 }
 
 void CControlFotocopiasView::OnDestroy()
@@ -239,7 +240,9 @@ void CControlFotocopiasView::OnEliminar() {
 		return;
 
 	if(m_LCFotocopiar.GetItemData(m_LCFotocopiar.SelectedIndex)) {
-
+		
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM control_fotocopias WHERE id='%d'", m_LCFotocopiar.GetItemData(m_LCFotocopiar.SelectedIndex));
 		m_pConector->Query(temp);

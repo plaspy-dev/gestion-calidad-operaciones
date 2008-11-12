@@ -117,6 +117,7 @@ void CMiscelaneosView::OnInitialUpdate()
 
 	m_LCTipo.SetItemState(0, LVIS_SELECTED, LVIS_SELECTED);
 	OnClickTipo();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 }
 
 void CMiscelaneosView::OnBnClickedBaceptar()
@@ -161,6 +162,8 @@ void CMiscelaneosView::OnBnClickedBcancelar()
 
 void CMiscelaneosView::OnEliminar() {
 
+	if(!m_pUsuario3->CanDelete(this)) 
+		return;
 	if(m_LCElementos.SelectedIndex==-1)
 		return;
 	CString temp;

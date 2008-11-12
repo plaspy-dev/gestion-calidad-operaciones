@@ -48,7 +48,7 @@ BOOL CAdministradorApp::InitInstance()
 	return TRUE;
 }
 
-__declspec(dllexport) UINT LoadFunciones( CStringArray *funciones) {
+__declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 
 	new CDynLinkLibrary(AdministradorDLL);
 	(*funciones).Add("InitAdministrador");
@@ -104,11 +104,10 @@ STDAPI DllUnregisterServer(void)
 }
 
 
-__declspec(dllexport) CMultiDocTemplateXP *InitAdministrador(CString *strLabel, DWORD dwGrupo, CString *parent)
+__declspec(dllexport) CMultiDocTemplateXP *InitAdministrador(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
 {
-	if( (dwGrupo & 1)==0)
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CFormUser")) 
 		return NULL;
-	HICON hIcon;
 	CWinApp* pApp = AfxGetApp();
 	ASSERT(pApp != NULL);
 	CMultiDocTemplateXP *pDocTemplate;
@@ -125,11 +124,10 @@ __declspec(dllexport) CMultiDocTemplateXP *InitAdministrador(CString *strLabel, 
 	return pDocTemplate;
 }
 
-__declspec(dllexport) CMultiDocTemplateXP *Miscelaneos(CString *strLabel, DWORD dwGrupo, CString *parent)
+__declspec(dllexport) CMultiDocTemplateXP *Miscelaneos(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
 {
-	if( (dwGrupo & 1)==0)
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CMiscelaneosView")) 
 		return NULL;
-	HICON hIcon;
 	CWinApp* pApp = AfxGetApp();
 	ASSERT(pApp != NULL);
 	CMultiDocTemplateXP *pDocTemplate;
@@ -145,11 +143,10 @@ __declspec(dllexport) CMultiDocTemplateXP *Miscelaneos(CString *strLabel, DWORD 
 	return pDocTemplate;
 }
 
-__declspec(dllexport) CMultiDocTemplateXP *EntidadesView(CString *strLabel, DWORD dwGrupo, CString *parent)
+__declspec(dllexport) CMultiDocTemplateXP *EntidadesView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
 {
-	if( (dwGrupo & 1)==0)
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CEntidadesView")) 
 		return NULL;
-	HICON hIcon;
 	CWinApp* pApp = AfxGetApp();
 	ASSERT(pApp != NULL);
 	CMultiDocTemplateXP *pDocTemplate;
@@ -165,11 +162,10 @@ __declspec(dllexport) CMultiDocTemplateXP *EntidadesView(CString *strLabel, DWOR
 	return pDocTemplate;
 }
 
-__declspec(dllexport) CMultiDocTemplateXP *ProveedoresView(CString *strLabel, DWORD dwGrupo, CString *parent)
+__declspec(dllexport) CMultiDocTemplateXP *ProveedoresView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
 {
-	if( (dwGrupo & 1)==0)
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CProveedoresView")) 
 		return NULL;
-	HICON hIcon;
 	CWinApp* pApp = AfxGetApp();
 	ASSERT(pApp != NULL);
 	CMultiDocTemplateXP *pDocTemplate;
@@ -185,11 +181,10 @@ __declspec(dllexport) CMultiDocTemplateXP *ProveedoresView(CString *strLabel, DW
 	return pDocTemplate;
 }
 
-__declspec(dllexport) CMultiDocTemplateXP *GruposView(CString *strLabel, DWORD dwGrupo, CString *parent)
+__declspec(dllexport) CMultiDocTemplateXP *GruposView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
 {
-	if( (dwGrupo & 1)==0)
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CGruposView")) 
 		return NULL;
-	HICON hIcon;
 	CWinApp* pApp = AfxGetApp();
 	ASSERT(pApp != NULL);
 	CMultiDocTemplateXP *pDocTemplate;

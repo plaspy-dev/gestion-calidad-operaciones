@@ -125,6 +125,7 @@ void CRelacionDePropuestasView::OnInitialUpdate()
 	m_pConector->Query(query.GetSelect("nReservado=19 AND (szReservado IS NULL OR szReservado!=-1)"), query_UG, this);
 	m_pConector->Query(query.GetSelect("nReservado=20 AND (szReservado IS NULL OR szReservado!=-1)"), query_producto, this);
 
+	m_BAgregar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnNMKillfocusDfecha(NULL, NULL);
 }
 
@@ -432,10 +433,12 @@ void CRelacionDePropuestasView::OnEditar() {
 }
 
 void CRelacionDePropuestasView::OnEliminar() {
-	
+
 	if(m_LCPropuestas.SelectedIndex==-1)
 		return;
 	if(m_LCPropuestas.GetItemData(m_LCPropuestas.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM propuesta WHERE id='%d'", m_LCPropuestas.GetItemData(m_LCPropuestas.SelectedIndex));
 		m_pConector->Query(temp);

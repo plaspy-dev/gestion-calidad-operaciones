@@ -72,7 +72,7 @@
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <AdditionalOptions>/Zc:forScope- /wd4430 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
     </ClCompile>
     <ResourceCompile>
@@ -106,7 +106,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <AdditionalOptions>/Zc:forScope- /wd4430 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
     </ClCompile>
     <ResourceCompile>
@@ -181,7 +181,7 @@
     <ClCompile Include="InformeAuditoriaCalidad.cpp" />
     <ClCompile Include="ItinerarioDlg.cpp" />
     <ClCompile Include="ListaVerificacionAuditoriaView.cpp" />
-    <ClCompile Include="MainFrm.cpp" />
+    <ClCompile Include="LocalStartupBuild.cpp" />
     <ClCompile Include="ManualDeFuncionesView.cpp" />
     <ClCompile Include="MovimientoBancos.cpp" />
     <ClCompile Include="NoConformidadesView.cpp" />

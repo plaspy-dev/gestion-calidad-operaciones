@@ -11,6 +11,7 @@ class CCuentaPorDlg : public CDialog
 	DECLARE_DYNAMIC(CCuentaPorDlg)
 	CString m_szID;
 	bool	m_bCobrar;
+	CUsuario3 *m_pUsuario3;
 	CStringArray	m_saBancos;
 	CStringArray	m_saBancosID;
 
@@ -22,7 +23,7 @@ class CCuentaPorDlg : public CDialog
 	};
 public:
 	CConector *m_pConector;
-	CCuentaPorDlg(CConector *conector, bool cobrar=true,const CString &id="", CWnd* pParent = NULL);   // standard constructor
+	CCuentaPorDlg(CConector *conector, CUsuario3 *usuario, CWnd* pParent, bool cobrar=true,const CString &id="");   // standard constructor
 	virtual ~CCuentaPorDlg();
 
 // Dialog Data

@@ -6,9 +6,9 @@
 class CDlgEditar : public CDialog
 {
 	DECLARE_DYNAMIC(CDlgEditar)
-
+	CUsuario3 *m_pUsuario3;
 public:
-	CDlgEditar(CWnd* pParent = NULL);   // standard constructor
+	CDlgEditar(CUsuario3 *usuario, CWnd* pParent = NULL);   // standard constructor
 	virtual ~CDlgEditar();
 
 // Dialog Data

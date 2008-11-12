@@ -133,6 +133,7 @@ void CActaComiteView::OnInitialUpdate()
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("nReservado=9 AND (szReservado IS NULL OR szReservado!=-1)"), query_tipocomite, this);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -232,6 +233,8 @@ void CActaComiteView::OnBnClickedBdelparticipante()
 	if(m_LCParticipante.SelectedIndex==-1)
 		return;
 	if(m_LCParticipante.GetItemData(m_LCParticipante.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM participantes_acta_comite_" + m_szProceso + " WHERE id='%d'", m_LCParticipante.GetItemData(m_LCParticipante.SelectedIndex));
 		m_pConector->Query(temp);
@@ -254,6 +257,8 @@ void CActaComiteView::OnBnClickedBdelagenda()
 	if(m_LCAgenda.SelectedIndex==-1)
 		return;
 	if(m_LCAgenda.GetItemData(m_LCAgenda.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM actividades_acta_comite_" + m_szProceso + "  WHERE id='%d'", m_LCAgenda.GetItemData(m_LCAgenda.SelectedIndex));
 		m_pConector->Query(temp);
@@ -271,6 +276,8 @@ void CActaComiteView::OnBnClickedBdeldesarrollo()
 	if(m_LCDesarrollo.SelectedIndex==-1)
 		return;
 	if(m_LCDesarrollo.GetItemData(m_LCDesarrollo.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM desarrollo_acta_comite_" + m_szProceso + " WHERE id='%d'", m_LCDesarrollo.GetItemData(m_LCDesarrollo.SelectedIndex));
 		m_pConector->Query(temp);

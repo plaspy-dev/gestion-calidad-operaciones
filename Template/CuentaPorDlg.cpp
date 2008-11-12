@@ -10,12 +10,13 @@
 
 IMPLEMENT_DYNAMIC(CCuentaPorDlg, CDialog)
 
-CCuentaPorDlg::CCuentaPorDlg(CConector *conector, bool cobrar/*=true*/,const CString &id/*=""*/, CWnd* pParent /*=NULL*/)
+CCuentaPorDlg::CCuentaPorDlg(CConector *conector, CUsuario3 *usuario, CWnd* pParent, bool cobrar/*=true*/,const CString &id/*=""*/)
 	: CDialog(CCuentaPorDlg::IDD, pParent)
 {
 	m_pConector=conector;
 	m_szID= id;
 	m_bCobrar=cobrar;
+	m_pUsuario3= usuario;
 }
 
 CCuentaPorDlg::~CCuentaPorDlg()
@@ -124,6 +125,7 @@ BOOL CCuentaPorDlg::OnInitDialog()
 		m_pConector->Query(cheques.GetSelect("cuentaporpagar='" + m_szID + "' ORDER BY fecha DESC"), query_cheques, this);
 	}
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite("CCuentasPorView"));
 	return TRUE;
 }
 
@@ -241,7 +243,7 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				tiempo.SetStringDateTime(query["vencimiento"]);
 				m_DTVencimiento.SetTime(tiempo);
 				m_ESaldo.SetNumero(query["saldo"]);
-				m_BAceptar.EnableWindow(true);
+				m_BAceptar.EnableWindow(m_pUsuario3->CanWrite("CCuentasPorView"));
 			} else if(query.GetID()==query_bancos) {
 				m_saBancos.Add(query["nombre"] + " - " + query["descripcion"]);
 				m_saBancosID.Add(query["id"]);
@@ -313,6 +315,8 @@ void CCuentaPorDlg::OnBnClickedBmenos()
 	if(m_LCPagos.SelectedIndex==-1)
 		return;
 	if(m_LCPagos.GetItemData(m_LCPagos.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete("CCuentasPorView"))
+			return;
 		CString temp;
 		DWORD_PTR id= m_LCPagos.GetItemData(m_LCPagos.SelectedIndex);
 		temp.Format("DELETE FROM cheque WHERE id='%d'", id);

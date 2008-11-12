@@ -109,6 +109,7 @@ void CProveedoresView::OnInitialUpdate()
 	query+="telefono";
 	query+="direccion";
 	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_proveedores, this);
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 }
 
 LRESULT CProveedoresView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -168,6 +169,9 @@ void CProveedoresView::OnEditar() {
 }
 
 void CProveedoresView::OnEliminar() {
+	
+	if(!m_pUsuario3->CanDelete(this)) 
+		return;
 	if(m_LCEntidades.SelectedIndex==-1)
 		return;
 	CString temp;

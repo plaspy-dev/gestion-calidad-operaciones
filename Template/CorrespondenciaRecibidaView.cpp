@@ -309,6 +309,8 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 
 void CCorrespondenciaRecibidaView::OnEliminar() {
 
+	if(!m_pUsuario3->CanDelete(this))
+		return;
 	HTREELISTITEM item= m_TLResultados.GetSelectedItem();
 	if(!item)
 		return;
@@ -350,7 +352,7 @@ void CCorrespondenciaRecibidaView::OnVer() {
 			break;
 	}
 
-	CCorrespondenciaDlg dlg(m_pConector, temp, enviada);
+	CCorrespondenciaDlg dlg(m_pConector,m_pUsuario3, temp, enviada);
 	if(dlg.DoModal()==IDOK)
 		OnColumnClick( NULL, NULL);
 }
@@ -378,7 +380,7 @@ void CCorrespondenciaRecibidaView::OnResponder() {
 			break;
 	}
 
-	CCorrespondenciaDlg dlg(m_pConector, "",enviada, temp);
+	CCorrespondenciaDlg dlg(m_pConector, m_pUsuario3, "",enviada, temp);
 	if(dlg.DoModal()==IDOK)
 		OnColumnClick( NULL, NULL);
 }
@@ -509,7 +511,7 @@ void CCorrespondenciaRecibidaView::OnFileNew()
 
 void CCorrespondenciaRecibidaView::OnNuevaCorrespondencia(UINT id) {
 
-	CCorrespondenciaDlg dlg(m_pConector, "", id==4201);
+	CCorrespondenciaDlg dlg(m_pConector, m_pUsuario3,"", id==4201);
 	if(dlg.DoModal()==IDOK)
 		OnColumnClick( NULL, NULL);	
 }
@@ -520,4 +522,10 @@ void CCorrespondenciaRecibidaView::OnSize(UINT nType, int cx, int cy)
 	if(::IsWindow(m_TLResultados)) {
 		m_TLResultados.MoveWindow(5,5,cx-10,cy-10);
 	}
+}
+
+void CCorrespondenciaRecibidaView::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView)
+{
+	m_wndToolBar.ShowWindow(bActivate ? SW_NORMAL : SW_HIDE);
+	CConectorFormView::OnActivateView(bActivate, pActivateView, pDeactiveView);
 }

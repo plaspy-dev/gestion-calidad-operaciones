@@ -8,9 +8,10 @@
 
 
 IMPLEMENT_DYNAMIC(CDlgEditar, CDialog)
-CDlgEditar::CDlgEditar(CWnd* pParent /*=NULL*/)
+CDlgEditar::CDlgEditar(CUsuario3 *usuario, CWnd* pParent /*=NULL*/)
 	: CDialog(CDlgEditar::IDD, pParent)
 {
+	m_pUsuario3= usuario;
 	m_pActual= NULL;
 	m_dwGrupo=0;
 }
@@ -45,7 +46,7 @@ void CDlgEditar::OnEnChangeEditnombre()
 {
 	CString temp;
 	SetWindowText(m_ENombre.Text);
-	m_BAceptar.EnableWindow((m_ENombre.GetWindowTextLength() && m_CBGrupo.SelectedIndex!=-1));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite("CFormUser") && (m_ENombre.GetWindowTextLength() && m_CBGrupo.SelectedIndex!=-1));
 }
 
 void CDlgEditar::OnBnClickedButtoncontrasena()

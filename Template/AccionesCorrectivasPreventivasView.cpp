@@ -110,6 +110,7 @@ void CAccionesCorrectivasPreventivasView::OnInitialUpdate()
 	m_pConector->Query(query.GetSelect("nReservado=13 AND (szReservado IS NULL OR szReservado!=-1)"), query_tipo, this);
 	m_pConector->Query(query.GetSelect("nReservado=14 AND (szReservado IS NULL OR szReservado!=-1)"), query_fuente, this);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -264,6 +265,8 @@ void CAccionesCorrectivasPreventivasView::OnBnClickedBdel()
 	if(m_LCPlanes.SelectedIndex==-1)
 		return;
 	if(m_LCPlanes.GetItemData(m_LCPlanes.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM acciones WHERE id='%d'", m_LCPlanes.GetItemData(m_LCPlanes.SelectedIndex));
 		m_pConector->Query(temp);

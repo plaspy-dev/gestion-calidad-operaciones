@@ -161,6 +161,7 @@ void CFichaTecnicaView::OnInitialUpdate() {
 
 	query.SetTabla("entidades");
 	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_clientes, this);
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -591,6 +592,8 @@ void CFichaTecnicaView::OnBnClickedBmenos()
 	if(m_LCPolizas.SelectedIndex==-1)
 		return;
 	if(m_LCPolizas.GetItemData(m_LCPolizas.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM poliza_contrato WHERE id='%d'", m_LCPolizas.GetItemData(m_LCPolizas.SelectedIndex));
 		m_pConector->Query(temp);
@@ -645,6 +648,8 @@ void CFichaTecnicaView::OnBnClickedBmenosdocumentos()
 	if(m_LCDocumentos.SelectedIndex==-1)
 		return;
 	if(m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
 		temp.Format("DELETE FROM documentos_contrato WHERE id='%d'", info->GetID());

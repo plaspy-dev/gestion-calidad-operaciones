@@ -91,6 +91,7 @@ void CAuditoriaInternaView::OnInitialUpdate()
 	m_LCItinerario.Mensaje="No hay itinerario";
 	m_LCItinerario.Init();
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -228,6 +229,8 @@ void CAuditoriaInternaView::OnBnClickedBmenos()
 	if(m_LCItinerario.SelectedIndex==-1)
 		return;
 	if(m_LCItinerario.GetItemData(m_LCItinerario.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM itinerario_auditoria_interna_calidad WHERE id='%d'", m_LCItinerario.GetItemData(m_LCItinerario.SelectedIndex));
 		m_pConector->Query(temp);

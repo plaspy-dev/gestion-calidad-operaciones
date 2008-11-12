@@ -293,34 +293,6 @@
 				>
 			</File>
 			<File
-				RelativePath=".\IndicadoresDeGestionComprasView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionFinancieroView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionGerenciaView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionPropuestasView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionRealizacionView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionRecursosHumanosView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionView.cpp"
-				>
-			</File>
-			<File
 				RelativePath=".\InformeAuditoriaCalidad.cpp"
 				>
 			</File>
@@ -515,6 +487,34 @@
 			<Filter
 				Name="Indicadores de gestion"
 				>
+				<File
+					RelativePath=".\IndicadoresDeGestionComprasView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\IndicadoresDeGestionFinancieroView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\IndicadoresDeGestionGerenciaView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\IndicadoresDeGestionPropuestasView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\IndicadoresDeGestionRealizacionView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\IndicadoresDeGestionRecursosHumanosView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\IndicadoresDeGestionView.cpp"
+					>
+				</File>
 			</Filter>
 		</Filter>
 		<Filter
@@ -624,34 +624,6 @@
 			</File>
 			<File
 				RelativePath=".\HojaDeVidaView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionComprasView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionFinancieroView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionGerenciaView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionPropuestasView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionRealizacionView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionRecursosHumanosView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\IndicadoresDeGestionView.h"
 				>
 			</File>
 			<File
@@ -841,6 +813,34 @@
 			<Filter
 				Name="Indicadores de  gestion"
 				>
+				<File
+					RelativePath=".\IndicadoresDeGestionComprasView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\IndicadoresDeGestionFinancieroView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\IndicadoresDeGestionGerenciaView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\IndicadoresDeGestionPropuestasView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\IndicadoresDeGestionRealizacionView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\IndicadoresDeGestionRecursosHumanosView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\IndicadoresDeGestionView.h"
+					>
+				</File>
 			</Filter>
 		</Filter>
 		<Filter
@@ -913,11 +913,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

@@ -116,6 +116,7 @@ void CAdquisicionesDeBienesYServicios::OnInitialUpdate()
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_proveedores, this);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -558,6 +559,8 @@ void CAdquisicionesDeBienesYServicios::OnBnClickedBmenos()
 	if(m_LCDocumentos.SelectedIndex==-1)
 		return;
 	if(m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
 		temp.Format("DELETE FROM documentos_adquisicion WHERE id='%d'", info->GetID());

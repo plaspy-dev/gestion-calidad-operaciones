@@ -98,6 +98,7 @@ void CRequisicionView::OnInitialUpdate()
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -252,6 +253,8 @@ void CRequisicionView::OnBnClickedBmenos()
 		return;
 	if(m_LCSolicitudes.GetItemData(m_LCSolicitudes.SelectedIndex)) {
 
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM descripcion_requisicion WHERE id='%d'", m_LCSolicitudes.GetItemData(m_LCSolicitudes.SelectedIndex));
 		m_pConector->Query(temp);

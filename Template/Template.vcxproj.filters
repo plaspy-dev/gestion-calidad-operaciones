@@ -6,32 +6,32 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{159bdd02-db54-46cf-9952-4061cda0053f}</UniqueIdentifier>
+      <UniqueIdentifier>{a1a435e1-7e1a-404f-83e1-5be648bd4db0}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Acciones preventivas">
-      <UniqueIdentifier>{e65e3043-fca3-4984-938e-4aec589d081f}</UniqueIdentifier>
+      <UniqueIdentifier>{ded35c97-aa56-4e04-bb70-58d75318dd11}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\acta de comite">
-      <UniqueIdentifier>{b03e04df-11d2-4e40-9811-bd2f00f7b72d}</UniqueIdentifier>
+      <UniqueIdentifier>{7abcf375-ca4c-4edb-80f0-28235a03fae8}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Indicadores de gestion">
-      <UniqueIdentifier>{e3236a47-d8d0-40f9-a93e-97e00549199f}</UniqueIdentifier>
+      <UniqueIdentifier>{c66a067a-a8da-4c43-8e6c-f787b94967a0}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{ed22e702-4bad-4522-867a-c1c75046a55b}</UniqueIdentifier>
+      <UniqueIdentifier>{4dfe1dd0-503b-4ee1-a3f0-a2dea98b792d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\acciones preventivas">
-      <UniqueIdentifier>{01b9398c-2f5b-4d67-bceb-e8c29ef37124}</UniqueIdentifier>
+      <UniqueIdentifier>{0a461f5a-4525-4189-956b-fadc06b82ebb}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\acta de comite">
-      <UniqueIdentifier>{0b260b87-cd36-42dc-be9d-ce83714da208}</UniqueIdentifier>
+      <UniqueIdentifier>{153ced1f-691a-42ca-a839-b04e6d4b5d3d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\Indicadores de  gestion">
-      <UniqueIdentifier>{eb254bb4-b3a8-403b-9f8f-7cb5f45e0531}</UniqueIdentifier>
+      <UniqueIdentifier>{f442f7e3-507b-4d60-8612-bec13c9b8412}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -112,27 +112,6 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="HojaDeVidaView.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="IndicadoresDeGestionComprasView.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="IndicadoresDeGestionFinancieroView.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="IndicadoresDeGestionGerenciaView.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="IndicadoresDeGestionPropuestasView.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="IndicadoresDeGestionRealizacionView.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="IndicadoresDeGestionRecursosHumanosView.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="IndicadoresDeGestionView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="InformeAuditoriaCalidad.cpp">
@@ -258,6 +237,27 @@
     <ClCompile Include="ActaComiteView.cpp">
       <Filter>Source Files\acta de comite</Filter>
     </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionComprasView.cpp">
+      <Filter>Source Files\Indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionFinancieroView.cpp">
+      <Filter>Source Files\Indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionGerenciaView.cpp">
+      <Filter>Source Files\Indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionPropuestasView.cpp">
+      <Filter>Source Files\Indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionRealizacionView.cpp">
+      <Filter>Source Files\Indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionRecursosHumanosView.cpp">
+      <Filter>Source Files\Indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionView.cpp">
+      <Filter>Source Files\Indicadores de gestion</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AdquisicionesDeBienesYServicios.h">
@@ -336,27 +336,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="HojaDeVidaView.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="IndicadoresDeGestionComprasView.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="IndicadoresDeGestionFinancieroView.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="IndicadoresDeGestionGerenciaView.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="IndicadoresDeGestionPropuestasView.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="IndicadoresDeGestionRealizacionView.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="IndicadoresDeGestionRecursosHumanosView.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="IndicadoresDeGestionView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="InformeAuditoriaCalidad.h">
@@ -488,6 +467,27 @@
     <ClInclude Include="ActaComiteView.h">
       <Filter>Header Files\acta de comite</Filter>
     </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionComprasView.h">
+      <Filter>Header Files\Indicadores de  gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionFinancieroView.h">
+      <Filter>Header Files\Indicadores de  gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionGerenciaView.h">
+      <Filter>Header Files\Indicadores de  gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionPropuestasView.h">
+      <Filter>Header Files\Indicadores de  gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionRealizacionView.h">
+      <Filter>Header Files\Indicadores de  gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionRecursosHumanosView.h">
+      <Filter>Header Files\Indicadores de  gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionView.h">
+      <Filter>Header Files\Indicadores de  gestion</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Image Include="res\loading\loading0001.bmp">
@@ -532,10 +532,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

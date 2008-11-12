@@ -9,9 +9,6 @@
 #include "resource.h"       // Símbolos principales
 # include <IOFile/IOFile.h>
 
-# define GRUPO_ADMINISTRADOR	1
-
-
 class CTemplateApp : public CWinAppEx
 {
 public:

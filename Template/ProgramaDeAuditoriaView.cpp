@@ -88,6 +88,7 @@ void CProgramaDeAuditoriaView::OnInitialUpdate()
 	m_LCProgramas.AutoSizeColumns();
 	m_LCProgramas.Mensaje="No hay programas";
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -186,6 +187,8 @@ void CProgramaDeAuditoriaView::OnBnClickedBdel()
 	if(m_LCProgramas.SelectedIndex==-1)
 		return;
 	if(m_LCProgramas.GetItemData(m_LCProgramas.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM programa_auditoria_interna WHERE id='%d'", m_LCProgramas.GetItemData(m_LCProgramas.SelectedIndex));
 		m_pConector->Query(temp);

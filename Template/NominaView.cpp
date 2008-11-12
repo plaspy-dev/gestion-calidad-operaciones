@@ -94,6 +94,7 @@ void CNominaView::OnInitialUpdate()
 	m_EObservaciones.InitMultiline();
 	m_EObservaciones.Mensaje="Observaciones";
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -314,6 +315,8 @@ void CNominaView::OnBnClickedBmenos()
 	if(m_LCNomina.SelectedIndex==-1)
 		return;
 	if(m_LCNomina.GetItemData(m_LCNomina.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM empleado_nomina WHERE id='%d'", m_LCNomina.GetItemData(m_LCNomina.SelectedIndex));
 		m_pConector->Query(temp);

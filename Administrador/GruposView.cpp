@@ -120,6 +120,7 @@ void CGruposView::OnInitialUpdate()
 		parent= nav->GetNextSiblingItem(parent);
 	}
 	m_LCPermisos.AutoSizeColumns();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 }
 
 void CGruposView::OnNMDblclkLgrupo(NMHDR *pNMHDR, LRESULT *pResult)
@@ -164,7 +165,9 @@ void CGruposView::OnEditar() {
 }
 
 void CGruposView::OnEliminar() {
-
+	
+	if(!m_pUsuario3->CanDelete(this)) 
+		return;
 	int index=m_LCGrupo.SelectedIndex;
 	if(index==-1)
 		return;
@@ -323,7 +326,7 @@ void CGruposView::OnBnClickedCancel()
 	}
 	m_dwCurrentGrupo=0;
 	m_ENombre.SetFocus();
-	m_BAceptar.EnableWindow(true);
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 }
 
 void CGruposView::OnNMClickLpermisos(NMHDR *pNMHDR, LRESULT *pResult)
@@ -332,7 +335,9 @@ void CGruposView::OnNMClickLpermisos(NMHDR *pNMHDR, LRESULT *pResult)
 	if(pNMItemActivate->iItem!=-1) {
 		if(pNMItemActivate->iSubItem>0) {
 			if(m_LCPermisos.GetItemText(pNMItemActivate->iItem, pNMItemActivate->iSubItem).IsEmpty()) {
-				m_LCPermisos.SetItemText(pNMItemActivate->iItem, pNMItemActivate->iSubItem, "X");
+				for(int i=pNMItemActivate->iSubItem; i<m_LCPermisos.GetColumnCount(); i++) {
+					m_LCPermisos.SetItemText(pNMItemActivate->iItem, i, "X");
+				}
 				for(int i=1; i<m_LCPermisos.GetColumnCount(); i++) {
 					if(m_LCPermisos.GetItemText(pNMItemActivate->iItem, i).IsEmpty()) {
 						*pResult=0;

@@ -104,6 +104,7 @@ void CEvaluacionProveedoresView::OnInitialUpdate()
 	m_pConector->Query(query.GetSelect("nReservado='5' AND (szReservado IS NULL OR szReservado!=-1)"), query_bienes, this);
 	m_pConector->Query(query.GetSelect("nReservado='6' AND (szReservado IS NULL OR szReservado!=-1)"), query_servicios, this);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -179,6 +180,8 @@ void CEvaluacionProveedoresView::OnBnClickedBmenos()
 	if(m_LCEvaluacion.SelectedIndex==-1)
 		return;
 	if(m_LCEvaluacion.GetItemData(m_LCEvaluacion.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM objetos_evaluacion_proveedor WHERE id='%d'", m_LCEvaluacion.GetItemData(m_LCEvaluacion.SelectedIndex));
 		m_pConector->Query(temp);

@@ -183,17 +183,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	m_wndStatusBar.SetWidth(3, 100);
 
 	m_DefaultNewMenu.LoadToolBar(IDR_MAINFRAME, NULL);
-	// Preserve the installation-path update from the archived Componentes DLL.
-#if defined(ENABLE_ARCHIVED_INSTALL_REGISTRATION)
-	TCHAR executablePath[MAX_PATH];
-	const DWORD pathLength = GetModuleFileName(NULL, executablePath, MAX_PATH);
-	if (pathLength && pathLength < MAX_PATH) {
-		CString installPath(executablePath);
-		installPath.MakeLower();
-		CMyRegKey registration(HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey());
-		registration.WriteString("", "InstallPath", installPath.Left(installPath.ReverseFind('\\') + 1));
-	}
-#endif
+	Aldia();
 	return 0;
 }
 
@@ -284,26 +274,16 @@ bool CMainFrame::Conectar() {
 
 	KillTimer(50000);
 	m_bConectando= true;
-	CStringArray	datos;
+	m_pUsuario= new CUsuario3();
 
-	if( GetDlgIngreso(existe, datos)==IDOK) {
+	if( GetDlgIngreso(existe, m_pUsuario)==IDOK) {
 
 		if( !existe)
 			m_pNavBar.m_Tree.DeleteAllItems();
 
-		m_pConector.SetPasswd( datos[0]);
-		m_pConector.SetUser(datos[1]);
-
-		if( !m_pUsuario)
-			m_pUsuario= new CUsuario( datos[2], atoi(datos[3]), atoi(datos[4]));
-		else {
-			m_pUsuario->SetUser(datos[2]);
-			m_pUsuario->SetId(atoi(datos[3]));
-			m_pUsuario->SetGrupo(atoi(datos[4]));
-		}
-		// m_pConector.SetRealUser(dlg.m_szNombreReal);
-
-		m_wndStatusBar.SetText(2, datos[2]);
+		m_pConector.SetPasswd(m_pUsuario->GetContrasena());
+		m_pConector.SetUser(m_pUsuario->GetCodificado());
+		m_wndStatusBar.SetText(2, m_pUsuario->GetNombreCompleto());
 
 		// registrarse en el chat
 		SendMessage(WM_REGISTRARUSUARIO, 0, -2);
@@ -323,6 +303,8 @@ bool CMainFrame::Conectar() {
 		m_bConectando= false;
 		return true;
 	}
+	delete m_pUsuario;
+	m_pUsuario=NULL;
 	return false;
 }
 
@@ -338,99 +320,120 @@ bool CMainFrame::LoadDocumentos() {
 	mimenu= new CNewMenu();
 	mimenu->CreateMenu();
 
-	LoadDocument(mimenu, hRoot, "Relación de propuestas", IDR_TemplateTYPE ,RUNTIME_CLASS(CRelacionDePropuestasView));
-	LoadDocument(mimenu, hRoot, "Verificación de opciones de contratación", IDR_TemplateTYPE ,RUNTIME_CLASS(CVerificacionDeOpcionesDeContratacionView));
-	LoadDocument(mimenu, hRoot, "Factibilidad y control de costos", IDR_TemplateTYPE ,RUNTIME_CLASS(CFactibilidadYRevisionView));
-	LoadDocument(mimenu, hRoot, "Auditoria de la propuesta", IDR_TemplateTYPE ,RUNTIME_CLASS(CAuditoriaDeLaPropuestaView));
+	LoadDocument(mimenu, hRoot, "Relación de propuestas", IDR_TemplateTYPE ,RUNTIME_CLASS(CRelacionDePropuestasView),*m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Verificación de opciones de contratación", IDR_TemplateTYPE ,RUNTIME_CLASS(CVerificacionDeOpcionesDeContratacionView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Factibilidad y control de costos", IDR_TemplateTYPE ,RUNTIME_CLASS(CFactibilidadYRevisionView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Auditoria de la propuesta", IDR_TemplateTYPE ,RUNTIME_CLASS(CAuditoriaDeLaPropuestaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 
-	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasPropuestasYLicitacionesView));
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComitePropuestasView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionPropuestasView));
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasPropuestasYLicitacionesView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComitePropuestasView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionPropuestasView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+
+	if(!m_pNavBar.m_Tree.GetChildItem(hRoot)) 
+		m_pNavBar.m_Tree.DeleteItem(hRoot);
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Realización de producto");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 	mimenu= new CNewMenu();
 	mimenu->CreateMenu();
 
-	LoadDocument(mimenu, hRoot, "Ficha técnica", IDR_TemplateTYPE ,RUNTIME_CLASS(CFichaTecnicaView));
-	LoadDocument(mimenu, hRoot, "Correspondencia", IDR_TemplateTYPE ,RUNTIME_CLASS(CCorrespondenciaRecibidaView));
+	LoadDocument(mimenu, hRoot, "Ficha técnica", IDR_TemplateTYPE ,RUNTIME_CLASS(CFichaTecnicaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Correspondencia", IDR_TemplateTYPE ,RUNTIME_CLASS(CCorrespondenciaRecibidaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 
-	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasRealizacionDeProductoView));
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteRealizacionView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionRealizacionView));
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasRealizacionDeProductoView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteRealizacionView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionRealizacionView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	if(!m_pNavBar.m_Tree.GetChildItem(hRoot)) 
+		m_pNavBar.m_Tree.DeleteItem(hRoot);
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Compras y servicios");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 	mimenu= new CNewMenu();
 	mimenu->CreateMenu();
 
-	LoadDocument(mimenu, hRoot, "Evaluación proveedores", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionProveedoresView));
-	LoadDocument(mimenu, hRoot, "Orden de compra", IDR_TemplateTYPE ,RUNTIME_CLASS(COrdenDeCompraView));
-	LoadDocument(mimenu, hRoot, "Caja Menor", IDR_TemplateTYPE ,RUNTIME_CLASS(CCajaMenorView));
-	LoadDocument(mimenu, hRoot, "Adquisición de bienes y servicios", IDR_TemplateTYPE ,RUNTIME_CLASS(CAdquisicionesDeBienesYServicios));
-	LoadDocument(mimenu, hRoot, "Control de fotocopias", IDR_TemplateTYPE ,RUNTIME_CLASS(CControlFotocopiasView));
-	LoadDocument(mimenu, hRoot, "Requisición", IDR_TemplateTYPE ,RUNTIME_CLASS(CRequisicionView));
+	LoadDocument(mimenu, hRoot, "Evaluación proveedores", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionProveedoresView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Orden de compra", IDR_TemplateTYPE ,RUNTIME_CLASS(COrdenDeCompraView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Caja Menor", IDR_TemplateTYPE ,RUNTIME_CLASS(CCajaMenorView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Adquisición de bienes y servicios", IDR_TemplateTYPE ,RUNTIME_CLASS(CAdquisicionesDeBienesYServicios), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Control de fotocopias", IDR_TemplateTYPE ,RUNTIME_CLASS(CControlFotocopiasView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Requisición", IDR_TemplateTYPE ,RUNTIME_CLASS(CRequisicionView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 
-	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasComprasYServiciosView));
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteComprasView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionComprasView));
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasComprasYServiciosView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteComprasView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionComprasView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+
+	if(!m_pNavBar.m_Tree.GetChildItem(hRoot)) 
+		m_pNavBar.m_Tree.DeleteItem(hRoot);
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Financiero");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 	mimenu= new CNewMenu();
 	mimenu->CreateMenu();
 
-	LoadDocument(mimenu, hRoot, "Movimiento bancos", IDR_TemplateTYPE ,RUNTIME_CLASS(CMovimientoBancos));
-	LoadDocument(mimenu, hRoot, "Cuentas por pagar y cobrar", IDR_TemplateTYPE ,RUNTIME_CLASS(CCuentasPorView));
-	LoadDocument(mimenu, hRoot, "Facturación", IDR_TemplateTYPE ,RUNTIME_CLASS(CFacturaView));
+	LoadDocument(mimenu, hRoot, "Movimiento bancos", IDR_TemplateTYPE ,RUNTIME_CLASS(CMovimientoBancos), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Cuentas por pagar y cobrar", IDR_TemplateTYPE ,RUNTIME_CLASS(CCuentasPorView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Facturación", IDR_TemplateTYPE ,RUNTIME_CLASS(CFacturaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 
-	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasFinanciero));
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteFinancieroView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionFinancieroView));
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasFinanciero), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteFinancieroView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionFinancieroView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+
+	if(!m_pNavBar.m_Tree.GetChildItem(hRoot)) 
+		m_pNavBar.m_Tree.DeleteItem(hRoot);
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Gestión de recursos humanos");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 	mimenu= new CNewMenu();
 	mimenu->CreateMenu();
 
-	LoadDocument(mimenu, hRoot, "Nómina", IDR_TemplateTYPE ,RUNTIME_CLASS(CNominaView));
-	LoadDocument(mimenu, hRoot, "Evaluación de desempeño", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionDesempeno));
-	LoadDocument(mimenu, hRoot, "Base de datos de prestación de servicios", IDR_TemplateTYPE ,RUNTIME_CLASS(CBaseDeDatosRecusosHumanosView));
-	LoadDocument(mimenu, hRoot, "Novedades de personal", IDR_TemplateTYPE ,RUNTIME_CLASS(CNovedadesPersonalView));
-	LoadDocument(mimenu, hRoot, "Hoja de vida", IDR_TemplateTYPE ,RUNTIME_CLASS(CHojaDeVidaView));
-	LoadDocument(mimenu, hRoot, "Control y eficacia de capacitación", IDR_TemplateTYPE ,RUNTIME_CLASS(CControlyEficaciaCapacitacionesView));
-	LoadDocument(mimenu, hRoot, "Manual de funciones", IDR_TemplateTYPE ,RUNTIME_CLASS(CManualDeFuncionesView));
-	LoadDocument(mimenu, hRoot, "Perfil de cargo", IDR_TemplateTYPE ,RUNTIME_CLASS(CPerfilDeCargoView));
-	LoadDocument(mimenu, hRoot, "Verificación de competencias", IDR_TemplateTYPE ,RUNTIME_CLASS(CVerificacionDeCompetenciasView));
+	LoadDocument(mimenu, hRoot, "Nómina", IDR_TemplateTYPE ,RUNTIME_CLASS(CNominaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Evaluación de desempeño", IDR_TemplateTYPE ,RUNTIME_CLASS(CEvaluacionDesempeno), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Base de datos de prestación de servicios", IDR_TemplateTYPE ,RUNTIME_CLASS(CBaseDeDatosRecusosHumanosView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Novedades de personal", IDR_TemplateTYPE ,RUNTIME_CLASS(CNovedadesPersonalView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Hoja de vida", IDR_TemplateTYPE ,RUNTIME_CLASS(CHojaDeVidaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Control y eficacia de capacitación", IDR_TemplateTYPE ,RUNTIME_CLASS(CControlyEficaciaCapacitacionesView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Manual de funciones", IDR_TemplateTYPE ,RUNTIME_CLASS(CManualDeFuncionesView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Perfil de cargo", IDR_TemplateTYPE ,RUNTIME_CLASS(CPerfilDeCargoView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Verificación de competencias", IDR_TemplateTYPE ,RUNTIME_CLASS(CVerificacionDeCompetenciasView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 
-	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasRecursosHumanosView));
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteRecursosHumanosView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionRecursosHumanosView));
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasRecursosHumanosView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteRecursosHumanosView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionRecursosHumanosView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+
+	if(!m_pNavBar.m_Tree.GetChildItem(hRoot)) 
+		m_pNavBar.m_Tree.DeleteItem(hRoot);
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Gerencia");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 	mimenu= new CNewMenu();
 	mimenu->CreateMenu();
 
-	LoadDocument(mimenu, hRoot, "Revisión por la dirección", IDR_TemplateTYPE ,RUNTIME_CLASS(CRevisionPorLaDireccionView));
+	LoadDocument(mimenu, hRoot, "Revisión por la dirección", IDR_TemplateTYPE ,RUNTIME_CLASS(CRevisionPorLaDireccionView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 
-	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasGerenciaView));
-	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteGerenciaView));
-	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionGerenciaView));
+	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasGerenciaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteGerenciaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Indicadores de gestión", IDR_TemplateTYPE ,RUNTIME_CLASS(CIndicadoresDeGestionGerenciaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+
+	if(!m_pNavBar.m_Tree.GetChildItem(hRoot)) 
+		m_pNavBar.m_Tree.DeleteItem(hRoot);
 
 	hRoot= m_pNavBar.m_Tree.InsertItem("Calidad");
 	m_pNavBar.m_Tree.SetItemState(hRoot, TVIS_BOLD,TVIS_BOLD);
 	mimenu= new CNewMenu();
 	mimenu->CreateMenu();
 	
-	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView));
-	LoadDocument(mimenu, hRoot, "Plan de auditoria interna de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CAuditoriaInternaView));
-	LoadDocument(mimenu, hRoot, "Programa de auditorias internas de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CProgramaDeAuditoriaView));
-	LoadDocument(mimenu, hRoot, "Lista de verificación de auditoria interna", IDR_TemplateTYPE ,RUNTIME_CLASS(CListaVerificacionAuditoriaView));
-	LoadDocument(mimenu, hRoot, "Informe de auditoria interna de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CInformeAuditoriaCalidad));
-	LoadDocument(mimenu, hRoot, "Encuesta de satisfacción del auditado", IDR_TemplateTYPE ,RUNTIME_CLASS(CEncuentaSatisfaccionAuditadoView));
+	LoadDocument(mimenu, hRoot, "Consolidado de no conformidades", IDR_TemplateTYPE ,RUNTIME_CLASS(CNoConformidadesView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Plan de auditoria interna de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CAuditoriaInternaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Programa de auditorias internas de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CProgramaDeAuditoriaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Lista de verificación de auditoria interna", IDR_TemplateTYPE ,RUNTIME_CLASS(CListaVerificacionAuditoriaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Informe de auditoria interna de calidad", IDR_TemplateTYPE ,RUNTIME_CLASS(CInformeAuditoriaCalidad), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Encuesta de satisfacción del auditado", IDR_TemplateTYPE ,RUNTIME_CLASS(CEncuentaSatisfaccionAuditadoView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 
-	return CMDIFrameWndXP::LoadDocumentos(m_pUsuario->GetGrupo());
+	if(!m_pNavBar.m_Tree.GetChildItem(hRoot)) 
+		m_pNavBar.m_Tree.DeleteItem(hRoot);
+
+	CMDIFrameWndXP::LoadDocumentos(m_pUsuario->GetGrupo());
+	return CMDIFrameWndXP::LoadDocumentos(*m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 }
 
 // Diagnósticos de CMainFrame

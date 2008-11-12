@@ -101,6 +101,7 @@ void CAuditoriaDeLaPropuestaView::OnInitialUpdate()
 	m_pConector->Query(query.GetSelect("nReservado=21 AND (szReservado IS NULL OR szReservado!=-1)"), query_clases, this);
 	m_pConector->Query(query.GetSelect("nReservado=24 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedrequisitos, this);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -257,7 +258,9 @@ void CAuditoriaDeLaPropuestaView::OnBnClickedBmenos()
 	if(m_LCRequisitos.SelectedIndex==-1)
 		return;
 	if(m_LCRequisitos.GetItemData(m_LCRequisitos.SelectedIndex)) {
-
+		
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM requisito_auditoria_propuesta WHERE id='%d'", m_LCRequisitos.GetItemData(m_LCRequisitos.SelectedIndex));
 		m_pConector->Query(temp);

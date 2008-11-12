@@ -358,14 +358,14 @@ void CCuentasPorView::OnFileNew() {
 
 void CCuentasPorView::OnCuentasPorPagar() {
 	
-	CCuentaPorDlg dlg(m_pConector, false);
+	CCuentaPorDlg dlg(m_pConector, m_pUsuario3,this, false);
 	if(dlg.DoModal()==IDOK)
 		OnColumnClick( NULL, NULL);
 }
 
 void CCuentasPorView::OnCuentasPorCobrar() {
 
-	CCuentaPorDlg dlg(m_pConector);
+	CCuentaPorDlg dlg(m_pConector, m_pUsuario3, this);
 	if(dlg.DoModal()==IDOK)
 		OnColumnClick( NULL, NULL);
 }
@@ -481,6 +481,8 @@ HTREELISTITEM CCuentasPorView::GetGrupo(const CMyTime &tiempo) {
 
 void CCuentasPorView::OnEliminar() {
 
+	if(!m_pUsuario3->CanDelete(this))
+		return;
 	HTREELISTITEM item= m_TLResultados.GetSelectedItem();
 	if(!item)
 		return;
@@ -522,7 +524,7 @@ void CCuentasPorView::OnVer() {
 			break;
 	}
 
-	CCuentaPorDlg dlg(m_pConector, cobrar, temp);
+	CCuentaPorDlg dlg(m_pConector, m_pUsuario3, this, cobrar, temp);
 	if(dlg.DoModal()==IDOK)
 		OnColumnClick( NULL, NULL);
 }
@@ -533,4 +535,10 @@ void CCuentasPorView::OnSize(UINT nType, int cx, int cy)
 	if(::IsWindow(m_TLResultados)) {
 		m_TLResultados.MoveWindow(5,5,cx-10,cy-10);
 	}
+}
+
+void CCuentasPorView::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView)
+{
+	m_wndToolBar.ShowWindow(bActivate ? SW_NORMAL : SW_HIDE);
+	CConectorFormView::OnActivateView(bActivate, pActivateView, pDeactiveView);
 }

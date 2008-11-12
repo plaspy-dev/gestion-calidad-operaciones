@@ -13,9 +13,10 @@ class CCorrespondenciaDlg : public CDialog
 	CString		m_szIDRespuesta;
 	bool		m_bEnviada;
 	CArchivosID	m_pArchivos;
+	CUsuario3	*m_pUsuario3;
 
 public:
-	CCorrespondenciaDlg(CConector *conector,const CString &id="", bool enviada=true, const CString  &respuesta="", CWnd* pParent = NULL);   // standard constructor
+	CCorrespondenciaDlg(CConector *conector,CUsuario3 *usuario, const CString &id="", bool enviada=true, const CString  &respuesta="", CWnd* pParent = NULL);   // standard constructor
 	virtual ~CCorrespondenciaDlg();
 
 // Dialog Data

@@ -10,13 +10,14 @@
 
 IMPLEMENT_DYNAMIC(CCorrespondenciaDlg, CDialog)
 
-CCorrespondenciaDlg::CCorrespondenciaDlg(CConector *conector,const CString &id/*=""*/,bool enviada/*=true*/, const CString  &respuesta/*=""*/, CWnd* pParent /*=NULL*/)
+CCorrespondenciaDlg::CCorrespondenciaDlg(CConector *conector,CUsuario3 *usuario,const CString &id/*=""*/,bool enviada/*=true*/, const CString  &respuesta/*=""*/, CWnd* pParent /*=NULL*/)
 	: CDialog(CCorrespondenciaDlg::IDD, pParent)
 {
 	m_bEnviada=enviada;
 	m_pConector=conector;
 	m_szIDRespuesta= respuesta;
 	m_szID=id;
+	m_pUsuario3= usuario;
 }
 
 CCorrespondenciaDlg::~CCorrespondenciaDlg()
@@ -203,6 +204,7 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 	m_BArchivado.SetCheck(false);
 	m_BArchivado.UpdateControlledDlgItems();
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite("CCorrespondenciaRecibidaView"));
 	return TRUE;
 }
 
@@ -240,7 +242,7 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EMunicipio.Text=query["municipio"];
 				m_EDestinatario.Text=query["destinatario"];
 				m_CBResponsable.SelectedData=atoi(query["responsable"]);
-				m_BAceptar.EnableWindow(true);
+				m_BAceptar.EnableWindow(m_pUsuario3->CanWrite("CCorrespondenciaRecibidaView"));
 			} else if(query.GetID()==query_archivo) {
 				m_pArchivos.SetFile(query.GetBinaryData());
 				AfxGetApp()->EndWaitCursor();
@@ -265,7 +267,7 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			break;
 		case THREAD_END:
 			if(query.GetID()==query_documentacion) {
-				m_BAceptar.EnableWindow(true);
+				m_BAceptar.EnableWindow(m_pUsuario3->CanWrite("CCorrespondenciaRecibidaView"));
 			}
 			break;
 	}

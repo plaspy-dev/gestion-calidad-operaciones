@@ -102,6 +102,7 @@ void CInformeAuditoriaCalidad::OnInitialUpdate()
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
 	m_LCAuditores.SetImageList(&m_imageList2,LVSIL_SMALL);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -231,6 +232,8 @@ void CInformeAuditoriaCalidad::OnBnClickedBmenos()
 	if(m_LCAuditores.SelectedIndex==-1)
 		return;
 	if(m_LCAuditores.GetItemData(m_LCAuditores.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM auditores_informe_auditoria_interna WHERE id='%d'", m_LCAuditores.GetItemData(m_LCAuditores.SelectedIndex));
 		m_pConector->Query(temp);

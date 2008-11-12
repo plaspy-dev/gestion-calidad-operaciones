@@ -40,7 +40,7 @@ public:
 
 public:
 	bool			Conectar();
-	CUsuario		*m_pUsuario;
+	CUsuario3		*m_pUsuario;
 	void			ResetToolbars();
 	CConector		m_pConector;
 

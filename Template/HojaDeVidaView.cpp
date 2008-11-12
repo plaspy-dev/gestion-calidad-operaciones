@@ -142,6 +142,7 @@ void CHojaDeVidaView::OnInitialUpdate()
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("nReservado=16 AND (szReservado IS NULL OR szReservado!=-1)"), query_estados, this);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -563,6 +564,8 @@ void CHojaDeVidaView::OnEliminar() {
 	if(m_LCExperiencia.SelectedIndex==-1) 
 		return;
 	if(m_LCExperiencia.GetItemData(m_LCExperiencia.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM experiencia WHERE id='%d'", m_LCExperiencia.GetItemData(m_LCExperiencia.SelectedIndex));
 		m_pConector->Query(temp);
@@ -611,6 +614,8 @@ void CHojaDeVidaView::OnBnClickedBmenos()
 	if(m_LCDocumentos.SelectedIndex==-1)
 		return;
 	if(m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
 		temp.Format("DELETE FROM documentos_hoja_de_vida WHERE id='%d'", info->GetID());

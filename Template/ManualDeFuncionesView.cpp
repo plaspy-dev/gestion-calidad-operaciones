@@ -73,6 +73,7 @@ void CManualDeFuncionesView::OnInitialUpdate()
 	m_EFunciones.InitMultiline();
 	m_EPropositos.InitMultiline();
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 

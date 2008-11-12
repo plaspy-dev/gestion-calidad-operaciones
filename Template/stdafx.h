@@ -37,7 +37,7 @@
 #include <afxsock.h>		// Extensiones socket de MFC
 
 
-# define TEMPLATE_VERSION	"1.1"
+# define TEMPLATE_VERSION	"1.41"
 
 
 #if defined _M_IX86

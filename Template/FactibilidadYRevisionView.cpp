@@ -202,42 +202,25 @@ void CFactibilidadYRevisionView::OnInitialUpdate()
 	m_LCResultados.SetExtendedStyle(LVS_EX_GRIDLINES);
 	m_LCResultados.Mensaje="No hay resultados";
 
-	CRect rect;
-	m_LCPresupuesto.GetWindowRect(rect);
-	m_LCPresupuesto.SetMinSize(CSize (rect.Width(), rect.Height()));
-	m_LCPresupuesto.SetMaxSize(CSize(-1,-1));
-
-	m_LCCostosPrevios.GetWindowRect(rect);
-	m_LCCostosPrevios.SetMinSize(CSize (rect.Width(), rect.Height()));
-	m_LCCostosPrevios.SetMaxSize(CSize(-1,-1));
-
-	m_LCRecursosHumanos.GetWindowRect(rect);
-	m_LCRecursosHumanos.SetMinSize(CSize (rect.Width(), rect.Height()));
-	m_LCRecursosHumanos.SetMaxSize(CSize(-1,-1));
-
-	m_LCVarios.GetWindowRect(rect);
-	m_LCVarios.SetMinSize(CSize (rect.Width(), rect.Height()));
-	m_LCVarios.SetMaxSize(CSize(-1,-1));
-
-	m_LCSubtotal.GetWindowRect(rect);
-	m_LCSubtotal.SetMinSize(CSize (rect.Width(), rect.Height()));
-	m_LCSubtotal.SetMaxSize(CSize(-1,-1));
-
-	m_LCAIU.GetWindowRect(rect);
-	m_LCAIU.SetMinSize(CSize (rect.Width(), rect.Height()));
-	m_LCAIU.SetMaxSize(CSize(-1,-1));
+	m_LCPresupuesto.Init();
+	m_LCCostosPrevios.Init();
+	m_LCRecursosHumanos.Init();
+	m_LCVarios.Init();
+	m_LCSubtotal.Init();
+	m_LCAIU.Init();
+	m_LCResultados.Init();
 	
-	m_LCResultados.GetWindowRect(rect);
-	m_LCResultados.SetMinSize(CSize (rect.Width(), rect.Height()));
-	m_LCResultados.SetMaxSize(CSize(-1,-1));
-	
+	OnBnClickedCancel();
+
+	m_LCPresupuesto.Lock();
+	m_LCCostosPrevios.Lock();
 	CQuery query("shared");
 	query+="id";
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("nReservado=22 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedpresupuesto, this);
 	m_pConector->Query(query.GetSelect("nReservado=23 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedcostosprevios, this);
 
-	OnBnClickedCancel();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 }
 
 void CFactibilidadYRevisionView::OnDestroy()
@@ -258,6 +241,9 @@ void CFactibilidadYRevisionView::Clean() {
 	m_ENotasConsorcio.Text="";
 	m_ENotasAdicion.Text="";
 	m_ENotasValorARecibir.Text="";
+
+	m_LCPresupuesto.Lock();
+
 	for(int i=0; i<m_LCPresupuesto.GetItemCount(); i++) {
 		for(int j=1; j<m_LCPresupuesto.GetColumnCount(); j++) {
 			m_LCPresupuesto.SetItemText(i, j, "");
@@ -277,7 +263,9 @@ void CFactibilidadYRevisionView::Clean() {
 	m_LCPresupuesto.SetItemText(19,1,CEditFloat::GetFormatNumber("50"));
 	
 
-	m_LCPresupuesto.UpdateSize();
+	m_LCPresupuesto.UnLock();
+
+	m_LCCostosPrevios.Lock();
 	m_LCCostosPrevios.DeleteAllItems();
 	for(int i=0; i<m_saCostosPrevios.GetCount(); i++) {
 		int pos=m_LCCostosPrevios.AddItem("5.1");
@@ -285,7 +273,9 @@ void CFactibilidadYRevisionView::Clean() {
 		temp.Format("%d", i+1);
 		m_LCCostosPrevios.SetItemText(pos, 1, temp);
 	}
+	m_LCCostosPrevios.UnLock();
 
+	m_LCSubtotal.Lock();
 	m_LCSubtotal.DeleteAllItems();
 	int pos= m_LCSubtotal.AddItem("5.4");
 	m_LCSubtotal.SetItemText(pos, 1, "1");
@@ -297,8 +287,9 @@ void CFactibilidadYRevisionView::Clean() {
 	m_LCSubtotal.SetItemText(pos, 1, "3");
 	m_LCSubtotal.SetItemText(pos, 2, "Total costos varios");
 	m_LCSubtotal.AutoSizeColumns();
-	m_LCSubtotal.UpdateSize();
+	m_LCSubtotal.UnLock();
 
+	m_LCAIU.Lock();
 	m_LCAIU.DeleteAllItems();
 	pos=m_LCAIU.AddItem("5.5");
 	m_LCAIU.SetItemText(pos, 1, "1");
@@ -311,8 +302,9 @@ void CFactibilidadYRevisionView::Clean() {
 	m_LCAIU.SetItemText(pos, 2, "Utilidad");
 
 	m_LCAIU.AutoSizeColumns();
-	m_LCAIU.UpdateSize();
+	m_LCAIU.UnLock();
 
+	m_LCResultados.Lock();
 	m_LCResultados.DeleteAllItems();
 	m_LCResultados.AddItem("Total A.I.U.");
 	m_LCResultados.AddItem("Valor total");
@@ -324,14 +316,11 @@ void CFactibilidadYRevisionView::Clean() {
 	m_LCResultados.AddItem("Costo de preparación");
 
 	m_LCResultados.AutoSizeColumns();
-	m_LCResultados.UpdateSize();
+	m_LCResultados.UnLock();
 
-
-	m_LCPresupuesto.UpdateSize();
 	m_LCRecursosHumanos.DeleteAllItems();
-	m_LCRecursosHumanos.UpdateSize();
+	
 	m_LCVarios.DeleteAllItems();
-	m_LCVarios.UpdateSize();
 	m_CUnionTemporal.SetCheck(0);
 	m_CUnionTemporal.UpdateControlledDlgItems();
 }
@@ -360,6 +349,8 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				CString temp;
 				temp.Format("factibilidad='%s'", m_szCurrentID);
 
+				m_LCPresupuesto.Lock();
+
 				CQuery presupuesto("presupuesto_factibilidad");
 				
 				presupuesto+="id";
@@ -371,6 +362,7 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 
 				m_pConector->Query(presupuesto.GetSelect(temp), query_presupuesto , this);
 
+				m_LCCostosPrevios.Lock();
 				CQuery costosprevios("costosprevios_factibilidad");
 
 				costosprevios+="id";
@@ -384,6 +376,10 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				costosprevios+="total";
 
 				m_pConector->Query(costosprevios.GetSelect(temp), query_costosprevios , this);
+
+				m_LCSubtotal.Lock();
+				m_LCRecursosHumanos.Lock();
+				m_LCResultados.Lock();
 
 				CQuery recursos_humanos_factibilidad("recursos_humanos_factibilidad");
 
@@ -399,6 +395,8 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 
 				m_pConector->Query(recursos_humanos_factibilidad.GetSelect(temp), query_recursoshumanos , this);
 
+				m_LCVarios.Lock();
+
 				CQuery varios("costos_varios_factibilidad");
 
 				varios+="id";
@@ -411,6 +409,8 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				varios+="total";
 
 				m_pConector->Query(varios.GetSelect(temp), query_varios , this);
+
+				m_LCAIU.Lock();
 
 				CQuery aiu("aiu_factibilidad");
 				
@@ -522,22 +522,29 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				OnEditLista(MAKEWPARAM(0, 0),m_LCPresupuesto.GetDlgCtrlID());
 				m_LCPresupuesto.Mensaje="No se encontro presupuesto";
 				m_LCPresupuesto.AutoSizeColumns();
-				m_LCPresupuesto.UpdateSize();
 			} else if(query.GetID()==query_costosprevios) {
 
 				m_LCCostosPrevios.Mensaje="No se encontraron costos previos";
 				m_LCCostosPrevios.AutoSizeColumns();
-				m_LCCostosPrevios.UpdateSize();
 			} else if(query.GetID()==query_recursoshumanos) {
 
 				m_LCRecursosHumanos.Mensaje="No se encontraron recursos humanos";
 				m_LCRecursosHumanos.AutoSizeColumns();
-				m_LCRecursosHumanos.UpdateSize();
 			} else if(query.GetID()==query_varios) {
 
 				m_LCVarios.Mensaje="No se encontraron costos varios";
 				m_LCVarios.AutoSizeColumns();
-				m_LCVarios.UpdateSize();
+			} else if(query.GetID()==query_aiu) {
+				OnEditLista(MAKEWPARAM(0, 0),m_LCPresupuesto.GetDlgCtrlID());
+				m_LCAIU.AutoSizeColumns();
+				// desbloqueamos a todos
+				m_LCRecursosHumanos.UnLock();
+				m_LCAIU.UnLock();
+				m_LCPresupuesto.UnLock();
+				m_LCCostosPrevios.UnLock();
+				m_LCSubtotal.UnLock();
+				m_LCResultados.UnLock();
+				m_LCVarios.UnLock();
 			} else if(query.GetID()==query_sharedpresupuesto) {
 
 				m_LCPresupuesto.SetItemText(3,2,CEditFloat::GetFormatNumber("100"));
@@ -552,16 +559,12 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				m_LCPresupuesto.SetItemText(19,1,CEditFloat::GetFormatNumber("50"));
 
 				m_LCPresupuesto.AutoSizeColumns();
-				m_LCPresupuesto.UpdateSize();
+				m_LCPresupuesto.UnLock();
 			} else if(query.GetID()==query_sharedcostosprevios) {
 				
 				m_LCCostosPrevios.AutoSizeColumns();
-				m_LCCostosPrevios.UpdateSize();
-			} else if(query.GetID()==query_aiu) {
-				OnEditLista(MAKEWPARAM(0, 0),m_LCPresupuesto.GetDlgCtrlID());
-				m_LCAIU.AutoSizeColumns();
-				m_LCAIU.UpdateSize();
-			}
+				m_LCCostosPrevios.UnLock();
+			} 
 			break;
 	}
 	return 0;
@@ -594,7 +597,9 @@ void CFactibilidadYRevisionView::OnBnClickedBmenoscostosprevios()
 		return;
 	CString temp;
 	if(m_LCCostosPrevios.GetItemData(m_LCCostosPrevios.SelectedIndex)) {
-
+		
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		temp.Format("DELETE FROM costosprevios_factibilidad WHERE id='%d'", m_LCCostosPrevios.GetItemData(m_LCCostosPrevios.SelectedIndex));
 		m_pConector->Query(temp);
 	}
@@ -624,6 +629,8 @@ void CFactibilidadYRevisionView::OnBnClickedBmenospersonal()
 	CString temp;
 	if(m_LCRecursosHumanos.GetItemData(m_LCRecursosHumanos.SelectedIndex)) {
 
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		temp.Format("DELETE FROM recursos_humanos_factibilidad WHERE id='%d'", m_LCRecursosHumanos.GetItemData(m_LCRecursosHumanos.SelectedIndex));
 		m_pConector->Query(temp);
 	}
@@ -656,6 +663,8 @@ void CFactibilidadYRevisionView::OnBnClickedBmenosvarios()
 
 	if(m_LCVarios.GetItemData(m_LCVarios.SelectedIndex)) {
 
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		temp.Format("DELETE FROM costos_varios_factibilidad WHERE id='%d'", m_LCVarios.GetItemData(m_LCVarios.SelectedIndex));
 		m_pConector->Query(temp);
 	}

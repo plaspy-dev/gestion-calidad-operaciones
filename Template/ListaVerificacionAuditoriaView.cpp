@@ -95,6 +95,7 @@ void CListaVerificacionAuditoriaView::OnInitialUpdate()
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -172,6 +173,8 @@ void CListaVerificacionAuditoriaView::OnBnClickedBmas()
 
 void CListaVerificacionAuditoriaView::OnBnClickedBmenos()
 {
+	if(!m_pUsuario3->CanDelete(this))
+		return;
 	if(m_LCLista.SelectedIndex==-1)
 		return;
 	if(m_LCLista.GetItemData(m_LCLista.SelectedIndex)) {

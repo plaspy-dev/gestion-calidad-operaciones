@@ -108,6 +108,7 @@ void COrdenDeCompraView::OnInitialUpdate()
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_proveedores, this);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 
@@ -330,6 +331,8 @@ void COrdenDeCompraView::OnBnClickedBmenos() {
 	if(m_LCCompra.SelectedIndex==-1)
 		return;
 	if(m_LCCompra.GetItemData(m_LCCompra.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM descripcion_orden_de_compra WHERE id='%d'", m_LCCompra.GetItemData(m_LCCompra.SelectedIndex));
 		m_pConector->Query(temp);

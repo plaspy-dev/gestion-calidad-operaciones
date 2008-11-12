@@ -95,6 +95,7 @@ void CRevisionPorLaDireccionView::OnInitialUpdate()
 	m_LCAcciones.AutoSizeColumns();
 	m_LCAcciones.Mensaje="No hay acciones";
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedBcancelar();
 }
 
@@ -173,6 +174,8 @@ void CRevisionPorLaDireccionView::OnBnClickedBmenos()
 	if(m_LCAcciones.SelectedIndex==-1)
 		return;
 	if(m_LCAcciones.GetItemData(m_LCAcciones.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM acciones_revision_direccion WHERE id='%d'", m_LCAcciones.GetItemData(m_LCAcciones.SelectedIndex));
 		m_pConector->Query(temp);

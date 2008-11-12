@@ -77,6 +77,7 @@ void CEntidadesView::OnInitialUpdate()
 	query+="id";
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_entidades, this);
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 }
 
 LRESULT CEntidadesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -117,6 +118,9 @@ void CEntidadesView::OnEditar() {
 }
 
 void CEntidadesView::OnEliminar() {
+
+	if(!m_pUsuario3->CanDelete(this)) 
+		return;
 	if(m_LCEntidades.SelectedIndex==-1)
 		return;
 	CString temp;

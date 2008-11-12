@@ -115,6 +115,7 @@ void CMovimientoBancos::OnInitialUpdate()
 	cheques+="credito";
 	cheques+="debito";
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	m_pConector->Query(cheques.GetSelect("", "ORDER BY fecha ASC"), query_cheques, this);
 	m_BAceptar.SetWindowText("&Agregar");
 }
@@ -274,6 +275,8 @@ void CMovimientoBancos::OnEliminar() {
 		return;
 
 	if(m_LCCheques.GetItemData(m_LCCheques.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 
 		CString temp;
 		temp.Format("DELETE FROM cheque WHERE id='%d'", m_LCCheques.GetItemData(m_LCCheques.SelectedIndex));

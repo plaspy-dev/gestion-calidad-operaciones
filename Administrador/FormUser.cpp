@@ -19,6 +19,11 @@ CFormUser::CFormUser()
 
 CFormUser::~CFormUser()
 {
+	for(int i=0; i<m_pUsuarios.GetCount(); i++) {
+		CUsuario *info= (CUsuario *)m_pUsuarios[i];
+		delete info;
+	}
+	m_pUsuarios.RemoveAll();
 }
 
 void CFormUser::DoDataExchange(CDataExchange* pDX)
@@ -84,6 +89,8 @@ void CFormUser::OnEditar()
 
 void CFormUser::OnEliminar()
 {
+	if(!m_pUsuario3->CanDelete(this)) 
+		return;
 	int pos= m_LCUser.GetNextItem(-1, LVIS_SELECTED);
 	if( pos!=-1) { // eliminar usuario
 		CUsuario *info= (CUsuario *)m_LCUser.GetItemData(pos);
@@ -177,7 +184,7 @@ void CFormUser::OnContrasena()
 
 void CFormUser::Editar(CUsuario *usuario, int grupo) {
 	
-	CDlgEditar dlg;
+	CDlgEditar dlg(m_pUsuario3);
 
 	dlg.m_pActual= usuario;	
 	dlg.m_dwGrupo= usuario ? usuario->GetGrupo() : grupo;
@@ -307,6 +314,7 @@ void CFormUser::OnInitialUpdate()
 	query+="grupo";
 
 	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_usuarios, this);
+	m_BNuevo.EnableWindow(m_pUsuario3->CanWrite(this));
 }
 
 void CFormUser::AddLista(CUsuario *Usuario) {

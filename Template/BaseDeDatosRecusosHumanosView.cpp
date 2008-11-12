@@ -131,6 +131,7 @@ void CBaseDeDatosRecusosHumanosView::OnInitialUpdate()
 	query+="expedicion";
 	query+="activo";
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	m_pConector->Query(query.GetSelect(), query_recusoshumanos, this);
 }
 
@@ -357,6 +358,8 @@ void CBaseDeDatosRecusosHumanosView::OnEliminar() {
 	if(m_LCListado.SelectedIndex==-1)
 		return;
 	if(m_LCListado.GetItemData(m_LCListado.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
 		CString temp;
 		temp.Format("DELETE FROM recurso_humano WHERE id='%d'", m_LCListado.GetItemData(m_LCListado.SelectedIndex));
 		m_pConector->Query(temp);

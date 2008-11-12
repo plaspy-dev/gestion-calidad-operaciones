@@ -53,6 +53,8 @@ public:
 	void OnEliminar();
 	void OnVer();
 	afx_msg void OnSize(UINT nType, int cx, int cy);
+protected:
+	virtual void OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView);
 };
 
 

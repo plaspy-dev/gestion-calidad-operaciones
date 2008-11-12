@@ -94,7 +94,7 @@ void CEvaluacionDesempeno::OnInitialUpdate()
 	m_LCEvaluacion.Mensaje="No hay aspectos";
 	m_LCEvaluacion.Init();
 
-	m_CAprobado.EnableWindow(m_pUsuario->Pertenece(GRUPO_ADMINISTRADOR));
+	m_CAprobado.EnableWindow(m_pUsuario3->IsAdmin(this));
 
 	CQuery query("shared");
 	query+="nombre";
@@ -103,6 +103,7 @@ void CEvaluacionDesempeno::OnInitialUpdate()
 
 	m_pConector->Query("SELECT nombre FROM evaluacion_desempeno GROUP BY nombre" , query_nombres, this);
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancel();
 }
 

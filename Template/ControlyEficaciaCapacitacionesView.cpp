@@ -86,6 +86,7 @@ void CControlyEficaciaCapacitacionesView::OnInitialUpdate()
 	m_LCAsistentes.AutoSizeColumns();
 	m_LCAsistentes.Init();
 
+	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
 	OnBnClickedCancelar();
 }
 
@@ -229,7 +230,9 @@ void CControlyEficaciaCapacitacionesView::OnBnClickedBmenos()
 	if(m_LCAsistentes.SelectedIndex==-1)
 		return;
 	if(m_LCAsistentes.GetItemData(m_LCAsistentes.SelectedIndex)) {
-		
+
+		if(!m_pUsuario3->CanDelete(this))
+			return;		
 		CString query;
 		query.Format("DELETE FROM asistente_capacitacion WHERE id='%d'", m_LCAsistentes.GetItemData(m_LCAsistentes.SelectedIndex));
 

@@ -125,7 +125,7 @@ BOOL CCuentaPorDlg::OnInitDialog()
 		m_pConector->Query(cheques.GetSelect("cuentaporpagar='" + m_szID + "' ORDER BY fecha DESC"), query_cheques, this);
 	}
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite("CCuentasPorView"));
+	m_BAceptar.EnableWindow(m_szID.IsEmpty() ? m_pUsuario3->CanInsert("CCuentasPorView") : m_pUsuario3->CanUpdate("CCuentasPorView"));
 	return TRUE;
 }
 
@@ -243,7 +243,7 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				tiempo.SetStringDateTime(query["vencimiento"]);
 				m_DTVencimiento.SetTime(tiempo);
 				m_ESaldo.SetNumero(query["saldo"]);
-				m_BAceptar.EnableWindow(m_pUsuario3->CanWrite("CCuentasPorView"));
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate("CCuentasPorView"));
 			} else if(query.GetID()==query_bancos) {
 				m_saBancos.Add(query["nombre"] + " - " + query["descripcion"]);
 				m_saBancosID.Add(query["id"]);
@@ -276,24 +276,29 @@ void CCuentaPorDlg::OnEnChangeEvalor()
 	double valor=atof(m_EValor.GetNumero());
 	double iva= valor*0.16;
 	m_EIVA.SetNumero(iva);
-	m_ESaldo.SetNumero(iva+valor);
+	OnEnChangeEretencion();
 }
 
 void CCuentaPorDlg::OnEnChangeEreteiva()
 {
-	
+	OnEnChangeEretencion();
 }
 
 void CCuentaPorDlg::OnEnChangeEreteica()
 {
-	
+	OnEnChangeEretencion();
 }
 
 void CCuentaPorDlg::OnEnChangeEretencion()
 {
 	double valor=atof(m_EValor.GetNumero());
 	valor+=atof(m_EIVA.GetNumero());
+	valor-=atof(m_EReteICA.GetNumero());
+	valor-=atof(m_EReteIVA.GetNumero());
 	valor-=atof(m_ERetencion.GetNumero());
+
+	for(int i=0; i<m_LCPagos.GetItemCount(); i++) 
+		valor-= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 3)));
 	m_ESaldo.SetNumero(valor);
 }
 

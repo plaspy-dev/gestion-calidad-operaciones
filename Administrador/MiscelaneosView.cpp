@@ -117,7 +117,7 @@ void CMiscelaneosView::OnInitialUpdate()
 
 	m_LCTipo.SetItemState(0, LVIS_SELECTED, LVIS_SELECTED);
 	OnClickTipo();
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 }
 
 void CMiscelaneosView::OnBnClickedBaceptar()
@@ -157,6 +157,7 @@ void CMiscelaneosView::OnBnClickedBcancelar()
 	m_ENombre.Text="";
 	m_EDescripcion.Text="";
 	m_BAceptar.SetWindowText("Nuevo");
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_ENombre.SetFocus();
 }
 

@@ -88,7 +88,7 @@ void CProgramaDeAuditoriaView::OnInitialUpdate()
 	m_LCProgramas.AutoSizeColumns();
 	m_LCProgramas.Mensaje="No hay programas";
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -202,6 +202,7 @@ void CProgramaDeAuditoriaView::OnBnClickedCancel()
 	m_szCurrentID="";
 	m_szOldNumero="";
 	m_ENumero.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM auditoria_interna", query_numero, this);
 	Clean();
 }

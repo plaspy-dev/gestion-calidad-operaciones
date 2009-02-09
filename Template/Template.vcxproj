@@ -72,7 +72,7 @@
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <AdditionalOptions>/Zc:forScope- /wd4430 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
     </ClCompile>
     <ResourceCompile>
@@ -106,7 +106,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <AdditionalOptions>/Zc:forScope- /wd4430 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
     </ClCompile>
     <ResourceCompile>
@@ -152,6 +152,7 @@
     <ClCompile Include="ControlyEficaciaCapacitacionesView.cpp" />
     <ClCompile Include="CorrespondenciaDlg.cpp" />
     <ClCompile Include="CorrespondenciaRecibidaView.cpp" />
+    <ClCompile Include="CuentaDeCobroView.cpp" />
     <ClCompile Include="CuentaPorDlg.cpp" />
     <ClCompile Include="CuentasPorView.cpp" />
     <ClCompile Include="EditarAgendaDlg.cpp" />
@@ -181,7 +182,7 @@
     <ClCompile Include="InformeAuditoriaCalidad.cpp" />
     <ClCompile Include="ItinerarioDlg.cpp" />
     <ClCompile Include="ListaVerificacionAuditoriaView.cpp" />
-    <ClCompile Include="LocalStartupBuild.cpp" />
+    <ClCompile Include="MainFrm.cpp" />
     <ClCompile Include="ManualDeFuncionesView.cpp" />
     <ClCompile Include="MovimientoBancos.cpp" />
     <ClCompile Include="NoConformidadesView.cpp" />
@@ -230,6 +231,7 @@
     <ClInclude Include="ControlyEficaciaCapacitacionesView.h" />
     <ClInclude Include="CorrespondenciaDlg.h" />
     <ClInclude Include="CorrespondenciaRecibidaView.h" />
+    <ClInclude Include="CuentaDeCobroView.h" />
     <ClInclude Include="CuentaPorDlg.h" />
     <ClInclude Include="CuentasPorView.h" />
     <ClInclude Include="EditarAgendaDlg.h" />

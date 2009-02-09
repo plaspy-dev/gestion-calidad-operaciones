@@ -102,7 +102,7 @@ void CInformeAuditoriaCalidad::OnInitialUpdate()
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
 	m_LCAuditores.SetImageList(&m_imageList2,LVSIL_SMALL);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -294,5 +294,6 @@ void CInformeAuditoriaCalidad::OnBnClickedCancel()
 	m_szOldNumero="";
 	m_ENumero.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM informe_auditoria_interna", query_numero, this);
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	Clean();
 }

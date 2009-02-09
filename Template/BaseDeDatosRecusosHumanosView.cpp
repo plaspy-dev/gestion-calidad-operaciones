@@ -131,7 +131,7 @@ void CBaseDeDatosRecusosHumanosView::OnInitialUpdate()
 	query+="expedicion";
 	query+="activo";
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query(query.GetSelect(), query_recusoshumanos, this);
 }
 
@@ -251,6 +251,7 @@ void CBaseDeDatosRecusosHumanosView::Clean() {
 void CBaseDeDatosRecusosHumanosView::OnBnClickedCancel()
 {
 	Clean();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_ECargo.SetFocus();
 }
 

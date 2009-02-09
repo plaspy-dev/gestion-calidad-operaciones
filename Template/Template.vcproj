@@ -233,6 +233,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\CuentaDeCobroView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\CuentaPorDlg.cpp"
 				>
 			</File>
@@ -560,6 +564,10 @@
 			</File>
 			<File
 				RelativePath=".\CorrespondenciaRecibidaView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\CuentaDeCobroView.h"
 				>
 			</File>
 			<File
@@ -913,11 +921,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

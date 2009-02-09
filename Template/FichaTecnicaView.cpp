@@ -34,8 +34,6 @@ void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_DFINAL, m_DTFinal);
 	DDX_Control(pDX, IDC_EPLAZO, m_EPlazo);
 	DDX_Control(pDX, IDC_EVALOR, m_EValor);
-	DDX_Control(pDX, IDC_EADICION, m_EAdicion);
-	DDX_Control(pDX, IDC_EADICION2, m_EAdicion2);
 	DDX_Control(pDX, IDC_ETOTAL, m_ETotal);
 	DDX_Control(pDX, IDC_EREPRESENTANTE, m_ERepresentante);
 	DDX_Control(pDX, IDC_EDIRECTOR, m_EDirector);
@@ -46,11 +44,8 @@ void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservacionesGeneral);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
-	DDX_Control(pDX, IDC_EADICION1, m_ETiempoAdicion1);
-	DDX_Control(pDX, IDC_EADICION3, m_ETiempoAdicion2);
 	DDX_Control(pDX, IDC_DACTAINICIO, m_DTActaInicio);
 	DDX_Control(pDX, IDC_DTERMINACIONINICIAL, m_DTTerminacionInicial);
-	DDX_Control(pDX, IDC_DREINICIO, m_DTReinicio);
 	DDX_Control(pDX, IDC_DTERMINACIONFINAL, m_DTTerminacionFinal);
 	DDX_Control(pDX, IDC_EOBSERVACIONESTIEMPOS, m_ETiemposObservaciones);
 	DDX_Control(pDX, IDC_LPOLIZAS, m_LCPolizas);
@@ -62,6 +57,13 @@ void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_LDOCUMENTOS, m_LCDocumentos);
 	DDX_Control(pDX, IDC_BMENOSDOCUMENTOS, m_BMenosDocumentos);
 	DDX_Control(pDX, IDC_BMASDOCUMENTOS, m_BMasDocumentos);
+	DDX_Control(pDX, IDC_LADICIONES, m_LCAdiciones);
+	DDX_Control(pDX, IDC_BMASADICIONES, m_BMasAdiciones);
+	DDX_Control(pDX, IDC_BMENOSADICIONES, m_BMenosAdiciones);
+	DDX_Control(pDX, IDC_LSUSPENCIONES, m_LCSuspenciones);
+	DDX_Control(pDX, IDC_BMASSUSPENCIONES, m_BAddSuspenciones);
+	DDX_Control(pDX, IDC_BMENOSSUSPENCIONES, m_BMenosSuspenciones);
+	DDX_Control(pDX, IDC_EDIRECTORPROYECTO, m_EDirectorProyecto);
 }
 
 BEGIN_MESSAGE_MAP(CFichaTecnicaView, CConectorFormView)
@@ -80,6 +82,11 @@ BEGIN_MESSAGE_MAP(CFichaTecnicaView, CConectorFormView)
 	ON_COMMAND(4000, OnVerDocumento)
 	ON_COMMAND(4001, OnEditarDocumento)
 	ON_COMMAND(4002, OnBnClickedBmenosdocumentos)
+	ON_NOTIFY(NM_RCLICK, IDC_LADICIONES, &CFichaTecnicaView::OnNMRClickLadiciones)
+	ON_BN_CLICKED(IDC_BMASADICIONES, &CFichaTecnicaView::OnBnClickedBmasadiciones)
+	ON_BN_CLICKED(IDC_BMENOSADICIONES, &CFichaTecnicaView::OnBnClickedBmenosadiciones)
+	ON_BN_CLICKED(IDC_BMASSUSPENCIONES, &CFichaTecnicaView::OnBnClickedBmassuspenciones)
+	ON_BN_CLICKED(IDC_BMENOSSUSPENCIONES, &CFichaTecnicaView::OnBnClickedBmenossuspenciones)
 END_MESSAGE_MAP()
 
 
@@ -152,6 +159,28 @@ void CFichaTecnicaView::OnInitialUpdate() {
 		m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
 	}
 
+	m_LCAdiciones.Init();
+	m_LCAdiciones.SetEdit(m_LCAdiciones.AddColumn("Valor"), CListCtrlXP::tipocol_double);
+	m_LCAdiciones.SetEdit(m_LCAdiciones.AddColumn("Tiempo"), CListCtrlXP::tipocol_numero);
+	m_LCAdiciones.SetDateTimePicker(m_LCAdiciones.AddColumn("Fecha"));
+
+	m_LCAdiciones.Mensaje="No hay adiciones";
+	m_LCAdiciones.AutoSizeColumns();
+
+	m_LCAdiciones.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCAdiciones.AutoSizeColumns();
+
+	m_LCSuspenciones.Init();
+	m_LCSuspenciones.SetDateTimePicker(m_LCSuspenciones.AddColumn("Suspención"));
+	m_LCSuspenciones.SetDateTimePicker(m_LCSuspenciones.AddColumn("Tiempo"), true);
+
+	m_LCSuspenciones.Mensaje="No hay suspenciones";
+	m_LCSuspenciones.AutoSizeColumns();
+
+	m_LCSuspenciones.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCSuspenciones.AutoSizeColumns();
+
+
 
 	CQuery query("shared");
 	query+="id";
@@ -161,7 +190,7 @@ void CFichaTecnicaView::OnInitialUpdate() {
 
 	query.SetTabla("entidades");
 	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_clientes, this);
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -193,7 +222,8 @@ void CFichaTecnicaView::OnBnClickedOk()
 	contrato["inicial"]= tiempo.GetFormatoMysql();
 	m_DTFinal.GetTime(tiempo);
 	contrato["final"]= tiempo.GetFormatoMysql();
-	contrato["valor"]= m_EValor.Text;
+	contrato["valor"]= m_EValor.Number;
+	contrato["director"]= m_EDirectorProyecto.Text;
 	
 	if(m_szID.IsEmpty()) { // nuevo
 		CStringArray valores;
@@ -207,9 +237,7 @@ void CFichaTecnicaView::OnBnClickedOk()
 	CQuery detalle("datos_generales_contrato");
 
 	detalle["plazo"]=m_EPlazo.Text;
-	detalle["adicion"]=m_EAdicion.Text;
-	detalle["adicion2"]=m_EAdicion2.Text;
-	detalle["total"]=m_ETotal.Text;
+	detalle["total"]=m_ETotal.Number;
 	detalle["representante_legal"]=m_ERepresentante.Text;
 	detalle["director"]=m_EDirector.Text;
 	detalle["interventor"]=m_EInterventor.Text;
@@ -227,15 +255,11 @@ void CFichaTecnicaView::OnBnClickedOk()
 	// insertamos los tiempos
 	CQuery tiempos("tiempo_contrato");
 
-	tiempos["adicion1"]=m_ETiempoAdicion1.Text;
-	tiempos["adicion2"]= m_ETiempoAdicion2.Text;
 	tiempos["observaciones"]= m_ETiemposObservaciones.Text;
 	m_DTActaInicio.GetTime(tiempo);
 	tiempos["acta_inicio"]=tiempo.GetFormatoMysql();
 	m_DTTerminacionInicial.GetTime(tiempo);
 	tiempos["terminacion_inicial"]= tiempo.GetFormatoMysql();
-	m_DTReinicio.GetTime(tiempo);
-	tiempos["reinicio"]= tiempo.GetFormatoMysql();
 	m_DTTerminacionFinal.GetTime(tiempo);
 	tiempos["terminacion_final"]= tiempo.GetFormatoMysql();
 	
@@ -300,6 +324,48 @@ void CFichaTecnicaView::OnBnClickedOk()
 		} else m_pConector->Query(documentos.GetUpdate(temp));
 	}
 	
+	for(int i=0; i<m_LCAdiciones.GetItemCount(); i++) {
+
+		CQuery adiciones("adiciones_contrato");
+
+		adiciones["valor"]=CEditFloat::GetNormal(m_LCAdiciones.Text[i][0]);
+		adiciones["tiempo"]= m_LCAdiciones.Text[i][1];
+		CMyTime tiempo;
+		tiempo.ParseDateTime(m_LCAdiciones.Text[i][2]);
+		adiciones["fecha"]=tiempo.GetFormatoMysql();
+
+		if(m_LCAdiciones.GetItemData(i)) {
+			
+			temp.Format("id='%d'", m_LCAdiciones.GetItemData(i));
+			m_pConector->Query(adiciones.GetUpdate(temp));
+		} else {
+
+			adiciones["contrato"]=m_szID;
+			m_pConector->Query(adiciones.GetInsert());
+		}
+	}
+
+	for(int i=0; i<m_LCSuspenciones.GetItemCount(); i++) {
+
+		CQuery suspenciones("supenciones_contrato");
+
+		CMyTime tiempo;
+		tiempo.ParseDateTime(m_LCSuspenciones.Text[i][0]);
+		suspenciones["suspencion"]=tiempo.GetFormatoMysql();
+		tiempo.ParseDateTime(m_LCSuspenciones.Text[i][1]);
+		suspenciones["reinicio"]= tiempo.GetFormatoMysql();
+
+		if(m_LCSuspenciones.GetItemData(i)) {
+
+			temp.Format("id='%d'", m_LCSuspenciones.GetItemData(i));
+			m_pConector->Query(suspenciones.GetUpdate(temp));
+		} else {
+
+			suspenciones["contrato"]=m_szID;
+			m_pConector->Query(suspenciones.GetInsert());
+		}
+	}
+
 	OnBnClickedCancel();
 }
 
@@ -321,6 +387,7 @@ void CFichaTecnicaView::OnBnClickedCancel()
 		m_LCPolizas.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
 		m_LCPolizas.SetColumnWidth(2,TAMANO_DATECTRL);
 	}
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	SetError(&m_ENumero, "Listo");
 }
 
@@ -331,6 +398,7 @@ void CFichaTecnicaView::Clean() {
 	m_szTiemposID="";
 	m_EObjeto.Text="";
 	m_CBUnidad.Text="";
+	m_EDirectorProyecto.Text="";
 
 	CMyTime tiempo(true);
 	m_DTInicio.SetTime(tiempo);
@@ -339,8 +407,6 @@ void CFichaTecnicaView::Clean() {
 
 	m_EPlazo.Text="";
 	m_EValor.Text="";
-	m_EAdicion.Text="";
-	m_EAdicion2.Text="";
 	m_ETotal.Text="";
 	m_ERepresentante.Text="";
 	m_EDirector.Text="";
@@ -353,11 +419,8 @@ void CFichaTecnicaView::Clean() {
 	m_EAno.Text="";
 
 	// tiempos
-	m_ETiempoAdicion1.Text="";
-	m_ETiempoAdicion2.Text="";
 	m_DTActaInicio.SetTime(tiempo);
 	m_DTTerminacionInicial.SetTime(tiempo);
-	m_DTReinicio.SetTime(tiempo);
 	m_DTTerminacionFinal.SetTime(tiempo);
 	m_ETiemposObservaciones.Text="";
 
@@ -371,6 +434,8 @@ void CFichaTecnicaView::Clean() {
 	}
 	m_LCDocumentos.DeleteAllItems();
 	m_LCDocumentos.AutoSizeColumns();
+	m_LCAdiciones.DeleteAllItems();
+	m_LCAdiciones.AutoSizeColumns();
 
 	if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
 		int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
@@ -396,7 +461,8 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_DTInicio.SetTime(tiempo);
 				tiempo.SetStringDateTime(query["final"]);
 				m_DTFinal.SetTime(tiempo);
-				m_EValor.Text= query["valor"];
+				m_EValor.Number= query["valor"];
+				m_EDirectorProyecto.Text= query["director"];
 				
 				
 				CQuery detalle("datos_generales_contrato");
@@ -418,13 +484,31 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				tiempos+="tiempos";
 				tiempos+="acta_inicio";
 				tiempos+="terminacion_inicial";
-				tiempos+="reinicio";
 				tiempos+="adicion1";
 				tiempos+="adicion2";
 				tiempos+="terminacion_final";
 				tiempos+="observaciones";
 
 				m_pConector->Query(tiempos.GetSelect("contrato='" +  m_szID + "'"), query_tiempos, this);
+
+				CQuery adiciones("adiciones_contrato");
+				
+				adiciones+="id";
+				adiciones+="valor";
+				adiciones+="tiempo";
+				adiciones+="fecha";
+
+				m_pConector->Query(adiciones.GetSelect("contrato='" +  m_szID + "'"), query_adiciones, this);
+				m_LCAdiciones.Mensaje="Cargando adiciones";
+				
+				CQuery suspenciones("supenciones_contrato");
+
+				suspenciones+="id";
+				suspenciones+="suspencion";
+				suspenciones+="reinicio";
+
+				m_pConector->Query(suspenciones.GetSelect("contrato='" +  m_szID + "'"), query_suspenciones, this);
+				m_LCAdiciones.Mensaje="Cargando suspenciones";
 
 				CQuery polizas("poliza_contrato");
 
@@ -467,9 +551,7 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_szDetalleID= m_szID;
 				m_EPlazo.Text=query["plazo"];
-				m_EAdicion.Text=query["adicion"];
-				m_EAdicion2.Text=query["adicion2"];
-				m_ETotal.Text=query["total"];
+				m_ETotal.Number=query["total"];
 				m_ERepresentante.Text=query["representante_legal"];
 				m_EDirector.Text=query["director"];
 				m_EInterventor.Text=query["interventor"];
@@ -481,8 +563,6 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				
 				m_szTiemposID= m_szID;
 
-				m_ETiempoAdicion1.Text=query["adicion1"];
-				m_ETiempoAdicion2.Text=query["adicion2"];
 				m_ETiemposObservaciones.Text=query["observaciones"];
 
 				CMyTime tiempo(query["acta_inicio"]);
@@ -490,8 +570,6 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_DTActaInicio.SetTime(tiempo);
 				tiempo.SetStringDateTime(query["terminacion_inicial"]);
 				m_DTTerminacionInicial.SetTime(tiempo);
-				tiempo.SetStringDateTime(query["reinicio"]);
-				m_DTReinicio.SetTime(tiempo);
 				tiempo.SetStringDateTime(query["terminacion_final"]);
 				m_DTTerminacionFinal.SetTime(tiempo);
 			} else if(query.GetID()==query_polizas) {
@@ -516,6 +594,19 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCDocumentos.SetItemText(pos, 1, query["nombre"]);
 				m_LCDocumentos.SetItemText(pos, 2, CMyTime(query["fecha"]).GetFecha());
 				m_LCDocumentos.SetItemText(pos, 3, query["ubicacion"]);
+			} else if(query.GetID()==query_adiciones) {
+
+				int pos= m_LCAdiciones.AddItem(CEditFloat::GetFormatNumber(query["valor"]));
+				m_LCAdiciones.SetItemData(pos, atoi(query["id"]));
+				m_LCAdiciones.SetItemText(pos, 1, query["tiempo"]);
+				m_LCAdiciones.SetItemText(pos, 2, CMyTime(query["fecha"]).GetFecha());
+			} else if(query.GetID()==query_suspenciones) {
+
+				CMyTime tiempo(query["suspencion"]);
+				int pos= m_LCSuspenciones.AddItem(tiempo.GetFecha());
+				tiempo.SetStringDateTime(query["reinicio"]);
+				m_LCSuspenciones.SetItemText(pos, 1, tiempo.GetFecha());
+				m_LCSuspenciones.SetItemData(pos, atoi(query["id"]));
 			} else if(query.GetID()==query_file) {
 				CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
 				ASSERT(info);
@@ -551,6 +642,9 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 					m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
 				}
 				m_LCDocumentos.Mensaje="No se encontraron documentos.";
+			} else if(query.GetID()==query_adiciones) {
+				m_LCAdiciones.AutoSizeColumns();
+				m_LCAdiciones.Mensaje="No se encontraron adiciones";
 			}
 			break;
 	}
@@ -584,6 +678,7 @@ void CFichaTecnicaView::OnEnKillfocusEcontrato()
 	query+="valor";
 	query+="cliente";
 	query+="ano";
+	query+="director";
 	m_pConector->Query(query.GetSelect("id=" + m_szNumero), query_contrato, this);
 }
 
@@ -737,4 +832,50 @@ void CFichaTecnicaView::OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult)
 			OnVerDocumento();
 	else OnEditarDocumento();
 	*pResult = 0;
+}
+
+void CFichaTecnicaView::OnNMRClickLadiciones(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	*pResult = 0;
+}
+
+void CFichaTecnicaView::OnBnClickedBmasadiciones()
+{
+	int pos= m_LCAdiciones.AddItem("");
+	m_LCAdiciones.EditCampo(0, pos);
+}
+
+void CFichaTecnicaView::OnBnClickedBmenosadiciones()
+{
+	if(m_LCAdiciones.SelectedIndex==-1)
+		return;
+	if(m_LCAdiciones.GetItemData(m_LCAdiciones.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
+		CString temp;
+		temp.Format("DELETE FROM adiciones_contrato WHERE id='%d'", m_LCAdiciones.GetItemData(m_LCAdiciones.SelectedIndex));
+		m_pConector->Query(temp);
+	}
+	m_LCAdiciones.DeleteItem(m_LCAdiciones.SelectedIndex);
+}
+
+void CFichaTecnicaView::OnBnClickedBmassuspenciones()
+{
+	int pos= m_LCSuspenciones.AddItem("");
+	m_LCSuspenciones.EditCampo(0, pos);
+}
+
+void CFichaTecnicaView::OnBnClickedBmenossuspenciones()
+{
+	if(m_LCSuspenciones.SelectedIndex==-1)
+		return;
+	if(m_LCSuspenciones.GetItemData(m_LCSuspenciones.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this))
+			return;
+		CString temp;
+		temp.Format("DELETE FROM supenciones_contrato WHERE id='%d'", m_LCSuspenciones.GetItemData(m_LCSuspenciones.SelectedIndex));
+		m_pConector->Query(temp);
+	}
+	m_LCSuspenciones.DeleteItem(m_LCSuspenciones.SelectedIndex);
 }

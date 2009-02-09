@@ -95,7 +95,7 @@ void CRevisionPorLaDireccionView::OnInitialUpdate()
 	m_LCAcciones.AutoSizeColumns();
 	m_LCAcciones.Mensaje="No hay acciones";
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedBcancelar();
 }
 
@@ -244,6 +244,7 @@ void CRevisionPorLaDireccionView::OnBnClickedBcancelar()
 	m_szCurrentID="";
 	m_szOldNumero="";
 	m_ENumero.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM revision_direccion", query_numero, this);
 	Clean();
 }

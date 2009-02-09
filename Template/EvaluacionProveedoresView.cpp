@@ -104,7 +104,7 @@ void CEvaluacionProveedoresView::OnInitialUpdate()
 	m_pConector->Query(query.GetSelect("nReservado='5' AND (szReservado IS NULL OR szReservado!=-1)"), query_bienes, this);
 	m_pConector->Query(query.GetSelect("nReservado='6' AND (szReservado IS NULL OR szReservado!=-1)"), query_servicios, this);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -267,6 +267,7 @@ void CEvaluacionProveedoresView::OnBnClickedCancel()
 	Clean();
 	m_szCurrentNumero="";
 	m_szNumero="";
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_CBProveedor.SetFocus();
 }
 

@@ -107,7 +107,6 @@ void CListCtrlSize::RealUpdateSize() {
 }
 
 void CListCtrlSize::UpdateSize() {
-    if (m_resizeLocked) return;
 
 	KillTimer(TIMER_UPDATE);
 	SetTimer(TIMER_UPDATE, AfxGetApp()->GetProfileInt("listctrl", "update", 50), NULL);

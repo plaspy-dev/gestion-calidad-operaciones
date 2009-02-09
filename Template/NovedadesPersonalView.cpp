@@ -83,7 +83,7 @@ void CNovedadesPersonalView::OnInitialUpdate()
 
 	m_pConector->Query("SELECT nombre FROM recurso_humano WHERE activo=1 GROUP BY nombre", query_nombres, this);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -221,6 +221,7 @@ void CNovedadesPersonalView::OnBnClickedCancel()
 	m_ENumero.Text="";
 	m_szCurrentID="";
 	m_ENumero.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM novedad", query_numero, this);	
 }
 

@@ -116,7 +116,7 @@ void CAdquisicionesDeBienesYServicios::OnInitialUpdate()
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_proveedores, this);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -350,6 +350,7 @@ void CAdquisicionesDeBienesYServicios::OnBnClickedCancel()
 	m_ENumero.Text="";
 	m_ENumero.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM adquisicion", query_numero, this);
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 }
 
 int CAdquisicionesDeBienesYServicios::GetProveedor(int proveedor) {

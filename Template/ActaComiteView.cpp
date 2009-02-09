@@ -133,7 +133,7 @@ void CActaComiteView::OnInitialUpdate()
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("nReservado=9 AND (szReservado IS NULL OR szReservado!=-1)"), query_tipocomite, this);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -308,6 +308,7 @@ void CActaComiteView::OnBnClickedCancel()
 	m_szCurrentID="";
 	m_szOldNumero="";
 	m_ENumero.Text="";
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_ENumero.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM acta_comite_" + m_szProceso, query_numero, this);	
 }

@@ -125,7 +125,7 @@ void CRelacionDePropuestasView::OnInitialUpdate()
 	m_pConector->Query(query.GetSelect("nReservado=19 AND (szReservado IS NULL OR szReservado!=-1)"), query_UG, this);
 	m_pConector->Query(query.GetSelect("nReservado=20 AND (szReservado IS NULL OR szReservado!=-1)"), query_producto, this);
 
-	m_BAgregar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAgregar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnNMKillfocusDfecha(NULL, NULL);
 }
 
@@ -252,6 +252,7 @@ void CRelacionDePropuestasView::OnBnClickedBcancelar()
 	m_DTFecha.SetTime(CMyTime(true));
 	Clean();
 	m_DTFecha.SetFocus();
+	m_BAgregar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnNMKillfocusDfecha(NULL, NULL);
 }
 

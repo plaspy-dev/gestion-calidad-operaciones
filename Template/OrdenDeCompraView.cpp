@@ -103,12 +103,14 @@ void COrdenDeCompraView::OnInitialUpdate()
 
 	m_LCCompra.Init();
 
+	m_CAprobado.EnableWindow(m_pUsuario3->IsAdmin(this));
+
 	CQuery query("proveedores");
 	query+="id";
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_proveedores, this);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -298,6 +300,7 @@ void COrdenDeCompraView::OnBnClickedCancel()
 	m_szCurrentNumero="";
 	m_ENumero.Text="";
 	m_ENumero.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM orden_de_compra", query_numero, this);
 }
 

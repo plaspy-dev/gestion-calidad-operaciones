@@ -6,32 +6,32 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{a1a435e1-7e1a-404f-83e1-5be648bd4db0}</UniqueIdentifier>
+      <UniqueIdentifier>{eb26df95-dfc6-4239-8767-eb413c1e332c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Acciones preventivas">
-      <UniqueIdentifier>{ded35c97-aa56-4e04-bb70-58d75318dd11}</UniqueIdentifier>
+      <UniqueIdentifier>{c45fb54d-63d7-4bbe-a8ae-e49dd506e005}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\acta de comite">
-      <UniqueIdentifier>{7abcf375-ca4c-4edb-80f0-28235a03fae8}</UniqueIdentifier>
+      <UniqueIdentifier>{0b424507-512d-4f6d-9f54-7333eabdffd4}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Indicadores de gestion">
-      <UniqueIdentifier>{c66a067a-a8da-4c43-8e6c-f787b94967a0}</UniqueIdentifier>
+      <UniqueIdentifier>{1b567f33-1b46-4bb9-999c-1ae885c5f739}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{4dfe1dd0-503b-4ee1-a3f0-a2dea98b792d}</UniqueIdentifier>
+      <UniqueIdentifier>{565da068-0c01-4217-b02a-e1d5aeced082}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\acciones preventivas">
-      <UniqueIdentifier>{0a461f5a-4525-4189-956b-fadc06b82ebb}</UniqueIdentifier>
+      <UniqueIdentifier>{a16dbf94-09e6-437b-b98a-b9979888fe15}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\acta de comite">
-      <UniqueIdentifier>{153ced1f-691a-42ca-a839-b04e6d4b5d3d}</UniqueIdentifier>
+      <UniqueIdentifier>{46aca6f8-2333-44e2-be5d-1813cba74e30}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\Indicadores de  gestion">
-      <UniqueIdentifier>{f442f7e3-507b-4d60-8612-bec13c9b8412}</UniqueIdentifier>
+      <UniqueIdentifier>{712a671c-8f9f-412a-bd37-a6ce541d0d9d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -67,6 +67,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CorrespondenciaRecibidaView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CuentaDeCobroView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CuentaPorDlg.cpp">
@@ -288,6 +291,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CorrespondenciaRecibidaView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CuentaDeCobroView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CuentaPorDlg.h">
@@ -532,10 +538,10 @@
     <Image Include="res\Toolbar.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\loading\toolbar1.bmp">
+    <Image Include="res\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="res\toolbar1.bmp">
+    <Image Include="res\loading\toolbar1.bmp">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

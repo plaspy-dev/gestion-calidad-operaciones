@@ -46,7 +46,7 @@ void CDlgEditar::OnEnChangeEditnombre()
 {
 	CString temp;
 	SetWindowText(m_ENombre.Text);
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite("CFormUser") && (m_ENombre.GetWindowTextLength() && m_CBGrupo.SelectedIndex!=-1));
+	m_BAceptar.EnableWindow(((m_dwGrupo && m_pUsuario3->CanUpdate("CFormUser")) || (!m_dwGrupo && m_pUsuario3->CanInsert("CFormUser")) ) && (m_ENombre.GetWindowTextLength() && m_CBGrupo.SelectedIndex!=-1));
 }
 
 void CDlgEditar::OnBnClickedButtoncontrasena()

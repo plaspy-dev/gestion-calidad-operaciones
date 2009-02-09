@@ -36,6 +36,11 @@ public:
 	virtual void OnInitialUpdate();
 	CMyListCtrl m_LCEntidades;
 	CEditXP m_ENombre;
+	CEditXP m_EDireccion;
+	CEditXP m_ETelefono;
+	CEditXP m_EFax;
+	CEditXP m_ENit;
+	CEditXP m_EContacto;
 	CButtonXP m_BAceptar;
 	CButtonXP m_BCancelar;
 	afx_msg void OnNMDblclkLentidades(NMHDR *pNMHDR, LRESULT *pResult);

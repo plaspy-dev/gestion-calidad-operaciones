@@ -73,7 +73,7 @@ void CManualDeFuncionesView::OnInitialUpdate()
 	m_EFunciones.InitMultiline();
 	m_EPropositos.InitMultiline();
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -134,6 +134,7 @@ void CManualDeFuncionesView::OnBnClickedCancel()
 	m_szOldNumero="";
 	m_szCurrentID="";
 	m_ENombre.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM funciones", query_numero, this);
 }
 

@@ -86,7 +86,7 @@ void CControlyEficaciaCapacitacionesView::OnInitialUpdate()
 	m_LCAsistentes.AutoSizeColumns();
 	m_LCAsistentes.Init();
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancelar();
 }
 
@@ -165,6 +165,7 @@ void CControlyEficaciaCapacitacionesView::OnBnClickedCancelar()
 	m_ENumero.Text="";
 	m_szCurrentID="";
 	m_ENumero.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM capacitacion", query_numero, this);	
 }
 

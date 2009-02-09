@@ -50,7 +50,7 @@ public:
 	CEditXP m_EObjeto;
 	CEditFloat m_EValorPliego;
 	CEditFloat m_EValorAproximado;
-	CEditXP m_EEjecucion;
+	CEditFloat m_EEjecucion;
 	CEditXP m_ELugarCierre;
 	CDateTimeCtrl m_DTFechaCierre;
 	CDateTimeCtrl m_DTAperturaReal;

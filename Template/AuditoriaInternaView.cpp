@@ -91,7 +91,7 @@ void CAuditoriaInternaView::OnInitialUpdate()
 	m_LCItinerario.Mensaje="No hay itinerario";
 	m_LCItinerario.Init();
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -257,6 +257,7 @@ void CAuditoriaInternaView::OnBnClickedCancel()
 	m_szCurrentID="";
 	m_szOldNumero="";
 	m_ENumero.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM auditoria_interna_calidad", query_numero, this);
 	Clean();
 }

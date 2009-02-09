@@ -102,6 +102,12 @@
 #define IDC_STELEFONO                   1075
 #define IDC_SDIRECCION                  1076
 #define IDC_SPERMISOS                   1077
+#define IDC_EDIRECCIO                   1079
+#define IDC_EFAX                        1080
+#define IDC_EDIT6                       1081
+#define IDC_ECONTACTO                   1081
+#define IDC_SFAX                        1082
+#define IDC_SCONTACTO                   1083
 #define IDD_FORMVIEW1                   5005
 #define IDD_FORMVIEWUSER                5022
 #define ID_ARCHIVO_CERRAR               0xE102
@@ -118,7 +124,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        1056
 #define _APS_NEXT_COMMAND_VALUE         32775
-#define _APS_NEXT_CONTROL_VALUE         1079
+#define _APS_NEXT_CONTROL_VALUE         1084
 #define _APS_NEXT_SYMED_VALUE           1017
 #endif
 #endif

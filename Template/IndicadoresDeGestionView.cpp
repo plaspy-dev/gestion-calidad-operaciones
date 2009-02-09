@@ -128,7 +128,7 @@ void CIndicadoresDeGestionView::OnInitialUpdate()
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -285,6 +285,7 @@ void CIndicadoresDeGestionView::OnBnClickedCancel()
 	m_szOldProceso="";
 	m_szOldNumero="";
 	m_CBContrato.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	Clean();
 }
 

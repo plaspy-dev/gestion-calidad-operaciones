@@ -26,7 +26,9 @@ protected:
 		query_tiempos,
 		query_polizas,
 		query_documentos,
-		query_file
+		query_adiciones,
+		query_file,
+		query_suspenciones,
 	};
 
 public:
@@ -49,10 +51,8 @@ public:
 	CDateTimeCtrl m_DTInicio;
 	CDateTimeCtrl m_DTFinal;
 	CEditXP m_EPlazo;
-	CEditXP m_EValor;
-	CEditXP m_EAdicion;
-	CEditXP m_EAdicion2;
-	CEditXP m_ETotal;
+	CEditFloat m_EValor;
+	CEditFloat m_ETotal;
 	CEditXP m_ERepresentante;
 	CEditXP m_EDirector;
 	CEditXP m_EInterventor;
@@ -69,11 +69,8 @@ public:
 	afx_msg void OnDestroy();
 	afx_msg void OnEnKillfocusEcontrato();
 
-	CEditXP m_ETiempoAdicion1;
-	CEditXP m_ETiempoAdicion2;
 	CDateTimeCtrl m_DTActaInicio;
 	CDateTimeCtrl m_DTTerminacionInicial;
-	CDateTimeCtrl m_DTReinicio;
 	CDateTimeCtrl m_DTTerminacionFinal;
 	CEditXP m_ETiemposObservaciones;
 
@@ -95,6 +92,18 @@ public:
 	afx_msg void OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnEditarDocumento();
 	afx_msg void OnVerDocumento();
+	CListCtrlSize m_LCAdiciones;
+	CButtonXP m_BMasAdiciones;
+	CButtonXP m_BMenosAdiciones;
+	afx_msg void OnNMRClickLadiciones(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnBnClickedBmasadiciones();
+	afx_msg void OnBnClickedBmenosadiciones();
+	CListCtrlSize m_LCSuspenciones;
+	CButtonXP m_BAddSuspenciones;
+	CButtonXP m_BMenosSuspenciones;
+	afx_msg void OnBnClickedBmassuspenciones();
+	afx_msg void OnBnClickedBmenossuspenciones();
+	CEditXP m_EDirectorProyecto;
 };
 
 

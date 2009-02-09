@@ -314,7 +314,7 @@ void CFormUser::OnInitialUpdate()
 	query+="grupo";
 
 	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_usuarios, this);
-	m_BNuevo.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BNuevo.EnableWindow(m_pUsuario3->CanInsert(this));
 }
 
 void CFormUser::AddLista(CUsuario *Usuario) {

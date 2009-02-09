@@ -54,8 +54,8 @@ public:
 	CListCtrlXP m_LCFechas;
 	CListCtrlXP m_LCRUP;
 	CListCtrlXP m_LCIndices;
-	CListCtrlXP m_LCExperiencia;
-	CListCtrlXP m_LCPersonal;
+	CListCtrlSize m_LCExperiencia;
+	CListCtrlSize m_LCPersonal;
 	CEditFloat m_EKContratacion;
 	CEditFloat m_EKARQ;
 	CEditFloat m_EKResidual;

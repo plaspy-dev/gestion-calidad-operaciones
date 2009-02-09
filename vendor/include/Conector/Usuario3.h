@@ -24,8 +24,6 @@ public:
 	void SetPermisos(const CMiscelaneosEx &info);
 	static DWORD GetPermiso(const CMiscelaneosEx &permisos,const CString &clase);
 	bool CanRead(CFormView *view);
-	bool CanWrite(const CString &clase) { return GetPermiso(clase) > 3u; }
-	bool CanWrite(CFormView *view) { return GetPermiso(view) > 3u; }
 	bool CanPrint(CFormView *view);
 	bool CanInsert(CFormView *view);
 	bool CanUpdate(CFormView *view);

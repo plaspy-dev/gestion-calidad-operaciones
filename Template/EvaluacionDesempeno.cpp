@@ -103,7 +103,7 @@ void CEvaluacionDesempeno::OnInitialUpdate()
 
 	m_pConector->Query("SELECT nombre FROM evaluacion_desempeno GROUP BY nombre" , query_nombres, this);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -206,6 +206,7 @@ void CEvaluacionDesempeno::OnBnClickedCancel()
 	m_szCurrentID="";
 	m_ENumero.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM evaluacion_desempeno", query_numero, this);	
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	Clean();
 }
 

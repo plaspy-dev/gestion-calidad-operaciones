@@ -154,12 +154,15 @@ void CVerificacionDeOpcionesDeContratacionView::OnInitialUpdate()
 	m_LCPersonal.AutoSizeColumns();
 	m_LCPersonal.Mensaje="No hay personal";
 
+	m_LCExperiencia.Init();
+	m_LCPersonal.Init();
+
 	CQuery query("shared");
 	query+="id";
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("nReservado=21 AND (szReservado IS NULL OR szReservado!=-1)"), query_clases, this);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 
 	OnBnClickedCancel();
 }
@@ -571,6 +574,7 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedCancel()
 	m_szCurrentNumero="";
 	m_ENumero.Text="";
 	m_ENumero.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM verificacion_opciones_contratacion", query_numero, this);
 }
 

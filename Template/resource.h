@@ -56,6 +56,7 @@
 #define IDD_AUDITORIADELAPROPUESTAVIEW  150
 #define IDD_PROVEEDORDLG                151
 #define IDD_FACTURAVIEW                 152
+#define IDD_CUENTADECOBROVIEW           154
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
 #define IDC_CSECTOR                     1002
@@ -99,10 +100,13 @@
 #define IDC_BMAS                        1043
 #define IDC_BMENOS                      1044
 #define IDC_LPAGOS                      1045
+#define IDC_BMENOSADICIONES             1045
 #define IDC_BMASPAGOS                   1046
 #define IDC_DFECHA                      1046
+#define IDC_BMASADICIONES               1046
 #define IDC_BMENOSPAGOS                 1047
 #define IDC_EREGISTROCR                 1047
+#define IDC_BMASSUSPENCIONES            1047
 #define IDC_EANEXOS                     1048
 #define IDC_LDOCUMENTOS                 1048
 #define IDC_EDEPARTAMENTO               1049
@@ -110,6 +114,7 @@
 #define IDC_EMUNICIPIO                  1050
 #define IDC_BMENOSDOCUMENTOS            1050
 #define IDC_EDESTINATARIO               1051
+#define IDC_BMENOSSUSPENCIONES          1051
 #define IDC_EASUNTOS                    1052
 #define IDC_CRESPONSABLE                1053
 #define IDC_DFECHARESPUESTA             1054
@@ -412,7 +417,8 @@
 #define IDC_LASISTENTES                 1583
 #define IDC_CPROCESO                    1585
 #define IDC_ECIERRE                     1587
-#define IDC_COMBO1                      1588
+#define IDC_LADICIONES                  1590
+#define IDC_LSUSPENCIONES               1591
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -426,7 +432,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1589
-#define _APS_NEXT_SYMED_VALUE           153
+#define _APS_NEXT_CONTROL_VALUE         1591
+#define _APS_NEXT_SYMED_VALUE           155
 #endif
 #endif

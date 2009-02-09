@@ -110,7 +110,7 @@ void CAccionesCorrectivasPreventivasView::OnInitialUpdate()
 	m_pConector->Query(query.GetSelect("nReservado=13 AND (szReservado IS NULL OR szReservado!=-1)"), query_tipo, this);
 	m_pConector->Query(query.GetSelect("nReservado=14 AND (szReservado IS NULL OR szReservado!=-1)"), query_fuente, this);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -256,6 +256,7 @@ void CAccionesCorrectivasPreventivasView::OnBnClickedCancel()
 	m_szCurrentID="";
 	m_szOldNumero="";
 	m_ENumero.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM accion", query_numero, this);
 	Clean();
 }

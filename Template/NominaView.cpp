@@ -94,7 +94,7 @@ void CNominaView::OnInitialUpdate()
 	m_EObservaciones.InitMultiline();
 	m_EObservaciones.Mensaje="Observaciones";
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -155,6 +155,7 @@ void CNominaView::OnBnClickedCancel()
 	Clean();
 	m_szOldTime="";
 	m_szCurrentID="";
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_DTDesde.SetFocus();
 }
 

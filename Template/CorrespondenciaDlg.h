@@ -27,7 +27,8 @@ public:
 		query_responsables,
 		query_respuesta,
 		query_documentacion,
-		query_archivo
+		query_archivo,
+		query_destinatarios
 	};
 
 protected:
@@ -42,11 +43,11 @@ public:
 	CEditXP m_EMunicipio;
 	CComboBoxXP m_CBContrato;
 	CComboBoxXP m_CBResponsable;
-	CEditXP m_EDestinatario;
 	CEditXP m_EAnexos;
 	CEditXP m_EAsunto;
 	CEditXP m_ETexto;
 	CDateTimeCtrl m_DTFechaRespuesta;
+	CEditXP m_EDestinatario;
 	CEditXP m_ERegistroCE;
 	CButtonXP m_BAceptar;
 	CButtonXP m_BCancelar;

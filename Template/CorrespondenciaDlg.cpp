@@ -72,6 +72,7 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 	CString temp;
 	CQuery query("correspondencia");
 	m_DTFecha.GetTime(tiempo);
+
 	query["fecha"]= tiempo.GetFormatoMysql();
 	query["registrocr"]= m_ERegistroCR.Text;
 	query["departamento"]= m_EDepartamento.Text;
@@ -85,6 +86,15 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 		SetErrorEx(&m_EAsunto, "El asunto no puede estar en blanco.", 2, "correspondencia");
 		return;
 	}
+	if(!m_szIDRespuesta.IsEmpty() && !m_pArchivos.HasFile()) {
+		
+		OnBnClickedBexaminar();
+		if(!m_pArchivos.HasFile()) {
+			SetErrorEx(NULL, "Por favor adjente un archivo.", 2, "correspondencia");
+			return;
+		}
+	}
+
 	temp.Format("%d", m_CBContrato.SelectedData);
 	query["contrato"]= temp;
 	if(m_CBResponsable.SelectedIndex!=-1)
@@ -157,11 +167,16 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 	m_pConector->Query("SELECT contratos.id AS id,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
 					   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 					   LEFT JOIN entidades ON (entidades.id=contratos.cliente)", query_contratos, this);
-	m_pConector->Query("SELECT id,nombre FROM shared WHERE nReservado=2 AND (szReservado IS NULL OR szReservado!=-1)", query_responsables, this);
+	m_pConector->Query("SELECT id,nombre FROM usuario WHERE estado IS NULL OR estado!=-1", query_responsables, this);
 
 	if(!m_szID.IsEmpty()) {
 
 		m_BAceptar.EnableWindow(false);
+
+		CQuery marcar("correspondencia");
+		marcar["estado"]="1";
+		m_pConector->Query(marcar.GetUpdate("id='" + m_szID + "'"));
+
 		CQuery query("correspondencia");
 		query+="contrato";
 		query+="titulo";
@@ -183,6 +198,7 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 		archivo+="fecha";
 		archivo+="nombre";
 		m_pConector->Query(archivo.GetSelect("correspondencia='" + m_szID + "'"), query_documentacion, this);
+		m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate("CCorrespondenciaRecibidaView"));
 
 	} else if(!m_szIDRespuesta.IsEmpty()) {
 
@@ -195,6 +211,17 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 		query+="destinatario";
 		query+="responsable";
 		m_pConector->Query(query.GetSelect("id='" + m_szIDRespuesta +"'"), query_respuesta, this);
+
+		m_BAceptar.EnableWindow(m_pUsuario3->CanInsert("CCorrespondenciaRecibidaView"));
+		
+		CMyTime tiempo(true);
+		COleDateTime ocho_dias= tiempo-COleDateTimeSpan(8,0,0,0);
+		m_DTFecha.SetRange(&ocho_dias, &tiempo);
+	} else {
+		CMyTime tiempo(true);
+		COleDateTime ocho_dias= tiempo-COleDateTimeSpan(8,0,0,0);
+		m_DTFecha.SetRange(&ocho_dias, &tiempo);
+		m_BAceptar.EnableWindow(m_pUsuario3->CanInsert("CCorrespondenciaRecibidaView"));
 	}
 	
 	m_BEliminar.EnableWindow(false);
@@ -204,7 +231,7 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 	m_BArchivado.SetCheck(false);
 	m_BArchivado.UpdateControlledDlgItems();
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite("CCorrespondenciaRecibidaView"));
+
 	return TRUE;
 }
 
@@ -242,7 +269,7 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EMunicipio.Text=query["municipio"];
 				m_EDestinatario.Text=query["destinatario"];
 				m_CBResponsable.SelectedData=atoi(query["responsable"]);
-				m_BAceptar.EnableWindow(m_pUsuario3->CanWrite("CCorrespondenciaRecibidaView"));
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate("CCorrespondenciaRecibidaView"));
 			} else if(query.GetID()==query_archivo) {
 				m_pArchivos.SetFile(query.GetBinaryData());
 				AfxGetApp()->EndWaitCursor();
@@ -267,7 +294,7 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			break;
 		case THREAD_END:
 			if(query.GetID()==query_documentacion) {
-				m_BAceptar.EnableWindow(m_pUsuario3->CanWrite("CCorrespondenciaRecibidaView"));
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate("CCorrespondenciaRecibidaView"));
 			}
 			break;
 	}
@@ -292,13 +319,13 @@ void CCorrespondenciaDlg::OnBnClickedBeliminar()
 	m_pArchivos.GetArchivo()->RemoveAll();
 	m_SArchivo.SetWindowText("");
 	m_SArchivo.SetURL("");
-	m_BEliminar.EnableWindow(false);	
+	m_BEliminar.EnableWindow(false);
 }
 
 void CCorrespondenciaDlg::OnStnClickedSarchivo()
 {
 	if(m_pArchivos.GetID() && !m_pArchivos.m_szArchivo.IsEmpty() && !m_pArchivos.HasFile() ) { // cargamos el archivo de la base de datos
-
+		
 		AfxGetApp()->BeginWaitCursor();
 		CString temp;
 		temp.Format("SELECT archivo FROM documento_correspondencia WHERE id='%d'", m_pArchivos.GetID());
@@ -307,7 +334,7 @@ void CCorrespondenciaDlg::OnStnClickedSarchivo()
 	}
 	if(!m_pArchivos.HasFile())
 		return;
-
+	
 	CWaitCursor wait;
 	CString archivo= CImport::GetTemporalPath(m_pArchivos.m_szArchivo);
 	if(m_pArchivos.SaveFile(archivo))
@@ -317,7 +344,7 @@ void CCorrespondenciaDlg::OnStnClickedSarchivo()
 void CCorrespondenciaDlg::OnCbnSelchangeCcontrato()
 {
 	if(m_CBContrato.SelectedIndex!=-1) {
-		if(m_ERegistroCE.Text.IsEmpty()) 
+		if(m_ERegistroCE.Text.IsEmpty())
 			m_ERegistroCE.Text=m_CBContrato.Text;
 		if(m_ERegistroCR.Text.IsEmpty())
 			m_ERegistroCR.Text=m_CBContrato.Text;

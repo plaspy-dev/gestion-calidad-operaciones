@@ -95,12 +95,13 @@ void CControlFotocopiasView::OnInitialUpdate()
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 														LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	
-	CQuery solicitante("shared");
+	CQuery solicitante("usuario");
 	solicitante+="id";
 	solicitante+="nombre";
-	m_pConector->Query(solicitante.GetSelect("nReservado=2 AND (szReservado IS NULL OR szReservado!=-1)"), query_solicitante, this);
+	m_pConector->Query(solicitante.GetSelect("estado IS NULL OR estado!=-1"), query_solicitante, this);
+
 	m_BAceptar.SetWindowText("&Agregar");
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 }
 
 void CControlFotocopiasView::OnDestroy()
@@ -186,6 +187,7 @@ void CControlFotocopiasView::OnBnClickedCancel()
 	m_EObservaciones.Text="";
 	m_dwCurrentID=0;
 	m_BAceptar.SetWindowText("&Agregar");
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_CBSolicitante.SetFocus();
 }
 

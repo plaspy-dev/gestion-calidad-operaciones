@@ -92,10 +92,10 @@ void CEncuentaSatisfaccionAuditadoView::OnInitialUpdate()
 	m_LCPreguntas.SetImageList(&m_imageList2,LVSIL_SMALL);
 	m_LCPreguntas.Init();
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 
-	m_LCPreguntas.Lock();
+
 	CQuery query("shared");
 	query+="id";
 	query+="nombre";
@@ -107,11 +107,9 @@ void CEncuentaSatisfaccionAuditadoView::Clean() {
 	m_szCurrentID="";
 	m_DTFecha.SetTime(CMyTime(true));
 	m_EAuditado.Text="";
-	m_LCPreguntas.Lock();
 	m_LCPreguntas.DeleteAllItems();
 	for(int i=0; i<m_saPreguntas.GetCount(); i++)
 		m_LCPreguntas.AddItem(m_saPreguntas[i]);
-	m_LCPreguntas.UnLock();
 	m_EDebilidades.Text="";
 	m_EFortalezas.Text="";
 }
@@ -183,7 +181,6 @@ LRESULT CEncuentaSatisfaccionAuditadoView::OnMySQLMessage(WPARAM wParam, LPARAM 
 				m_LCPreguntas.AutoSizeColumns();
 			} else if(query.GetID()==query_sharedpreguntas) {
 				m_LCPreguntas.AutoSizeColumns();
-				m_LCPreguntas.UnLock();
 			}
 			break;
 	}
@@ -281,6 +278,7 @@ void CEncuentaSatisfaccionAuditadoView::OnBnClickedCancel()
 	m_szCurrentID="";
 	m_szOldNumero="";
 	m_ENumero.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM encuesta_satisfaccion_auditado", query_numero, this);
 	Clean();
 }

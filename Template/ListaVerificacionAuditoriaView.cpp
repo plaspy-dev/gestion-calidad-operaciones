@@ -95,7 +95,7 @@ void CListaVerificacionAuditoriaView::OnInitialUpdate()
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -298,6 +298,7 @@ void CListaVerificacionAuditoriaView::OnBnClickedCancel()
 	m_szOldNumero="";
 	m_ENumero.SetFocus();
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM lista_verificacion", query_numero, this);
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	Clean();
 }
 

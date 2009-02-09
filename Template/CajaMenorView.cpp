@@ -100,7 +100,7 @@ void CCajaMenorView::OnInitialUpdate()
 	m_LCCaja.Mensaje="Cargando caja menor";
 
 	m_CAprobado.EnableWindow(m_pUsuario3->IsAdmin(this));
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 
 	CQuery query("caja_menor");
 
@@ -197,6 +197,7 @@ void CCajaMenorView::OnBnClickedCancel()
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
 	m_BAceptar.SetWindowText("Agregar");
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_ECodigo.SetFocus();
 }
 

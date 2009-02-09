@@ -12,7 +12,6 @@
 
 class  __COMPONENTES_EXPORT__ CListCtrlSize : public CMyListCtrl
 {
-    bool m_resizeLocked = false;
 // Construction
 public:
 	//***********************************************************************
@@ -83,8 +82,6 @@ public:
 	// Return:		None.	
 	// Notes:		None.
 	//***********************************************************************
-    void Lock() { m_resizeLocked = true; }
-    void UnLock() { m_resizeLocked = false; UpdateSize(); }
 	void UpdateSize();
 	void RealUpdateSize();
 

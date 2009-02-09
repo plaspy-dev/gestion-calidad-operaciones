@@ -115,7 +115,7 @@ void CMovimientoBancos::OnInitialUpdate()
 	cheques+="credito";
 	cheques+="debito";
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query(cheques.GetSelect("", "ORDER BY fecha ASC"), query_cheques, this);
 	m_BAceptar.SetWindowText("&Agregar");
 }
@@ -242,6 +242,7 @@ void CMovimientoBancos::OnBnClickedCancel()
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
 	m_dwCurrentID=0;
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_DTFecha.SetFocus();
 }
 

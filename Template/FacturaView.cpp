@@ -86,7 +86,7 @@ void CFacturaView::OnInitialUpdate()
 	m_LCConcepto.AutoSizeColumns();
 	m_LCConcepto.SetImageList(&m_imageList2, LVSIL_SMALL);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -224,6 +224,7 @@ void CFacturaView::OnBnClickedCancel()
 	m_szCurrentNumero="";
 	m_ENumero.Text="";
 	m_ENumero.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM factura", query_numero, this);
 }
 

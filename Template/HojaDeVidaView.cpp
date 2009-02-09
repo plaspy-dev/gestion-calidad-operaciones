@@ -142,7 +142,7 @@ void CHojaDeVidaView::OnInitialUpdate()
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("nReservado=16 AND (szReservado IS NULL OR szReservado!=-1)"), query_estados, this);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
 
@@ -368,6 +368,7 @@ void CHojaDeVidaView::OnBnClickedBcancelar()
 	m_EPeriodo.Text="";
 	m_EOtrosExperiencia.Text="";
 	m_BAgregar.SetWindowText("Agregar");
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 }
 
 void CHojaDeVidaView::OnBnClickedOk()

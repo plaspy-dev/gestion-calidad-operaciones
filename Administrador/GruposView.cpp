@@ -92,7 +92,8 @@ void CGruposView::OnInitialUpdate()
 	m_LCPermisos.AddColumn("Ventana");
 	m_LCPermisos.AddColumn("Administrador");
 	m_LCPermisos.AddColumn("Borrado");
-	m_LCPermisos.AddColumn("Escritura");
+	m_LCPermisos.AddColumn("Edición");
+	m_LCPermisos.AddColumn("Inserción");
 	m_LCPermisos.AddColumn("Impresión");
 	m_LCPermisos.AddColumn("Lectura");
 
@@ -120,7 +121,7 @@ void CGruposView::OnInitialUpdate()
 		parent= nav->GetNextSiblingItem(parent);
 	}
 	m_LCPermisos.AutoSizeColumns();
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 }
 
 void CGruposView::OnNMDblclkLgrupo(NMHDR *pNMHDR, LRESULT *pResult)
@@ -135,6 +136,7 @@ void CGruposView::OnEditar() {
 	int index=m_LCGrupo.SelectedIndex;
 	if(index==-1)
 		return;
+	OnBnClickedCancel();
 	m_ENombre.Text= m_LCGrupo.GetItemText(index, 0);
 	m_EDescripcion.Text= m_LCGrupo.GetItemText(index, 1);
 	m_dwCurrentGrupo=m_LCGrupo.GetItemData(index);
@@ -152,6 +154,8 @@ void CGruposView::OnEditar() {
 		m_BAceptar.EnableWindow(false);
 		return;
 	}
+
+	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 	CString temp;
 	CQuery query("permisos");
@@ -217,14 +221,16 @@ LRESULT CGruposView::OnMySQLMessage(WPARAM wParam,LPARAM lParam) {
 					if(temp->GetViewClassName()==query["clase"]) {
 						int permiso= atoi(query["permiso"]);
 						if(permiso&1)
-							m_LCPermisos.SetItemText(i, 5, "X");
+							m_LCPermisos.SetItemText(i, 6, "X");
 						if(permiso&2)
-							m_LCPermisos.SetItemText(i, 4, "X");
+							m_LCPermisos.SetItemText(i, 5, "X");
 						if(permiso&4)
-							m_LCPermisos.SetItemText(i, 3, "X");
+							m_LCPermisos.SetItemText(i, 4, "X");
 						if(permiso&8)
-							m_LCPermisos.SetItemText(i, 2, "X");
+							m_LCPermisos.SetItemText(i, 3, "X");
 						if(permiso&16)
+							m_LCPermisos.SetItemText(i, 2, "X");
+						if(permiso&32)
 							m_LCPermisos.SetItemText(i, 1, "X");
 						break;
 					}
@@ -288,16 +294,18 @@ void CGruposView::OnBnClickedOk()
 		int permiso=0;
 		CMultiDocTemplateXP *temporal= (CMultiDocTemplateXP *)m_LCPermisos.GetItemData(i);
 
-		if(!m_LCPermisos.GetItemText(i, 5).IsEmpty())
+		if(!m_LCPermisos.GetItemText(i, 6).IsEmpty())
 			permiso|= 1; // lectura
-		if(!m_LCPermisos.GetItemText(i, 4).IsEmpty())
+		if(!m_LCPermisos.GetItemText(i, 5).IsEmpty())
 			permiso|= 3; // impresion
+		if(!m_LCPermisos.GetItemText(i, 4).IsEmpty())
+			permiso|= 5; // insertar
 		if(!m_LCPermisos.GetItemText(i, 3).IsEmpty())
-			permiso|= 5; // escritura
+			permiso|= 9; // editar
 		if(!m_LCPermisos.GetItemText(i, 2).IsEmpty())
-			permiso|= 9; // borrado
+			permiso|= 31; // borrar
 		if(!m_LCPermisos.GetItemText(i, 1).IsEmpty())
-			permiso|= 31; // administrador
+			permiso|= 63; // administrar
 
 		temp.Format("%d", permiso);
 
@@ -326,7 +334,7 @@ void CGruposView::OnBnClickedCancel()
 	}
 	m_dwCurrentGrupo=0;
 	m_ENombre.SetFocus();
-	m_BAceptar.EnableWindow(m_pUsuario3->CanWrite(this));
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 }
 
 void CGruposView::OnNMClickLpermisos(NMHDR *pNMHDR, LRESULT *pResult)

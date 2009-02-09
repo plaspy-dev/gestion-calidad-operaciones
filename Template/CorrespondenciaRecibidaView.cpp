@@ -142,6 +142,8 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 	m_TLResultados.InsertColumn("Asunto", TLF_DEFAULT_LEFT, 100);
 	m_TLResultados.InsertColumn("Contrato", TLF_DEFAULT_LEFT, 100);
 	m_TLResultados.InsertColumn("Recibido/Enviado", TLF_DEFAULT_LEFT, 100);
+	m_TLResultados.InsertColumn("Repuesta", TLF_DEFAULT_LEFT, 100);
+	m_TLResultados.InsertColumn("Recibida", TLF_DEFAULT_LEFT, 100);
 
 	m_TLResultados.AutosizeColumns();
 	m_TLResultados.SetMessageLista("Cargando correspondencia");
@@ -261,6 +263,7 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 			if(query.GetID()==query_correspondencia) {
 				
 				CMyTime fecha(query["fecha"]);
+				CMyTime respuesta(query["repuesta"]);
 				HTREELISTITEM item= NULL;
 				switch(m_TLResultados.GetSortedColumn()) {
 					case 0:
@@ -280,6 +283,15 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 						item= GetGrupo(fecha);
 						break;
 					case 4:
+						item= GetGrupo(respuesta);
+						break;
+					case 5:
+						{
+							CString temp= query["estado"]=="1" ? "Si" : "No";
+							item= GetGrupo(temp);
+						}
+						break;
+					case 6:
 						{
 							CString temp= query["enviada"].IsEmpty() ? "Recibida" : "Enviada";
 							item= GetGrupo(temp);
@@ -291,7 +303,9 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 				m_TLResultados.SetItemText(item, query["titulo"], 1);
 				m_TLResultados.SetItemText(item, query["contrato"], 2);
 				m_TLResultados.SetItemText(item, fecha.GetFecha(true), 3);
-				m_TLResultados.SetItemText(item, query["enviada"].IsEmpty() ? "Recibida" : "Enviada", 4);
+				m_TLResultados.SetItemText(item, respuesta.GetFecha(), 4);
+				m_TLResultados.SetItemText(item, query["estado"]=="1" ? "Si" : "No", 5);
+				m_TLResultados.SetItemText(item, query["enviada"].IsEmpty() ? "Recibida" : "Enviada", 6);
 				m_TLResultados.SetItemBold(item, query["estado"].IsEmpty());
 				if(m_dwSelectedItem==m_TLResultados.GetItemData(item)) 
 					m_TLResultados.SelectItem(item);
@@ -353,7 +367,7 @@ void CCorrespondenciaRecibidaView::OnVer() {
 	}
 
 	CCorrespondenciaDlg dlg(m_pConector,m_pUsuario3, temp, enviada);
-	if(dlg.DoModal()==IDOK)
+	if(dlg.DoModal()==IDOK || enviada)
 		OnColumnClick( NULL, NULL);
 }
 
@@ -381,7 +395,7 @@ void CCorrespondenciaRecibidaView::OnResponder() {
 	}
 
 	CCorrespondenciaDlg dlg(m_pConector, m_pUsuario3, "",enviada, temp);
-	if(dlg.DoModal()==IDOK)
+	if(dlg.DoModal()==IDOK || enviada)
 		OnColumnClick( NULL, NULL);
 }
 
@@ -433,24 +447,30 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		m_dwSelectedItem= m_TLResultados.GetItemData(item);
 
 	m_TLResultados.DeleteAllItems();
-	m_TLResultados.DeleteColumn(4);
+	m_TLResultados.DeleteColumn(6);
 	// columna que se ordeno
 	CString query,columna,ordenar;
 	switch(m_TLResultados.GetSortedColumn()) {
 		case 0:
-			columna="destinatario";
+			columna="correspondencia.destinatario";
 			break;
 		case 1:
-			columna= "titulo";
+			columna= "correspondencia.titulo";
 			break;
 		case 2:
-			columna="contrato";
+			columna="correspondencia.contrato";
 			break;
 		case 3:
-			columna="fecha";
+			columna="correspondencia.fecha";
 			break;
 		case 4:
-			columna="enviada";
+			columna="respuesta.fecha";
+			break;
+		case 5:
+			columna="correspondencia.enviada";
+			break;
+		case 6:
+			columna="correspondencia.estado";
 			break;
 	}
 	if(!m_TLResultados.GetAscendentSort())
@@ -458,12 +478,12 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 	CString toda;
 	switch(AfxGetApp()->GetProfileInt("correspondencia", "ver", 0)) {
 		case 0:
-			toda=" AND enviada IS NULL ";
+			toda=" AND correspondencia.enviada IS NULL ";
 			m_TLResultados.SetColumnText(0, "De");
 			m_TLResultados.SetColumnText(3, "Recibido");
 			break;
 		case 1:
-			toda=" AND enviada IS NOT NULL ";
+			toda=" AND correspondencia.enviada IS NOT NULL ";
 			m_TLResultados.SetColumnText(0, "Para");
 			m_TLResultados.SetColumnText(3, "Enviado");
 			break;
@@ -474,16 +494,17 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 			break;
 	}
 	if(!m_EBuscar.Text.IsEmpty()) {
-		toda+=" AND (titulo LIKE '%" + m_EBuscar.Text + "%' ";
-		toda+=" OR asunto LIKE '%" + m_EBuscar.Text + "%'";
-		toda+=" OR destinatario LIKE '%" + m_EBuscar.Text + "%'";
+		toda+=" AND (correspondencia.titulo LIKE '%" + m_EBuscar.Text + "%' ";
+		toda+=" OR correspondencia.asunto LIKE '%" + m_EBuscar.Text + "%'";
+		toda+=" OR correspondencia.destinatario LIKE '%" + m_EBuscar.Text + "%'";
 		toda+=") ";
 	}
-	query= "SELECT correspondencia.id,fecha,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS contrato \
-		   ,titulo,destinatario,correspondencia.estado,enviada FROM correspondencia \
+	query= "SELECT correspondencia.id,correspondencia.fecha,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS contrato \
+		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,respuesta.fecha AS repuesta FROM correspondencia \
 		   LEFT JOIN contratos ON (contratos.id=correspondencia.contrato) \
 		   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 		   LEFT JOIN entidades ON (entidades.id=contratos.cliente) \
+		   LEFT JOIN correspondencia AS respuesta ON (respuesta.id=correspondencia.respuesta) \
 		   WHERE (correspondencia.estado IS NULL OR correspondencia.estado!=-1) " + toda + " ORDER BY " + columna + " " + ordenar;
 	m_pConector->Query(query, query_correspondencia, this);
 	if(pResult)

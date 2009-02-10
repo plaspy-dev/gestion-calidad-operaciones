@@ -57,6 +57,7 @@
 #define IDD_PROVEEDORDLG                151
 #define IDD_FACTURAVIEW                 152
 #define IDD_CUENTADECOBROVIEW           154
+#define IDD_RECIBOSDECAJAVIEW           155
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
 #define IDC_CSECTOR                     1002
@@ -419,6 +420,11 @@
 #define IDC_ECIERRE                     1587
 #define IDC_LADICIONES                  1590
 #define IDC_LSUSPENCIONES               1591
+#define IDC_ERECIBIDO                   1599
+#define IDC_EBANCO                      1602
+#define IDC_LDETALLE                    1603
+#define IDC_STOTAL                      1606
+#define IDC_COMBO1                      1607
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -432,7 +438,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32776
-#define _APS_NEXT_CONTROL_VALUE         1591
-#define _APS_NEXT_SYMED_VALUE           155
+#define _APS_NEXT_CONTROL_VALUE         1608
+#define _APS_NEXT_SYMED_VALUE           156
 #endif
 #endif

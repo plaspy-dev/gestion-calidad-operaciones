@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "Template.h"
 #include "FacturaView.h"
-
+# include "FiltroDlg.h"
 
 // CFacturaView
 
@@ -25,7 +25,6 @@ void CFacturaView::DoDataExchange(CDataExchange* pDX)
 	CConectorFormView::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
-	DDX_Control(pDX, IDC_EENTIDAD, m_EEntidad);
 	DDX_Control(pDX, IDC_LCONCEPTO, m_LCConcepto);
 	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservaciones);
 	DDX_Control(pDX, IDC_ESUBTOTAL, m_ESubtotal);
@@ -35,6 +34,11 @@ void CFacturaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
+	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
+	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
+	DDX_Control(pDX, IDC_ERETENCION, m_ERetencion);
+	DDX_Control(pDX, IDC_ERETEIVA, m_ERenteIVA);
+	DDX_Control(pDX, IDC_ERETEICA, m_EReteICA);
 }
 
 BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
@@ -49,6 +53,10 @@ BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
 	ON_COMMAND(2001, OnEliminar)
 	ON_MESSAGE(WM_MYSQL,OnMySQLMessage)
 	ON_MESSAGE(WM_LISTANOTIFICACIONEX, OnListaNotificacion)
+	ON_BN_CLICKED(IDC_BFILTRO, &CFacturaView::OnBnClickedBfiltro)
+	ON_EN_CHANGE(IDC_ERETENCION, &CFacturaView::OnEnChangeEretencion)
+	ON_EN_CHANGE(IDC_ERETEIVA, &CFacturaView::OnEnChangeEretencion)
+	ON_EN_CHANGE(IDC_ERETEICA, &CFacturaView::OnEnChangeEretencion)
 END_MESSAGE_MAP()
 
 
@@ -80,11 +88,18 @@ void CFacturaView::OnInitialUpdate()
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
 	m_LCConcepto.SetEdit(m_LCConcepto.AddColumn("Concepto"));
-	m_LCConcepto.SetEdit(m_LCConcepto.AddColumn("Valor", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
+	((CEditFloat *)m_LCConcepto.SetEdit(m_LCConcepto.AddColumn("Valor", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double))->EnableMinus();
 
 	m_LCConcepto.Mensaje="No hay conceptos";
 	m_LCConcepto.AutoSizeColumns();
 	m_LCConcepto.SetImageList(&m_imageList2, LVSIL_SMALL);
+	m_LCConcepto.Init();
+
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
@@ -100,9 +115,12 @@ void CFacturaView::OnEnKillfocusEnumero()
 	CQuery query("factura");
 
 	query+="fecha";
-	query+="entidad";
+	query+="contrato";
 	query+="subtotal";
 	query+="iva";
+	query+="reteiva";
+	query+="retencion";
+	query+="reteica";
 	query+="total";
 	query+="observaciones";
 
@@ -112,8 +130,11 @@ void CFacturaView::OnEnKillfocusEnumero()
 void CFacturaView::Clean() {
 
 	m_szCurrentID="";
+	m_CBContrato.Text="";
+	m_ERenteIVA.Number="";
+	m_EReteICA.Number="";
+	m_ERetencion.Number="";
 	m_DTFecha.SetTime(CMyTime(true));
-	m_EEntidad.Text="";
 	m_LCConcepto.DeleteAllItems();
 	m_EObservaciones.Text="";
 	m_ESubtotal.Number="";
@@ -134,9 +155,12 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_szCurrentID=m_szCurrentNumero;
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
-				m_EEntidad.Text= query["entidad"];
+				m_CBContrato.SelectedData= atoi(query["contrato"]);
 				m_ESubtotal.Number= query["subtotal"];
 				m_EIVA.Number= query["iva"];
+				m_ERetencion.Number=query["retencion"];
+				m_ERenteIVA.Number=query["reteiva"];
+				m_EReteICA.Number=query["reteica"];
 				m_ETotal.Number= query["total"];
 				m_EObservaciones.Text= query["observaciones"];
 
@@ -154,6 +178,8 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				int pos= m_LCConcepto.AddItem(query["concepto"]);
 				m_LCConcepto.SetItemText(pos, 1, CEditFloat::GetFormatNumber(query["valor"]));
 				m_LCConcepto.SetItemData(pos, atoi(query["id"]));
+			} else if(query.GetID()==query_contratos) {
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
 			}
 			break;
 		case QUERY_END:
@@ -233,18 +259,19 @@ void CFacturaView::OnBnClickedOk()
 	CQuery query("factura");
 	CMyTime tiempo;
 	CString temp;
-	if(m_EEntidad.Text.IsEmpty()) {
-		SetErrorEx(&m_EEntidad, "Por favor ingrese una entidad", 2, "facturas");
-		return;
-	}
-
+	bool nueva= m_szCurrentID.IsEmpty();
+	
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]= tiempo.GetFormatoMysql();
-	query["entidad"]= m_EEntidad.Text;
 	query["subtotal"]= m_ESubtotal.Number;
 	query["iva"]= m_EIVA.Number;
+	query["reteiva"]= m_ERenteIVA.Number;
+	query["retencion"]= m_ERetencion.Number;
+	query["reteica"]= m_EReteICA.Number;
 	query["total"]= m_ETotal.Number;
 	query["observaciones"]= m_EObservaciones.Text;
+	temp.Format("%d", m_CBContrato.SelectedData);
+	query["contrato"]= temp;
 
 	if(m_szCurrentID.IsEmpty()) {
 		
@@ -256,6 +283,37 @@ void CFacturaView::OnBnClickedOk()
 		temp.Format("id='%s'", m_szCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
 	}
+
+
+	CQuery cuenta("cuenta");
+
+	temp.Format("%d", m_CBContrato.SelectedData);
+	cuenta["contrato"]= temp;
+	cuenta["beneficiario"]= m_CBContrato.Text;
+	cuenta["factura"]= m_szCurrentID;
+	cuenta["valor"]= m_ESubtotal.Number;
+	cuenta["saldo"]= m_ETotal.Number;
+	cuenta["iva"]= m_EIVA.Number;
+	cuenta["reteiva"]=m_ERenteIVA.Number;
+	cuenta["reteica"]=m_EReteICA.Number;
+	cuenta["retefuente"]=m_ERetencion.Number;
+	m_DTFecha.GetTime(tiempo);
+	cuenta["fecha"]= tiempo.GetFormatoMysql();
+	/*m_DTVencimiento.GetTime(tiempo);
+	cuenta["vencimiento"]= tiempo.GetFormatoMysql();*/
+
+	if(nueva) {
+
+		cuenta["concepto"]= "Cobro factura " + m_szCurrentID;
+		cuenta["tipo"]= "1";
+		cuenta["idfactura"]= m_szCurrentID;
+		m_pConector->Query(cuenta.GetInsert());
+	} else {
+
+		temp.Format("idfactura='%s'", m_szCurrentID);
+		m_pConector->Query(cuenta.GetUpdate(m_szCurrentID));
+	}
+
 
 	for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {
 		
@@ -270,6 +328,7 @@ void CFacturaView::OnBnClickedOk()
 			m_pConector->Query(items.GetInsert());
 		}
 	}
+
 	OnBnClickedCancel();
 }
 
@@ -294,4 +353,40 @@ LRESULT CFacturaView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
 		}
 	}
 	return 0;
+}
+
+void CFacturaView::OnBnClickedBfiltro()
+{
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "factura");
+		return ;
+	}
+
+	CQuery query("factura");
+
+	query["Número"]="factura.id";
+	query["Fecha"]="factura.fecha";
+	query["Contrato"]= "CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	query["Total"]="factura.total";
+
+	CString temp;
+	temp.Format("factura.contrato='%d'", m_CBContrato.SelectedData);
+
+	CFiltroDlg dlg(m_pConector, query.GetSelect(temp, "LEFT JOIN contratos ON (contratos.id=factura.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) \
+					LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), "Nombre " + m_CBContrato.Text);
+
+	if(dlg.DoModal()==IDOK) {
+		m_szCurrentNumero="";
+		m_ENumero.Text= dlg.GetSeleccion();
+		OnEnKillfocusEnumero();
+	}
+}
+
+void CFacturaView::OnEnChangeEretencion()
+{
+	double subtotal= atof(m_ESubtotal.Number)*1.16;
+	subtotal-=atof(m_ERetencion.Number);
+	subtotal-=atof(m_ERenteIVA.Number);
+	subtotal-=atof(m_EReteICA.Number);
+	m_ETotal.Number= subtotal;
 }

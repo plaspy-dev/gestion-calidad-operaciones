@@ -194,6 +194,7 @@
     <ClCompile Include="ProgramaAuditoriaDlg.cpp" />
     <ClCompile Include="ProgramaDeAuditoriaView.cpp" />
     <ClCompile Include="ProveedorDlg.cpp" />
+    <ClCompile Include="RecibosDeCajaView.cpp" />
     <ClCompile Include="RelacionDePropuestasView.cpp" />
     <ClCompile Include="RequisicionView.cpp" />
     <ClCompile Include="RevisionPorLaDireccionView.cpp" />
@@ -275,6 +276,7 @@
     <ClInclude Include="ProgramaAuditoriaDlg.h" />
     <ClInclude Include="ProgramaDeAuditoriaView.h" />
     <ClInclude Include="ProveedorDlg.h" />
+    <ClInclude Include="RecibosDeCajaView.h" />
     <ClInclude Include="RelacionDePropuestasView.h" />
     <ClInclude Include="RequisicionView.h" />
     <ClInclude Include="Resource.h" />

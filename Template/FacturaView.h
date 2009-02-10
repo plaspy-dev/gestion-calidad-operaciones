@@ -21,6 +21,7 @@ protected:
 		query_numero=1,
 		query_factura,
 		query_conceptos,
+		query_contratos
 	};
 public:
 	enum { IDD = IDD_FACTURAVIEW };
@@ -38,8 +39,7 @@ protected:
 public:
 	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
-	CEditXP m_EEntidad;
-	CListCtrlXP m_LCConcepto;
+	CListCtrlSize m_LCConcepto;
 	CEditXP m_EObservaciones;
 	CEditFloat m_ESubtotal;
 	CEditFloat m_EIVA;
@@ -59,6 +59,13 @@ public:
 	void OnEditar();
 	void OnEliminar();
 	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnBnClickedBfiltro();
+	CButtonXP m_BFiltro;
+	CComboBoxXP m_CBContrato;
+	CEditFloat m_ERetencion;
+	CEditFloat m_ERenteIVA;
+	CEditFloat m_EReteICA;
+	afx_msg void OnEnChangeEretencion();
 };
 
 

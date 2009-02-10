@@ -357,6 +357,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\RecibosDeCajaView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\RelacionDePropuestasView.cpp"
 				>
 			</File>
@@ -695,6 +699,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\RecibosDeCajaView.h"
+				>
+			</File>
+			<File
 				RelativePath=".\RelacionDePropuestasView.h"
 				>
 			</File>
@@ -921,11 +929,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

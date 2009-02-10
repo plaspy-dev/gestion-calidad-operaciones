@@ -1,0 +1,67 @@
+#pragma once
+#include "afxwin.h"
+#include "afxdtctl.h"
+#include "afxcmn.h"
+
+
+
+// CRecibosDeCajaView form view
+
+class CRecibosDeCajaView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CRecibosDeCajaView)
+
+protected:
+	CRecibosDeCajaView();           // protected constructor used by dynamic creation
+	virtual ~CRecibosDeCajaView();
+	CString	m_szCurrentNumero;
+	CString m_szCurrentID;
+
+public:
+	enum { IDD = IDD_RECIBOSDECAJAVIEW };
+	enum {
+		query_numero=1,
+		query_contratos,
+		query_recibo,
+		query_cuentas,
+		query_detalle
+	};
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+
+	DECLARE_MESSAGE_MAP()
+public:
+	virtual void OnInitialUpdate();
+	afx_msg void OnDestroy();
+	CEditXP m_ENumero;
+	CDateTimeCtrl m_DTFecha;
+	CEditXP m_ERecibido;
+	CEditXP m_ECheque;
+	CEditXP m_EBanco;
+	CEditXP m_EConcepto;
+	CListCtrlSize m_LCDetalle;
+	CButtonXP m_BMas;
+	CButtonXP m_BMenos;
+	CEditFloat m_ETotal;
+	CEditXP m_EObservaciones;
+	CButtonXP m_BAceptar;
+	CButtonXP m_BCancelar;
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedCancel();
+	afx_msg void OnBnClickedBadd();
+	afx_msg void OnBnClickedBmenos();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnEnKillfocusEnumero();
+	CComboBoxXP m_CBContrato;
+	void Clean();
+	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
+};
+
+

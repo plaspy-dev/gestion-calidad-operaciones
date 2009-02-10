@@ -1,4 +1,5 @@
 #pragma once
+#include "afxwin.h"
 
 
 
@@ -21,6 +22,7 @@ public:
 		query_numero=1,
 		query_cuenta,
 		query_conceptos,
+		query_contratos
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -36,11 +38,9 @@ protected:
 public:
 	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
-	CEditXP m_EEntidad;
-	CListCtrlXP m_LCConcepto;
+	CListCtrlSize m_LCConcepto;
 	CEditXP m_EObservaciones;
 	CEditFloat m_ESubtotal;
-	CEditFloat m_EIVA;
 	CEditFloat m_ETotal;
 	CButtonXP m_BAceptar;
 	CButtonXP m_BCancelar;
@@ -57,6 +57,9 @@ public:
 	void OnEditar();
 	void OnEliminar();
 	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
+	CButtonXP m_BFiltro;
+	afx_msg void OnBnClickedBfiltro();
+	CComboBoxXP m_CBContrato;
 };
 
 

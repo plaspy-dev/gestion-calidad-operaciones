@@ -60,6 +60,10 @@
 #include "IndicadoresDeGestionRecursosHumanosView.h"
 #include "IndicadoresDeGestionGerenciaView.h"
 
+#include "CuentaDeCobroView.h"
+#include "RecibosDeCajaView.h"
+
+
 #include "MainFrm.h"
 
 #ifdef _DEBUG
@@ -383,6 +387,8 @@ bool CMainFrame::LoadDocumentos() {
 	LoadDocument(mimenu, hRoot, "Movimiento bancos", IDR_TemplateTYPE ,RUNTIME_CLASS(CMovimientoBancos), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 	LoadDocument(mimenu, hRoot, "Cuentas por pagar y cobrar", IDR_TemplateTYPE ,RUNTIME_CLASS(CCuentasPorView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 	LoadDocument(mimenu, hRoot, "Facturación", IDR_TemplateTYPE ,RUNTIME_CLASS(CFacturaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Cuenta de cobro", IDR_TemplateTYPE ,RUNTIME_CLASS(CCuentaDeCobroView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Recibo de caja", IDR_TemplateTYPE ,RUNTIME_CLASS(CRecibosDeCajaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 
 	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasFinanciero), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 	LoadDocument(mimenu, hRoot, "Acta de comité", IDR_TemplateTYPE ,RUNTIME_CLASS(CActaComiteFinancieroView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());

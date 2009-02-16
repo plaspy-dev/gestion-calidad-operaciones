@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2009-02-10 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2009-02-16 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -104,7 +104,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2009-02-10 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2009-02-16 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 

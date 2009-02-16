@@ -8,6 +8,7 @@
 
 #include "resource.h"       // Símbolos principales
 # include <IOFile/IOFile.h>
+# include <JPrint/JPrint.h>
 
 class CTemplateApp : public CWinAppEx
 {
@@ -19,7 +20,6 @@ public:
 	virtual BOOL InitInstance();
 	afx_msg void OnFileNew();
 	afx_msg void OnFileOpen();
-	HWND		RegisterApp(HWND mainframe);
 
 // Implementación
 	afx_msg void OnAppAbout();

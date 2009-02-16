@@ -276,7 +276,7 @@ bool CMainFrame::Conectar() {
 			existe=true;	
 	if( !m_pConector.GetDatabasesCount()) {
 
-		InitAsistente();
+		// InitAsistente();
 		m_pConector.SetMainFrame( this);
 		m_pConector.Cargar();
 		if(!m_pConector.GetDatabasesCount()) {
@@ -581,7 +581,7 @@ void CMainFrame::OnConfiguracionServidores()
 	if( GetDlgDataBases()==IDOK) {
 
 		if( m_pUsuario) {
-			SetErrorEx(NULL, "Debe Reiniciar SDGFinger Nómina acceso para realizar los cambios", 0, "conector");
+			SetErrorEx(NULL, "Debe Reiniciar " + CApplicacion::GetAppName() + " para realizar los cambios", 0, "conector");
 		} else {
 			m_pConector.SetMainFrame( this);
 			m_pConector.Cargar();

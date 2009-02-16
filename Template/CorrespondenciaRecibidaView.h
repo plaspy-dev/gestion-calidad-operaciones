@@ -1,7 +1,7 @@
 #pragma once
 # include "edittoolbar.h"
-
-
+# include "StaticToolBar.h"
+# include "ProgressComboBox.h"
 // CCorrespondenciaRecibidaView form view
 
 class CCorrespondenciaRecibidaView : public CConectorFormView
@@ -13,11 +13,14 @@ protected:
 	virtual ~CCorrespondenciaRecibidaView();
 	enum {
 		query_correspondencia=1,
+		query_usuarios,
 	};
 	CToolBarXP	m_wndToolBar;
 	CToolBarXP	*m_wndPrincipal;
 	DWORD		m_dwSelectedItem;
 	CEditToolBar m_EBuscar;
+	CStaticToolBar	m_SUsuario;
+	CProgressComboBox	m_CBUsuarios;
 
 public:
 	enum { IDD = IDD_CORRESPONDENCIARECIBIDAVIEW };
@@ -54,4 +57,8 @@ public:
 	afx_msg void OnSize(UINT nType, int cx, int cy);
 protected:
 	virtual void OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView);
+public:
+	afx_msg void OnDestroy();
+	afx_msg void OnCbUsuarioKillFocus();
+	afx_msg void OnUpdateSeleccionar(CCmdUI *pCmdUI);
 };

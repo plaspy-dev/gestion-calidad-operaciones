@@ -2,8 +2,6 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 
-
-
 // COrdenDeCompraView form view
 
 class COrdenDeCompraView : public CConectorFormView
@@ -16,6 +14,9 @@ protected:
 
 	CString			m_szCurrentNumero;
 	CString			m_szCurrentID;
+	CHtmlPrint		m_pHtmlPrint;
+	CString			m_szDireccion;
+	CString			m_szTelefono;
 	enum {
 		query_proveedores=1,
 		query_orden,
@@ -68,6 +69,10 @@ public:
 	CEditXP m_EGarantia;
 	CDateTimeCtrl m_DTEntrega;
 	CButton m_CAprobado;
+	afx_msg void OnPrepareToPrint();
+	afx_msg void OnFilePrint();
+	afx_msg void OnUpdateFilePrint(CCmdUI *pCmdUI);
+	afx_msg void OnFilePrintPreview();
 };
 
 

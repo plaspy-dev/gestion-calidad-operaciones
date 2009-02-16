@@ -112,6 +112,9 @@ BEGIN
     BUTTON      ID_BESPACIO2
     BUTTON      ID_BCANCELAR
     BUTTON      ID_BBUSCAR
+    BUTTON      ID_BUSUARIO
+    BUTTON      ID_BCUSUARIOS
+    BUTTON      ID_BSELECCIONAR
 END
 
 
@@ -127,9 +130,9 @@ BEGIN
         MENUITEM "&Nuevo\tCtrl+N",              ID_FILE_NEW
         MENUITEM "&Abrir...\tCtrl+O",           ID_FILE_OPEN
         MENUITEM SEPARATOR
-        MENUITEM "&Imprimir\tCtrl+P",           57607
-        MENUITEM "&Vista Preliminar",           57609
-        MENUITEM "C&onfigurar Página",          57606
+        MENUITEM "&Imprimir\tCtrl+P",           ID_FILE_PRINT
+        MENUITEM "&Vista Preliminar",           ID_FILE_PRINT_PREVIEW
+        MENUITEM "C&onfigurar Página",          ID_FILE_PRINT_SETUP
         MENUITEM SEPARATOR
         MENUITEM "&Cerrar",                     ID_FILE_CLOSE
         MENUITEM "&Salir",                      ID_APP_EXIT
@@ -161,9 +164,9 @@ BEGIN
         MENUITEM "&Guardar\tCtrl+S",            ID_FILE_SAVE
         MENUITEM "Guardar &como...",            ID_FILE_SAVE_AS
         MENUITEM SEPARATOR
-        MENUITEM "&Imprimir\tCtrl+P",           57607
-        MENUITEM "&Vista Preliminar",           57609
-        MENUITEM "C&onfigurar Página",          57606
+        MENUITEM "&Imprimir\tCtrl+P",           ID_FILE_PRINT
+        MENUITEM "&Vista Preliminar",           ID_FILE_PRINT_PREVIEW
+        MENUITEM "C&onfigurar Página",          ID_FILE_PRINT_SETUP
         MENUITEM SEPARATOR
         MENUITEM "&Salir",                      ID_APP_EXIT
     END
@@ -1669,8 +1672,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,4,1,1
- PRODUCTVERSION 1,4,1,1
+ FILEVERSION 1,4,2,1
+ PRODUCTVERSION 1,4,2,1
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -1687,12 +1690,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "SDG (Software Developers Group)"
             VALUE "FileDescription", "Sistema Obra"
-            VALUE "FileVersion", "1.4.1.1"
+            VALUE "FileVersion", "1.4.2.1"
             VALUE "InternalName", "Template.exe"
             VALUE "LegalCopyright", "SDG (c). Reservados todos los derechos."
             VALUE "OriginalFilename", "OrganizationExample17.exe"
             VALUE "ProductName", "Sistema Obra"
-            VALUE "ProductVersion", "1.4.1.1"
+            VALUE "ProductVersion", "1.4.2.1"
         END
     END
     BLOCK "VarFileInfo"

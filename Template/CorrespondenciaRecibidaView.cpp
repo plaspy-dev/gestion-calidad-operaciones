@@ -43,6 +43,11 @@ BEGIN_MESSAGE_MAP(CCorrespondenciaRecibidaView, CConectorFormView)
 	ON_COMMAND(ID_BCANCELAR, OnCancelar)
 	ON_COMMAND(ID_FILE_NEW, &CCorrespondenciaRecibidaView::OnFileNew)
 	ON_WM_SIZE()
+	ON_WM_DESTROY()
+	// combo box usuarios
+	ON_CBN_KILLFOCUS(ID_BCUSUARIOS, OnCbUsuarioKillFocus)
+	ON_COMMAND(ID_BSELECCIONAR, OnCbUsuarioKillFocus)
+	ON_UPDATE_COMMAND_UI(ID_BSELECCIONAR, OnUpdateSeleccionar)
 END_MESSAGE_MAP()
 
 
@@ -136,6 +141,22 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
     // ID_BESPACIO2
     // ID_BCANCELAR
     // ID_BBUSCAR
+	
+	m_wndToolBar.GetItemRect(5, &rect);
+	rect.right= rect.left+ 50;
+	if(!m_SUsuario.Create("Usuario", WS_VISIBLE | SS_CENTERIMAGE /*| WS_CHILD*/, rect, &m_wndToolBar, ID_BUSUARIO))
+		return ;
+	m_wndToolBar.SetButtonInfo(5, ID_BUSUARIO, TBBS_SEPARATOR, rect.Width());
+	m_SUsuario.SetFont(CFont::FromHandle ((HFONT)::GetStockObject (DEFAULT_GUI_FONT)));
+
+	// combobox
+	m_wndToolBar.GetItemRect(6, &rect);
+	rect.right= rect.left+ 120;
+	if(!m_CBUsuarios.Create(CBS_DROPDOWN|WS_VISIBLE|WS_TABSTOP|WS_VSCROLL,rect, &m_wndToolBar, ID_BCUSUARIOS))
+		return;
+	m_CBUsuarios.SetWindowText("Cargando...");
+	m_CBUsuarios.EnableWindow(false);
+	m_wndToolBar.SetButtonInfo(6, ID_BCUSUARIOS, TBBS_SEPARATOR, rect.Width());
 
 
 	m_TLResultados.InsertColumn("De/Para", TLF_DEFAULT_LEFT, 100);
@@ -149,6 +170,8 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 	m_TLResultados.SetMessageLista("Cargando correspondencia");
 	m_TLResultados.SetCustomSort();
 	m_TLResultados.SetSortColumn(3, false);
+
+	m_pConector->Query("SELECT id,nombre FROM usuario WHERE estado IS NULL OR estado!=-1", query_usuarios, this);
 
 	OnColumnClick( NULL, NULL);
 }
@@ -309,12 +332,23 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 				m_TLResultados.SetItemBold(item, query["estado"].IsEmpty());
 				if(m_dwSelectedItem==m_TLResultados.GetItemData(item)) 
 					m_TLResultados.SelectItem(item);
+			} else if(query.GetID()==query_usuarios) {
+				m_CBUsuarios.SetItemData(m_CBUsuarios.AddString(query["nombre"]), atoi(query["id"]));
 			}
 			break;
 		case THREAD_END:
 			if(query.GetID()==query_correspondencia) {
 				m_TLResultados.SetMessageLista("No se encontro correspondencia.");
 				m_TLResultados.AutosizeColumns();
+			} else if(query.GetID()==query_usuarios) {
+
+				m_CBUsuarios.SelectedData= m_pUsuario3->GetID();
+				if(m_pUsuario3->IsAdmin(this)) {
+					m_CBUsuarios.AddString("(Todos)");
+					m_CBUsuarios.SelectedData= AfxGetApp()->GetProfileInt("correspondencia", "usuario", m_pUsuario3->GetID());
+				}
+				m_CBUsuarios.EnableWindow(m_pUsuario3->IsAdmin(this));
+				OnColumnClick( NULL, NULL);
 			}
 			break;
 	}
@@ -445,6 +479,8 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 	m_dwSelectedItem=0;
 	if(item)
 		m_dwSelectedItem= m_TLResultados.GetItemData(item);
+	if(m_CBUsuarios.SelectedIndex==-1)
+		return;
 
 	m_TLResultados.DeleteAllItems();
 	m_TLResultados.DeleteColumn(6);
@@ -499,6 +535,12 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		toda+=" OR correspondencia.destinatario LIKE '%" + m_EBuscar.Text + "%'";
 		toda+=") ";
 	}
+	if(m_CBUsuarios.SelectedData!=0) {
+		
+		CString temp;
+		temp.Format(" AND correspondencia.responsable='%d' ", m_CBUsuarios.SelectedData);
+		toda+=temp;
+	}
 	query= "SELECT correspondencia.id,correspondencia.fecha,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS contrato \
 		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,respuesta.fecha AS repuesta FROM correspondencia \
 		   LEFT JOIN contratos ON (contratos.id=correspondencia.contrato) \
@@ -549,4 +591,24 @@ void CCorrespondenciaRecibidaView::OnActivateView(BOOL bActivate, CView* pActiva
 {
 	m_wndToolBar.ShowWindow(bActivate ? SW_NORMAL : SW_HIDE);
 	CConectorFormView::OnActivateView(bActivate, pActivateView, pDeactiveView);
+}
+
+void CCorrespondenciaRecibidaView::OnDestroy()
+{
+	AfxGetApp()->WriteProfileInt("correspondencia", "usuario", m_CBUsuarios.SelectedData);
+	CConectorFormView::OnDestroy();
+}
+
+void CCorrespondenciaRecibidaView::OnCbUsuarioKillFocus() {
+
+	if(m_CBUsuarios.SelectedIndex==-1) {
+		SetErrorEx(&m_CBUsuarios, "Por favor seleccione un usuario valido.", 2, "Correspondencia");
+	} else {
+		OnColumnClick(NULL, NULL);
+	}
+}
+
+void CCorrespondenciaRecibidaView::OnUpdateSeleccionar(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(m_pUsuario3->IsAdmin(this));
 }

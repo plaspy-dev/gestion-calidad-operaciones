@@ -424,20 +424,23 @@
 #define IDC_EBANCO                      1602
 #define IDC_LDETALLE                    1603
 #define IDC_STOTAL                      1606
-#define IDC_COMBO1                      1607
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
 #define ID_BCANCELAR                    32774
 #define ID_BUTTON32775                  32775
 #define ID_BBUSCAR                      32775
+#define ID_BUSUARIO                     32776
+#define ID_BCUSUARIOS                   32777
+#define ID_BUTTON32779                  32779
+#define ID_BSELECCIONAR                 32779
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
-#define _APS_NEXT_COMMAND_VALUE         32776
+#define _APS_NEXT_COMMAND_VALUE         32780
 #define _APS_NEXT_CONTROL_VALUE         1608
 #define _APS_NEXT_SYMED_VALUE           156
 #endif

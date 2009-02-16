@@ -353,6 +353,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\ProgressComboBox.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\ProveedorDlg.cpp"
 				>
 			</File>
@@ -370,6 +374,10 @@
 			</File>
 			<File
 				RelativePath=".\RevisionPorLaDireccionView.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\StaticToolBar.cpp"
 				>
 			</File>
 			<File
@@ -695,6 +703,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\ProgressComboBox.h"
+				>
+			</File>
+			<File
 				RelativePath=".\ProveedorDlg.h"
 				>
 			</File>
@@ -716,6 +728,10 @@
 			</File>
 			<File
 				RelativePath=".\RevisionPorLaDireccionView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\StaticToolBar.h"
 				>
 			</File>
 			<File
@@ -929,11 +945,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\loading\toolbar1.bmp"
+				RelativePath=".\res\toolbar1.bmp"
 				>
 			</File>
 			<File
-				RelativePath=".\res\toolbar1.bmp"
+				RelativePath=".\res\loading\toolbar1.bmp"
 				>
 			</File>
 		</Filter>

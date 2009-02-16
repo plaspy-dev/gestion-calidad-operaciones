@@ -12,6 +12,10 @@ class CFacturaView : public CConectorFormView
 	DECLARE_DYNCREATE(CFacturaView)
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
+	CHtmlPrint		m_pHtmlPrint;
+	CString		m_szNIT;
+	CString		m_szNombreCliente;
+
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 protected:
@@ -21,7 +25,8 @@ protected:
 		query_numero=1,
 		query_factura,
 		query_conceptos,
-		query_contratos
+		query_contratos,
+		query_cliente,
 	};
 public:
 	enum { IDD = IDD_FACTURAVIEW };
@@ -66,6 +71,10 @@ public:
 	CEditFloat m_ERenteIVA;
 	CEditFloat m_EReteICA;
 	afx_msg void OnEnChangeEretencion();
+	afx_msg void OnFilePrint();
+	afx_msg void OnUpdateFilePrint(CCmdUI *pCmdUI);
+	afx_msg void OnFilePrintPreview();
+	void OnPrepareToPrint();
 };
 
 

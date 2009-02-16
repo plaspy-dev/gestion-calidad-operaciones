@@ -193,11 +193,13 @@
     <ClCompile Include="PerfilDeCargoView.cpp" />
     <ClCompile Include="ProgramaAuditoriaDlg.cpp" />
     <ClCompile Include="ProgramaDeAuditoriaView.cpp" />
+    <ClCompile Include="ProgressComboBox.cpp" />
     <ClCompile Include="ProveedorDlg.cpp" />
     <ClCompile Include="RecibosDeCajaView.cpp" />
     <ClCompile Include="RelacionDePropuestasView.cpp" />
     <ClCompile Include="RequisicionView.cpp" />
     <ClCompile Include="RevisionPorLaDireccionView.cpp" />
+    <ClCompile Include="StaticToolBar.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
@@ -275,12 +277,14 @@
     <ClInclude Include="PerfilDeCargoView.h" />
     <ClInclude Include="ProgramaAuditoriaDlg.h" />
     <ClInclude Include="ProgramaDeAuditoriaView.h" />
+    <ClInclude Include="ProgressComboBox.h" />
     <ClInclude Include="ProveedorDlg.h" />
     <ClInclude Include="RecibosDeCajaView.h" />
     <ClInclude Include="RelacionDePropuestasView.h" />
     <ClInclude Include="RequisicionView.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="RevisionPorLaDireccionView.h" />
+    <ClInclude Include="StaticToolBar.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Template.h" />
     <ClInclude Include="TemplateView.h" />

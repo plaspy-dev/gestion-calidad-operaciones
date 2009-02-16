@@ -57,6 +57,10 @@ BEGIN_MESSAGE_MAP(COrdenDeCompraView, CConectorFormView)
 	ON_BN_CLICKED(IDC_BMENOS, &COrdenDeCompraView::OnBnClickedBmenos)
 	ON_EN_CHANGE(IDC_EDESCUENTO, &COrdenDeCompraView::OnEnChangeEdescuento)
 	ON_EN_CHANGE(IDC_EIVA, &COrdenDeCompraView::OnEnChangeEiva)
+	ON_COMMAND(ID_FILE_PRINT, &COrdenDeCompraView::OnFilePrint)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, &COrdenDeCompraView::OnUpdateFilePrint)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &COrdenDeCompraView::OnUpdateFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &COrdenDeCompraView::OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -142,6 +146,7 @@ void COrdenDeCompraView::OnCbnSelchangeCproveedor()
 {
 	m_pConector->KillQuery(query_proveedor, this);
 	if(m_CBProveedor.SelectedIndex!=-1) {
+		m_szTelefono= m_szDireccion="";
 		CString temp;
 		temp.Format("SELECT telefono,direccion FROM proveedores WHERE id='%d'", m_CBProveedor.SelectedData);
 		m_pConector->Query(temp, query_proveedor, this);
@@ -190,9 +195,11 @@ LRESULT COrdenDeCompraView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCCompra.SetItemText(pos, 3, CEditFloat::GetFormatNumber(atof(query["cantidad"])*atof(query["vrunitario"])));
 			} else if(query.GetID()==query_proveedor) {
 				CString temp;
+				m_szDireccion= query["direccion"];
 				temp= query["direccion"];
 				if(!query["telefono"].IsEmpty()) 
 					temp+=" Teléfono(s): " + query["telefono"];
+				m_szTelefono= query["telefono"];
 				m_EDireccion.Text=  temp;
 			} else if(query.GetID()==query_proveedores) {
 				m_CBProveedor.SetItemData(m_CBProveedor.AddString(query["nombre"]), atoi(query["id"]));
@@ -357,4 +364,69 @@ void COrdenDeCompraView::OnEnChangeEiva()
 	total-=atof(m_EDescuento.GetCleanNumero());
 	total+=atof(m_EIVA.GetCleanNumero());
 	m_ETotal.SetNumero(total);
+}
+
+void COrdenDeCompraView::OnPrepareToPrint() {
+
+	CString temp;
+
+	m_pHtmlPrint["$numero"]=m_ENumero.Text;
+	m_DTFecha.GetWindowText(temp);
+	m_pHtmlPrint["$fecha"]=temp;
+	m_pHtmlPrint["$proveedor"]=m_CBProveedor.Text;
+	m_pHtmlPrint["$direccion"]=m_szDireccion;
+	m_pHtmlPrint["$telefono"]=m_szTelefono;
+	m_pHtmlPrint["$cotizacion"]=m_ENoCotizacion.Text;
+
+	for(int i=0; i<m_LCCompra.GetItemCount(); i++) {
+
+		temp.Format("$cantidad[%d]", i);
+		m_pHtmlPrint[temp]=m_LCCompra.GetItemText(i, 0);
+		temp.Format("$concepto[%d]", i);
+		m_pHtmlPrint[temp]=m_LCCompra.GetItemText(i, 1);
+		temp.Format("$valor[%d]", i);
+		m_pHtmlPrint[temp]=m_LCCompra.GetItemText(i, 2);
+		temp.Format("$valort[%d]", i);
+		m_pHtmlPrint[temp]=m_LCCompra.GetItemText(i, 3);
+	}
+
+	for(int i=m_LCCompra.GetItemCount(); i<10; i++) {
+
+		temp.Format("$cantidad[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$concepto[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$valor[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$valort[%d]", i);
+		m_pHtmlPrint[temp]="";
+	}
+
+	m_pHtmlPrint["$garantia"]=m_EGarantia.Text;
+	m_DTEntrega.GetWindowText(temp);
+	m_pHtmlPrint["$entrega"]=temp;
+	temp= m_CAprobado.GetCheck() ? "Si" : "No";
+	m_pHtmlPrint["$aprobado"]=temp;
+	m_pHtmlPrint["$observaciones"]=m_EObservaciones.Text;
+	m_pHtmlPrint["$subtotal"]=m_ESubTotal.Text;
+	m_pHtmlPrint["$descuento"]=m_EDescuento.Text;
+	m_pHtmlPrint["$iva"]=m_EIVA.Text;
+	m_pHtmlPrint["$total"]=m_ETotal.Text;
+}
+
+void COrdenDeCompraView::OnFilePrint()
+{
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\ordendecompra.html"), m_pUsuario3->GetNombreCompleto());
+}
+
+void COrdenDeCompraView::OnUpdateFilePrint(CCmdUI *pCmdUI)
+{
+	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+}
+
+void COrdenDeCompraView::OnFilePrintPreview()
+{
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrintPreview(this, CApplicacion::GetAppPath("impresion\\ordendecompra.html"), m_pUsuario3->GetNombreCompleto());
 }

@@ -5,6 +5,7 @@
 #include "Template.h"
 #include "FacturaView.h"
 # include "FiltroDlg.h"
+# include <math.h>
 
 // CFacturaView
 
@@ -57,6 +58,10 @@ BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
 	ON_EN_CHANGE(IDC_ERETENCION, &CFacturaView::OnEnChangeEretencion)
 	ON_EN_CHANGE(IDC_ERETEIVA, &CFacturaView::OnEnChangeEretencion)
 	ON_EN_CHANGE(IDC_ERETEICA, &CFacturaView::OnEnChangeEretencion)
+	ON_COMMAND(ID_FILE_PRINT, &CFacturaView::OnFilePrint)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, &CFacturaView::OnUpdateFilePrint)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &CFacturaView::OnUpdateFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CFacturaView::OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -75,7 +80,6 @@ void CFacturaView::Dump(CDumpContext& dc) const
 }
 #endif
 #endif //_DEBUG
-
 
 // CFacturaView message handlers
 void CFacturaView::OnInitialUpdate()
@@ -173,6 +177,15 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				items+="valor";
 
 				m_pConector->Query(items.GetSelect("factura='" + m_szCurrentID + "'"), query_conceptos, this);
+
+				m_szNIT= m_szNombreCliente="";
+				CQuery cliente("contratos"); 
+
+				cliente["nit"]="entidades.nit";
+				cliente["nombre"]="entidades.nombre";
+				
+				m_pConector->Query(cliente.GetSelect("contratos.id='" + query["contrato"] + "'", "LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_cliente, this);
+
 			} else if(query.GetID()==query_conceptos) {
 
 				int pos= m_LCConcepto.AddItem(query["concepto"]);
@@ -180,6 +193,10 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCConcepto.SetItemData(pos, atoi(query["id"]));
 			} else if(query.GetID()==query_contratos) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
+			} else if(query.GetID()==query_cliente) {
+
+				m_szNIT= query["nit"];
+				m_szNombreCliente= query["nombre"];
 			}
 			break;
 		case QUERY_END:
@@ -389,4 +406,50 @@ void CFacturaView::OnEnChangeEretencion()
 	subtotal-=atof(m_ERenteIVA.Number);
 	subtotal-=atof(m_EReteICA.Number);
 	m_ETotal.Number= subtotal;
+}
+
+void CFacturaView::OnFilePrint() {
+
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\factura.html"), m_pUsuario3->GetNombreCompleto());
+}
+
+void CFacturaView::OnUpdateFilePrint(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+}
+
+void CFacturaView::OnFilePrintPreview() {
+
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrintPreview(this, CApplicacion::GetAppPath("impresion\\factura.html"), m_pUsuario3->GetNombreCompleto());
+}
+
+void CFacturaView::OnPrepareToPrint() {
+
+	CString temp;
+
+	m_pHtmlPrint["$numero"]=m_ENumero.Text;
+	m_DTFecha.GetWindowText(temp);
+	m_pHtmlPrint["$fecha"]=temp;
+	m_pHtmlPrint["$cliente"]=m_szNombreCliente;
+	m_pHtmlPrint["$nit"]=m_szNIT;
+	
+	for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {
+		temp.Format("$concepto[%d]", i);
+		m_pHtmlPrint[temp]=m_LCConcepto.GetItemText(i, 0);
+		temp.Format("$valor[%d]", i);
+		m_pHtmlPrint[temp]=m_LCConcepto.GetItemText(i, 1);
+	}
+
+	for(int i=m_LCConcepto.GetItemCount(); i<10; i++) {
+		temp.Format("$concepto[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$valor[%d]", i);
+		m_pHtmlPrint[temp]="";
+	}
+	
+	m_pHtmlPrint["$iva"]=m_EIVA.Text;
+	m_pHtmlPrint["$total"]=m_ETotal.Text;
+	m_pHtmlPrint["$valorletras"]=CNumberClass::ToLetras(atof(m_ETotal.Number));
 }

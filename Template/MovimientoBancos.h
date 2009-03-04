@@ -14,6 +14,7 @@ class CMovimientoBancos : public CConectorFormView
 protected:
 	CMovimientoBancos();           // protected constructor used by dynamic creation
 	virtual ~CMovimientoBancos();
+	CHtmlPrint		m_pHtmlPrint;
 
 	enum {
 		query_cuentas=1,
@@ -56,6 +57,10 @@ public:
 	void OnEditar();
 	void OnEliminar();
 	CComboBoxXP m_CBContrato;
+	afx_msg void OnFilePrint();
+	afx_msg void OnUpdateFilePrint(CCmdUI *pCmdUI);
+	afx_msg void OnFilePrintPreview();
+	void OnPrepareToPrint();
 };
 
 

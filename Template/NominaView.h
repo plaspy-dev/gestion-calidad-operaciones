@@ -15,6 +15,7 @@ protected:
 	virtual ~CNominaView();
 	CString		m_szOldTime;
 	CString		m_szCurrentID;
+	CHtmlPrint		m_pHtmlPrint;
 	enum {
 		query_nomina=1,
 		query_empleados,
@@ -55,6 +56,8 @@ public:
 	CButtonXP m_BVerTodas;
 	afx_msg void OnBnClickedBver();
 	afx_msg void OnDestroy();
+	afx_msg void OnFilePrint();
+	afx_msg void OnUpdateFilePrint(CCmdUI *pCmdUI);
+	afx_msg void OnFilePrintPreview();
+	void OnPrepareToPrint();
 };
-
-

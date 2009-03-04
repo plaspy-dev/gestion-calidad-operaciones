@@ -44,6 +44,10 @@ BEGIN_MESSAGE_MAP(CNominaView, CConectorFormView)
 	ON_BN_CLICKED(IDC_BMAS, &CNominaView::OnBnClickedBmas)
 	ON_BN_CLICKED(IDC_BVER, &CNominaView::OnBnClickedBver)
 	ON_WM_DESTROY()
+	ON_COMMAND(ID_FILE_PRINT, &CNominaView::OnFilePrint)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, &CNominaView::OnUpdateFilePrint)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &CNominaView::OnUpdateFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CNominaView::OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -350,4 +354,71 @@ void CNominaView::OnDestroy()
 	m_DTDesde.GetTime(tiempo);
 	m_szOldTime=tiempo.GetFormatoMysql();
 	CConectorFormView::OnDestroy();
+}
+
+void CNominaView::OnFilePrint() {
+
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\nomina.html"), m_pUsuario3->GetNombreCompleto());
+}
+
+void CNominaView::OnUpdateFilePrint(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+}
+
+void CNominaView::OnFilePrintPreview() {
+
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrintPreview(this, CApplicacion::GetAppPath("impresion\\nomina.html"), m_pUsuario3->GetNombreCompleto());
+}
+
+void CNominaView::OnPrepareToPrint() {
+
+	CString temp;
+	CMyTime tiempo;
+
+	m_DTDesde.GetTime(tiempo);
+	m_pHtmlPrint["$desde"]=tiempo.GetFechaLargaFormat();
+	m_DTDesde.GetTime(tiempo);
+	m_pHtmlPrint["$hasta"]=tiempo.GetFechaLargaFormat();
+
+	for(int i=0; i<m_LCNomina.GetItemCount(); i++) {
+		temp.Format("$nombre[%d]", i);
+		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 0);
+		temp.Format("$quincena[%d]", i);
+		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 1);
+		temp.Format("$retencion[%d]", i);
+		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 2);
+		temp.Format("$transporte[%d]", i);
+		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 3);
+		temp.Format("$iss[%d]", i);
+		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 4);
+		temp.Format("$eps[%d]", i);
+		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 5);
+		temp.Format("$neto[%d]", i);
+		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 8);
+		temp.Format("$firma[%d]", i);
+		m_pHtmlPrint[temp]="______________________";
+	}
+
+	for(int i=m_LCNomina.GetItemCount(); i<10; i++) {
+
+		temp.Format("$nombre[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$quincena[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$retencion[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$transporte[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$iss[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$eps[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$neto[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$firma[%d]", i);
+		m_pHtmlPrint[temp]="";
+	}
 }

@@ -6,32 +6,32 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\error">
-      <UniqueIdentifier>{0bb7911b-d14a-4032-9e35-60e7e52044ce}</UniqueIdentifier>
+      <UniqueIdentifier>{24a6ec4a-aa73-411f-9e65-435d5350629c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Acciones preventivas">
-      <UniqueIdentifier>{8813c820-40d0-4c8c-b43b-82b87d1d8c1a}</UniqueIdentifier>
+      <UniqueIdentifier>{47d0034d-5c63-449c-abd0-014d65d17a86}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\acta de comite">
-      <UniqueIdentifier>{7117bcf0-c0ca-4a4b-b534-6dd5e6da8dc1}</UniqueIdentifier>
+      <UniqueIdentifier>{0ab02cd7-864b-4ce6-aa7f-eda24ad1d115}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Indicadores de gestion">
-      <UniqueIdentifier>{37f59737-a306-412d-9ec8-d836f951d710}</UniqueIdentifier>
+      <UniqueIdentifier>{6b3dd570-830b-433e-bcb5-9deedbdbfae0}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\error">
-      <UniqueIdentifier>{011ab165-c839-4f7f-a34d-7a45a4944b78}</UniqueIdentifier>
+      <UniqueIdentifier>{b9aa094b-cb47-45d8-a075-eeb10a3ff484}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\acciones preventivas">
-      <UniqueIdentifier>{c26ad487-b3c9-4516-a734-19ae26e273d6}</UniqueIdentifier>
+      <UniqueIdentifier>{8e0aee6e-eb1f-4498-ae74-85ca914e161e}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\acta de comite">
-      <UniqueIdentifier>{2e722520-aa6d-4d12-94f0-eb3ca3485b63}</UniqueIdentifier>
+      <UniqueIdentifier>{d49072ab-c771-4085-8088-84e0cfe9ceb4}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\Indicadores de  gestion">
-      <UniqueIdentifier>{549a27d4-fba8-4344-a5fc-e4ad1b461f71}</UniqueIdentifier>
+      <UniqueIdentifier>{b383fd3f-4c36-4ce5-835c-eef9a9ab9756}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>

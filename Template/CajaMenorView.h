@@ -15,6 +15,7 @@ protected:
 	virtual ~CCajaMenorView();
 	DWORD_PTR	m_dwCurrentCaja;
 	CMiscelaneosEx	m_pIDS;
+	CHtmlPrint		m_pHtmlPrint;
 	enum {
 		query_cajamenor=1,
 		query_insertar,
@@ -54,6 +55,10 @@ public:
 	afx_msg void OnNMClickLcajamenor(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnLvnKeydownLcajamenor(NMHDR *pNMHDR, LRESULT *pResult);
 	void UpdateAutorizacion(int index);
+	afx_msg void OnFilePrint();
+	afx_msg void OnUpdateFilePrint(CCmdUI *pCmdUI);
+	afx_msg void OnFilePrintPreview();
+	void OnPrepareToPrint();
 };
 
 

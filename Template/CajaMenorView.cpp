@@ -44,6 +44,10 @@ BEGIN_MESSAGE_MAP(CCajaMenorView, CConectorFormView)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_NOTIFY(NM_CLICK, IDC_LCAJAMENOR, &CCajaMenorView::OnNMClickLcajamenor)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LCAJAMENOR, &CCajaMenorView::OnLvnKeydownLcajamenor)
+	ON_COMMAND(ID_FILE_PRINT, &CCajaMenorView::OnFilePrint)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, &CCajaMenorView::OnUpdateFilePrint)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &CCajaMenorView::OnUpdateFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CCajaMenorView::OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 // CCajaMenorView diagnostics
@@ -351,4 +355,29 @@ void CCajaMenorView::OnLvnKeydownLcajamenor(NMHDR *pNMHDR, LRESULT *pResult)
 		m_LCCaja.SetCheck(m_LCCaja.SelectedIndex, !m_LCCaja.GetCheck(m_LCCaja.SelectedIndex));
 	}
 	*pResult = 0;
+}
+
+void CCajaMenorView::OnFilePrint() {
+
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\cajamenor.html"), m_pUsuario3->GetNombreCompleto());
+}
+
+void CCajaMenorView::OnUpdateFilePrint(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(m_LCCaja.GetItemCount());
+}
+
+void CCajaMenorView::OnFilePrintPreview() {
+
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrintPreview(this, CApplicacion::GetAppPath("impresion\\cajamenor.html"), m_pUsuario3->GetNombreCompleto());
+}
+
+void CCajaMenorView::OnPrepareToPrint() {
+
+	CString temp;
+
+	m_pHtmlPrint["$fechaactual"]=CMyTime(true).GetFecha();
+	m_pHtmlPrint.AddLista("cajamenor", &m_LCCaja);
 }

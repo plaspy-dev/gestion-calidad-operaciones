@@ -187,6 +187,13 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	m_wndStatusBar.SetWidth(3, 100);
 
 	m_DefaultNewMenu.LoadToolBar(IDR_MAINFRAME, NULL);
+
+	m_LogoMdiClientWnd.SetFlash(CApplicacion::GetAppPath( AfxGetApp()->GetProfileString("swfop", "archivo", "logo.swf")), 
+		AfxGetApp()->GetProfileInt("swfop", "ancho", 456),
+		AfxGetApp()->GetProfileInt("swfop", "alto", 238),
+		AfxGetApp()->GetProfileInt("swfop", "bkcolor", -1)
+		);
+
 	// Preserve the installation-path update from the archived Componentes DLL.
 #if defined(ENABLE_ARCHIVED_INSTALL_REGISTRATION)
 	TCHAR executablePath[MAX_PATH];

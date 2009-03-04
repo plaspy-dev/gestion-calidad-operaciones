@@ -378,29 +378,7 @@ void COrdenDeCompraView::OnPrepareToPrint() {
 	m_pHtmlPrint["$telefono"]=m_szTelefono;
 	m_pHtmlPrint["$cotizacion"]=m_ENoCotizacion.Text;
 
-	for(int i=0; i<m_LCCompra.GetItemCount(); i++) {
-
-		temp.Format("$cantidad[%d]", i);
-		m_pHtmlPrint[temp]=m_LCCompra.GetItemText(i, 0);
-		temp.Format("$concepto[%d]", i);
-		m_pHtmlPrint[temp]=m_LCCompra.GetItemText(i, 1);
-		temp.Format("$valor[%d]", i);
-		m_pHtmlPrint[temp]=m_LCCompra.GetItemText(i, 2);
-		temp.Format("$valort[%d]", i);
-		m_pHtmlPrint[temp]=m_LCCompra.GetItemText(i, 3);
-	}
-
-	for(int i=m_LCCompra.GetItemCount(); i<10; i++) {
-
-		temp.Format("$cantidad[%d]", i);
-		m_pHtmlPrint[temp]="";
-		temp.Format("$concepto[%d]", i);
-		m_pHtmlPrint[temp]="";
-		temp.Format("$valor[%d]", i);
-		m_pHtmlPrint[temp]="";
-		temp.Format("$valort[%d]", i);
-		m_pHtmlPrint[temp]="";
-	}
+	m_pHtmlPrint.AddLista("ordendecompra", &m_LCCompra);
 
 	m_pHtmlPrint["$garantia"]=m_EGarantia.Text;
 	m_DTEntrega.GetWindowText(temp);

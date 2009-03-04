@@ -46,6 +46,10 @@ BEGIN_MESSAGE_MAP(CMovimientoBancos, CConectorFormView)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_COMMAND(2000,OnEditar)
 	ON_COMMAND(2001,OnEliminar)
+	ON_COMMAND(ID_FILE_PRINT, &CMovimientoBancos::OnFilePrint)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, &CMovimientoBancos::OnUpdateFilePrint)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &CMovimientoBancos::OnUpdateFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CMovimientoBancos::OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -72,6 +76,8 @@ void CMovimientoBancos::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
 	GetDocument()->SetTitle("Movimiento de bancos");
+
+	m_LCCheques.ModifyStyleEx(0, LVS_EX_FULLROWSELECT);
 
 	m_LCCheques.AddColumn("Fecha", CListCtrlXP::tipocol_fechahora);
 	m_LCCheques.AddColumn("Cuenta");
@@ -374,4 +380,43 @@ LRESULT CMovimientoBancos::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			break;
 	}
 	return 0;
+}
+
+
+void CMovimientoBancos::OnPrepareToPrint() {
+
+	CString temp;
+	CMyTime tiempo;
+	m_DTFecha.GetTime(tiempo);
+
+	m_pHtmlPrint["$ano"]=tiempo.Format("%Y");
+	m_pHtmlPrint["$mes"]=tiempo.Format("%m");
+	m_pHtmlPrint["$dia"]=tiempo.Format("%d");
+	m_pHtmlPrint["$beneficiario"]=m_EBeneficiario.Text;
+	m_pHtmlPrint["$valorenletras"]=CNumberClass::ToLetras(atof(m_EValor.Number))+ " pesos";
+	m_pHtmlPrint["$valor"]=m_EValor.Text;
+	temp.Format("%d", m_dwCurrentID);
+	m_pHtmlPrint["$numero"]=temp;
+	m_pHtmlPrint["$puc"]="";
+	m_pHtmlPrint["$concepto"]=m_EConcepto.Text;
+	m_pHtmlPrint["$valor"]=m_EValor.Text;
+	m_pHtmlPrint["$banco"]=m_CBCuenta.Text;
+	m_pHtmlPrint["$cheque"]=m_ECheque.Text;
+}
+
+void CMovimientoBancos::OnFilePrint()
+{
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());
+}
+
+void CMovimientoBancos::OnUpdateFilePrint(CCmdUI *pCmdUI)
+{
+	pCmdUI->Enable(m_dwCurrentID);
+}
+
+void CMovimientoBancos::OnFilePrintPreview()
+{
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrintPreview(this, CApplicacion::GetAppPath("impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());
 }

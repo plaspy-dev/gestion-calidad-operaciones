@@ -66,6 +66,9 @@ BEGIN_MESSAGE_MAP(CActaComiteView, CConectorFormView)
 	ON_COMMAND(2001,OnBnClickedBdelparticipante)
 	ON_COMMAND(3002,OnBnClickedBdelagenda)
 	ON_COMMAND(4003,OnBnClickedBdeldesarrollo)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LAGENDA, &CActaComiteView::OnLvnKeydownLagenda)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LDESARROLLO, &CActaComiteView::OnLvnKeydownLdesarrollo)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LPARTICIPANTES, &CActaComiteView::OnLvnKeydownLparticipantes)
 END_MESSAGE_MAP()
 
 
@@ -122,6 +125,7 @@ void CActaComiteView::OnInitialUpdate()
 	m_LCDesarrollo.Mensaje="No hay temas";
 	
 	
+	m_CBContrato.AddString("Oficina central");
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
@@ -160,6 +164,8 @@ LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EPreventivas.Text= query["preventivas"];
 				tiempo.SetStringDateTime(query["proxima"]);
 				m_DTProxima.SetTime(tiempo);
+
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCParticipante.Mensaje="Cargando participantes";
 				CQuery participantes("participantes_acta_comite_" + m_szProceso);
@@ -233,8 +239,10 @@ void CActaComiteView::OnBnClickedBdelparticipante()
 	if(m_LCParticipante.SelectedIndex==-1)
 		return;
 	if(m_LCParticipante.GetItemData(m_LCParticipante.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM participantes_acta_comite_" + m_szProceso + " WHERE id='%d'", m_LCParticipante.GetItemData(m_LCParticipante.SelectedIndex));
 		m_pConector->Query(temp);
@@ -257,8 +265,10 @@ void CActaComiteView::OnBnClickedBdelagenda()
 	if(m_LCAgenda.SelectedIndex==-1)
 		return;
 	if(m_LCAgenda.GetItemData(m_LCAgenda.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM actividades_acta_comite_" + m_szProceso + "  WHERE id='%d'", m_LCAgenda.GetItemData(m_LCAgenda.SelectedIndex));
 		m_pConector->Query(temp);
@@ -276,8 +286,10 @@ void CActaComiteView::OnBnClickedBdeldesarrollo()
 	if(m_LCDesarrollo.SelectedIndex==-1)
 		return;
 	if(m_LCDesarrollo.GetItemData(m_LCDesarrollo.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM desarrollo_acta_comite_" + m_szProceso + " WHERE id='%d'", m_LCDesarrollo.GetItemData(m_LCDesarrollo.SelectedIndex));
 		m_pConector->Query(temp);
@@ -510,5 +522,29 @@ void CActaComiteView::OnNMDblclkLagenda(NMHDR *pNMHDR, LRESULT *pResult)
 {
 	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
 	OnEditarAgenda();
+	*pResult = 0;
+}
+
+void CActaComiteView::OnLvnKeydownLagenda(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBdelagenda();
+	*pResult = 0;
+}
+
+void CActaComiteView::OnLvnKeydownLdesarrollo(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBdeldesarrollo();
+	*pResult = 0;
+}
+
+void CActaComiteView::OnLvnKeydownLparticipantes(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBdelparticipante();
 	*pResult = 0;
 }

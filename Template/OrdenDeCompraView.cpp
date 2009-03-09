@@ -61,6 +61,7 @@ BEGIN_MESSAGE_MAP(COrdenDeCompraView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, &COrdenDeCompraView::OnUpdateFilePrint)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &COrdenDeCompraView::OnUpdateFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &COrdenDeCompraView::OnFilePrintPreview)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LCOMPRA, &COrdenDeCompraView::OnLvnKeydownLcompra)
 END_MESSAGE_MAP()
 
 
@@ -178,6 +179,7 @@ LRESULT COrdenDeCompraView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EGarantia.Text= query["garantia"];
 				m_DTEntrega.SetTime(CMyTime(query["entrega"]));
 				m_CAprobado.SetCheck(atoi(query["aprobado"]));
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCCompra.Mensaje="Cargando objetos";
 				CQuery descripcion("descripcion_orden_de_compra");
@@ -341,8 +343,10 @@ void COrdenDeCompraView::OnBnClickedBmenos() {
 	if(m_LCCompra.SelectedIndex==-1)
 		return;
 	if(m_LCCompra.GetItemData(m_LCCompra.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM descripcion_orden_de_compra WHERE id='%d'", m_LCCompra.GetItemData(m_LCCompra.SelectedIndex));
 		m_pConector->Query(temp);
@@ -407,4 +411,12 @@ void COrdenDeCompraView::OnFilePrintPreview()
 {
 	OnPrepareToPrint();
 	m_pHtmlPrint.OnPrintPreview(this, CApplicacion::GetAppPath("impresion\\ordendecompra.html"), m_pUsuario3->GetNombreCompleto());
+}
+
+void COrdenDeCompraView::OnLvnKeydownLcompra(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

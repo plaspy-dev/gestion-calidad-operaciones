@@ -50,6 +50,7 @@ BEGIN_MESSAGE_MAP(CMovimientoBancos, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, &CMovimientoBancos::OnUpdateFilePrint)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &CMovimientoBancos::OnUpdateFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CMovimientoBancos::OnFilePrintPreview)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LCHEQUES, &CMovimientoBancos::OnLvnKeydownLcheques)
 END_MESSAGE_MAP()
 
 
@@ -103,6 +104,7 @@ void CMovimientoBancos::OnInitialUpdate()
 	query+="descripcion";
 	m_pConector->Query(query.GetSelect("nReservado=7 AND (szReservado IS NULL OR szReservado!=-1)"), query_cuentas, this);
 
+	m_CBContrato.AddString("Oficina central");
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
@@ -274,6 +276,7 @@ void CMovimientoBancos::OnEditar() {
 	else m_EValor.SetNumero(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos, 8)));
 
 	m_BAceptar.SetWindowText("&Editar");
+	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 }
 
 void CMovimientoBancos::OnEliminar() {
@@ -282,9 +285,10 @@ void CMovimientoBancos::OnEliminar() {
 		return;
 
 	if(m_LCCheques.GetItemData(m_LCCheques.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
-
+		}
 		CString temp;
 		temp.Format("DELETE FROM cheque WHERE id='%d'", m_LCCheques.GetItemData(m_LCCheques.SelectedIndex));
 		m_pConector->Query(temp);
@@ -392,6 +396,7 @@ void CMovimientoBancos::OnPrepareToPrint() {
 	m_pHtmlPrint["$ano"]=tiempo.Format("%Y");
 	m_pHtmlPrint["$mes"]=tiempo.Format("%m");
 	m_pHtmlPrint["$dia"]=tiempo.Format("%d");
+	m_pHtmlPrint["$fecha"]= tiempo.GetFecha();
 	m_pHtmlPrint["$beneficiario"]=m_EBeneficiario.Text;
 	m_pHtmlPrint["$valorenletras"]=CNumberClass::ToLetras(atof(m_EValor.Number))+ " pesos";
 	m_pHtmlPrint["$valor"]=m_EValor.Text;
@@ -399,7 +404,6 @@ void CMovimientoBancos::OnPrepareToPrint() {
 	m_pHtmlPrint["$numero"]=temp;
 	m_pHtmlPrint["$puc"]="";
 	m_pHtmlPrint["$concepto"]=m_EConcepto.Text;
-	m_pHtmlPrint["$valor"]=m_EValor.Text;
 	m_pHtmlPrint["$banco"]=m_CBCuenta.Text;
 	m_pHtmlPrint["$cheque"]=m_ECheque.Text;
 }
@@ -407,7 +411,7 @@ void CMovimientoBancos::OnPrepareToPrint() {
 void CMovimientoBancos::OnFilePrint()
 {
 	OnPrepareToPrint();
-	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());
+	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath(m_CBTipo.SelectedData==1 ? "impresion\\notadebito.html" : "impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());
 }
 
 void CMovimientoBancos::OnUpdateFilePrint(CCmdUI *pCmdUI)
@@ -418,5 +422,13 @@ void CMovimientoBancos::OnUpdateFilePrint(CCmdUI *pCmdUI)
 void CMovimientoBancos::OnFilePrintPreview()
 {
 	OnPrepareToPrint();
-	m_pHtmlPrint.OnPrintPreview(this, CApplicacion::GetAppPath("impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());
+	m_pHtmlPrint.OnPrintPreview(this, CApplicacion::GetAppPath(m_CBTipo.SelectedData==1 ? "impresion\\notadebito.html" : "impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());
+}
+
+void CMovimientoBancos::OnLvnKeydownLcheques(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnEliminar();
+	*pResult = 0;
 }

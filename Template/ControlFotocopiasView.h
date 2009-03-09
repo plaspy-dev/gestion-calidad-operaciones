@@ -56,6 +56,7 @@ public:
 	void OnEditar();
 	CComboBoxXP m_CBSolicitante;
 	afx_msg void OnCbnSelchangeCsolicitante();
+	afx_msg void OnLvnKeydownLfotocopias(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

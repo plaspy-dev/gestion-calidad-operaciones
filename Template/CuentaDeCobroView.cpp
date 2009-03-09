@@ -50,6 +50,11 @@ BEGIN_MESSAGE_MAP(CCuentaDeCobroView, CConectorFormView)
 	ON_MESSAGE(WM_MYSQL,OnMySQLMessage)
 	ON_MESSAGE(WM_LISTANOTIFICACIONEX, OnListaNotificacion)
 	ON_BN_CLICKED(IDC_BFILTRO, &CCuentaDeCobroView::OnBnClickedBfiltro)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LCONCEPTO, &CCuentaDeCobroView::OnLvnKeydownLconcepto)
+	ON_COMMAND(ID_FILE_PRINT, &CCuentaDeCobroView::OnFilePrint)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, &CCuentaDeCobroView::OnUpdateFilePrint)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &CCuentaDeCobroView::OnUpdateFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CCuentaDeCobroView::OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -90,6 +95,7 @@ void CCuentaDeCobroView::OnInitialUpdate()
 	m_LCConcepto.Init();
 
 
+	m_CBContrato.AddString("Oficina central");
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
@@ -146,6 +152,7 @@ LRESULT CCuentaDeCobroView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ESubtotal.Number= query["subtotal"];
 				m_ETotal.Number= query["total"];
 				m_EObservaciones.Text= query["observaciones"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCConcepto.Mensaje="Cargando conceptos";
 
@@ -156,6 +163,15 @@ LRESULT CCuentaDeCobroView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				items+="valor";
 
 				m_pConector->Query(items.GetSelect("cuenta='" + m_szCurrentID + "'"), query_conceptos, this);
+
+				m_szNIT= m_szNombreCliente="";
+				CQuery cliente("contratos"); 
+
+				cliente["nit"]="entidades.nit";
+				cliente["nombre"]="entidades.nombre";
+
+				m_pConector->Query(cliente.GetSelect("contratos.id='" + query["contrato"] + "'", "LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_cliente, this);
+
 			} else if(query.GetID()==query_conceptos) {
 
 				int pos= m_LCConcepto.AddItem(query["concepto"]);
@@ -163,6 +179,10 @@ LRESULT CCuentaDeCobroView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCConcepto.SetItemData(pos, atoi(query["id"]));
 			} else if(query.GetID()==query_contratos) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
+			} else if(query.GetID()==query_cliente) {
+
+				m_szNIT= query["nit"];
+				m_szNombreCliente= query["nombre"];
 			}
 			break;
 		case QUERY_END:
@@ -216,8 +236,10 @@ void CCuentaDeCobroView::OnBnClickedBmenos()
 		return;
 	if(m_LCConcepto.GetItemData(m_LCConcepto.SelectedIndex)) {
 
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 
 		CString temp;
 		temp.Format("DELETE FROM cuenta_de_cobro_items WHERE id='%d'", m_LCConcepto.GetItemData(m_LCConcepto.SelectedIndex));
@@ -315,7 +337,7 @@ void CCuentaDeCobroView::OnBnClickedBfiltro()
 
 	query["Número"]="cuenta_de_cobro.id";
 	query["Fecha"]="cuenta_de_cobro.fecha";
-	query["Contrato"]= "CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	query["Contrato"]= "IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central')";
 	query["Total"]="cuenta_de_cobro.total";
 
 	CString temp;
@@ -327,4 +349,58 @@ void CCuentaDeCobroView::OnBnClickedBfiltro()
 		m_ENumero.Text= dlg.GetSeleccion();
 		OnEnKillfocusEnumero();
 	}
+}
+
+void CCuentaDeCobroView::OnLvnKeydownLconcepto(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
+}
+
+
+void CCuentaDeCobroView::OnFilePrint() {
+
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\cuentadecobro.html"), m_pUsuario3->GetNombreCompleto());
+}
+
+void CCuentaDeCobroView::OnUpdateFilePrint(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+}
+
+void CCuentaDeCobroView::OnFilePrintPreview() {
+
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrintPreview(this, CApplicacion::GetAppPath("impresion\\cuentadecobro.html"), m_pUsuario3->GetNombreCompleto());
+}
+
+void CCuentaDeCobroView::OnPrepareToPrint() {
+
+	CString temp;
+
+	m_pHtmlPrint["$numero"]=m_ENumero.Text;
+	m_DTFecha.GetWindowText(temp);
+	m_pHtmlPrint["$fecha"]=temp;
+	m_pHtmlPrint["$cliente"]=m_szNombreCliente;
+	m_pHtmlPrint["$nit"]=m_szNIT;
+
+	for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {
+		temp.Format("$concepto[%d]", i);
+		m_pHtmlPrint[temp]=m_LCConcepto.GetItemText(i, 0);
+		temp.Format("$valor[%d]", i);
+		m_pHtmlPrint[temp]=m_LCConcepto.GetItemText(i, 1);
+	}
+
+	for(int i=m_LCConcepto.GetItemCount(); i<10; i++) {
+		temp.Format("$concepto[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$valor[%d]", i);
+		m_pHtmlPrint[temp]="";
+	}
+
+	m_pHtmlPrint["$total"]=m_ETotal.Text;
+	m_pHtmlPrint["$valorletras"]=CNumberClass::ToLetras(atof(m_ETotal.Number));
 }

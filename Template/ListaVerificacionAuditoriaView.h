@@ -64,6 +64,7 @@ public:
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	CButtonXP m_BFiltro;
 	afx_msg void OnBnClickedBfiltro();
+	afx_msg void OnLvnKeydownLlista(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

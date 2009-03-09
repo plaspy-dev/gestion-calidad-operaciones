@@ -61,6 +61,7 @@ BEGIN_MESSAGE_MAP(CIndicadoresDeGestionView, CConectorFormView)
 	ON_BN_CLICKED(IDC_BFILTRAR, &CIndicadoresDeGestionView::OnBnClickedBfiltrar)
 	ON_CBN_KILLFOCUS(IDC_CCONTRATO, &CIndicadoresDeGestionView::OnCbnKillfocusCcontrato)
 	ON_CBN_KILLFOCUS(IDC_CPROCESO, &CIndicadoresDeGestionView::OnCbnKillfocusCproceso)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LDEFINICIONES, &CIndicadoresDeGestionView::OnLvnKeydownLdefiniciones)
 END_MESSAGE_MAP()
 
 
@@ -122,6 +123,7 @@ void CIndicadoresDeGestionView::OnInitialUpdate()
 	m_LCDefiniciones.AutoSizeColumns();
 	m_LCDefiniciones.Mensaje="No hay objetivos";
 
+	m_CBContrato.AddString("Oficina central");
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
@@ -332,6 +334,7 @@ LRESULT CIndicadoresDeGestionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) 
 				m_CBContrato.SelectedData=atoi(query["contrato"]);
 				m_EResponsable.Text=query["responsable"];
 				m_CBProceso.Text= query["proceso"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCDefiniciones.Mensaje="Cargando objetivos";
 
@@ -409,8 +412,10 @@ void CIndicadoresDeGestionView::OnEliminar() {
 	if(m_LCDefiniciones.SelectedIndex==-1)
 		return;
 	if(m_LCDefiniciones.GetItemData(m_LCDefiniciones.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM objetivos_indicadores_gestion WHERE id='%d'", m_LCDefiniciones.GetItemData(m_LCDefiniciones.SelectedIndex));
 		m_pConector->Query(temp);
@@ -453,7 +458,7 @@ void CIndicadoresDeGestionView::OnBnClickedBfiltrar()
 	CQuery query("indicadores_gestion");
 
 	query["Número"]="indicadores_gestion.id";
-	query["Contrato"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	query["Contrato"]="IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central')";
 	query["Responsable"]="indicadores_gestion.responsable";
 	query["Proceso"]="indicadores_gestion.proceso";
 
@@ -465,4 +470,11 @@ void CIndicadoresDeGestionView::OnBnClickedBfiltrar()
 		m_szOldNumero= dlg.GetSeleccion();
 		OnEnKillfocusEnumero();
 	}
+}
+void CIndicadoresDeGestionView::OnLvnKeydownLdefiniciones(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnEliminar();
+	*pResult = 0;
 }

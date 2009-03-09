@@ -88,6 +88,11 @@ BEGIN_MESSAGE_MAP(CVerificacionDeOpcionesDeContratacionView, CConectorFormView)
 	ON_COMMAND(6000,OnEditarPersonal)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_BN_CLICKED(IDC_BFILTRAR, &CVerificacionDeOpcionesDeContratacionView::OnBnClickedBfiltrar)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LFECHAS, &CVerificacionDeOpcionesDeContratacionView::OnLvnKeydownLfechas)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LINDICES, &CVerificacionDeOpcionesDeContratacionView::OnLvnKeydownLindices)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LINSCRIPCIONES, &CVerificacionDeOpcionesDeContratacionView::OnLvnKeydownLinscripciones)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LPERSONAL, &CVerificacionDeOpcionesDeContratacionView::OnLvnKeydownLpersonal)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LREQUISITOS, &CVerificacionDeOpcionesDeContratacionView::OnLvnKeydownLrequisitos)
 END_MESSAGE_MAP()
 
 // CVerificacionDeOpcionesDeContratacionView diagnostics
@@ -217,6 +222,7 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 				m_EKResidual.SetNumero(query["kresidual"]);
 				m_EKResidualARQ.SetNumero(query["kresidualarq"]);
 				m_EObservaciones.Text=query["observaciones"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				CString temp;
 				temp.Format("'%s'", m_szCurrentID);
@@ -440,8 +446,10 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmenosfechas()
 		return;
 	if(m_LCFechas.GetItemData(m_LCFechas.SelectedIndex)) {
 
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM fechas_verifiacion_opciones_contratacion WHERE id='%d'", m_LCFechas.GetItemData(m_LCFechas.SelectedIndex));
 		m_pConector->Query(temp);
@@ -459,8 +467,10 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmenosrup()
 	if(m_LCRUP.SelectedIndex==-1)
 		return;
 	if(m_LCRUP.GetItemData(m_LCRUP.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM rup_verifiacion_opciones_contratacion WHERE id='%d'", m_LCRUP.GetItemData(m_LCRUP.SelectedIndex));
 		m_pConector->Query(temp);
@@ -479,8 +489,10 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmenosindices()
 		return;
 	if(m_LCIndices.GetItemData(m_LCIndices.SelectedIndex)) {
 
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM indices_verifiacion_opciones_contratacion WHERE id='%d'", m_LCIndices.GetItemData(m_LCIndices.SelectedIndex));
 		m_pConector->Query(temp);
@@ -499,8 +511,10 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmenosrequisitos()
 		return;
 	if(m_LCExperiencia.GetItemData(m_LCExperiencia.SelectedIndex)) {
 
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM experiencia_verifiacion_opciones_contratacion WHERE id='%d'", m_LCExperiencia.GetItemData(m_LCExperiencia.SelectedIndex));
 		m_pConector->Query(temp);
@@ -519,8 +533,10 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmenospersonal()
 		return;
 	if(m_LCPersonal.GetItemData(m_LCPersonal.SelectedIndex)) {
 
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM personal_verifiacion_opciones_contratacion WHERE id='%d'", m_LCPersonal.GetItemData(m_LCPersonal.SelectedIndex));
 		m_pConector->Query(temp);
@@ -718,4 +734,44 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBfiltrar()
 		m_ENumero.Text= dlg.GetSeleccion();
 		OnEnKillfocusEnumero();
 	}
+}
+
+void CVerificacionDeOpcionesDeContratacionView::OnLvnKeydownLfechas(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenosfechas();
+	*pResult = 0;
+}
+
+void CVerificacionDeOpcionesDeContratacionView::OnLvnKeydownLindices(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenosindices();
+	*pResult = 0;
+}
+
+void CVerificacionDeOpcionesDeContratacionView::OnLvnKeydownLinscripciones(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenosrup();
+	*pResult = 0;
+}
+
+void CVerificacionDeOpcionesDeContratacionView::OnLvnKeydownLpersonal(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenospersonal();
+	*pResult = 0;
+}
+
+void CVerificacionDeOpcionesDeContratacionView::OnLvnKeydownLrequisitos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenosrequisitos();
+	*pResult = 0;
 }

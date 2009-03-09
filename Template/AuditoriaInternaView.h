@@ -61,6 +61,7 @@ public:
 	void OnEditar();
 	CButtonXP m_BFiltro;
 	afx_msg void OnBnClickedBfiltro();
+	afx_msg void OnLvnKeydownLitinerario(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

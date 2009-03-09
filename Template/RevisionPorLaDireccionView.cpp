@@ -53,6 +53,7 @@ BEGIN_MESSAGE_MAP(CRevisionPorLaDireccionView, CConectorFormView)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_COMMAND(2000,OnEditar)
 	ON_COMMAND(2001, OnBnClickedBmenos)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LACCIONES, &CRevisionPorLaDireccionView::OnLvnKeydownLacciones)
 END_MESSAGE_MAP()
 
 
@@ -174,8 +175,10 @@ void CRevisionPorLaDireccionView::OnBnClickedBmenos()
 	if(m_LCAcciones.SelectedIndex==-1)
 		return;
 	if(m_LCAcciones.GetItemData(m_LCAcciones.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM acciones_revision_direccion WHERE id='%d'", m_LCAcciones.GetItemData(m_LCAcciones.SelectedIndex));
 		m_pConector->Query(temp);
@@ -270,6 +273,7 @@ LRESULT CRevisionPorLaDireccionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam
 				m_ECorrectivas.Text= query["accionescorrectivas"];
 				m_EPreventivas.Text= query["accionespreventivas"];
 				m_EFortalezas.Text= query["fortalezas"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCAcciones.Mensaje="Cargando acciones";
 
@@ -301,3 +305,11 @@ LRESULT CRevisionPorLaDireccionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam
 	return 0;
 }
 
+
+void CRevisionPorLaDireccionView::OnLvnKeydownLacciones(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
+}

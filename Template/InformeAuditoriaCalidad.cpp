@@ -51,6 +51,7 @@ BEGIN_MESSAGE_MAP(CInformeAuditoriaCalidad, CConectorFormView)
 	ON_COMMAND(2000, OnEditar)
 	ON_COMMAND(2001, OnBnClickedBmenos)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LAUDITORES, &CInformeAuditoriaCalidad::OnLvnKeydownLauditores)
 END_MESSAGE_MAP()
 
 
@@ -162,6 +163,7 @@ LRESULT CInformeAuditoriaCalidad::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EFortalezas.Text= query["fortalezas"];
 				m_EDebilidades.Text= query["debilidades"];
 				m_EPosibilidades.Text= query["mejoras"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCAuditores.Mensaje="Cargando auditores";
 				CQuery auditores("auditores_informe_auditoria_interna");
@@ -232,8 +234,10 @@ void CInformeAuditoriaCalidad::OnBnClickedBmenos()
 	if(m_LCAuditores.SelectedIndex==-1)
 		return;
 	if(m_LCAuditores.GetItemData(m_LCAuditores.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM auditores_informe_auditoria_interna WHERE id='%d'", m_LCAuditores.GetItemData(m_LCAuditores.SelectedIndex));
 		m_pConector->Query(temp);
@@ -296,4 +300,12 @@ void CInformeAuditoriaCalidad::OnBnClickedCancel()
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM informe_auditoria_interna", query_numero, this);
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	Clean();
+}
+
+void CInformeAuditoriaCalidad::OnLvnKeydownLauditores(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

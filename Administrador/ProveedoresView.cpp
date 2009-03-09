@@ -166,6 +166,7 @@ void CProveedoresView::OnEditar() {
 	m_CBTipo.Text= m_LCEntidades.GetItemText(index,5);
 	m_BAceptar.SetWindowText("Editar");
 	m_ENombre.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 }
 
 void CProveedoresView::OnEliminar() {

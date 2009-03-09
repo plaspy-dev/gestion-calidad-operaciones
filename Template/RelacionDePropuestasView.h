@@ -72,6 +72,7 @@ public:
 	void OnEliminar();
 	CDateTimeCtrl m_DTExpresionInteres;
 	CDateTimeCtrl m_DTListaCorta;
+	afx_msg void OnLvnKeydownLpropuestas(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

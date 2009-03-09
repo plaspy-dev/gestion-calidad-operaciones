@@ -170,6 +170,7 @@ LRESULT CManualDeFuncionesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EElaborador.Text= query["elaboradopor"];
 				m_EPropositos.Text= query["propositos"];
 				m_EFunciones.Text= query["funciones"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 			}
 			break;
 	}

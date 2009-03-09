@@ -60,6 +60,7 @@ public:
 	afx_msg void OnBnClickedBmas();
 	void Clean();
 	CComboBoxXP m_CBEstado;
+	afx_msg void OnLvnKeydownLsolicitudes(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

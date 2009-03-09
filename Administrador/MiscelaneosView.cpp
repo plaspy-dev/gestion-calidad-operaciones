@@ -191,6 +191,7 @@ void CMiscelaneosView::OnEditar() {
 	m_EDescripcion.Text= m_LCElementos.GetItemText(index, 1);
 	m_BAceptar.SetWindowText("Editar");
 	m_ENombre.SetFocus();
+	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 }
 
 void CMiscelaneosView::OnNMDblclkLelementos(NMHDR *pNMHDR, LRESULT *pResult)

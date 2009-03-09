@@ -62,6 +62,7 @@ public:
 	CComboBoxXP m_CBContrato;
 	void Clean();
 	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnLvnKeydownLdetalle(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

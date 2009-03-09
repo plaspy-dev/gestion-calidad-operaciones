@@ -50,6 +50,7 @@ BEGIN_MESSAGE_MAP(CAuditoriaInternaView, CConectorFormView)
 	ON_COMMAND(2001, OnBnClickedBmenos)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_BN_CLICKED(IDC_BFILTRO, &CAuditoriaInternaView::OnBnClickedBfiltro)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LITINERARIO, &CAuditoriaInternaView::OnLvnKeydownLitinerario)
 END_MESSAGE_MAP()
 
 
@@ -140,6 +141,7 @@ LRESULT CAuditoriaInternaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EObjetivo.Text=query["objetivos"];
 				m_EDocumento.Text=query["documentos"];
 				m_EAlcance.Text=query["alcance"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				CQuery itinerario("itinerario_auditoria_interna_calidad");
 				itinerario+="id";
@@ -229,8 +231,10 @@ void CAuditoriaInternaView::OnBnClickedBmenos()
 	if(m_LCItinerario.SelectedIndex==-1)
 		return;
 	if(m_LCItinerario.GetItemData(m_LCItinerario.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM itinerario_auditoria_interna_calidad WHERE id='%d'", m_LCItinerario.GetItemData(m_LCItinerario.SelectedIndex));
 		m_pConector->Query(temp);
@@ -335,4 +339,12 @@ void CAuditoriaInternaView::OnBnClickedBfiltro()
 		m_ENumero.Text= dlg.GetSeleccion();
 		OnEnKillfocusEnumero();
 	}
+}
+
+void CAuditoriaInternaView::OnLvnKeydownLitinerario(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

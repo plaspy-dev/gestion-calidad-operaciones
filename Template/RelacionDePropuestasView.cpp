@@ -59,6 +59,7 @@ BEGIN_MESSAGE_MAP(CRelacionDePropuestasView, CConectorFormView)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_COMMAND(2000,OnEditar)
 	ON_COMMAND(2001,OnEliminar)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LPROPUESTAS, &CRelacionDePropuestasView::OnLvnKeydownLpropuestas)
 END_MESSAGE_MAP()
 
 
@@ -400,6 +401,7 @@ void CRelacionDePropuestasView::OnEditar() {
 	int pos= m_LCPropuestas.SelectedIndex;
 	CMyTime tiempo;
 
+	m_BAgregar.EnableWindow(m_pUsuario3->CanUpdate(this));
 	m_dwCurrentID= m_LCPropuestas.GetItemData(pos);
 	tiempo.ParseDateTime(m_LCPropuestas.Text[pos][1]);
 	m_DTPublicacion.SetTime(tiempo);
@@ -438,11 +440,21 @@ void CRelacionDePropuestasView::OnEliminar() {
 	if(m_LCPropuestas.SelectedIndex==-1)
 		return;
 	if(m_LCPropuestas.GetItemData(m_LCPropuestas.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM propuesta WHERE id='%d'", m_LCPropuestas.GetItemData(m_LCPropuestas.SelectedIndex));
 		m_pConector->Query(temp);
 	}
 	m_LCPropuestas.DeleteItem(m_LCPropuestas.SelectedIndex);
+}
+
+void CRelacionDePropuestasView::OnLvnKeydownLpropuestas(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnEliminar();
+	*pResult = 0;
 }

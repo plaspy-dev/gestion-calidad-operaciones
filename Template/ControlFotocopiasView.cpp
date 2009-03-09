@@ -45,6 +45,7 @@ BEGIN_MESSAGE_MAP(CControlFotocopiasView, CConectorFormView)
 	ON_COMMAND(2000,OnEditar)
 	ON_COMMAND(2001,OnEliminar)
 	ON_CBN_SELCHANGE(IDC_CSOLICITANTE, &CControlFotocopiasView::OnCbnSelchangeCsolicitante)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LFOTOCOPIAS, &CControlFotocopiasView::OnLvnKeydownLfotocopias)
 END_MESSAGE_MAP()
 
 
@@ -89,6 +90,7 @@ void CControlFotocopiasView::OnInitialUpdate()
 
 	m_CBSolicitante.EnableWindow(m_pUsuario3->IsAdmin(this));
 
+	m_CBContrato.AddString("Oficina central");
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
@@ -243,8 +245,10 @@ void CControlFotocopiasView::OnEliminar() {
 
 	if(m_LCFotocopiar.GetItemData(m_LCFotocopiar.SelectedIndex)) {
 		
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM control_fotocopias WHERE id='%d'", m_LCFotocopiar.GetItemData(m_LCFotocopiar.SelectedIndex));
 		m_pConector->Query(temp);
@@ -269,6 +273,7 @@ void CControlFotocopiasView::OnEditar() {
 	m_EObservaciones.Text= m_LCFotocopiar.GetItemText(pos, 5);
 	
 	m_BAceptar.SetWindowText("&Editar");
+	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 }
 
 void CControlFotocopiasView::OnNMDblclkLfotocopias(NMHDR *pNMHDR, LRESULT *pResult)
@@ -316,4 +321,12 @@ void CControlFotocopiasView::OnCbnSelchangeCsolicitante()
 	}
 	m_LCFotocopiar.DeleteAllItems();
 	m_pConector->Query(query.GetSelect(where, order), query_fotocopias, this);
+}
+
+void CControlFotocopiasView::OnLvnKeydownLfotocopias(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnEliminar();
+	*pResult = 0;
 }

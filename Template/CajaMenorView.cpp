@@ -296,6 +296,7 @@ void CCajaMenorView::OnEditar() {
 		m_CAprobado.SetCheck(atoi(info->GetNombre()));
 	else m_CAprobado.SetCheck(m_LCCaja.GetCheck(pos));
 	m_BAceptar.SetWindowText("Editar");
+	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 }
 
 void CCajaMenorView::OnEliminar() {
@@ -305,8 +306,10 @@ void CCajaMenorView::OnEliminar() {
 
 	if(m_LCCaja.GetItemData(m_LCCaja.SelectedIndex)) {
 
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM caja_menor WHERE id='%d'", m_LCCaja.GetItemData(m_LCCaja.SelectedIndex));
 		m_pConector->Query(temp);
@@ -353,7 +356,8 @@ void CCajaMenorView::OnLvnKeydownLcajamenor(NMHDR *pNMHDR, LRESULT *pResult)
 		m_LCCaja.SetCheck(m_LCCaja.SelectedIndex, !m_LCCaja.GetCheck(m_LCCaja.SelectedIndex));
 		UpdateAutorizacion(m_LCCaja.SelectedIndex);
 		m_LCCaja.SetCheck(m_LCCaja.SelectedIndex, !m_LCCaja.GetCheck(m_LCCaja.SelectedIndex));
-	}
+	} else if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnEliminar();
 	*pResult = 0;
 }
 

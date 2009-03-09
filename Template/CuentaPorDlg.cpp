@@ -81,6 +81,7 @@ BOOL CCuentaPorDlg::OnInitDialog()
 		SetWindowText("Cuenta por pagar");
 	}
 
+	m_CBContrato.AddString("Oficina central");
 	m_pConector->Query("SELECT contratos.id AS id,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
 					   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 					   LEFT JOIN entidades ON (entidades.id=contratos.cliente)", query_contratos, this);

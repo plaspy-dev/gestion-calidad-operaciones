@@ -140,6 +140,7 @@ void CGruposView::OnEditar() {
 	m_ENombre.Text= m_LCGrupo.GetItemText(index, 0);
 	m_EDescripcion.Text= m_LCGrupo.GetItemText(index, 1);
 	m_dwCurrentGrupo=m_LCGrupo.GetItemData(index);
+	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 	if(!m_LCGrupo.GetItemData(index)) {
 

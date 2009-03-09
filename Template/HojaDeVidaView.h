@@ -94,6 +94,8 @@ public:
 	afx_msg void OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
 	void OnEditarDocumento();
 	void OnVerDocumento();
+	afx_msg void OnLvnKeydownLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLexperiencia(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

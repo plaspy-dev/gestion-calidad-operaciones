@@ -46,6 +46,7 @@ BEGIN_MESSAGE_MAP(CEncuentaSatisfaccionAuditadoView, CConectorFormView)
 	ON_COMMAND(2000, OnEditar)
 	ON_COMMAND(2001, OnBnClickedBmenos)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LPREGUNTAS, &CEncuentaSatisfaccionAuditadoView::OnLvnKeydownLpreguntas)
 END_MESSAGE_MAP()
 
 
@@ -146,6 +147,7 @@ LRESULT CEncuentaSatisfaccionAuditadoView::OnMySQLMessage(WPARAM wParam, LPARAM 
 				m_EAuditado.Text= query["auditado"];
 				m_EDebilidades.Text= query["debilidades"];
 				m_EFortalezas.Text= query["fortalezas"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCPreguntas.Mensaje="Cargando preguntas";
 
@@ -221,8 +223,10 @@ void CEncuentaSatisfaccionAuditadoView::OnBnClickedBmenos()
 	if(m_LCPreguntas.SelectedIndex==-1)
 		return;
 	if(m_LCPreguntas.GetItemData(m_LCPreguntas.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM preguntas_encuenta_satisfaccion_auditado WHERE id='%d'", m_LCPreguntas.GetItemData(m_LCPreguntas.SelectedIndex));
 		m_pConector->Query(temp);
@@ -281,4 +285,12 @@ void CEncuentaSatisfaccionAuditadoView::OnBnClickedCancel()
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM encuesta_satisfaccion_auditado", query_numero, this);
 	Clean();
+}
+
+void CEncuentaSatisfaccionAuditadoView::OnLvnKeydownLpreguntas(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

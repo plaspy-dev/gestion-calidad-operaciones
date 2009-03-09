@@ -53,6 +53,7 @@ BEGIN_MESSAGE_MAP(CAuditoriaDeLaPropuestaView, CConectorFormView)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_COMMAND(2000, OnEditar)
 	ON_COMMAND(2001, OnBnClickedBmenos)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LREQUISITOS, &CAuditoriaDeLaPropuestaView::OnLvnKeydownLrequisitos)
 END_MESSAGE_MAP()
 
 
@@ -179,6 +180,8 @@ LRESULT CAuditoriaDeLaPropuestaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam
 				m_EObjeto.Text=query["objeto"];
 				m_EEntidad.Text=query["entidad"];
 				m_EMedio.Text=query["medio"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
+
 			} else if(query.GetID()==query_auditoria) {
 
 				m_EAuditores.Text=query["auditores"];
@@ -259,8 +262,10 @@ void CAuditoriaDeLaPropuestaView::OnBnClickedBmenos()
 		return;
 	if(m_LCRequisitos.GetItemData(m_LCRequisitos.SelectedIndex)) {
 		
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM requisito_auditoria_propuesta WHERE id='%d'", m_LCRequisitos.GetItemData(m_LCRequisitos.SelectedIndex));
 		m_pConector->Query(temp);
@@ -345,4 +350,12 @@ void CAuditoriaDeLaPropuestaView::OnEditar() {
 	if(m_LCRequisitos.SelectedIndex==-1)
 		return;
 	m_LCRequisitos.EditCampo(0, m_LCRequisitos.SelectedIndex);
+}
+
+void CAuditoriaDeLaPropuestaView::OnLvnKeydownLrequisitos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

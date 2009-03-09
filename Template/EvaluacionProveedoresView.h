@@ -70,6 +70,7 @@ public:
 	void Clean();
 	afx_msg void OnDestroy();
 	virtual BOOL PreTranslateMessage(MSG* pMsg);
+	afx_msg void OnLvnKeydownLevaluacion(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

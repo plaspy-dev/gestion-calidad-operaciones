@@ -56,6 +56,7 @@ public:
 	afx_msg void OnBnClickedBmenos();
 	afx_msg void OnEditar();
 	afx_msg void OnNMRClickLasistentes(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLasistentes(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

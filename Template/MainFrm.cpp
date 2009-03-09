@@ -358,7 +358,7 @@ bool CMainFrame::LoadDocumentos() {
 	mimenu= new CNewMenu();
 	mimenu->CreateMenu();
 
-	LoadDocument(mimenu, hRoot, "Ficha técnica", IDR_TemplateTYPE ,RUNTIME_CLASS(CFichaTecnicaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	LoadDocument(mimenu, hRoot, "Ficha técnica contratos", IDR_TemplateTYPE ,RUNTIME_CLASS(CFichaTecnicaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 	LoadDocument(mimenu, hRoot, "Correspondencia", IDR_TemplateTYPE ,RUNTIME_CLASS(CCorrespondenciaRecibidaView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 
 	LoadDocument(mimenu, hRoot, "Acciones preventivas y correctivas", IDR_TemplateTYPE ,RUNTIME_CLASS(CAccionesPreventivasRealizacionDeProductoView), *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());

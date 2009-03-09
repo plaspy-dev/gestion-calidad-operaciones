@@ -49,6 +49,7 @@ BEGIN_MESSAGE_MAP(CRecibosDeCajaView, CConectorFormView)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CRecibosDeCajaView::OnEnKillfocusEnumero)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_MESSAGE(WM_LISTANOTIFICACIONEX, OnListaNotificacion)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LDETALLE, &CRecibosDeCajaView::OnLvnKeydownLdetalle)
 END_MESSAGE_MAP()
 
 
@@ -92,6 +93,7 @@ void CRecibosDeCajaView::OnInitialUpdate()
 	m_LCDetalle.AutoSizeColumns();
 	m_LCDetalle.Init();
 
+	m_CBContrato.AddString("Oficina central");
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
@@ -214,8 +216,10 @@ void CRecibosDeCajaView::OnBnClickedBmenos()
 		return;
 	if(m_LCDetalle.GetItemData(m_LCDetalle.SelectedIndex)) {
 
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 
 		CString temp;
 		temp.Format("DELETE FROM recibo_caja_items WHERE id='%d'", m_LCDetalle.GetItemData(m_LCDetalle.SelectedIndex));
@@ -247,6 +251,7 @@ LRESULT CRecibosDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EBanco.Text= query["banco"];
 				m_EObservaciones.Text= query["observaciones"];
 				m_ETotal.Number= query["total"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCDetalle.Mensaje="Cargando detalle";
 				CQuery detalle("recibo_caja_items");
@@ -332,4 +337,12 @@ LRESULT CRecibosDeCajaView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
 		}
 	}
 	return 0;
+}
+
+void CRecibosDeCajaView::OnLvnKeydownLdetalle(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

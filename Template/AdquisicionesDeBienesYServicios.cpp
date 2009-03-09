@@ -60,6 +60,7 @@ BEGIN_MESSAGE_MAP(CAdquisicionesDeBienesYServicios, CConectorFormView)
 	ON_COMMAND(4001, OnEditarDocumento)
 	ON_COMMAND(4002, OnBnClickedBmenos)
 	ON_BN_CLICKED(IDC_BFILTRAR, &CAdquisicionesDeBienesYServicios::OnBnClickedBfiltrar)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LDOCUMENTOS, &CAdquisicionesDeBienesYServicios::OnLvnKeydownLdocumentos)
 END_MESSAGE_MAP()
 
 
@@ -399,6 +400,7 @@ LRESULT CAdquisicionesDeBienesYServicios::OnMySQLMessage(WPARAM wParam, LPARAM l
 				m_CBProveedorContrato.SelectedData= atoi(query["proveedor"]);
 				m_EObservaciones.Text= query["observaciones"];
 				m_DTFecha.SetTime(tiempo);
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				// documentos
 				CQuery documentos("documentos_adquisicion");
@@ -560,8 +562,10 @@ void CAdquisicionesDeBienesYServicios::OnBnClickedBmenos()
 	if(m_LCDocumentos.SelectedIndex==-1)
 		return;
 	if(m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
 		temp.Format("DELETE FROM documentos_adquisicion WHERE id='%d'", info->GetID());
@@ -668,4 +672,12 @@ void CAdquisicionesDeBienesYServicios::OnBnClickedBfiltrar()
 		m_ENumero.Text= dlg.GetSeleccion();
 		OnEnKillfocusEnumero();
 	}
+}
+
+void CAdquisicionesDeBienesYServicios::OnLvnKeydownLdocumentos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

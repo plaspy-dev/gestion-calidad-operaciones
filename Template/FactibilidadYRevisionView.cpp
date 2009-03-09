@@ -81,6 +81,9 @@ BEGIN_MESSAGE_MAP(CFactibilidadYRevisionView, CConectorFormView)
 	ON_EN_KILLFOCUS(IDC_EDURACION, &CFactibilidadYRevisionView::OnEnKillfocusEduracion)
 	ON_BN_CLICKED(IDC_CUNIONTEMPORAL, &CFactibilidadYRevisionView::OnBnClickedCuniontemporal)
 	ON_EN_KILLFOCUS(IDC_ECONSORCIADOS, &CFactibilidadYRevisionView::OnEnKillfocusEconsorciados)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LCOSTOSPREVIOS, &CFactibilidadYRevisionView::OnLvnKeydownLcostosprevios)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LPERSONAL, &CFactibilidadYRevisionView::OnLvnKeydownLpersonal)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LVARIOS, &CFactibilidadYRevisionView::OnLvnKeydownLvarios)
 END_MESSAGE_MAP()
 
 
@@ -333,6 +336,7 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				m_ENotasConsorcio.Text=query["notasconsorcio"];
 				m_ENotasAdicion.Text=query["notasvaloradicion"];
 				m_ENotasValorARecibir.Text=query["notasvalorarecibir"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				CString temp;
 				temp.Format("factibilidad='%s'", m_szCurrentID);
@@ -568,8 +572,10 @@ void CFactibilidadYRevisionView::OnBnClickedBmenoscostosprevios()
 	CString temp;
 	if(m_LCCostosPrevios.GetItemData(m_LCCostosPrevios.SelectedIndex)) {
 		
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		temp.Format("DELETE FROM costosprevios_factibilidad WHERE id='%d'", m_LCCostosPrevios.GetItemData(m_LCCostosPrevios.SelectedIndex));
 		m_pConector->Query(temp);
 	}
@@ -599,8 +605,10 @@ void CFactibilidadYRevisionView::OnBnClickedBmenospersonal()
 	CString temp;
 	if(m_LCRecursosHumanos.GetItemData(m_LCRecursosHumanos.SelectedIndex)) {
 
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		temp.Format("DELETE FROM recursos_humanos_factibilidad WHERE id='%d'", m_LCRecursosHumanos.GetItemData(m_LCRecursosHumanos.SelectedIndex));
 		m_pConector->Query(temp);
 	}
@@ -633,8 +641,10 @@ void CFactibilidadYRevisionView::OnBnClickedBmenosvarios()
 
 	if(m_LCVarios.GetItemData(m_LCVarios.SelectedIndex)) {
 
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		temp.Format("DELETE FROM costos_varios_factibilidad WHERE id='%d'", m_LCVarios.GetItemData(m_LCVarios.SelectedIndex));
 		m_pConector->Query(temp);
 	}
@@ -1105,4 +1115,28 @@ void CFactibilidadYRevisionView::OnBnClickedCuniontemporal()
 void CFactibilidadYRevisionView::OnEnKillfocusEconsorciados()
 {
 	UpdateTotal();
+}
+
+void CFactibilidadYRevisionView::OnLvnKeydownLcostosprevios(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenoscostosprevios();
+	*pResult = 0;
+}
+
+void CFactibilidadYRevisionView::OnLvnKeydownLpersonal(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenospersonal();
+	*pResult = 0;
+}
+
+void CFactibilidadYRevisionView::OnLvnKeydownLvarios(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenosvarios();
+	*pResult = 0;
 }

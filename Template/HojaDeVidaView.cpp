@@ -80,6 +80,8 @@ BEGIN_MESSAGE_MAP(CHojaDeVidaView, CConectorFormView)
 	ON_COMMAND(4000, OnVerDocumento)
 	ON_COMMAND(4001, OnEditarDocumento)
 	ON_COMMAND(4002, OnBnClickedBmenos)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LDOCUMENTOS, &CHojaDeVidaView::OnLvnKeydownLdocumentos)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LEXPERIENCIA, &CHojaDeVidaView::OnLvnKeydownLexperiencia)
 END_MESSAGE_MAP()
 
 
@@ -219,6 +221,7 @@ LRESULT CHojaDeVidaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_CBEstadoCivil.SelectedData=atoi(query["estadocivil"]);
 				m_ECorreo.Text=query["email"];
 				m_EObservaciones.Text=query["observaciones"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				CQuery datos("datos_profesionales");
 
@@ -565,8 +568,10 @@ void CHojaDeVidaView::OnEliminar() {
 	if(m_LCExperiencia.SelectedIndex==-1) 
 		return;
 	if(m_LCExperiencia.GetItemData(m_LCExperiencia.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM experiencia WHERE id='%d'", m_LCExperiencia.GetItemData(m_LCExperiencia.SelectedIndex));
 		m_pConector->Query(temp);
@@ -615,8 +620,10 @@ void CHojaDeVidaView::OnBnClickedBmenos()
 	if(m_LCDocumentos.SelectedIndex==-1)
 		return;
 	if(m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
 		temp.Format("DELETE FROM documentos_hoja_de_vida WHERE id='%d'", info->GetID());
@@ -691,4 +698,20 @@ void CHojaDeVidaView::OnVerDocumento() {
 	CString archivo= CImport::GetTemporalPath(info->m_szArchivo);
 	if(info->SaveFile(archivo))
 		ShellExecute(NULL, "open", archivo, NULL,NULL,SW_SHOWNORMAL);
+}
+
+void CHojaDeVidaView::OnLvnKeydownLdocumentos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
+}
+
+void CHojaDeVidaView::OnLvnKeydownLexperiencia(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnEliminar();
+	*pResult = 0;
 }

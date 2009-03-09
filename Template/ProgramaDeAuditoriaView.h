@@ -55,6 +55,7 @@ public:
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	void OnEditar();
+	afx_msg void OnLvnKeydownLprogramas(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

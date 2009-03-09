@@ -64,6 +64,7 @@ public:
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	void Clean();
 	void OnEditar();
+	afx_msg void OnLvnKeydownLacciones(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

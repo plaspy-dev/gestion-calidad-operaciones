@@ -112,6 +112,7 @@ void CPerfilDeCargoView::OnInitialUpdate()
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("nReservado=17 AND (szReservado IS NULL OR szReservado!=-1)"), query_habilidades, this);
 
+	m_CBContrato.AddString("Oficina central");
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
@@ -196,6 +197,7 @@ LRESULT CPerfilDeCargoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ECargoDe.Text=query["experienciacargo"];
 				m_EAdicional.Text=query["adicional"];
 				m_EObservaciones.Text=query["observaciones"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				CQuery habilidades("habilidad");
 
@@ -387,7 +389,7 @@ void CPerfilDeCargoView::OnBnClickedBfiltro()
 
 	query["Número"]="perfil.id";
 	query["Cargo"]="perfil.cargo";
-	query["Contrato"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	query["Contrato"]="IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central')";
 	query["Fecha"]="DATE_FORMAT(perfil.fecha,'%d/%m/%Y')";	
 	
 	CString temp, titulo;

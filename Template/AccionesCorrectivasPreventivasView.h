@@ -66,6 +66,7 @@ public:
 	CComboBoxXP m_CBProceso;
 	CComboBoxXP m_CBEstado;
 	CEditXP m_ECierre;
+	afx_msg void OnLvnKeydownLplanes(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

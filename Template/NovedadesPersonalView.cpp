@@ -136,6 +136,7 @@ LRESULT CNovedadesPersonalView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_CAprobado.SetCheck(!query["aprobador"].IsEmpty());
 				if(!query["aprobador"].IsEmpty())
 					m_CAprobado.SetWindowText("Aprobado por " + query["aprobador"]);
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 			} else if(query.GetID()==query_nombres) {
 				m_CBNombre.AddString(query[0]);
 			}

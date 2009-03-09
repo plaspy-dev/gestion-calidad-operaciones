@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2009-03-04 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2009-03-09 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -65,6 +65,8 @@ MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Release /p:Platfor
 
 Use `demo/compose.yaml` with two fresh fictional passwords, `CALIDAD_DEMO_ROOT` and `CALIDAD_DEMO_PASSWORD`. The local client uses the `consulta_demo` account and the disposable database on `127.0.0.1:33361`.
 
+The archived third-party components are listed in [Third-party notices](THIRD-PARTY-NOTICES.md).
+
 ### Usage
 
 Start the local fixture with fresh fictional credentials. Put the SDK runtime beside the built executable and open the module navigator with the demonstration operator.
@@ -104,7 +106,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2009-03-04 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2009-03-09 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -157,6 +159,8 @@ MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Release /p:Platfor
 ```
 
 Usa `demo/compose.yaml` con dos contraseñas ficticias nuevas, `CALIDAD_DEMO_ROOT` y `CALIDAD_DEMO_PASSWORD`. El cliente local usa la cuenta `consulta_demo` y la base desechable en `127.0.0.1:33361`.
+
+Los componentes archivados se atribuyen en los [avisos de terceros](THIRD-PARTY-NOTICES.md).
 
 ### Uso
 

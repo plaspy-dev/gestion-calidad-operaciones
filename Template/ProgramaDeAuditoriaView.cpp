@@ -44,6 +44,7 @@ BEGIN_MESSAGE_MAP(CProgramaDeAuditoriaView, CConectorFormView)
 	ON_COMMAND(2000,OnEditar)
 	ON_COMMAND(2001, OnBnClickedBdel)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LPROGRAMAS, &CProgramaDeAuditoriaView::OnLvnKeydownLprogramas)
 END_MESSAGE_MAP()
 
 
@@ -187,8 +188,10 @@ void CProgramaDeAuditoriaView::OnBnClickedBdel()
 	if(m_LCProgramas.SelectedIndex==-1)
 		return;
 	if(m_LCProgramas.GetItemData(m_LCProgramas.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM programa_auditoria_interna WHERE id='%d'", m_LCProgramas.GetItemData(m_LCProgramas.SelectedIndex));
 		m_pConector->Query(temp);
@@ -261,6 +264,7 @@ LRESULT CProgramaDeAuditoriaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			} else if(query.GetID()==query_programa) {
 				m_szCurrentID= m_szOldNumero;
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCProgramas.Mensaje="Cargando programas";
 
@@ -294,4 +298,11 @@ LRESULT CProgramaDeAuditoriaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			break;
 	}
 	return 0;
+}
+void CProgramaDeAuditoriaView::OnLvnKeydownLprogramas(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBdel();
+	*pResult = 0;
 }

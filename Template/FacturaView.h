@@ -75,6 +75,7 @@ public:
 	afx_msg void OnUpdateFilePrint(CCmdUI *pCmdUI);
 	afx_msg void OnFilePrintPreview();
 	void OnPrepareToPrint();
+	afx_msg void OnLvnKeydownLconcepto(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

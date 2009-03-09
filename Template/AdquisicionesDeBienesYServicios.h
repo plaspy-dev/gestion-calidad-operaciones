@@ -74,6 +74,7 @@ public:
 	afx_msg void OnDestroy();
 	CButtonXP m_BFiltrar;
 	afx_msg void OnBnClickedBfiltrar();
+	afx_msg void OnLvnKeydownLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

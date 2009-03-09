@@ -98,6 +98,9 @@ public:
 	CStaticSeparator m_SResultados;
 	afx_msg void OnBnClickedCuniontemporal();
 	afx_msg void OnEnKillfocusEconsorciados();
+	afx_msg void OnLvnKeydownLcostosprevios(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLpersonal(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLvarios(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

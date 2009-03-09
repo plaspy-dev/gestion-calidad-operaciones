@@ -14,6 +14,10 @@ protected:
 	virtual ~CCuentaDeCobroView();
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
+	CHtmlPrint		m_pHtmlPrint;
+	CString		m_szNIT;
+	CString		m_szNombreCliente;
+
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 public:
@@ -22,7 +26,8 @@ public:
 		query_numero=1,
 		query_cuenta,
 		query_conceptos,
-		query_contratos
+		query_contratos,
+		query_cliente
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -60,6 +65,11 @@ public:
 	CButtonXP m_BFiltro;
 	afx_msg void OnBnClickedBfiltro();
 	CComboBoxXP m_CBContrato;
+	afx_msg void OnLvnKeydownLconcepto(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnFilePrint();
+	afx_msg void OnUpdateFilePrint(CCmdUI *pCmdUI);
+	afx_msg void OnFilePrintPreview();
+	void OnPrepareToPrint();
 };
 
 

@@ -288,7 +288,8 @@ BEGIN
     EDITTEXT        IDC_ECONTRATO,177,25,40,14,ES_AUTOHSCROLL | ES_NUMBER
     EDITTEXT        IDC_EANO,225,25,30,14,ES_AUTOHSCROLL | ES_NUMBER
     PUSHBUTTON      "Filtrar",IDC_BFILTRAR,262,25,50,14
-    EDITTEXT        IDC_EDIRECTORPROYECTO,86,51,321,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIRECTORPROYECTO,86,51,111,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ENUMEROCONTRATO,295,52,111,14,ES_AUTOHSCROLL
     EDITTEXT        IDC_EOBJETO,86,68,321,14,ES_MULTILINE | ES_AUTOVSCROLL
     EDITTEXT        IDC_EVALOR,86,84,111,14,ES_RIGHT | ES_AUTOHSCROLL
     EDITTEXT        IDC_ETOTAL,295,84,111,14,ES_RIGHT | ES_AUTOHSCROLL
@@ -348,7 +349,8 @@ BEGIN
     LTEXT           "Director",IDC_STATIC,11,54,26,8
     GROUPBOX        "Documentos",IDC_STATIC,7,474,408,99
     GROUPBOX        "Adiciones",IDC_STATIC,7,226,408,76
-    GROUPBOX        "Suspenciones",IDC_STATIC,7,301,408,77
+    GROUPBOX        "Suspensiones",IDC_STATIC,7,301,408,77
+    LTEXT           "Número contrato",IDC_STATIC,210,54,55,8
 END
 
 IDD_CORRESPONDENCIARECIBIDAVIEW DIALOGEX 0, 0, 320, 200
@@ -398,6 +400,7 @@ BEGIN
     LTEXT           "Contrato",IDC_STATIC,219,42,30,8
     GROUPBOX        "Archivo",IDC_STATIC,7,210,306,25
     EDITTEXT        IDC_EDESTINATARIO,58,85,251,14,ES_AUTOHSCROLL
+    LTEXT           "",IDC_SRESPUESTA,7,276,185,8
 END
 
 IDD_FILTROFICHATECNICADLG DIALOGEX 0, 0, 218, 114
@@ -1672,8 +1675,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,4,2,1
- PRODUCTVERSION 1,4,2,1
+ FILEVERSION 1,4,3,1
+ PRODUCTVERSION 1,4,3,1
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -1690,12 +1693,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "SDG (Software Developers Group)"
             VALUE "FileDescription", "Sistema Obra"
-            VALUE "FileVersion", "1.4.2.1"
+            VALUE "FileVersion", "1.4.3.1"
             VALUE "InternalName", "Template.exe"
             VALUE "LegalCopyright", "SDG (c). Reservados todos los derechos."
             VALUE "OriginalFilename", "OrganizationExample17.exe"
             VALUE "ProductName", "Sistema Obra"
-            VALUE "ProductVersion", "1.4.2.1"
+            VALUE "ProductVersion", "1.4.3.1"
         END
     END
     BLOCK "VarFileInfo"

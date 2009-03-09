@@ -52,6 +52,7 @@ BEGIN_MESSAGE_MAP(CListaVerificacionAuditoriaView, CConectorFormView)
 	ON_COMMAND(2001, OnBnClickedBmenos)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_BN_CLICKED(IDC_BFILTRO, &CListaVerificacionAuditoriaView::OnBnClickedBfiltro)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LLISTA, &CListaVerificacionAuditoriaView::OnLvnKeydownLlista)
 END_MESSAGE_MAP()
 
 
@@ -89,6 +90,7 @@ void CListaVerificacionAuditoriaView::OnInitialUpdate()
 	m_LCLista.AutoSizeColumns();
 	m_LCLista.Mensaje="No hay items";
 
+	m_CBContrato.AddString("Oficina central");
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
@@ -173,11 +175,13 @@ void CListaVerificacionAuditoriaView::OnBnClickedBmas()
 
 void CListaVerificacionAuditoriaView::OnBnClickedBmenos()
 {
-	if(!m_pUsuario3->CanDelete(this))
-		return;
 	if(m_LCLista.SelectedIndex==-1)
 		return;
 	if(m_LCLista.GetItemData(m_LCLista.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM lista_verificacion_items WHERE id='%d'", m_LCLista.GetItemData(m_LCLista.SelectedIndex));
 		m_pConector->Query(temp);
@@ -206,6 +210,7 @@ LRESULT CListaVerificacionAuditoriaView::OnMySQLMessage(WPARAM wParam, LPARAM lP
 				m_DTInicio.SetTime(tiempo);
 				tiempo.ParseDateTime(query["horaf"]);
 				m_DTFin.SetTime(tiempo);
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCLista.Mensaje="Cargando items";
 
@@ -325,7 +330,7 @@ void CListaVerificacionAuditoriaView::OnBnClickedBfiltro()
 
 	query["Número"]="lista_verificacion.id";
 	query["Fecha"]="DATE_FORMAT(lista_verificacion.fecha, '%d/%m/%Y')";
-	query["Contrato"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	query["Contrato"]="IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central')";
 	query["Proceso"]="lista_verificacion.proceso";
 
 	CFiltroDlg dlg(m_pConector, query.GetSelect("lista_verificacion.proceso LIKE '%" + m_EProceso.Text + "%'", " LEFT JOIN contratos ON (contratos.id=lista_verificacion.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), "Proceso " + m_EProceso.Text);
@@ -334,4 +339,12 @@ void CListaVerificacionAuditoriaView::OnBnClickedBfiltro()
 		m_ENumero.Text= dlg.GetSeleccion();
 		OnEnKillfocusEnumero();
 	}	
+}
+
+void CListaVerificacionAuditoriaView::OnLvnKeydownLlista(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

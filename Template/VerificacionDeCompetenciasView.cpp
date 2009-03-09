@@ -87,6 +87,7 @@ void CVerificacionDeCompetenciasView::OnInitialUpdate()
 
 	m_LCRequisitos.AutoSizeColumns();
 
+	m_CBContrato.AddString("Oficina central");
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
@@ -138,6 +139,7 @@ LRESULT CVerificacionDeCompetenciasView::OnMySQLMessage(WPARAM wParam, LPARAM lP
 				m_EObservaciones.Text=query["observaciones"];
 				m_EAutorizacion.Text=query["autorizacion"];
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				CQuery requisitos("requisito_verificaion");
 

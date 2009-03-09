@@ -424,6 +424,8 @@
 #define IDC_EBANCO                      1602
 #define IDC_LDETALLE                    1603
 #define IDC_STOTAL                      1606
+#define IDC_ENUMEROCONTRATO             1608
+#define IDC_SRESPUESTA                  1609
 #define ID_BVER                         32771
 #define ID_BESPACIO                     32772
 #define ID_BESPACIO2                    32773
@@ -441,7 +443,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        133
 #define _APS_NEXT_COMMAND_VALUE         32780
-#define _APS_NEXT_CONTROL_VALUE         1608
+#define _APS_NEXT_CONTROL_VALUE         1610
 #define _APS_NEXT_SYMED_VALUE           156
 #endif
 #endif

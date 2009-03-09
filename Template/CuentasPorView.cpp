@@ -324,7 +324,7 @@ void CCuentasPorView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResult) {
 		toda+=") ";
 	}
 
-	query= "SELECT cuenta.id AS id,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS contrato, \
+	query= "SELECT cuenta.id AS id,IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central') AS contrato, \
 		   cuenta.concepto AS concepto,cuenta.beneficiario AS beneficiario,cuenta.valor AS valor,cuenta.saldo AS saldo,cuenta.vencimiento AS vencimiento, \
 		   cuenta.tipo AS tipo FROM cuenta \
 		   LEFT JOIN contratos ON (contratos.id=cuenta.contrato) \
@@ -481,8 +481,10 @@ HTREELISTITEM CCuentasPorView::GetGrupo(const CMyTime &tiempo) {
 
 void CCuentasPorView::OnEliminar() {
 
-	if(!m_pUsuario3->CanDelete(this))
+	if(!m_pUsuario3->CanDelete(this)){
+		MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 		return;
+	}
 	HTREELISTITEM item= m_TLResultados.GetSelectedItem();
 	if(!item)
 		return;

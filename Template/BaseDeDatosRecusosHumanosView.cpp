@@ -57,6 +57,7 @@ BEGIN_MESSAGE_MAP(CBaseDeDatosRecusosHumanosView, CConectorFormView)
 	ON_COMMAND(2000, OnEditar)
 	ON_COMMAND(2001, OnEliminar)
 	ON_NOTIFY(DTN_DATETIMECHANGE, IDC_DNACIMIENTO, &CBaseDeDatosRecusosHumanosView::OnDtnDatetimechangeDnacimiento)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LLISTADO, &CBaseDeDatosRecusosHumanosView::OnLvnKeydownLlistado)
 END_MESSAGE_MAP()
 
 
@@ -352,6 +353,7 @@ void CBaseDeDatosRecusosHumanosView::OnEditar() {
 	m_CActivo.SetCheck(m_LCListado.GetItemText(pos, 16)=="Si");
 
 	m_BAceptar.SetWindowText("Editar");
+	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 }
 
 void CBaseDeDatosRecusosHumanosView::OnEliminar() {
@@ -359,8 +361,10 @@ void CBaseDeDatosRecusosHumanosView::OnEliminar() {
 	if(m_LCListado.SelectedIndex==-1)
 		return;
 	if(m_LCListado.GetItemData(m_LCListado.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM recurso_humano WHERE id='%d'", m_LCListado.GetItemData(m_LCListado.SelectedIndex));
 		m_pConector->Query(temp);
@@ -391,5 +395,13 @@ void CBaseDeDatosRecusosHumanosView::OnDtnDatetimechangeDnacimiento(NMHDR *pNMHD
 	if(span.GetDays()/365!=0)
 		temp.Format("%d Años", span.GetDays()/365);
 	m_SEdad.SetWindowText(temp);
+	*pResult = 0;
+}
+
+void CBaseDeDatosRecusosHumanosView::OnLvnKeydownLlistado(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnEliminar();
 	*pResult = 0;
 }

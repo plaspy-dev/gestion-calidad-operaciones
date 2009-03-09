@@ -253,6 +253,7 @@ LRESULT CEvaluacionDesempeno::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ECapacitacion.Text= query["capacitacion"];
 				m_EObservaciones.Text= query["observaciones"];
 				m_CAprobado.SetCheck(atoi(query["aprobado"]));
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				CQuery evaluaciones("aspectosdesempeno");
 

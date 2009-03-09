@@ -49,6 +49,7 @@ BEGIN_MESSAGE_MAP(CEvaluacionProveedoresView, CConectorFormView)
 	ON_MESSAGE(WM_MYSQL,OnMySQLMessage)
 	ON_MESSAGE(WM_LISTANOTIFICACION, OnListaNotificacion)
 	ON_WM_DESTROY()
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LEVALUACION, &CEvaluacionProveedoresView::OnLvnKeydownLevaluacion)
 END_MESSAGE_MAP()
 
 
@@ -180,8 +181,10 @@ void CEvaluacionProveedoresView::OnBnClickedBmenos()
 	if(m_LCEvaluacion.SelectedIndex==-1)
 		return;
 	if(m_LCEvaluacion.GetItemData(m_LCEvaluacion.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM objetos_evaluacion_proveedor WHERE id='%d'", m_LCEvaluacion.GetItemData(m_LCEvaluacion.SelectedIndex));
 		m_pConector->Query(temp);
@@ -302,6 +305,7 @@ LRESULT CEvaluacionProveedoresView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				tiempo.SetStringDateTime(query["hasta"]);
 				m_DTHasta.SetTime(tiempo);
 				m_EObservaciones.Text=query["observaciones"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCEvaluacion.Mensaje="Cargando objetos";
 				CQuery objetos("objetos_evaluacion_proveedor");
@@ -382,4 +386,12 @@ BOOL CEvaluacionProveedoresView::PreTranslateMessage(MSG* pMsg)
 		}
 	}
 	return CConectorFormView::PreTranslateMessage(pMsg);
+}
+
+void CEvaluacionProveedoresView::OnLvnKeydownLevaluacion(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

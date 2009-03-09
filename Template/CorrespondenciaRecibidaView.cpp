@@ -357,8 +357,10 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 
 void CCorrespondenciaRecibidaView::OnEliminar() {
 
-	if(!m_pUsuario3->CanDelete(this))
+	if(!m_pUsuario3->CanDelete(this)){
+		MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 		return;
+	}
 	HTREELISTITEM item= m_TLResultados.GetSelectedItem();
 	if(!item)
 		return;
@@ -541,7 +543,7 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		temp.Format(" AND correspondencia.responsable='%d' ", m_CBUsuarios.SelectedData);
 		toda+=temp;
 	}
-	query= "SELECT correspondencia.id,correspondencia.fecha,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS contrato \
+	query= "SELECT correspondencia.id,correspondencia.fecha,IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central') AS contrato \
 		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,respuesta.fecha AS repuesta FROM correspondencia \
 		   LEFT JOIN contratos ON (contratos.id=correspondencia.contrato) \
 		   LEFT JOIN shared ON (shared.id=contratos.unidad) \

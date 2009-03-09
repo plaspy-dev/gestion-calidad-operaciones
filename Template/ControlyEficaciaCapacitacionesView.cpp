@@ -46,6 +46,7 @@ BEGIN_MESSAGE_MAP(CControlyEficaciaCapacitacionesView, CConectorFormView)
 	ON_NOTIFY(NM_RCLICK, IDC_LASISTENTES, &CControlyEficaciaCapacitacionesView::OnNMRClickLasistentes)
 	ON_COMMAND(2000, OnEditar)
 	ON_COMMAND(2001, OnBnClickedBmenos)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LASISTENTES, &CControlyEficaciaCapacitacionesView::OnLvnKeydownLasistentes)
 END_MESSAGE_MAP()
 
 
@@ -194,6 +195,7 @@ LRESULT CControlyEficaciaCapacitacionesView::OnMySQLMessage(WPARAM wParam, LPARA
 				m_EObjetivo.Text= query["objetivo"];
 				m_EPersonal.Text= query["personal"];
 				m_EEficacia.Text= query["eficacia"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCAsistentes.Mensaje="Cargando asistentes";
 
@@ -232,8 +234,10 @@ void CControlyEficaciaCapacitacionesView::OnBnClickedBmenos()
 		return;
 	if(m_LCAsistentes.GetItemData(m_LCAsistentes.SelectedIndex)) {
 
-		if(!m_pUsuario3->CanDelete(this))
-			return;		
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
 		CString query;
 		query.Format("DELETE FROM asistente_capacitacion WHERE id='%d'", m_LCAsistentes.GetItemData(m_LCAsistentes.SelectedIndex));
 
@@ -264,5 +268,13 @@ void CControlyEficaciaCapacitacionesView::OnNMRClickLasistentes(NMHDR *pNMHDR, L
 		GetCursorPos( &point );
 		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
 	}
+	*pResult = 0;
+}
+
+void CControlyEficaciaCapacitacionesView::OnLvnKeydownLasistentes(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
 	*pResult = 0;
 }

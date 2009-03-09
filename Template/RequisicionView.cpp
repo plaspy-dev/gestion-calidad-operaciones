@@ -44,6 +44,7 @@ BEGIN_MESSAGE_MAP(CRequisicionView, CConectorFormView)
 	ON_BN_CLICKED(IDC_BMENOS, &CRequisicionView::OnBnClickedBmenos)
 	ON_BN_CLICKED(IDC_BMAS, &CRequisicionView::OnBnClickedBmas)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LSOLICITUDES, &CRequisicionView::OnLvnKeydownLsolicitudes)
 END_MESSAGE_MAP()
 
 
@@ -92,6 +93,7 @@ void CRequisicionView::OnInitialUpdate()
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("nReservado=8 AND (szReservado IS NULL OR szReservado!=-1)"), query_estados, this);
 
+	m_CBContrato.AddString("Oficina central");
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
@@ -124,6 +126,7 @@ LRESULT CRequisicionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_CBContrato.SelectedData= atoi(query["contrato"]);
 				m_EObservaciones.Text= query["observaciones"];
 				m_CBEstado.SelectedData= atoi(query["estado"]);
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCSolicitudes.Mensaje="Cargando requisiciones";
 				CQuery requisicion("descripcion_requisicion");
@@ -254,8 +257,10 @@ void CRequisicionView::OnBnClickedBmenos()
 		return;
 	if(m_LCSolicitudes.GetItemData(m_LCSolicitudes.SelectedIndex)) {
 
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM descripcion_requisicion WHERE id='%d'", m_LCSolicitudes.GetItemData(m_LCSolicitudes.SelectedIndex));
 		m_pConector->Query(temp);
@@ -268,4 +273,12 @@ void CRequisicionView::OnBnClickedBmas()
 	int pos= m_LCSolicitudes.AddItem("");
 	m_LCSolicitudes.SetItemText(pos, 2, "Nuevo");
 	m_LCSolicitudes.EditCampo(0, pos);
+}
+
+void CRequisicionView::OnLvnKeydownLsolicitudes(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

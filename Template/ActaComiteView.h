@@ -82,6 +82,9 @@ public:
 	afx_msg void OnEditarParticipante();
 	afx_msg void OnEditarAgenda();
 	afx_msg void OnEditarDesarrollo();
+	afx_msg void OnLvnKeydownLagenda(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLdesarrollo(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLparticipantes(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

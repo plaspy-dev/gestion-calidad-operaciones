@@ -64,6 +64,7 @@ void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMASSUSPENCIONES, m_BAddSuspenciones);
 	DDX_Control(pDX, IDC_BMENOSSUSPENCIONES, m_BMenosSuspenciones);
 	DDX_Control(pDX, IDC_EDIRECTORPROYECTO, m_EDirectorProyecto);
+	DDX_Control(pDX, IDC_ENUMEROCONTRATO, m_ENumeroContrato);
 }
 
 BEGIN_MESSAGE_MAP(CFichaTecnicaView, CConectorFormView)
@@ -87,6 +88,10 @@ BEGIN_MESSAGE_MAP(CFichaTecnicaView, CConectorFormView)
 	ON_BN_CLICKED(IDC_BMENOSADICIONES, &CFichaTecnicaView::OnBnClickedBmenosadiciones)
 	ON_BN_CLICKED(IDC_BMASSUSPENCIONES, &CFichaTecnicaView::OnBnClickedBmassuspenciones)
 	ON_BN_CLICKED(IDC_BMENOSSUSPENCIONES, &CFichaTecnicaView::OnBnClickedBmenossuspenciones)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LADICIONES, &CFichaTecnicaView::OnLvnKeydownLadiciones)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LDOCUMENTOS, &CFichaTecnicaView::OnLvnKeydownLdocumentos)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LPOLIZAS, &CFichaTecnicaView::OnLvnKeydownLpolizas)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LSUSPENCIONES, &CFichaTecnicaView::OnLvnKeydownLsuspenciones)
 END_MESSAGE_MAP()
 
 
@@ -111,7 +116,7 @@ void CFichaTecnicaView::Dump(CDumpContext& dc) const
 void CFichaTecnicaView::OnInitialUpdate() {
 
 	CConectorFormView::OnInitialUpdate();
-	GetDocument()->SetTitle("Ficha Técnica");
+	GetDocument()->SetTitle("Ficha técnica contratos");
 
 	m_EObjeto.InitMultiline();
 	m_EObservacionesGeneral.InitMultiline();
@@ -171,10 +176,10 @@ void CFichaTecnicaView::OnInitialUpdate() {
 	m_LCAdiciones.AutoSizeColumns();
 
 	m_LCSuspenciones.Init();
-	m_LCSuspenciones.SetDateTimePicker(m_LCSuspenciones.AddColumn("Suspención"));
+	m_LCSuspenciones.SetDateTimePicker(m_LCSuspenciones.AddColumn("Suspensión"));
 	m_LCSuspenciones.SetDateTimePicker(m_LCSuspenciones.AddColumn("Tiempo"), true);
 
-	m_LCSuspenciones.Mensaje="No hay suspenciones";
+	m_LCSuspenciones.Mensaje="No hay suspensiones";
 	m_LCSuspenciones.AutoSizeColumns();
 
 	m_LCSuspenciones.SetImageList(&m_imageList2,LVSIL_SMALL);
@@ -217,6 +222,7 @@ void CFichaTecnicaView::OnBnClickedOk()
 		return;
 	}
 	contrato["ano"]= m_EAno.Text;
+	contrato["numero"]=m_ENumeroContrato.Text;
 	contrato["objeto"]=m_EObjeto.Text;
 	m_DTInicio.GetTime(tiempo);
 	contrato["inicial"]= tiempo.GetFormatoMysql();
@@ -398,6 +404,7 @@ void CFichaTecnicaView::Clean() {
 	m_szTiemposID="";
 	m_EObjeto.Text="";
 	m_CBUnidad.Text="";
+	m_ENumeroContrato.Text="";
 	m_EDirectorProyecto.Text="";
 
 	CMyTime tiempo(true);
@@ -463,6 +470,8 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_DTFinal.SetTime(tiempo);
 				m_EValor.Number= query["valor"];
 				m_EDirectorProyecto.Text= query["director"];
+				m_ENumeroContrato.Text=query["numero"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 				
 				
 				CQuery detalle("datos_generales_contrato");
@@ -508,7 +517,7 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				suspenciones+="reinicio";
 
 				m_pConector->Query(suspenciones.GetSelect("contrato='" +  m_szID + "'"), query_suspenciones, this);
-				m_LCAdiciones.Mensaje="Cargando suspenciones";
+				m_LCAdiciones.Mensaje="Cargando suspensiones";
 
 				CQuery polizas("poliza_contrato");
 
@@ -679,6 +688,7 @@ void CFichaTecnicaView::OnEnKillfocusEcontrato()
 	query+="cliente";
 	query+="ano";
 	query+="director";
+	query+="numero";
 	m_pConector->Query(query.GetSelect("id=" + m_szNumero), query_contrato, this);
 }
 
@@ -687,8 +697,10 @@ void CFichaTecnicaView::OnBnClickedBmenos()
 	if(m_LCPolizas.SelectedIndex==-1)
 		return;
 	if(m_LCPolizas.GetItemData(m_LCPolizas.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM poliza_contrato WHERE id='%d'", m_LCPolizas.GetItemData(m_LCPolizas.SelectedIndex));
 		m_pConector->Query(temp);
@@ -743,8 +755,10 @@ void CFichaTecnicaView::OnBnClickedBmenosdocumentos()
 	if(m_LCDocumentos.SelectedIndex==-1)
 		return;
 	if(m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
 		temp.Format("DELETE FROM documentos_contrato WHERE id='%d'", info->GetID());
@@ -851,8 +865,10 @@ void CFichaTecnicaView::OnBnClickedBmenosadiciones()
 	if(m_LCAdiciones.SelectedIndex==-1)
 		return;
 	if(m_LCAdiciones.GetItemData(m_LCAdiciones.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM adiciones_contrato WHERE id='%d'", m_LCAdiciones.GetItemData(m_LCAdiciones.SelectedIndex));
 		m_pConector->Query(temp);
@@ -871,11 +887,45 @@ void CFichaTecnicaView::OnBnClickedBmenossuspenciones()
 	if(m_LCSuspenciones.SelectedIndex==-1)
 		return;
 	if(m_LCSuspenciones.GetItemData(m_LCSuspenciones.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM supenciones_contrato WHERE id='%d'", m_LCSuspenciones.GetItemData(m_LCSuspenciones.SelectedIndex));
 		m_pConector->Query(temp);
 	}
 	m_LCSuspenciones.DeleteItem(m_LCSuspenciones.SelectedIndex);
+}
+
+void CFichaTecnicaView::OnLvnKeydownLadiciones(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenosadiciones();
+	*pResult = 0;
+}
+
+void CFichaTecnicaView::OnLvnKeydownLdocumentos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenosdocumentos();
+	*pResult = 0;
+}
+
+void CFichaTecnicaView::OnLvnKeydownLpolizas(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
+}
+
+void CFichaTecnicaView::OnLvnKeydownLsuspenciones(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenossuspenciones();
+	*pResult = 0;
 }

@@ -104,6 +104,11 @@ public:
 	afx_msg void OnBnClickedBmassuspenciones();
 	afx_msg void OnBnClickedBmenossuspenciones();
 	CEditXP m_EDirectorProyecto;
+	CEditXP m_ENumeroContrato;
+	afx_msg void OnLvnKeydownLadiciones(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLpolizas(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLsuspenciones(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

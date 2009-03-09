@@ -52,6 +52,7 @@ BEGIN_MESSAGE_MAP(CAccionesCorrectivasPreventivasView, CConectorFormView)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_COMMAND(2000, OnEditar)
 	ON_COMMAND(2001, OnBnClickedBdel)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LPLANES, &CAccionesCorrectivasPreventivasView::OnLvnKeydownLplanes)
 END_MESSAGE_MAP()
 
 
@@ -266,8 +267,10 @@ void CAccionesCorrectivasPreventivasView::OnBnClickedBdel()
 	if(m_LCPlanes.SelectedIndex==-1)
 		return;
 	if(m_LCPlanes.GetItemData(m_LCPlanes.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)) {
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM acciones WHERE id='%d'", m_LCPlanes.GetItemData(m_LCPlanes.SelectedIndex));
 		m_pConector->Query(temp);
@@ -310,6 +313,8 @@ LRESULT CAccionesCorrectivasPreventivasView::OnMySQLMessage(WPARAM wParam, LPARA
 				m_ECierre.Text= query["cierre"];
 
 				m_LCPlanes.Mensaje="Cargando acciones";
+
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 				
 				CQuery acciones("acciones");
 
@@ -343,4 +348,12 @@ LRESULT CAccionesCorrectivasPreventivasView::OnMySQLMessage(WPARAM wParam, LPARA
 			break;
 	}
 	return 0;
+}
+
+void CAccionesCorrectivasPreventivasView::OnLvnKeydownLplanes(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBdel();
+	*pResult = 0;
 }

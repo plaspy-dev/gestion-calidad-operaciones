@@ -153,6 +153,7 @@ void CEntidadesView::OnEditar() {
 	m_EContacto.Text= m_LCEntidades.GetItemText(index, 5);
 
 	m_BAceptar.SetWindowText("Editar");
+	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 	m_ENombre.SetFocus();
 }
 

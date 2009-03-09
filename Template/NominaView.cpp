@@ -48,6 +48,7 @@ BEGIN_MESSAGE_MAP(CNominaView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, &CNominaView::OnUpdateFilePrint)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &CNominaView::OnUpdateFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CNominaView::OnFilePrintPreview)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LNOMINA, &CNominaView::OnLvnKeydownLnomina)
 END_MESSAGE_MAP()
 
 
@@ -220,6 +221,7 @@ LRESULT CNominaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				empleados+="neto";
 				empleados+="netoempresa";
 				empleados+="reserva";
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 				m_pConector->Query(empleados.GetSelect("nomina='" + m_szCurrentID + "'"), query_empleados, this);
 				m_LCNomina.Mensaje="Cargando nómina";
 
@@ -320,8 +322,10 @@ void CNominaView::OnBnClickedBmenos()
 	if(m_LCNomina.SelectedIndex==-1)
 		return;
 	if(m_LCNomina.GetItemData(m_LCNomina.SelectedIndex)) {
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		CString temp;
 		temp.Format("DELETE FROM empleado_nomina WHERE id='%d'", m_LCNomina.GetItemData(m_LCNomina.SelectedIndex));
 		m_pConector->Query(temp);
@@ -421,4 +425,12 @@ void CNominaView::OnPrepareToPrint() {
 		temp.Format("$firma[%d]", i);
 		m_pHtmlPrint[temp]="";
 	}
+}
+
+void CNominaView::OnLvnKeydownLnomina(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

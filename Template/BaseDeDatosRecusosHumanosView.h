@@ -66,6 +66,7 @@ public:
 	CEditXP m_ETarjetaProfesional;
 	CDateTimeCtrl m_DTFechaExpedición;
 	CButton m_CActivo;
+	afx_msg void OnLvnKeydownLlistado(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

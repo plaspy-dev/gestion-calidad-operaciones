@@ -62,6 +62,7 @@ BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, &CFacturaView::OnUpdateFilePrint)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &CFacturaView::OnUpdateFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CFacturaView::OnFilePrintPreview)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LCONCEPTO, &CFacturaView::OnLvnKeydownLconcepto)
 END_MESSAGE_MAP()
 
 
@@ -99,6 +100,7 @@ void CFacturaView::OnInitialUpdate()
 	m_LCConcepto.SetImageList(&m_imageList2, LVSIL_SMALL);
 	m_LCConcepto.Init();
 
+	m_CBContrato.AddString("Oficina central");
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
@@ -167,6 +169,7 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EReteICA.Number=query["reteica"];
 				m_ETotal.Number= query["total"];
 				m_EObservaciones.Text= query["observaciones"];
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCConcepto.Mensaje="Cargando conceptos";
 
@@ -250,8 +253,10 @@ void CFacturaView::OnBnClickedBmenos()
 		return;
 	if(m_LCConcepto.GetItemData(m_LCConcepto.SelectedIndex)) {
 
-		if(!m_pUsuario3->CanDelete(this))
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
+		}
 		
 		CString temp;
 		temp.Format("DELETE FROM facturaitems WHERE id='%d'", m_LCConcepto.GetItemData(m_LCConcepto.SelectedIndex));
@@ -383,7 +388,7 @@ void CFacturaView::OnBnClickedBfiltro()
 
 	query["Número"]="factura.id";
 	query["Fecha"]="factura.fecha";
-	query["Contrato"]= "CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	query["Contrato"]= "IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central')";
 	query["Total"]="factura.total";
 
 	CString temp;
@@ -452,4 +457,12 @@ void CFacturaView::OnPrepareToPrint() {
 	m_pHtmlPrint["$iva"]=m_EIVA.Text;
 	m_pHtmlPrint["$total"]=m_ETotal.Text;
 	m_pHtmlPrint["$valorletras"]=CNumberClass::ToLetras(atof(m_ETotal.Number));
+}
+
+void CFacturaView::OnLvnKeydownLconcepto(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

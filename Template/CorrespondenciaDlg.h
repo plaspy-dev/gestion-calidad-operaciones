@@ -11,6 +11,7 @@ class CCorrespondenciaDlg : public CDialog
 	CConector *m_pConector;
 	CString		m_szID;
 	CString		m_szIDRespuesta;
+	CString		m_szLinkRespuesta;
 	bool		m_bEnviada;
 	CArchivosID	m_pArchivos;
 	CUsuario3	*m_pUsuario3;
@@ -67,4 +68,6 @@ public:
 	CEditXP m_EUbicacion;
 	afx_msg void OnStnClickedSarchivo();
 	afx_msg void OnCbnSelchangeCcontrato();
+	CHyperLink m_SRespuesta;
+	afx_msg void OnStnClickedSrespuesta();
 };

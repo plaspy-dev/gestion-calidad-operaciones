@@ -100,6 +100,11 @@ public:
 	afx_msg void OnEditarPersonal();
 	CButtonXP m_BFiltrar;
 	afx_msg void OnBnClickedBfiltrar();
+	afx_msg void OnLvnKeydownLfechas(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLindices(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLinscripciones(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLpersonal(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLrequisitos(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

@@ -21,7 +21,8 @@
 # include "StringHelpers.h"
 # include "HtmlPrint.h"
 # include "NumberClass.h"
-
+# include "Barcode.h"
+# include "PrintFormView.h"
 
 // CJPrintApp
 // See JPrint.cpp for the implementation of this class

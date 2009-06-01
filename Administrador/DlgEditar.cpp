@@ -11,6 +11,7 @@ IMPLEMENT_DYNAMIC(CDlgEditar, CDialog)
 CDlgEditar::CDlgEditar(CUsuario3 *usuario, CWnd* pParent /*=NULL*/)
 	: CDialog(CDlgEditar::IDD, pParent)
 {
+	m_pParent= (CConectorFormView *)pParent;
 	m_pUsuario3= usuario;
 	m_pActual= NULL;
 	m_dwGrupo=0;
@@ -72,7 +73,12 @@ BOOL CDlgEditar::OnInitDialog()
 	m_CBGrupo.SelectedData= m_dwGrupo;
 	m_ENombreCompleto.Text=m_szNombreCompleto;
 	m_ENombre.SetLimitText(255);
-	OnEnChangeEditnombre();
+	OnEnChangeEditnombre();	
+	if(m_pActual) {
+		CString temp;
+		temp.Format("%d", m_pActual->GetID());
+		m_pParent->SetModificacion(temp);
+	}
 	return TRUE;
 }
 

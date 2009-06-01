@@ -1,0 +1,13 @@
+; RealizacionDeProducto.def : Declares the module parameters for the DLL.
+
+LIBRARY      "RealizacionDeProducto"
+
+EXPORTS
+    ; Explicit exports can go here
+LoadFunciones3		@1
+CorrespondenciaRecibidaView	@2
+FichaTecnicaView			@3
+
+; Explicit exports can go here
+DllRegisterServer   @10 PRIVATE
+DllUnregisterServer	@11 PRIVATE

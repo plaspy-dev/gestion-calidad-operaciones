@@ -164,9 +164,11 @@ void CGruposView::OnEditar() {
 	query+="clase";
 	query+="permiso";
 
-	temp.Format("grupo='%d'", m_LCGrupo.GetItemData(index));
+	temp.Format("grupo='%d'", m_dwCurrentGrupo);
 
 	m_pConector->Query(query.GetSelect(temp), query_permisos, this);
+	temp.Format("%d", m_dwCurrentGrupo);
+	SetModificacion(temp);
 }
 
 void CGruposView::OnEliminar() {
@@ -185,6 +187,8 @@ void CGruposView::OnEliminar() {
 	m_pConector->Query(temp);
 	temp.Format("DELETE FROM grupo WHERE id='%d'", m_LCGrupo.GetItemData(index));
 	m_pConector->Query(temp);	
+	temp.Format("%d", m_LCGrupo.GetItemData(index));
+	m_pConector->Query(InsertModification(temp));
 	m_LCGrupo.DeleteItem(index);
 }
 
@@ -284,6 +288,8 @@ void CGruposView::OnBnClickedOk()
 
 	CString id;
 	id.Format("%d", m_dwCurrentGrupo);
+
+	m_pConector->Query(InsertModification(id));
 
 	temp.Format("DELETE FROM permisos WHERE grupo='%d'", m_dwCurrentGrupo);
 	// eliminamos los anteriores

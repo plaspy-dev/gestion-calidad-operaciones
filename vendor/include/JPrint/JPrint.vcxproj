@@ -44,6 +44,7 @@
     <_ProjectFileVersion>18.0.12313.439</_ProjectFileVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <TargetName>JPrintd</TargetName>
     <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
     <IntDir>$(SolutionDir)obj\JPrint\$(Configuration)\</IntDir>
     <LinkIncremental>true</LinkIncremental>
@@ -61,7 +62,7 @@
     <ClCompile>
       <Optimization>Disabled</Optimization>
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;_DEBUG;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;_DEBUG;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
@@ -69,7 +70,7 @@
       <WarningLevel>Level3</WarningLevel>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <AdditionalOptions>/Zc:forScope- /wd4430 %(AdditionalOptions)</AdditionalOptions>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
     </ClCompile>
     <ResourceCompile>
@@ -95,13 +96,13 @@
     </Midl>
     <ClCompile>
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;NDEBUG;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;NDEBUG;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <PrecompiledHeader />
       <WarningLevel>Level3</WarningLevel>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <AdditionalOptions>/Zc:forScope- /wd4430 %(AdditionalOptions)</AdditionalOptions>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
     </ClCompile>
     <ResourceCompile>
@@ -138,6 +139,7 @@
     <ClCompile Include="..\..\src\JPrint\JPrint.cpp" />
     <ClCompile Include="..\..\src\JPrint\ListDemoViewPrint.cpp" />
     <ClCompile Include="..\..\src\JPrint\NumberClass.cpp" />
+    <ClCompile Include="..\..\src\JPrint\PrintFormView.cpp" />
     <ClCompile Include="..\..\src\JPrint\PrintRTF.cpp" />
     <ClCompile Include="..\..\src\JPrint\PrintTemplate.cpp" />
     <ClCompile Include="..\..\src\JPrint\ReportGenerator.cpp" />
@@ -153,6 +155,7 @@
     <None Include="res\JPrint.rc2" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Barcode.h" />
     <ClInclude Include="BorderLine.h" />
     <ClInclude Include="Column.h" />
     <ClInclude Include="Container.h" />
@@ -172,6 +175,7 @@
     <ClInclude Include="JPrint.h" />
     <ClInclude Include="listdemoviewprint.h" />
     <ClInclude Include="NumberClass.h" />
+    <ClInclude Include="PrintFormView.h" />
     <ClInclude Include="PrintRTF.h" />
     <ClInclude Include="printtemplate.h" />
     <ClInclude Include="ReportGenerator.h" />
@@ -189,6 +193,17 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LAppc\LAppc.vcxproj">
+      <Project>{FA2E85EF-3871-4C5D-815E-5BBDCCDE7EA3}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Componentes\Componentes.vcxproj">
+      <Project>{04F955E5-F846-431D-9CEC-D35BA071A51C}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\IOFile\IOFile.vcxproj">
+      <Project>{DF67D1C5-251E-428C-BF56-6CA742FCA08D}</Project>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\LAppc\LAppc.vcxproj">

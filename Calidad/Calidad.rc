@@ -1,0 +1,414 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#ifndef APSTUDIO_INVOKED
+#include "targetver.h"
+#endif
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904e4"
+        BEGIN
+            VALUE "CompanyName", "SDG"
+            VALUE "FileDescription", "Modulo de calidad"
+            VALUE "FileVersion", "1.0.0.1"
+            VALUE "InternalName", "Calidad.dll"
+            VALUE "LegalCopyright", "SDG.  Reservados todos los derechos."
+            VALUE "OriginalFilename", "Calidad.dll"
+            VALUE "ProductName", "OrganizationExample17"
+            VALUE "ProductVersion", "1.0.0.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1252
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_NOCONFORMIDADESVIEW DIALOGEX 0, 0, 283, 64
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_LISTADO,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,7,269,50
+END
+
+IDD_AUDITORIAINTERNAVIEW DIALOGEX 0, 0, 320, 208
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,77,7,66,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,77,22,66,15
+    EDITTEXT        IDC_ECRITERIOS,77,38,231,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EOBJETIVO,77,54,231,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EDOCUMENTOS,77,70,231,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EALCANCE,77,85,231,14,ES_MULTILINE | ES_AUTOVSCROLL
+    CONTROL         "",IDC_LITINERARIO,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,15,112,294,50
+    PUSHBUTTON      "+",IDC_BMAS,295,166,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,279,166,14,14
+    PUSHBUTTON      "Aceptar",IDOK,207,187,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,259,187,50,14
+    LTEXT           "Número",IDC_STATIC,15,10,26,8
+    LTEXT           "Fecha de auditoría",IDC_STATIC,15,25,60,8
+    LTEXT           "Criterios",IDC_STATIC,15,41,28,8
+    LTEXT           "Objetivo",IDC_STATIC,15,57,28,8
+    LTEXT           "Documentos",IDC_STATIC,15,73,40,8
+    LTEXT           "Alcance",IDC_STATIC,15,88,26,8
+    GROUPBOX        "Itinerario",IDC_STATIC,7,100,306,85,WS_GROUP,WS_EX_TRANSPARENT
+    PUSHBUTTON      "...",IDC_BFILTRO,143,22,13,14
+END
+
+IDD_PROGRAMADEAUDITORIAVIEW DIALOGEX 0, 0, 320, 190
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,70,7,68,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,70,23,68,15
+    CONTROL         "",IDC_LPROGRAMAS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,44,306,103
+    PUSHBUTTON      "+",IDC_BADD,299,151,14,14
+    PUSHBUTTON      "-",IDC_BDEL,285,151,14,14
+    PUSHBUTTON      "Aceptar",IDOK,208,169,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,263,169,50,14
+    LTEXT           "Número",IDC_STATIC,7,10,26,8
+    LTEXT           "Fecha de auditoría",IDC_STATIC,7,26,60,8
+END
+
+IDD_LISTAVERIFICACIONAUDITORIAVIEW DIALOGEX 0, 0, 320, 193
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,44,7,105,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    COMBOBOX        IDC_CCONTRATO,44,22,105,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,200,22,105,15
+    EDITTEXT        IDC_EPROCESO,44,36,91,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "...",IDC_BFILTRO,136,36,13,14
+    EDITTEXT        IDC_ENUMERALES,200,36,105,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EAUDITOR,44,51,105,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EAUDITADO,200,51,105,14,ES_AUTOHSCROLL
+    CONTROL         "",IDC_DINICIO,"SysDateTimePick32",DTS_RIGHTALIGN | DTS_UPDOWN | WS_TABSTOP | 0x8,44,66,105,15
+    CONTROL         "",IDC_DFIN,"SysDateTimePick32",DTS_RIGHTALIGN | DTS_UPDOWN | WS_TABSTOP | 0x8,200,66,105,15
+    CONTROL         "",IDC_LLISTA,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,83,306,70
+    PUSHBUTTON      "+",IDC_BMAS,299,157,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,283,157,14,14
+    PUSHBUTTON      "Aceptar",IDOK,211,172,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,263,172,50,14
+    LTEXT           "Contrato",IDC_STATIC,7,25,30,8
+    LTEXT           "Proceso",IDC_STATIC,7,39,26,8
+    LTEXT           "Auditor",IDC_STATIC,7,54,24,8
+    LTEXT           "Fecha",IDC_STATIC,160,25,20,8
+    LTEXT           "Numerales",IDC_STATIC,160,39,34,8
+    LTEXT           "Auditado",IDC_STATIC,160,54,30,8
+    LTEXT           "Fin",IDC_STATIC,160,69,10,8
+    LTEXT           "Inicio",IDC_STATIC,7,69,18,8
+    LTEXT           "Número",IDC_STATIC,7,10,26,8
+END
+
+IDD_INFORMEAUDITORIACALIDAD DIALOGEX 0, 0, 320, 336
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,63,7,68,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,63,22,68,15
+    EDITTEXT        IDC_EPREPARADOPOR,63,38,68,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ECARGO,63,53,68,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EOBJETIVO,14,78,294,14,ES_MULTILINE | ES_AUTOVSCROLL
+    CONTROL         "",IDC_LAUDITORES,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,13,102,294,50
+    PUSHBUTTON      "+",IDC_BMAS,293,156,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,278,156,14,14
+    EDITTEXT        IDC_EACTIVIDADES,14,191,294,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EHALLAZGOS,14,216,294,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EFORTALEZAS,14,241,294,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EDEBILIDADES,14,266,294,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EPOSIBILIDADES,14,291,294,14,ES_MULTILINE | ES_AUTOVSCROLL
+    PUSHBUTTON      "Aceptar",IDOK,211,315,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,263,315,50,14
+    LTEXT           "Número",IDC_STATIC,14,10,26,8
+    LTEXT           "Fecha",IDC_STATIC,14,25,20,8
+    LTEXT           "Preparado por",IDC_STATIC,14,41,47,8
+    LTEXT           "Cargo",IDC_STATIC,14,56,20,8
+    LTEXT           "Objetivo de la auditoría",IDC_STATIC,14,69,76,8
+    GROUPBOX        "Auditores",IDC_STATIC,7,93,306,80,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "Actividades desarrolladas en la auditoría",IDC_STATIC,14,183,130,8
+    LTEXT           "Hallazgos generales de cada proyecto",IDC_STATIC,14,206,122,8
+    LTEXT           "Fortalezas generales del sistema",IDC_STATIC,14,231,105,8
+    LTEXT           "Debilidades generales del sistema",IDC_STATIC,14,256,108,8
+    LTEXT           "Posibilidades de mejora",IDC_STATIC,14,282,75,8
+    GROUPBOX        "Conclusiones del equipo auditor",IDC_STATIC,7,174,306,138,WS_GROUP,WS_EX_TRANSPARENT
+END
+
+IDD_ENCUENTASATISFACCIONAUDITADOVIEW DIALOGEX 0, 0, 320, 191
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,55,7,64,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,55,22,64,15
+    EDITTEXT        IDC_EAUDITADO,55,38,64,14,ES_AUTOHSCROLL
+    CONTROL         "",IDC_LPREGUNTAS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,14,62,294,59
+    PUSHBUTTON      "+",IDC_BMAS,294,122,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,279,122,14,14
+    EDITTEXT        IDC_EDEBILIDADES,55,139,252,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EFORTALEZAS,55,154,252,14,ES_MULTILINE | ES_AUTOVSCROLL
+    PUSHBUTTON      "Aceptar",IDOK,206,170,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,258,170,50,14
+    LTEXT           "Número",IDC_STATIC,14,10,26,8
+    LTEXT           "Fecha",IDC_STATIC,14,25,20,8
+    LTEXT           "Auditado",IDC_STATIC,14,41,30,8
+    LTEXT           "Debilidades",IDC_STATIC,14,142,37,8
+    LTEXT           "Fortalezas",IDC_STATIC,14,157,34,8
+    GROUPBOX        "Preguntas",IDC_STATIC,7,51,306,87,WS_GROUP,WS_EX_TRANSPARENT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_NOCONFORMIDADESVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 276
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 57
+    END
+
+    IDD_AUDITORIAINTERNAVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 313
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 201
+    END
+
+    IDD_PROGRAMADEAUDITORIAVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 313
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 183
+    END
+
+    IDD_LISTAVERIFICACIONAUDITORIAVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 313
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 186
+    END
+
+    IDD_INFORMEAUDITORIACALIDAD, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 313
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 329
+    END
+
+    IDD_ENCUENTASATISFACCIONAUDITADOVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 313
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 184
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// Spanish (Colombia) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ESO)
+#ifdef _WIN32
+LANGUAGE LANG_SPANISH, SUBLANG_SPANISH_COLOMBIA
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ITINERARIODLG DIALOGEX 0, 0, 167, 123
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Itinerario"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_DINICIO,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,52,7,108,15
+    CONTROL         "",IDC_DFIN,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,52,23,108,15
+    EDITTEXT        IDC_EAUDITOR,52,39,108,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EPROCESO,52,54,108,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ERESPONSABLE,52,69,108,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EREQUISITO,52,84,108,14,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "Aceptar",IDOK,56,102,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,110,102,50,14
+    LTEXT           "Inicio",IDC_STATIC,7,10,18,8
+    LTEXT           "Fin",IDC_STATIC,7,26,10,8
+    LTEXT           "Auditor",IDC_STATIC,7,42,24,8
+    LTEXT           "Proceso",IDC_STATIC,7,57,26,8
+    LTEXT           "Responsable",IDC_STATIC,7,72,42,8
+    LTEXT           "Requisito",IDC_STATIC,7,87,30,8
+END
+
+IDD_PROGRAMAAUDITORIADLG DIALOGEX 0, 0, 330, 147
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Programa"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    EDITTEXT        IDC_EPROGRAMA,81,15,242,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EMACROPROCESO,81,31,242,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EPROCESO,81,47,242,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_ENUMERALES,81,62,242,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EAUDITOR,81,77,242,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EAUDITADO,81,92,242,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EPROCEDIMIENTO,81,106,242,14,ES_MULTILINE | ES_AUTOVSCROLL
+    DEFPUSHBUTTON   "Aceptar",IDOK,219,126,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,273,126,50,14
+    LTEXT           "Proyecto",IDC_STATIC,17,18,30,8
+    LTEXT           "Macroproceso",IDC_STATIC,17,34,46,8
+    LTEXT           "Proceso",IDC_STATIC,17,50,26,8
+    LTEXT           "Numerales ISO",IDC_STATIC,17,65,48,8
+    LTEXT           "Auditor",IDC_STATIC,17,79,24,8
+    LTEXT           "Auditado",IDC_STATIC,17,95,30,8
+    LTEXT           "Procedimiento",IDC_STATIC,17,110,46,8
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_ITINERARIODLG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 160
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 116
+    END
+
+    IDD_PROGRAMAAUDITORIADLG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 323
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 140
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#ifndef APSTUDIO_INVOKED\r\n"
+    "#include ""targetver.h""\r\n"
+    "#endif\r\n"
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#include ""res\\Calidad.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""afxres.rc""     // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+#endif    // Spanish (Colombia) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE 9, 1
+#pragma code_page(1252)
+#include "res\Calidad.rc2"  // non-Microsoft Visual C++ edited resources
+#include "afxres.rc"     // Standard components
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

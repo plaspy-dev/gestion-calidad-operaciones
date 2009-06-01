@@ -115,8 +115,8 @@ void CLanguage::LoadLanguage(DWORD language/*=0*/) {
 	}
 	m_dwIdioma= language;
 	AfxSetResourceHandle(m_hInstActual);
-	CNewMenu *pMenuCurrent = (CNewMenu *)AfxGetMainWnd()->GetMenu();
-	CNewMenu *m_pMenuNew = new CNewMenu();
+	CMenu *pMenuCurrent = (CMenu *)AfxGetMainWnd()->GetMenu();
+	CMenu *m_pMenuNew = new CMenu();
 
 	if(pMenuCurrent->m_hMenu != ((CMDIFrameWndXP *) AfxGetMainWnd())->m_hMenuDefault)
 	{

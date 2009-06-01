@@ -1,0 +1,16 @@
+; Financiero.def : Declares the module parameters for the DLL.
+
+LIBRARY      "Financiero"
+
+EXPORTS
+    ; Explicit exports can go here
+LoadFunciones3		@1
+MovimientoBancos	@2
+CuentasPorView		@3
+FacturaView			@4
+CuentaDeCobroView	@5
+RecibosDeCajaView	@6
+
+; Explicit exports can go here
+DllRegisterServer   @10 PRIVATE
+DllUnregisterServer	@11 PRIVATE

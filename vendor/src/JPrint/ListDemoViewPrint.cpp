@@ -82,18 +82,27 @@ int CListDemoViewPrint::GetPageCount(CDC *pDC) {
 
 void CListDemoViewPrint::DrawRow(CDC* pDC, int nRow, int real)
 {
+	int align;
    for (int nCol = 0; nCol < m_nPageCols; nCol++)
    {
       CRect rect = GetCellRect(real,nCol);
       CString strText = m_pListCtrl->GetItemText(nRow, m_nColumns[nCol]);
-      DrawText(pDC->m_hDC, strText, -1, rect, DT_LEFT | DT_VCENTER);
+	  align= DT_LEFT;
+	  LVCOLUMN columna;
+	  columna.mask= LVCF_FMT;
+	  m_pListCtrl->GetColumn(nCol, &columna);
+	  if(columna.fmt&LVCFMT_RIGHT)
+		  align= DT_RIGHT;
+	  else if(columna.fmt&LVCFMT_CENTER)
+		  align= DT_CENTER;
+      DrawText(pDC->m_hDC, strText, -1, rect, align | DT_VCENTER);
    }
 }
 
 int CListDemoViewPrint::GetPageColumns()
 {
    ASSERT(m_pListCtrl);
-   CHeaderCtrl* pHeaderCtrl = m_pListCtrl->GetHeaderCtrl();
+   CMFCHeaderCtrl* pHeaderCtrl = &m_pListCtrl->GetHeaderCtrl();
    ASSERT(pHeaderCtrl != NULL);
    return pHeaderCtrl->GetItemCount();
 }
@@ -101,7 +110,7 @@ int CListDemoViewPrint::GetPageColumns()
 CString CListDemoViewPrint::GetColumnHeading(int col)
 {
    ASSERT(m_pListCtrl);
-   CHeaderCtrl* pHeaderCtrl = m_pListCtrl->GetHeaderCtrl();
+   CMFCHeaderCtrl* pHeaderCtrl = &m_pListCtrl->GetHeaderCtrl();
    ASSERT(pHeaderCtrl != NULL);
    char Buffer[1024];
 
@@ -167,7 +176,7 @@ int CListDemoViewPrint::GetPageRows()
 int CListDemoViewPrint::GetColumnWidth(int col)
 {
    ASSERT(m_pListCtrl);
-   CHeaderCtrl* pHeaderCtrl = m_pListCtrl->GetHeaderCtrl();
+   CMFCHeaderCtrl* pHeaderCtrl = &m_pListCtrl->GetHeaderCtrl();
    ASSERT(pHeaderCtrl != NULL);
    HDITEM  hi;
    hi.mask = HDI_WIDTH;

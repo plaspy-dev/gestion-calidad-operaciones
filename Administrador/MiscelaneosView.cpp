@@ -108,7 +108,7 @@ void CMiscelaneosView::OnInitialUpdate()
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Presupuesto oficial"), 22);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Costos previos"), 23);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Requisitos propuesta"), 24);
-	m_LCTipo.SetItemData(m_LCTipo.AddItem("Preguntas auditoria"), 25);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Preguntas auditoría"), 25);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");
@@ -142,6 +142,8 @@ void CMiscelaneosView::OnBnClickedBaceptar()
 		}
 		temp.Format("id='%d'", m_dwCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
+		temp.Format("%d", m_dwCurrentID);
+		m_pConector->Query(InsertModification(temp));
 	} else {
 		pos= m_LCElementos.AddItem("");
 		m_pConector->Query(query.GetInsert(), query_insertar, this);
@@ -176,6 +178,8 @@ void CMiscelaneosView::OnEliminar() {
 		while(m_LCElementos.SelectedIndex!=-1) {
 			temp.Format("UPDATE shared SET szReservado=-1 WHERE id='%d'", m_LCElementos.GetItemData(m_LCElementos.SelectedIndex));
 			m_pConector->Query(temp);
+			temp.Format("%d", m_LCElementos.GetItemData(m_LCElementos.SelectedIndex));
+			m_pConector->Query(InsertModification(temp));
 			m_LCElementos.DeleteItem(m_LCElementos.SelectedIndex);
 		}
 	}
@@ -192,6 +196,9 @@ void CMiscelaneosView::OnEditar() {
 	m_BAceptar.SetWindowText("Editar");
 	m_ENombre.SetFocus();
 	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
+	CString temp;
+	temp.Format("%d", m_dwCurrentID);
+	SetModificacion(temp);
 }
 
 void CMiscelaneosView::OnNMDblclkLelementos(NMHDR *pNMHDR, LRESULT *pResult)
@@ -231,6 +238,7 @@ LRESULT CMiscelaneosView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCElementos.SetItemText(pos, 1, query["descripcion"]);
 				m_LCElementos.SetItemData(pos, atoi(query["id"]));
 			} else if(query.GetID()==query_insertar) {
+				m_pConector->Query(InsertModification(query[0]));
 				for(int i=0; i<m_LCElementos.GetItemCount(); i++) {
 					if(m_LCElementos.GetItemData(i)==0) {
 						m_LCElementos.SetItemData(i, atoi(query[0]));

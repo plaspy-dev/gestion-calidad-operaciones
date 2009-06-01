@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "conector/conector.h"
+#include <conector/conector.h>
 
 
 class CMainFrame : public CMDIFrameWndXP
@@ -18,8 +18,7 @@ private:
 	bool	Messages( MySQLMessage *contenido);
 	bool	DeleteHilos( MySQLMessage *hilo);
 	bool	LoadDocumentos();
-protected:
-	CToolBarXP		m_wndToolBar;
+	CPropiedadesBar	m_PropBar;
 // Atributos
 public:
 
@@ -66,6 +65,9 @@ public:
 	int OnMySQLQueryResult(MySQLMessage *message);
 	int OnQueryEmpty(int owner);
 	int OnQueryTitle(MySQLMessage *message);
+	virtual void InitializeRibbon();
+	virtual BOOL LoadFrame(UINT nIDResource, DWORD dwDefaultStyle = WS_OVERLAPPEDWINDOW | FWS_ADDTOTITLE, CWnd* pParentWnd = NULL, CCreateContext* pContext = NULL);
+	afx_msg void OnVerPropiedades();
+	afx_msg void OnUpdateVerPropiedades(CCmdUI *pCmdUI);
+	LRESULT OnModificaciones(WPARAM wParam, LPARAM lParam);
 };
-
-

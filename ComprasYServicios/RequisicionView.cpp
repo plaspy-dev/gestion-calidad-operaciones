@@ -1,0 +1,285 @@
+// RequisicionView.cpp : implementation file
+//
+
+#include "stdafx.h"
+#include "ComprasYServicios.h"
+#include "RequisicionView.h"
+
+
+// CRequisicionView
+
+IMPLEMENT_DYNCREATE(CRequisicionView, CConectorFormView)
+
+CRequisicionView::CRequisicionView()
+	: CConectorFormView(CRequisicionView::IDD)
+{
+
+}
+
+CRequisicionView::~CRequisicionView()
+{
+}
+
+void CRequisicionView::DoDataExchange(CDataExchange* pDX)
+{
+	CConectorFormView::DoDataExchange(pDX);
+	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
+	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
+	DDX_Control(pDX, IDC_ESOLICITANTE, m_ESolicitante);
+	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
+	DDX_Control(pDX, IDC_LSOLICITUDES, m_LCSolicitudes);
+	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservaciones);
+	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDC_BMAS, m_BMas);
+	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
+	DDX_Control(pDX, IDC_CESTADO, m_CBEstado);
+}
+
+BEGIN_MESSAGE_MAP(CRequisicionView, CConectorFormView)
+	ON_WM_DESTROY()
+	ON_EN_KILLFOCUS(IDC_ENUMERO, &CRequisicionView::OnEnKillfocusEnumero)
+	ON_BN_CLICKED(IDOK, &CRequisicionView::OnBnClickedOk)
+	ON_BN_CLICKED(IDCANCEL, &CRequisicionView::OnBnClickedCancel)
+	ON_BN_CLICKED(IDC_BMENOS, &CRequisicionView::OnBnClickedBmenos)
+	ON_BN_CLICKED(IDC_BMAS, &CRequisicionView::OnBnClickedBmas)
+	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LSOLICITUDES, &CRequisicionView::OnLvnKeydownLsolicitudes)
+END_MESSAGE_MAP()
+
+
+// CRequisicionView diagnostics
+
+#ifdef _DEBUG
+void CRequisicionView::AssertValid() const
+{
+	CConectorFormView::AssertValid();
+}
+
+#ifndef _WIN32_WCE
+void CRequisicionView::Dump(CDumpContext& dc) const
+{
+	CConectorFormView::Dump(dc);
+}
+#endif
+#endif //_DEBUG
+
+
+// CRequisicionView message handlers
+
+void CRequisicionView::OnInitialUpdate()
+{
+	CConectorFormView::OnInitialUpdate();
+	GetDocument()->SetTitle("Requisición");
+	m_EObservaciones.InitMultiline();
+	m_EObservaciones.Mensaje="Observaciones";
+	
+	m_LCSolicitudes.AddColumn("Cantidad", CListCtrlXP::tipocol_numero);
+	m_LCSolicitudes.AddColumn("Descripción");
+
+	CImageList m_imageList2;
+	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
+	m_LCSolicitudes.SetImageList(&m_imageList2,LVSIL_SMALL);
+
+	m_LCSolicitudes.SetEdit(0, CListCtrlXP::tipocol_numero);
+	m_LCSolicitudes.SetEdit(1);
+	m_LCSolicitudes.SetEdit(2);
+
+	m_LCSolicitudes.AutoSizeColumns();
+	m_LCSolicitudes.Mensaje="No hay solicitudes";
+
+	CQuery query("shared");
+	query+="id";
+	query+="nombre";
+	m_pConector->Query(query.GetSelect("nReservado=8 AND (szReservado IS NULL OR szReservado!=-1)"), query_estados, this);
+
+	m_CBContrato.AddString("Oficina central");
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
+	OnBnClickedCancel();
+}
+
+void CRequisicionView::OnDestroy()
+{
+	m_ENumero.Text="";
+	CConectorFormView::OnDestroy();
+}
+
+LRESULT CRequisicionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
+
+	CMySQLMessage query(lParam);
+	switch(wParam) {
+		case QUERY_RESULT:
+			if(query.GetID()==query_numero) {
+				m_ENumero.Text=m_szCurrentNumero=query[0];
+			} else if(query.GetID()==query_requisicion) {
+				m_szCurrentID= m_szCurrentNumero;
+
+				CMyTime tiempo(query["fecha"]);
+				m_DTFecha.SetTime(tiempo);
+				m_ESolicitante.Text= query["solicitante"];
+				m_CBContrato.SelectedData= atoi(query["contrato"]);
+				m_EObservaciones.Text= query["observaciones"];
+				m_CBEstado.SelectedData= atoi(query["estado"]);
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
+
+				m_LCSolicitudes.Mensaje="Cargando requisiciones";
+				CQuery requisicion("descripcion_requisicion");
+				
+				requisicion+="id";
+				requisicion+="descripcion";
+				requisicion+="cantidad";
+
+				m_pConector->Query(requisicion.GetSelect("requisicion='" + m_szCurrentNumero + "'"), query_descripcion, this);
+			} else if(query.GetID()==query_descripcion) {
+
+				int pos=m_LCSolicitudes.AddItem(query["cantidad"]);
+				m_LCSolicitudes.SetItemData(pos, atoi(query["id"]));
+				m_LCSolicitudes.SetItemText(pos, 1, query["descripcion"]);
+
+			} else if(query.GetID()==query_contratos) {
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
+			} else if(query.GetID()==query_estados) {
+				m_CBEstado.SetItemData(m_CBEstado.AddString(query["nombre"]),atoi(query["id"]));
+			}
+			break;
+		case QUERY_END:
+			if(query.GetID()==query_descripcion) {
+				m_LCSolicitudes.Mensaje="No se encontraron requisiciones";
+				m_LCSolicitudes.AutoSizeColumns();
+			}
+			break;
+	}
+	return 0;
+}
+
+void CRequisicionView::Clean() {
+
+	m_szCurrentID="";
+	m_EObservaciones.Text="";
+	m_DTFecha.SetTime(CMyTime(true));
+	m_ESolicitante.Text="";
+	m_CBEstado.Text="";
+	m_CBContrato.Text="";
+	m_LCSolicitudes.DeleteAllItems();
+
+}
+
+void CRequisicionView::OnEnKillfocusEnumero()
+{
+	CString temp= m_ENumero.Text;
+	if(temp.IsEmpty() || temp==m_szCurrentNumero) 
+		return;
+	m_szCurrentNumero=temp;
+	Clean();
+	CQuery query("requisicion");
+
+	query+="fecha";
+	query+="solicitante";
+	query+="contrato";
+	query+="observaciones";
+	query+="estado";
+
+	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_requisicion, this);
+}
+
+void CRequisicionView::OnBnClickedOk()
+{
+	CQuery query("requisicion");
+	CString temp;
+	CMyTime tiempo;
+
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetErrorEx(&m_CBContrato, "Debe seleccionar un contrato.", 2, "requisicion");
+		return;
+	}
+	if(m_CBEstado.SelectedIndex==-1) {
+		SetErrorEx(&m_CBEstado, "Debe seleccionar un estado.", 2, "requisicion");
+		return;
+	}
+
+	m_DTFecha.GetTime(tiempo);
+	query["fecha"]= tiempo.GetFormatoMysql();
+	query["solicitante"]= m_ESolicitante.Text;
+	temp.Format("%d", m_CBContrato.SelectedData);
+	query["contrato"]= temp;
+	temp.Format("%d", m_CBEstado.SelectedData);
+	query["estado"]= temp;
+	query["observaciones"]= m_EObservaciones.Text;
+
+	if(m_szCurrentID.IsEmpty()) {
+
+		CStringArray valores;
+		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+			return ;
+		m_szCurrentID=valores[0];
+	} else {
+		temp.Format("id='%s'", m_szCurrentID);
+		m_pConector->Query(query.GetUpdate(temp));
+	}
+
+	for(int i=0; i<m_LCSolicitudes.GetItemCount(); i++) {
+
+		CQuery descripcion("descripcion_requisicion");
+
+		descripcion["cantidad"]=m_LCSolicitudes.GetItemText(i, 0);
+		descripcion["descripcion"]=m_LCSolicitudes.GetItemText(i, 1);
+
+		if(m_LCSolicitudes.GetItemData(i)) {
+			temp.Format("id='%d'", m_LCSolicitudes.GetItemData(i));
+			m_pConector->Query(descripcion.GetUpdate(temp));
+		} else {
+			descripcion["requisicion"]= m_szCurrentID;
+			m_pConector->Query(descripcion.GetInsert());
+		}
+	}
+	OnBnClickedCancel();
+}
+
+void CRequisicionView::OnBnClickedCancel()
+{
+	Clean();
+	m_szCurrentNumero="";
+	m_ENumero.Text="";
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
+	m_ENumero.SetFocus();
+	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM requisicion", query_numero, this);
+}
+
+void CRequisicionView::OnBnClickedBmenos()
+{
+	if(m_LCSolicitudes.SelectedIndex==-1)
+		return;
+	if(m_LCSolicitudes.GetItemData(m_LCSolicitudes.SelectedIndex)) {
+
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
+		CString temp;
+		temp.Format("DELETE FROM descripcion_requisicion WHERE id='%d'", m_LCSolicitudes.GetItemData(m_LCSolicitudes.SelectedIndex));
+		m_pConector->Query(temp);
+		m_pConector->Query(InsertModification(m_szCurrentID));
+	}
+	m_LCSolicitudes.DeleteItem(m_LCSolicitudes.SelectedIndex);
+}
+
+void CRequisicionView::OnBnClickedBmas()
+{
+	int pos= m_LCSolicitudes.AddItem("");
+	m_LCSolicitudes.SetItemText(pos, 2, "Nuevo");
+	m_LCSolicitudes.EditCampo(0, pos);
+}
+
+void CRequisicionView::OnLvnKeydownLsolicitudes(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
+}

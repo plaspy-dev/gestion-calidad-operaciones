@@ -1,0 +1,34 @@
+//{{NO_DEPENDENCIES}}
+// Microsoft Visual C++ generated include file.
+// Used by Gerencia.rc
+//
+#define IDP_SOCKETS_INIT_FAILED         101
+#define IDD_REVISIONPORLADIRECCIONVIEW  6101
+#define IDC_ENUMERO                     1000
+#define IDC_BACEPTAR                    1016
+#define IDC_BCANCELAR                   1017
+#define IDC_BMENOS                      1044
+#define IDC_DFECHA                      1046
+#define IDC_ECORRECTIVAS                1210
+#define IDC_EPREVENTIVAS                1211
+#define IDC_ERESPONSABLE                1220
+#define IDC_BADD                        1273
+#define IDC_EPROCESO                    1278
+#define IDC_ERESULTADOS                 1280
+#define IDC_EDOCUMENTOS                 1281
+#define IDC_ENOCONFORMIDADES            1282
+#define IDC_ERETROALIMENTACION          1283
+#define IDC_EINDICADORES                1284
+#define IDC_LACCIONES                   1287
+#define IDC_EFORTALEZAS                 1292
+
+// Next default values for new objects
+// 
+#ifdef APSTUDIO_INVOKED
+#ifndef APSTUDIO_READONLY_SYMBOLS
+#define _APS_NEXT_RESOURCE_VALUE        8000
+#define _APS_NEXT_COMMAND_VALUE         32771
+#define _APS_NEXT_CONTROL_VALUE         8000
+#define _APS_NEXT_SYMED_VALUE           8000
+#endif
+#endif

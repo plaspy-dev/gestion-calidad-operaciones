@@ -1,0 +1,407 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#ifndef APSTUDIO_INVOKED
+#include "targetver.h"
+#endif
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904e4"
+        BEGIN
+            VALUE "CompanyName", "SDG"
+            VALUE "FileDescription", "Modulo financiero de OrganizationExample17"
+            VALUE "FileVersion", "1.0.0.1"
+            VALUE "InternalName", "Financiero.dll"
+            VALUE "LegalCopyright", "SDG.  Reservados todos los derechos."
+            VALUE "OriginalFilename", "Financiero.dll"
+            VALUE "ProductName", "OrganizationExample17"
+            VALUE "ProductVersion", "1.0.0.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1252
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_MOVIMIENTOBANCOS DIALOGEX 0, 0, 415, 146
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,34,7,64,15
+    COMBOBOX        IDC_CCUENTAS,139,7,108,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_CCONTRATO,300,7,108,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_ECHEQUE,34,23,64,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ECONCEPTO,139,23,108,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EBENEFICIARIO,300,23,108,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EVALOR,34,39,64,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    COMBOBOX        IDC_CTIPO,139,42,108,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Agregar",IDOK,303,42,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,358,42,50,14
+    CONTROL         "",IDC_LCHEQUES,"SysListView32",LVS_REPORT | LVS_SHOWSELALWAYS | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,60,401,79
+    LTEXT           "Fecha",IDC_STATIC,7,9,20,8
+    LTEXT           "Cuenta",IDC_STATIC,104,9,24,8
+    LTEXT           "Cheque",IDC_STATIC,7,26,26,8
+    LTEXT           "Concepto",IDC_STATIC,104,26,32,8
+    LTEXT           "Beneficiario",IDC_STATIC,253,25,38,8
+    LTEXT           "Valor",IDC_STATIC,7,42,17,8
+    LTEXT           "Tipo",IDC_STATIC,104,44,14,8
+    LTEXT           "Contrato",IDC_STATIC,253,9,30,8
+END
+
+IDD_CUENTASPORVIEW DIALOGEX 0, 0, 47, 34
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+END
+
+IDD_FACTURAVIEW DIALOGEX 0, 0, 292, 246
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,49,7,88,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,49,21,88,15
+    COMBOBOX        IDC_CCONTRATO,49,37,88,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...",IDC_BFILTRO,138,37,16,14
+    CONTROL         "",IDC_LCONCEPTO,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,9,52,276,62
+    PUSHBUTTON      "+",IDC_BMAS,271,115,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,256,115,14,14
+    EDITTEXT        IDC_EOBSERVACIONES,9,115,161,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_ERETENCION,221,163,64,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_ERETEIVA,221,178,64,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_ERETEICA,221,192,64,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    PUSHBUTTON      "Aceptar",IDOK,184,224,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,235,224,50,14
+    EDITTEXT        IDC_EIVA,221,148,64,14,ES_RIGHT | ES_AUTOHSCROLL | ES_READONLY | ES_NUMBER
+    EDITTEXT        IDC_ETOTAL,221,207,64,14,ES_RIGHT | ES_AUTOHSCROLL | ES_READONLY | ES_NUMBER
+    EDITTEXT        IDC_ESUBTOTAL,221,133,64,14,ES_RIGHT | ES_AUTOHSCROLL | ES_READONLY | ES_NUMBER
+    LTEXT           "Número",IDC_STATIC,9,10,26,8
+    LTEXT           "Fecha",IDC_STATIC,9,24,20,8
+    LTEXT           "Subtotal",IDC_STATIC,177,136,28,8
+    LTEXT           "IVA",IDC_STATIC,177,151,12,8
+    LTEXT           "Total",IDC_STATIC,177,210,17,8
+    LTEXT           "Contrato",IDC_STATIC,9,39,30,8
+    LTEXT           "Retención",IDC_STATIC,177,166,33,8
+    LTEXT           "ReteIVA",IDC_STATIC,177,181,28,8
+    LTEXT           "ReteICA",IDC_STATIC,177,195,28,8
+END
+
+IDD_CUENTADECOBROVIEW DIALOGEX 0, 0, 292, 185
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,49,7,93,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,49,21,93,15
+    PUSHBUTTON      "...",IDC_BFILTRO,146,36,16,14
+    CONTROL         "",IDC_LCONCEPTO,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,9,51,276,62
+    PUSHBUTTON      "+",IDC_BMAS,271,114,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,256,114,14,14
+    EDITTEXT        IDC_EOBSERVACIONES,9,114,161,14,ES_MULTILINE | ES_AUTOVSCROLL
+    PUSHBUTTON      "Aceptar",IDOK,184,164,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,235,164,50,14
+    EDITTEXT        IDC_ETOTAL,221,147,64,14,ES_RIGHT | ES_AUTOHSCROLL | ES_READONLY | ES_NUMBER
+    EDITTEXT        IDC_ESUBTOTAL,221,132,64,14,ES_RIGHT | ES_AUTOHSCROLL | ES_READONLY | ES_NUMBER
+    LTEXT           "Número",IDC_STATIC,9,10,26,8
+    LTEXT           "Fecha",IDC_STATIC,9,24,20,8
+    LTEXT           "Contrato",IDC_STATIC,9,39,30,8
+    LTEXT           "Subtotal",IDC_STATIC,177,135,28,8
+    LTEXT           "Total",IDC_STATIC,177,150,17,8
+    COMBOBOX        IDC_CCONTRATO,49,37,93,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_RECIBOSDECAJAVIEW DIALOGEX 0, 0, 271, 224
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,54,7,65,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_CCONTRATO,192,8,65,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,54,22,65,15
+    EDITTEXT        IDC_ERECIBIDO,192,22,65,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ECHEQUE,54,38,65,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EBANCO,192,38,65,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ECONCEPTO,54,54,203,14,ES_MULTILINE | ES_AUTOVSCROLL
+    CONTROL         "",IDC_LDETALLE,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,14,83,241,82
+    PUSHBUTTON      "+",IDC_BADD,241,166,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,226,166,14,14
+    EDITTEXT        IDC_EOBSERVACIONES,14,203,138,14,ES_MULTILINE | ES_AUTOVSCROLL
+    PUSHBUTTON      "Aceptar",IDOK,155,203,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,207,203,50,14
+    LTEXT           "Número",IDC_STATIC,14,10,26,8
+    LTEXT           "Fecha",IDC_STATIC,14,25,20,8
+    LTEXT           "Recibido de",IDC_STATIC,137,25,38,8
+    LTEXT           "Concepto",IDC_STATIC,14,57,32,8
+    LTEXT           "Cheque No.",IDC_STATIC,14,41,39,8
+    LTEXT           "Banco",IDC_STATIC,137,41,20,8
+    GROUPBOX        "Detalle",IDC_STATIC,7,73,257,110,WS_GROUP,WS_EX_TRANSPARENT
+    EDITTEXT        IDC_ETOTAL,192,186,65,14,ES_RIGHT | ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "Total",IDC_STOTAL,137,189,17,8
+    LTEXT           "Contrato",IDC_STATIC,137,10,30,8
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_MOVIMIENTOBANCOS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 408
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 139
+    END
+
+    IDD_CUENTASPORVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 40
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 27
+    END
+
+    IDD_FACTURAVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 285
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 239
+    END
+
+    IDD_CUENTADECOBROVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 285
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 178
+    END
+
+    IDD_RECIBOSDECAJAVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 264
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 217
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// Spanish (Colombia) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ESO)
+#ifdef _WIN32
+LANGUAGE LANG_SPANISH, SUBLANG_SPANISH_COLOMBIA
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_CUENTAPORDLG DIALOGEX 0, 0, 320, 230
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Cuenta por"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    COMBOBOX        IDC_CCONTRATO,50,8,136,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_ECONCEPTO,50,23,262,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EBENEFICIARIO,50,39,262,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ENUMERO,50,66,40,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EVALOR,126,66,63,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EIVA,235,66,68,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_ERETEIVA,50,82,40,14,ES_RIGHT | ES_AUTOHSCROLL
+    EDITTEXT        IDC_ERETEICA,126,82,63,14,ES_RIGHT | ES_AUTOHSCROLL
+    EDITTEXT        IDC_ERETENCION,235,82,68,14,ES_RIGHT | ES_AUTOHSCROLL
+    EDITTEXT        IDC_ESALDO,50,98,40,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,126,98,63,15
+    CONTROL         "",IDC_DVENCIMIENTO,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,235,98,68,15
+    DEFPUSHBUTTON   "Aceptar",IDOK,209,209,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,263,209,50,14
+    LTEXT           "Contrato",IDC_STATIC,12,11,30,8
+    LTEXT           "Concepto",IDC_STATIC,12,26,32,8
+    LTEXT           "Beneficiario",IDC_STATIC,12,41,38,8
+    LTEXT           "Número",IDC_STATIC,12,69,26,8
+    LTEXT           "Valor",IDC_STATIC,97,69,17,8
+    GROUPBOX        "Factura",IDC_STATIC,7,54,306,66,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "Saldo",IDC_STATIC,12,101,18,8
+    LTEXT           "IVA",IDC_STATIC,194,69,12,8
+    LTEXT           "Fecha",IDC_STATIC,97,101,20,8
+    LTEXT           "Vencimiento",IDC_STATIC,194,101,39,8
+    LTEXT           "ReteIVA",IDC_STATIC,12,86,28,8
+    LTEXT           "ReteICA",IDC_STATIC,97,86,28,8
+    LTEXT           "Retención",IDC_STATIC,194,86,33,8
+    GROUPBOX        "Pagos",IDC_STATIC,7,120,306,84,WS_GROUP,WS_EX_TRANSPARENT
+    CONTROL         "",IDC_LPAGOS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,12,133,293,50
+    PUSHBUTTON      "+",IDC_BMAS,291,185,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,275,185,14,14
+END
+
+IDD_PAGODLG DIALOGEX 0, 0, 118, 107
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Pago"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,42,7,68,15
+    COMBOBOX        IDC_CCUENTA,42,26,68,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_ECHEQUE,42,42,68,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EVALOR,42,60,68,14,ES_RIGHT | ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "Aceptar",IDOK,7,86,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,61,86,50,14
+    LTEXT           "Fecha",IDC_STATIC,7,10,20,8
+    LTEXT           "Cuenta",IDC_STATIC,7,28,24,8
+    LTEXT           "Valor",IDC_STATIC,7,64,17,8
+    LTEXT           "Cheque",IDC_STATIC,7,46,26,8
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_CUENTAPORDLG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 313
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 223
+    END
+
+    IDD_PAGODLG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 111
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 100
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#ifndef APSTUDIO_INVOKED\r\n"
+    "#include ""targetver.h""\r\n"
+    "#endif\r\n"
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#include ""res\\Financiero.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""afxres.rc""     // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_BGRANDE             BITMAP                  "res\\grande.bmp"
+IDB_BPEQUENO            BITMAP                  "res\\pequeno.bmp"
+#endif    // Spanish (Colombia) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE 9, 1
+#pragma code_page(1252)
+#include "res\Financiero.rc2"  // non-Microsoft Visual C++ edited resources
+#include "afxres.rc"     // Standard components
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

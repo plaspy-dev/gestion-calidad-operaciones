@@ -1,0 +1,138 @@
+// Gerencia.cpp : Defines the initialization routines for the DLL.
+//
+
+#include "stdafx.h"
+#include "Gerencia.h"
+# include "RevisionPorLaDireccionView.h"
+
+#ifdef _DEBUG
+#define new DEBUG_NEW
+#endif
+
+
+static AFX_EXTENSION_MODULE GerenciaDLL= {NULL, NULL};
+HINSTANCE g_hInstance=NULL;
+
+
+// CGerenciaApp
+
+BEGIN_MESSAGE_MAP(CGerenciaApp, CWinApp)
+END_MESSAGE_MAP()
+
+
+// CGerenciaApp construction
+
+CGerenciaApp::CGerenciaApp()
+{
+	// TODO: add construction code here,
+	// Place all significant initialization in InitInstance
+}
+
+
+// The one and only CGerenciaApp object
+
+CGerenciaApp theApp;
+
+
+// CGerenciaApp initialization
+
+BOOL CGerenciaApp::InitInstance()
+{
+	CWinApp::InitInstance();
+
+	if (!AfxSocketInit())
+	{
+		AfxMessageBox(IDP_SOCKETS_INIT_FAILED);
+		return FALSE;
+	}
+	g_hInstance= m_hInstance;
+	if (!AfxInitExtensionModule(GerenciaDLL, m_hInstance))
+		return false;
+	return TRUE;
+}
+
+
+STDAPI DllRegisterServer(void)
+{
+	CRegKey key;
+	HRESULT result;
+	// registramos la ruta del dll
+	if( (result= key.Create( HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey() + "\\Addins\\50Gerencia"))==ERROR_SUCCESS) {
+
+		if( (result= key.SetStringValue( "Nombre", "Gerencia"))!= ERROR_SUCCESS)
+			return result;
+		if( (result= key.SetStringValue( "Descripcion", "Modulo de Gerencia"))!= ERROR_SUCCESS)
+			return result;
+		TCHAR szEXEPath[MAX_PATH];
+		ASSERT(g_hInstance);
+		GetModuleFileName(g_hInstance, szEXEPath, MAX_PATH);
+		if( (result= key.SetStringValue( "FullPath", szEXEPath))!= ERROR_SUCCESS)
+			return result;
+		key.Close();
+		return S_OK;
+	}
+	return result;
+}
+
+/////////////////////////////////////////////////////////////////////////////
+// DllUnregisterServer - Removes entries from the system registry
+STDAPI DllUnregisterServer(void)
+{
+	CRegKey key;
+	HRESULT result;
+	if( (result= key.Open( HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey() + "\\addins\\"))==ERROR_SUCCESS) {
+
+		if( (result= key.DeleteSubKey("50Gerencia"))!=ERROR_SUCCESS)
+			if( (result= key.RecurseDeleteKey("50Gerencia"))!=ERROR_SUCCESS)
+				return result;
+		key.Close();
+		return S_OK;
+	}
+	return NULL;
+}
+
+
+__declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
+
+	new CDynLinkLibrary(GerenciaDLL);
+	(*funciones).Add("RevisionPorLaDireccionView");
+	return 1;
+}
+
+
+__declspec(dllexport) CMultiDocTemplateXP *RevisionPorLaDireccionView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CRevisionPorLaDireccionView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CRevisionPorLaDireccionView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Revisión por la dirección";
+	*parent= "Gerencia";
+	return pDocTemplate;
+}
+
+
+//__declspec(dllexport) CMultiDocTemplateXP *(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+//{
+//	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "C")) 
+//		return NULL;
+//	CWinApp* pApp = AfxGetApp();
+//	ASSERT(pApp != NULL);
+//	CMultiDocTemplateXP *pDocTemplate;
+//
+//	pDocTemplate =  new CMultiDocTemplateXP(128,
+//		RUNTIME_CLASS(CComponentesDoc),
+//		RUNTIME_CLASS(CMDIChildWndXP),
+//		RUNTIME_CLASS(C));
+//	pApp->AddDocTemplate(pDocTemplate);
+//	*strLabel = "";
+//	*parent= "Gestión de recursos humanos";
+//	return pDocTemplate;
+//}

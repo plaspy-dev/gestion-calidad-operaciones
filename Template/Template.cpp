@@ -5,8 +5,6 @@
 #include "Template.h"
 #include "MainFrm.h"
 
-#include "TemplateView.h"
-
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #endif
@@ -14,7 +12,7 @@
 
 // CTemplateApp
 
-BEGIN_MESSAGE_MAP(CTemplateApp, CWinAppEx)
+BEGIN_MESSAGE_MAP(CTemplateApp, CWinAppXP)
 	ON_COMMAND(ID_APP_ABOUT, OnAppAbout)
 	ON_COMMAND(ID_FILE_NEW, OnFileNew)
 END_MESSAGE_MAP()
@@ -33,7 +31,7 @@ BOOL CTemplateApp::InitInstance()
 {	
 	CString myid;
 	myid.Format("{6A97833B-7441-47%d-B96A-B9D28D4B4DF9}",CApplicacion::GetID());
-	if(!CWinAppEx::InitInstance(myid))
+	if(!CWinAppXP::InitInstance(myid))
 		return false;
 
 	AfxEnableControlContainer();
@@ -57,6 +55,17 @@ BOOL CTemplateApp::InitInstance()
 	}
 	
 	SetRegistryKey(_T("SDG"));
+
+	InitContextMenuManager();
+	InitShellManager();
+
+	InitKeyboardManager();
+
+	InitTooltipManager();
+	CMFCToolTipInfo ttParams;
+	ttParams.m_bVislManagerTheme = TRUE;
+	theApp.GetTooltipManager()->SetTooltipParams(AFX_TOOLTIP_TYPE_ALL,
+		RUNTIME_CLASS(CMFCToolTipCtrl), &ttParams);
 
 	CMainFrame* pMainFrame = new CMainFrame;
 	if (!pMainFrame->LoadFrame(IDR_MAINFRAME))

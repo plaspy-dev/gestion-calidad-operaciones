@@ -19,7 +19,7 @@
 		<Configuration
 			Name="Debug|Win32"
 			OutputDirectory="..\..\lib"
-			IntermediateDirectory="..\..\obj\$(ProjectName)\$(ConfigurationName)"
+			IntermediateDirectory="c:\obj\$(ProjectName)\$(ConfigurationName)"
 			ConfigurationType="2"
 			UseOfMFC="2"
 			CharacterSet="2"
@@ -44,7 +44,7 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
-				AdditionalIncludeDirectories="./"
+				AdditionalIncludeDirectories="./;../"
 				PreprocessorDefinitions="WIN32;_WINDOWS;_DEBUG;_USRDLL"
 				MinimalRebuild="true"
 				BasicRuntimeChecks="3"
@@ -102,7 +102,7 @@
 		<Configuration
 			Name="Release|Win32"
 			OutputDirectory="..\..\libr"
-			IntermediateDirectory="..\..\obj\$(ProjectName)\$(ConfigurationName)"
+			IntermediateDirectory="c:\obj\$(ProjectName)\$(ConfigurationName)"
 			ConfigurationType="2"
 			UseOfMFC="2"
 			CharacterSet="2"
@@ -127,7 +127,7 @@
 			/>
 			<Tool
 				Name="VCCLCompilerTool"
-				AdditionalIncludeDirectories="./"
+				AdditionalIncludeDirectories="./;../"
 				PreprocessorDefinitions="WIN32;_WINDOWS;NDEBUG;_USRDLL"
 				RuntimeLibrary="2"
 				UsePrecompiledHeader="0"
@@ -255,6 +255,10 @@
 				>
 			</File>
 			<File
+				RelativePath="..\..\src\JPrint\PrintFormView.cpp"
+				>
+			</File>
+			<File
 				RelativePath="..\..\src\JPrint\PrintRTF.cpp"
 				>
 			</File>
@@ -296,6 +300,10 @@
 			Filter="h;hpp;hxx;hm;inl;inc;xsd"
 			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
 			>
+			<File
+				RelativePath=".\Barcode.h"
+				>
+			</File>
 			<File
 				RelativePath=".\BorderLine.h"
 				>
@@ -370,6 +378,10 @@
 			</File>
 			<File
 				RelativePath=".\NumberClass.h"
+				>
+			</File>
+			<File
+				RelativePath=".\PrintFormView.h"
 				>
 			</File>
 			<File

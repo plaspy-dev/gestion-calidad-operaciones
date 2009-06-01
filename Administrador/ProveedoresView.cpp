@@ -134,6 +134,7 @@ LRESULT CProveedoresView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCEntidades.SetItemText(pos, 5, temp);
 				m_LCEntidades.SetItemData(pos, atoi(mess["id"]));
 			} else if(mess.GetID()==query_insertar) {
+				m_pConector->Query(InsertModification(mess[0]));
 				for(int i=0; i<m_LCEntidades.GetItemCount(); i++) {
 					if(m_LCEntidades.GetItemData(i)==0) {
 						m_LCEntidades.SetItemData(i,atoi(mess[0]));
@@ -167,6 +168,9 @@ void CProveedoresView::OnEditar() {
 	m_BAceptar.SetWindowText("Editar");
 	m_ENombre.SetFocus();
 	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
+	CString temp;
+	temp.Format("%d", m_dwCurrentID);
+	SetModificacion(temp);
 }
 
 void CProveedoresView::OnEliminar() {
@@ -184,6 +188,8 @@ void CProveedoresView::OnEliminar() {
 		while(m_LCEntidades.SelectedIndex!=-1) {
 			temp.Format("UPDATE proveedores SET estado=-1 WHERE id='%d'", m_LCEntidades.GetItemData(m_LCEntidades.SelectedIndex));
 			m_pConector->Query(temp);
+			temp.Format("%d", m_LCEntidades.GetItemData(m_LCEntidades.SelectedIndex));
+			m_pConector->Query(InsertModification(temp));
 			m_LCEntidades.DeleteItem(m_LCEntidades.SelectedIndex);
 		}
 	}
@@ -246,6 +252,8 @@ void CProveedoresView::OnBnClickedOk()
 		}
 		temp.Format("id='%d'", m_dwCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
+		temp.Format("%d", m_dwCurrentID);
+		m_pConector->Query(InsertModification(temp));
 	} else {
 		pos= m_LCEntidades.AddItem("");
 		m_pConector->Query(query.GetInsert(), query_insertar, this);

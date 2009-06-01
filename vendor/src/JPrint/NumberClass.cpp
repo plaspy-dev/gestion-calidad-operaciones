@@ -46,14 +46,14 @@ CString CNumberClass::convert_nnn(int val) {
 	}
 	if (mod > 0) {
 		word = word + convert_nn(mod);
-	} else {
+	} else if(rem<2) {
 		word.Delete(word.GetLength()-1);
 		word.Delete(word.GetLength()-1);
 	}
 	return word;
 }
 
-CString CNumberClass::ToLetras(double valor) {
+CString CNumberClass::ToLetras(double valor, bool comas/*=false*/) {
 
 	// redondeamos sin cifras significativas
 	ASSERT(valor>=0);
@@ -82,7 +82,9 @@ CString CNumberClass::ToLetras(double valor) {
 				} else ret = convert_nnn(l) + " " + m_saMasDeMil[didx];
 			}
 			if (r > 0) {
-				ret = ret + ", " + ToLetras(r);
+				if(comas)
+					ret = ret + ", " + ToLetras(r);
+				else ret = ret + " " + ToLetras(r);
 			}
 			return ret;
 		}

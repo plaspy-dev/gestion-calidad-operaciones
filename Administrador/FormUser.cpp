@@ -101,6 +101,8 @@ void CFormUser::OnEliminar()
 				CString temp;
 				temp.Format("UPDATE usuario SET estado=-1 WHERE id=%d", info->GetID());
 				m_pConector->Query(temp, 0, this);
+				temp.Format("%d", info->GetID());
+				m_pConector->Query(InsertModification(temp));
 				info->SetId(0);
 				m_LCUser.DeleteItem(pos);
 			}
@@ -184,7 +186,7 @@ void CFormUser::OnContrasena()
 
 void CFormUser::Editar(CUsuario *usuario, int grupo) {
 	
-	CDlgEditar dlg(m_pUsuario3);
+	CDlgEditar dlg(m_pUsuario3, this);
 
 	dlg.m_pActual= usuario;	
 	dlg.m_dwGrupo= usuario ? usuario->GetGrupo() : grupo;
@@ -214,12 +216,15 @@ void CFormUser::Editar(CUsuario *usuario, int grupo) {
 
 			temp.Format("id='%d'", usuario->GetID());
 			m_pConector->Query(query.GetUpdate(temp));
+			temp.Format("%d", usuario->GetID());
+			m_pConector->Query(InsertModification(temp));
 		} else {
 			
 			CStringArray valores;
 			if( m_pConector->Find(query.GetInsert(), this, &valores)>0) {
 				
 				usuario= new CUsuario(dlg.m_szNombre, atoi(valores[0]), dlg.m_dwGrupo);
+				m_pConector->Query(InsertModification(valores[0]));
 				usuario->SetDescripcion(dlg.m_szNombreCompleto);
 				m_pUsuarios.Add(usuario);
 			}

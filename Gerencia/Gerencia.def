@@ -1,0 +1,12 @@
+; Gerencia.def : Declares the module parameters for the DLL.
+
+LIBRARY      "Gerencia"
+
+EXPORTS
+    ; Explicit exports can go here
+LoadFunciones3		@1
+RevisionPorLaDireccionView	@2
+
+; Explicit exports can go here
+DllRegisterServer   @20 PRIVATE
+DllUnregisterServer	@21 PRIVATE

@@ -1,0 +1,16 @@
+; ComprasYServicios.def : Declares the module parameters for the DLL.
+
+LIBRARY      "ComprasYServicios"
+
+EXPORTS
+    ; Explicit exports can go here
+LoadFunciones3		@1
+EvaluacionProveedoresView	@2
+OrdenDeCompraView			@3
+CajaMenorView				@4
+AdquisicionesDeBienesYServicios	@5
+ControlFotocopiasView		@6
+
+; Explicit exports can go here
+DllRegisterServer   @10 PRIVATE
+DllUnregisterServer	@11 PRIVATE

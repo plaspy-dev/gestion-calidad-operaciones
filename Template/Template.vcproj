@@ -193,191 +193,7 @@
 			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
 			>
 			<File
-				RelativePath=".\AdquisicionesDeBienesYServicios.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\ArchivosID.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\AuditoriaDeLaPropuestaView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\AuditoriaInternaView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\BaseDeDatosRecusosHumanosView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\CajaMenorView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\ControlFotocopiasView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\ControlyEficaciaCapacitacionesView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\CorrespondenciaDlg.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\CorrespondenciaRecibidaView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\CuentaDeCobroView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\CuentaPorDlg.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\CuentasPorView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\EditarAgendaDlg.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\EditToolBar.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\EncuentaSatisfaccionAuditadoView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\EvaluacionDesempeno.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\EvaluacionProveedoresView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\FactibilidadYRevisionView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\FacturaView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\FichaTecnicaDocumentoDlg.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\FichaTecnicaView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\FiltroDlg.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\FiltroFichaTecnicaDlg.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\FiltroProveedoresDlg.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\HojaDeVidaView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\InformeAuditoriaCalidad.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\ItinerarioDlg.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\ListaVerificacionAuditoriaView.cpp"
-				>
-			</File>
-			<File
 				RelativePath=".\MainFrm.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\ManualDeFuncionesView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\MovimientoBancos.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\NoConformidadesView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\NominaView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\NovedadesPersonalView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\OrdenDeCompraView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\PagoDlg.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\PerfilDeCargoView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\ProgramaAuditoriaDlg.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\ProgramaDeAuditoriaView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\ProgressComboBox.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\ProveedorDlg.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\RecibosDeCajaView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\RelacionDePropuestasView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\RequisicionView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\RevisionPorLaDireccionView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\StaticToolBar.cpp"
 				>
 			</File>
 			<File
@@ -404,18 +220,6 @@
 				RelativePath=".\Template.cpp"
 				>
 			</File>
-			<File
-				RelativePath=".\TemplateView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\VerificacionDeCompetenciasView.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\VerificacionDeOpcionesDeContratacionView.cpp"
-				>
-			</File>
 			<Filter
 				Name="error"
 				>
@@ -436,102 +240,6 @@
 					>
 				</File>
 			</Filter>
-			<Filter
-				Name="Acciones preventivas"
-				>
-				<File
-					RelativePath=".\AccionesCorrectivasPreventivasView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\AccionesPreventivasComprasYServiciosView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\AccionesPreventivasFinanciero.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\AccionesPreventivasGerenciaView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\AccionesPreventivasPropuestasYLicitacionesView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\AccionesPreventivasRealizacionDeProductoView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\AccionesPreventivasRecursosHumanosView.cpp"
-					>
-				</File>
-			</Filter>
-			<Filter
-				Name="acta de comite"
-				>
-				<File
-					RelativePath=".\ActaComiteComprasView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ActaComiteFinancieroView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ActaComiteGerenciaView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ActaComitePropuestasView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ActaComiteRealizacionView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ActaComiteRecursosHumanosView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ActaComiteView.cpp"
-					>
-				</File>
-			</Filter>
-			<Filter
-				Name="Indicadores de gestion"
-				>
-				<File
-					RelativePath=".\IndicadoresDeGestionComprasView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\IndicadoresDeGestionFinancieroView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\IndicadoresDeGestionGerenciaView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\IndicadoresDeGestionPropuestasView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\IndicadoresDeGestionRealizacionView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\IndicadoresDeGestionRecursosHumanosView.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\IndicadoresDeGestionView.cpp"
-					>
-				</File>
-			</Filter>
 		</Filter>
 		<Filter
 			Name="Header Files"
@@ -539,199 +247,11 @@
 			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
 			>
 			<File
-				RelativePath=".\AdquisicionesDeBienesYServicios.h"
-				>
-			</File>
-			<File
-				RelativePath=".\ArchivosID.h"
-				>
-			</File>
-			<File
-				RelativePath=".\AuditoriaDeLaPropuestaView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\AuditoriaInternaView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\BaseDeDatosRecusosHumanosView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\CajaMenorView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\ControlFotocopiasView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\ControlyEficaciaCapacitacionesView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\CorrespondenciaDlg.h"
-				>
-			</File>
-			<File
-				RelativePath=".\CorrespondenciaRecibidaView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\CuentaDeCobroView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\CuentaPorDlg.h"
-				>
-			</File>
-			<File
-				RelativePath=".\CuentasPorView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\EditarAgendaDlg.h"
-				>
-			</File>
-			<File
-				RelativePath=".\EditToolBar.h"
-				>
-			</File>
-			<File
-				RelativePath=".\EncuentaSatisfaccionAuditadoView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\EvaluacionDesempeno.h"
-				>
-			</File>
-			<File
-				RelativePath=".\EvaluacionProveedoresView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\FactibilidadYRevision1.h"
-				>
-			</File>
-			<File
-				RelativePath=".\FactibilidadYRevisionView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\FacturaView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\FichaTecnicaDocumentoDlg.h"
-				>
-			</File>
-			<File
-				RelativePath=".\FichaTecnicaView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\FiltroDlg.h"
-				>
-			</File>
-			<File
-				RelativePath=".\FiltroFichaTecnicaDlg.h"
-				>
-			</File>
-			<File
-				RelativePath=".\FiltroProveedoresDlg.h"
-				>
-			</File>
-			<File
-				RelativePath=".\HojaDeVidaView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\InformeAuditoriaCalidad.h"
-				>
-			</File>
-			<File
-				RelativePath=".\ItinerarioDlg.h"
-				>
-			</File>
-			<File
-				RelativePath=".\ListaVerificacionAuditoriaView.h"
-				>
-			</File>
-			<File
 				RelativePath=".\MainFrm.h"
 				>
 			</File>
 			<File
-				RelativePath=".\ManualDeFuncionesView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\MovimientoBancos.h"
-				>
-			</File>
-			<File
-				RelativePath=".\NoConformidadesView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\NominaView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\NovedadesPersonalView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\OrdenDeCompraView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\PagoDlg.h"
-				>
-			</File>
-			<File
-				RelativePath=".\PerfilDeCargoView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\ProgramaAuditoriaDlg.h"
-				>
-			</File>
-			<File
-				RelativePath=".\ProgramaDeAuditoriaView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\ProgressComboBox.h"
-				>
-			</File>
-			<File
-				RelativePath=".\ProveedorDlg.h"
-				>
-			</File>
-			<File
-				RelativePath=".\RecibosDeCajaView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\RelacionDePropuestasView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\RequisicionView.h"
-				>
-			</File>
-			<File
 				RelativePath=".\Resource.h"
-				>
-			</File>
-			<File
-				RelativePath=".\RevisionPorLaDireccionView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\StaticToolBar.h"
 				>
 			</File>
 			<File
@@ -740,18 +260,6 @@
 			</File>
 			<File
 				RelativePath=".\Template.h"
-				>
-			</File>
-			<File
-				RelativePath=".\TemplateView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\VerificacionDeCompetenciasView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\VerificacionDeOpcionesDeContratacionView.h"
 				>
 			</File>
 			<Filter
@@ -778,108 +286,24 @@
 					>
 				</File>
 			</Filter>
-			<Filter
-				Name="acciones preventivas"
-				>
-				<File
-					RelativePath=".\AccionesCorrectivasPreventivasView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\AccionesPreventivasComprasYServiciosView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\AccionesPreventivasFinanciero.h"
-					>
-				</File>
-				<File
-					RelativePath=".\AccionesPreventivasGerenciaView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\AccionesPreventivasPropuestasYLicitacionesView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\AccionesPreventivasRealizacionDeProductoView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\AccionesPreventivasRecursosHumanosView.h"
-					>
-				</File>
-			</Filter>
-			<Filter
-				Name="acta de comite"
-				>
-				<File
-					RelativePath=".\ActaComiteComprasView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ActaComiteFinancieroView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ActaComiteGerenciaView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ActaComitePropuestasView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ActaComiteRealizacionView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ActaComiteRecursosHumanosView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ActaComiteView.h"
-					>
-				</File>
-			</Filter>
-			<Filter
-				Name="Indicadores de  gestion"
-				>
-				<File
-					RelativePath=".\IndicadoresDeGestionComprasView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\IndicadoresDeGestionFinancieroView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\IndicadoresDeGestionGerenciaView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\IndicadoresDeGestionPropuestasView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\IndicadoresDeGestionRealizacionView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\IndicadoresDeGestionRecursosHumanosView.h"
-					>
-				</File>
-				<File
-					RelativePath=".\IndicadoresDeGestionView.h"
-					>
-				</File>
-			</Filter>
 		</Filter>
 		<Filter
 			Name="Resource Files"
 			Filter="rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav"
 			UniqueIdentifier="{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}"
 			>
+			<File
+				RelativePath=".\res\buttons.bmp"
+				>
+			</File>
+			<File
+				RelativePath=".\res\filelarge.bmp"
+				>
+			</File>
+			<File
+				RelativePath=".\res\filesmall.bmp"
+				>
+			</File>
 			<File
 				RelativePath=".\res\loading\loading0001.bmp"
 				>
@@ -925,6 +349,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\res\main.bmp"
+				>
+			</File>
+			<File
 				RelativePath=".\res\Template.ico"
 				>
 			</File>
@@ -950,6 +378,14 @@
 			</File>
 			<File
 				RelativePath=".\res\loading\toolbar1.bmp"
+				>
+			</File>
+			<File
+				RelativePath=".\res\writelarge.bmp"
+				>
+			</File>
+			<File
+				RelativePath=".\res\writesmall.bmp"
 				>
 			</File>
 		</Filter>

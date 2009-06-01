@@ -8,7 +8,7 @@ class CDlgEditar : public CDialog
 	DECLARE_DYNAMIC(CDlgEditar)
 	CUsuario3 *m_pUsuario3;
 public:
-	CDlgEditar(CUsuario3 *usuario, CWnd* pParent = NULL);   // standard constructor
+	CDlgEditar(CUsuario3 *usuario, CWnd* pParent);   // standard constructor
 	virtual ~CDlgEditar();
 
 // Dialog Data
@@ -16,7 +16,7 @@ public:
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
-
+	CConectorFormView	*m_pParent;
 	DECLARE_MESSAGE_MAP()
 public:
 	CString m_szContrasena;

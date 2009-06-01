@@ -26,6 +26,10 @@ void CHtmlPrint::Clean() {
 
 	m_saCampos.RemoveAll();
 	m_saValores.RemoveAll();
+	m_saImagenes.RemoveAll();
+	m_saImagenesPath.RemoveAll();
+	m_saCamposLista.RemoveAll();
+	m_paListas.RemoveAll();
 }
 
 void CHtmlPrint::AddLista(const CString &id, CListCtrlXP *lista) {
@@ -113,7 +117,7 @@ void CHtmlPrint::AddLista(CListCtrlXP *lista, const CString &nombre, IDispatch* 
 	// agregamos los encabezados.
 	hr= tabla->insertRow(-1, &pDisRow); // agregamos la lista
 	hr = pDisRow->QueryInterface( IID_IHTMLTableRow, (void **)&row);
-	CHeaderCtrl *header= lista->GetHeaderCtrl();
+	CMFCHeaderCtrl *header= &lista->GetHeaderCtrl();
 	ASSERT(header);
 	CString clase;
 	CString cadena;
@@ -192,10 +196,7 @@ void CHtmlPrint::AddLista(CListCtrlXP *lista, const CString &nombre, IDispatch* 
 	::SysFreeString(bstrClase);
 }
 
-bool CHtmlPrint::PreparePrint(CWnd *parent,const CString &archivo, const CString &footer) {
-
-	ASSERT(parent);
-	HRESULT hr;
+CHtmlEditCtrl *CHtmlPrint::GetHtmlCtrl(CWnd *parent) {
 
 	if(!::IsWindow(m_EHTMLEdit)) {
 		if(!m_EHTMLEdit.Create("Impresión", WS_CHILD|WS_BORDER|WS_VSCROLL, CRect(0,0,0,0), parent, 0x1245 )) {
@@ -208,13 +209,36 @@ bool CHtmlPrint::PreparePrint(CWnd *parent,const CString &archivo, const CString
 		if(m_szHeaderGlobal.IsEmpty())
 			m_szHeaderGlobal= key1.GetString("PageSetup", "header");
 	} else {
-		hr= m_EHTMLEdit.NewDocument();
-		ASSERT(SUCCEEDED(hr));
+		/*IHTMLDocument2 *prueba;
+		m_EHTMLEdit.GetDocument(&prueba);
+		prueba->clear();
+		prueba->close();
+		prueba->Release();
+		m_EHTMLEdit.DestroyWindow();
+		return GetHtmlCtrl(parent);*/
+		ASSERT(SUCCEEDED(m_EHTMLEdit.NewDocument()));
 	}
+	return &m_EHTMLEdit;
+}
+
+void CHtmlPrint::AddImage(const CString &idimage, const CString &path) {
+
+	m_saImagenes.Add(idimage);
+	m_saImagenesPath.Add(path);
+}
+
+bool CHtmlPrint::PreparePrint(CWnd *parent,const CString &archivo, const CString &footer) {
+
+	ASSERT(parent);
+	HRESULT hr;
+	CString temp;
+
+	GetHtmlCtrl(parent);
+	m_EHTMLEdit.SetDesignMode(false);
 
 	::ATL::CComPtr<IHTMLDocument2> spHTMLDocument;
-
 	m_EHTMLEdit.GetDHtmlDocument(&spHTMLDocument);
+
 	CString estado;
 	if (spHTMLDocument)
 	{
@@ -228,8 +252,10 @@ bool CHtmlPrint::PreparePrint(CWnd *parent,const CString &archivo, const CString
 				TranslateMessage(&msg);
 				DispatchMessage(&msg);
 			}
+			SysFreeString(bEstado);
 		}
 	}
+
 
 	::ATL::CComPtr<IWebBrowser2> m_pBrowserApp;
 	LPUNKNOWN lpUnk = m_EHTMLEdit.GetControlUnknown();
@@ -265,6 +291,7 @@ bool CHtmlPrint::PreparePrint(CWnd *parent,const CString &archivo, const CString
 				TranslateMessage(&msg);
 				DispatchMessage(&msg);
 			}
+			SysFreeString(bEstado);
 		}
 	}
 
@@ -282,63 +309,91 @@ bool CHtmlPrint::PreparePrint(CWnd *parent,const CString &archivo, const CString
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
+		SysFreeString(bEstado);
 	}
+	
+	m_EHTMLEdit.GetDocumentHTML(temp);
+	if(temp.Find("<BODY>-1</BODY>")!=-1 || temp.Find("<body>-1</body>")!=-1)
+		return false;
 
-	IHTMLElementCollection *ppColection;
-	hr= ppDocument->get_all(&ppColection);
-	ASSERT(SUCCEEDED(hr));
+	if(m_saCampos.GetCount()>0 || m_paListas.GetCount()>0) {
 
-	long tamano=0;
-	ppColection->get_length(&tamano);
-
-	for(long i=0; i<tamano; i++) {
-
-		COleVariant index(i);
-		IDispatch* pDis;
-		hr = ppColection->item( index, index, (IDispatch**) &pDis );
+		IHTMLElementCollection *ppColection;
+		hr= ppDocument->get_all(&ppColection);
 		ASSERT(SUCCEEDED(hr));
 
-		IHTMLElement* pElem;
-		hr = pDis->QueryInterface( IID_IHTMLElement, (void **)&pElem );
+		long tamano=0;
+		ppColection->get_length(&tamano);
 
-		BSTR tag,text;
-		pElem->get_tagName(&tag);
-		CString temp(tag);
-		if(temp.CompareNoCase("table")==0) {
-			
-			COleVariant valor;
-			pElem->getAttribute(L"id", 0, &valor);
-			CString id;
-			id= valor;
-			for(int j=0; j<m_saCamposLista.GetCount(); j++) {
-				if(!id.CompareNoCase(m_saCamposLista[j])) {
-					AddLista((CListCtrlXP *)m_paListas[j], m_saCamposLista[j], pDis);
-					// actualizamos el tamaño de los elementos del archivo
-					ppColection->get_length(&tamano);
+		for(long i=0; i<tamano; i++) {
+
+			COleVariant index(i);
+			IDispatch* pDis=NULL;
+			hr = ppColection->item( index, index, (IDispatch**) &pDis );
+			ASSERT(SUCCEEDED(hr));
+			if(!pDis)
+				continue;
+
+			IHTMLElement* pElem;
+			hr = pDis->QueryInterface( IID_IHTMLElement, (void **)&pElem );
+
+			BSTR tag,text;
+			pElem->get_tagName(&tag);
+			CString temp(tag);
+			if(temp.CompareNoCase("table")==0) {
+
+				COleVariant valor;
+				pElem->getAttribute(L"id", 0, &valor);
+				CString id;
+				id= valor;
+				for(int j=0; j<m_saCamposLista.GetCount(); j++) {
+					if(!id.CompareNoCase(m_saCamposLista[j])) {
+						AddLista((CListCtrlXP *)m_paListas[j], m_saCamposLista[j], pDis);
+						// actualizamos el tamaño de los elementos del archivo
+						ppColection->get_length(&tamano);
+					}
+				}
+			} else if(temp.CompareNoCase("label")==0) {
+
+				pElem->get_innerText(&text);
+				CString valor(text);
+				for(int j=0; j<m_saCampos.GetCount(); j++) {
+					valor.Replace(m_saCampos[j], m_saValores[j]);
+					if(valor.Find("$")==-1)
+						break;
+				}
+				if(valor.IsEmpty())
+					valor=" ";
+				BSTR bFinal= valor.AllocSysString();
+				pElem->put_innerText(bFinal);
+				::SysFreeString(bFinal);
+			} else if(temp.CompareNoCase("img")==0) {
+
+				COleVariant valor;
+				pElem->getAttribute(L"id", 0, &valor);
+				CString id;
+				id= valor;
+				for(int j=0; j<m_saImagenes.GetCount(); j++) {
+					if(!id.CompareNoCase(m_saImagenes[j])) {
+
+						IHTMLImgElement *img;
+						hr= pDis->QueryInterface(IID_IHTMLImgElement, (void **)&img);		
+						BSTR bFinal= m_saImagenesPath[j].AllocSysString();
+						img->put_src(bFinal);
+						::SysFreeString(bFinal);
+						break;
+					}
 				}
 			}
-		} else if(temp.CompareNoCase("label")==0) {
-
-			pElem->get_innerText(&text);
-			CString valor(text);
-			for(int j=0; j<m_saCampos.GetCount(); j++) {
-				valor.Replace(m_saCampos[j], m_saValores[j]);
-				if(valor.Find("$")==-1)
-					break;
-			}
-			if(valor.IsEmpty())
-				valor=" ";
-			BSTR bFinal= valor.AllocSysString();
-			pElem->put_innerText(bFinal);
-			::SysFreeString(bFinal);
+			SysFreeString(tag);
+			SysFreeString(text);
 		}
 	}
 
-	CString temp;
 
 	CMyRegKey key(HKEY_CURRENT_USER, "software\\microsoft\\internet explorer");
 	key.WriteString("PageSetup", "footer", m_szFooter.IsEmpty() ? footer + "&b&d" : m_szFooter);
-	key.WriteString("PageSetup", "header", m_szHeader.IsEmpty() ? m_szHeaderGlobal : m_szFooter);
+	key.WriteString("PageSetup", "header", m_szHeader.IsEmpty() ? m_szHeaderGlobal : m_szHeader);
 	temp.Format("%g", m_rMargenes.bottom ? m_rMargenes.bottom/25.4 : AfxGetApp()->GetProfileInt("printer", "cy", 10)/25.4);
 	key.WriteString("PageSetup", "margin_bottom", temp);
 	temp.Format("%g", m_rMargenes.left ? m_rMargenes.left/25.4 : AfxGetApp()->GetProfileInt("printer", "x", 10)/25.4);
@@ -349,6 +404,7 @@ bool CHtmlPrint::PreparePrint(CWnd *parent,const CString &archivo, const CString
 	key.WriteString("PageSetup", "margin_top", temp);
 
 	key.WriteString("Main", "Print_Background", "yes");
+	key.WriteString("PageSetup", "Print_Background", "yes");
 
 	spHTMLDocument=NULL;
 	m_EHTMLEdit.GetDHtmlDocument(&spHTMLDocument);
@@ -365,9 +421,42 @@ bool CHtmlPrint::PreparePrint(CWnd *parent,const CString &archivo, const CString
 				TranslateMessage(&msg);
 				DispatchMessage(&msg);
 			}
+			SysFreeString(bEstado);
 		}
 	}
+
 	return true;
+}
+
+bool CHtmlPrint::OnPrintDirect(CWnd *parent,const CString &archivo, const CString &footer) {
+	
+	if(!CHtmlPrint::PreparePrint(parent, archivo, footer))
+		return false;
+	
+	IHTMLDocument2 *ppDocument;
+	VERIFY(m_EHTMLEdit.GetDHtmlDocument(&ppDocument));
+
+	CComQIPtr<IOleCommandTarget> spTarget = ppDocument; 
+	HRESULT hr= spTarget->Exec(NULL, OLECMDID_PRINT, OLECMDEXECOPT_DONTPROMPTUSER, NULL, NULL);
+	
+	if (ppDocument)
+	{
+		CString estado="";
+		while(estado!="complete") {
+			BSTR bEstado;
+			ppDocument->get_readyState(&bEstado);
+			estado= bEstado;
+			MSG msg;
+			while (PeekMessage(&msg, NULL, NULL, NULL, PM_REMOVE))
+			{
+				TranslateMessage(&msg);
+				DispatchMessage(&msg);
+			}
+			SysFreeString(bEstado);
+		}
+	}
+
+	return SUCCEEDED(hr);
 }
 
 bool CHtmlPrint::OnPrint(CWnd *parent,const CString &archivo, const CString &footer) {

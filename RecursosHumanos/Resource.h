@@ -1,0 +1,120 @@
+//{{NO_DEPENDENCIES}}
+// Microsoft Visual C++ generated include file.
+// Used by RecursosHumanos.rc
+//
+#define IDP_SOCKETS_INIT_FAILED         101
+#define IDD_NOMINAVIEW                  5101
+#define IDD_EVALUACIONDESEMPENO         5102
+#define IDD_BASEDEDATOSRECUSOSHUMANOSVIEW 5103
+#define IDD_NOVEDADESPERSONALVIEW       5104
+#define IDD_HOJADEVIDAVIEW              5105
+#define IDD_CONTROLYEFICACIACAPACITACIONESVIEW 5106
+#define IDD_MANUALDEFUNCIONESVIEW       5107
+#define IDD_PERFILDECARGOVIEW           5108
+#define IDD_VERIFICACIONDECOMPETENCIASVIEW 5109
+#define IDC_ENUMERO                     1000
+#define IDC_CTIPO                       1001
+#define IDC_EOBJETO                     1007
+#define IDC_EAREA                       1015
+#define IDC_BCANCELAR                   1017
+#define IDC_ETELEFONO                   1031
+#define IDC_EMOVIL                      1032
+#define IDC_EOBSERVACIONES              1034
+#define IDC_BMAS                        1043
+#define IDC_BMENOS                      1044
+#define IDC_DFECHA                      1046
+#define IDC_LDOCUMENTOS                 1048
+#define IDC_CCONTRATO                   1056
+#define IDC_DDESDE                      1077
+#define IDC_DHASTA                      1078
+#define IDC_LEVALUACION                 1083
+#define IDC_EDIRECCION                  1095
+#define IDC_LNOMINA                     1134
+#define IDC_BVER                        1180
+#define IDC_LLISTADO                    1181
+#define IDC_EACTIVIDADES                1213
+#define IDC_ERESPONSABLE                1220
+#define IDC_EOBJETIVO                   1235
+#define IDC_ENOMBRE                     1238
+#define IDC_EUNIDAD                     1240
+#define IDC_BAGREGAR                    1246
+#define IDC_ECARGO                      1249
+#define IDC_EEVALUADOR                  1251
+#define IDC_EPERIODO                    1253
+#define IDC_CPRUEBA                     1254
+#define IDC_EPROYECTO                   1255
+#define IDC_EFORTALEZA                  1257
+#define IDC_EOPORTUNIDADES              1258
+#define IDC_ECAPACITACION               1260
+#define IDC_EDESCRIPCION                1269
+#define IDC_DNACIMIENTO                 1355
+#define IDC_CSEXO                       1356
+#define IDC_ECORREO                     1357
+#define IDC_EPREGRADO                   1359
+#define IDC_EUNIVERSIDAD                1360
+#define IDC_EPOSTGRADO1                 1361
+#define IDC_EPOSTGRADO2                 1362
+#define IDC_EEXPERIENCIALABORAL         1363
+#define IDC_EANOSEXPERIENCIA            1364
+#define IDC_ECARPETA                    1365
+#define IDC_SEDAD                       1369
+#define IDC_EINFORMADOR                 1379
+#define IDC_EIDENTIFICACION             1384
+#define IDC_CESTADOCIVIL                1388
+#define IDC_ETITULO                     1391
+#define IDC_EMATRICULA                  1392
+#define IDC_DGRADO                      1394
+#define IDC_EOTROSESTUDIOS              1395
+#define IDC_EIDIOMAS                    1396
+#define IDC_ESISTEMAS                   1397
+#define IDC_EOTROS                      1398
+#define IDC_EPERFIL                     1399
+#define IDC_ECONTRATANTE                1400
+#define IDC_EOTROSEXPERIENCIA           1404
+#define IDC_LEXPERIENCIA                1407
+#define IDC_EPERSONAL                   1411
+#define IDC_EEFICACIA                   1413
+#define IDC_BUTTON1                     1414
+#define IDC_BUTTON2                     1415
+#define IDC_ECARGOS                     1421
+#define IDC_EELABORADOR                 1422
+#define IDC_EPROPOSITOS                 1423
+#define IDC_EFUNCIONES                  1424
+#define IDC_EPERSONASACARGO             1427
+#define IDC_ETIPODECONTRATO             1429
+#define IDC_EMONTO                      1430
+#define IDC_EPLAZOREQUERIMIENTO         1431
+#define IDC_EREPORTAA                   1433
+#define IDC_EVACANTES                   1434
+#define IDC_ETIPOSALARIO                1435
+#define IDC_CDISPONIBILIDADPARAVIAJAR   1438
+#define IDC_ENIVELESTUDIO               1440
+#define IDC_EFORMACION                  1441
+#define IDC_EANOS                       1442
+#define IDC_ECARGODE                    1444
+#define IDC_EADICIONAL                  1445
+#define IDC_LHABILIDADES                1446
+#define IDC_LREQUISITOS                 1453
+#define IDC_EAUTORIZACION               1455
+#define IDC_EEJECUCION                  1480
+#define IDC_CAPROBADO                   1558
+#define IDC_CNOMBRE                     1569
+#define IDC_ETARJETAPROFESIONAL         1571
+#define IDC_DEXPEDICION                 1572
+#define IDC_CACTIVO                     1573
+#define IDC_BFILTRO                     1576
+#define IDC_CONTRATO                    1579
+#define IDC_CGENERO                     1581
+#define IDC_CDISPONIBILIDAD             1582
+#define IDC_LASISTENTES                 1583
+
+// Next default values for new objects
+// 
+#ifdef APSTUDIO_INVOKED
+#ifndef APSTUDIO_READONLY_SYMBOLS
+#define _APS_NEXT_RESOURCE_VALUE        7000
+#define _APS_NEXT_COMMAND_VALUE         32771
+#define _APS_NEXT_CONTROL_VALUE         7000
+#define _APS_NEXT_SYMED_VALUE           7000
+#endif
+#endif

@@ -1,0 +1,58 @@
+#pragma once
+#include "afxwin.h"
+#include "afxdtctl.h"
+
+
+
+// CManualDeFuncionesView form view
+
+class CManualDeFuncionesView : public CConectorFormView
+{
+	DECLARE_DYNCREATE(CManualDeFuncionesView)
+
+protected:
+	CManualDeFuncionesView();
+	virtual ~CManualDeFuncionesView();
+
+	CString m_szCurrentID;
+	CString m_szOldNumero;
+public:
+	enum { IDD = IDD_MANUALDEFUNCIONESVIEW };
+	enum {
+		query_funciones=1,
+		query_numero,
+		query_insertar,
+	};
+#ifdef _DEBUG
+	virtual void AssertValid() const;
+#ifndef _WIN32_WCE
+	virtual void Dump(CDumpContext& dc) const;
+#endif
+#endif
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX);
+	DECLARE_MESSAGE_MAP()
+public:
+	virtual void OnInitialUpdate();
+	afx_msg void OnDestroy();
+	afx_msg void OnEnKillfocusEnumero();
+	afx_msg void OnBnClickedOk();
+	afx_msg void OnBnClickedCancel();
+	void Clean();
+	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	CDateTimeCtrl m_DTFecha;
+	CEditXP m_ENombre;
+	CEditXP m_EUnidad;
+	CEditXP m_EResponsable;
+	CEditXP m_ESubordinados;
+	CEditXP m_EElaborador;
+	CEditXP m_EPropositos;
+	CEditXP m_EFunciones;
+	CButtonXP m_BCancelar;
+	CButtonXP m_BAceptar;
+	CButtonXP m_BFiltro;
+	afx_msg void OnBnClickedBfiltro();
+};
+
+

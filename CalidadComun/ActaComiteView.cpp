@@ -1,0 +1,562 @@
+// ActaComiteView.cpp : implementation file
+//
+
+#include "stdafx.h"
+#include "calidadcomun.h"
+#include "ActaComiteView.h"
+#include "EditarAgendaDlg.h"
+
+// CActaComiteView
+
+IMPLEMENT_DYNCREATE(CActaComiteView, CConectorFormView)
+
+CActaComiteView::CActaComiteView()
+	: CConectorFormView(CActaComiteView::IDD)
+{
+
+}
+
+CActaComiteView::~CActaComiteView()
+{
+}
+
+void CActaComiteView::DoDataExchange(CDataExchange* pDX)
+{
+	CConectorFormView::DoDataExchange(pDX);
+	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
+	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
+	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
+	DDX_Control(pDX, IDC_CCOMITE, m_CBComite);
+	DDX_Control(pDX, IDC_EOBJETO, m_EObjeto);
+	DDX_Control(pDX, IDC_LPARTICIPANTES, m_LCParticipante);
+	DDX_Control(pDX, IDC_LAGENDA, m_LCAgenda);
+	DDX_Control(pDX, IDC_LDESARROLLO, m_LCDesarrollo);
+	DDX_Control(pDX, IDC_BADDPARTICIPANTE, m_BAddParticipante);
+	DDX_Control(pDX, IDC_BDELPARTICIPANTE, m_BDelParticipante);
+	DDX_Control(pDX, IDC_BADDAGENDA, m_BAddAgenda);
+	DDX_Control(pDX, IDC_BDELAGENDA, m_BDelAgenda);
+	DDX_Control(pDX, IDC_BADDDESARROLLO, m_BAddDesarrollo);
+	DDX_Control(pDX, IDC_BDELDESARROLLO, m_BDelDesarrollo);
+	DDX_Control(pDX, IDC_ECORRECTIVAS, m_ECorrectivas);
+	DDX_Control(pDX, IDC_EPREVENTIVAS, m_EPreventivas);
+	DDX_Control(pDX, IDC_DPROXIMAREUNION, m_DTProxima);
+	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDOK, m_BAceptar);
+}
+
+BEGIN_MESSAGE_MAP(CActaComiteView, CConectorFormView)
+	ON_BN_CLICKED(IDC_BADDPARTICIPANTE, &CActaComiteView::OnBnClickedBaddparticipante)
+	ON_BN_CLICKED(IDC_BDELPARTICIPANTE, &CActaComiteView::OnBnClickedBdelparticipante)
+	ON_BN_CLICKED(IDC_BADDAGENDA, &CActaComiteView::OnBnClickedBaddagenda)
+	ON_BN_CLICKED(IDC_BDELAGENDA, &CActaComiteView::OnBnClickedBdelagenda)
+	ON_BN_CLICKED(IDC_BADDDESARROLLO, &CActaComiteView::OnBnClickedBadddesarrollo)
+	ON_BN_CLICKED(IDC_BDELDESARROLLO, &CActaComiteView::OnBnClickedBdeldesarrollo)
+	ON_BN_CLICKED(IDCANCEL, &CActaComiteView::OnBnClickedCancel)
+	ON_BN_CLICKED(IDOK, &CActaComiteView::OnBnClickedOk)
+	ON_EN_KILLFOCUS(IDC_ENUMERO, &CActaComiteView::OnEnKillfocusEnumero)
+	ON_NOTIFY(NM_RCLICK, IDC_LPARTICIPANTES, &CActaComiteView::OnNMRClickLparticipantes)
+	ON_NOTIFY(NM_DBLCLK, IDC_LAGENDA, &CActaComiteView::OnNMDblclkLagenda)
+	ON_NOTIFY(NM_RCLICK, IDC_LAGENDA, &CActaComiteView::OnNMRClickLagenda)
+	ON_NOTIFY(NM_RCLICK, IDC_LDESARROLLO, &CActaComiteView::OnNMRClickLDesarrollo)
+	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_WM_DESTROY()
+	ON_COMMAND(2000,OnEditarParticipante)
+	ON_COMMAND(3000,OnEditarAgenda)
+	ON_COMMAND(4000,OnEditarDesarrollo)
+	ON_COMMAND(2001,OnBnClickedBdelparticipante)
+	ON_COMMAND(3002,OnBnClickedBdelagenda)
+	ON_COMMAND(4003,OnBnClickedBdeldesarrollo)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LAGENDA, &CActaComiteView::OnLvnKeydownLagenda)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LDESARROLLO, &CActaComiteView::OnLvnKeydownLdesarrollo)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LPARTICIPANTES, &CActaComiteView::OnLvnKeydownLparticipantes)
+END_MESSAGE_MAP()
+
+
+// CActaComiteView diagnostics
+
+#ifdef _DEBUG
+void CActaComiteView::AssertValid() const
+{
+	CConectorFormView::AssertValid();
+}
+
+#ifndef _WIN32_WCE
+void CActaComiteView::Dump(CDumpContext& dc) const
+{
+	CConectorFormView::Dump(dc);
+}
+#endif
+#endif //_DEBUG
+
+
+// CActaComiteView message handlers
+
+void CActaComiteView::OnInitialUpdate()
+{
+	CConectorFormView::OnInitialUpdate();
+	GetDocument()->SetTitle("Acta de comité");
+
+	m_ECorrectivas.InitMultiline();
+	m_EPreventivas.InitMultiline();
+	m_EObjeto.InitMultiline();
+
+	m_LCParticipante.SetEdit(m_LCParticipante.AddColumn("Participante"));	
+	m_LCParticipante.SetEdit(m_LCParticipante.AddColumn("Entidad"));
+
+	CImageList m_imageList2;
+	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
+	m_LCParticipante.SetImageList(&m_imageList2,LVSIL_SMALL);
+
+	m_LCParticipante.AutoSizeColumns();
+	m_LCParticipante.Mensaje="No hay participantes";
+	m_LCParticipante.Init();
+
+	m_LCAgenda.AddColumn("Actividades");
+	m_LCAgenda.AddColumn("Hora inicio");
+	m_LCAgenda.AddColumn("Hora terminación");
+	m_LCAgenda.AutoSizeColumns();
+	m_LCAgenda.Mensaje="No hay actividades";
+	m_LCAgenda.Init();
+
+	m_LCDesarrollo.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCDesarrollo.SetEdit(m_LCDesarrollo.AddColumn("Temas tratados"));
+	m_LCDesarrollo.SetEdit(m_LCDesarrollo.AddColumn("Compromisos pactados"));
+	m_LCDesarrollo.SetEdit(m_LCDesarrollo.AddColumn("Responsable"));
+	m_LCDesarrollo.SetDateTimePicker(m_LCDesarrollo.AddColumn("Fecha cumplimiento", CListCtrlXP::tipocol_fechahora), true);
+	m_LCDesarrollo.AutoSizeColumns();
+	m_LCDesarrollo.Mensaje="No hay temas";
+	m_LCDesarrollo.Init();
+	
+	
+	m_CBContrato.AddString("Oficina central");
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+
+	CQuery query("shared");
+	query+="id";
+	query+="nombre";
+	m_pConector->Query(query.GetSelect("nReservado=9 AND (szReservado IS NULL OR szReservado!=-1)"), query_tipocomite, this);
+
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
+	OnBnClickedCancel();
+}
+
+LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
+
+	CMySQLMessage query(lParam);
+	switch(wParam) {
+		case QUERY_RESULT:
+			if(query.GetID()==query_numero) {
+				m_ENumero.Text=m_szOldNumero=query[0];
+			} else if(query.GetID()==query_contratos) {
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
+			} else if(query.GetID()==query_tipocomite) {
+				m_CBComite.SetItemData(m_CBComite.AddString(query["nombre"]), atoi(query["id"]));
+			} else if(query.GetID()==query_acta) {
+				
+				m_szCurrentID= m_szOldNumero;
+				CMyTime tiempo(query["fecha"]);
+				m_DTFecha.SetTime(tiempo);
+				m_CBContrato.SelectedData= atoi(query["contrato"]);
+				m_CBComite.Text= query["tipo"];
+				m_EObjeto.Text =query["objeto"];
+				m_ECorrectivas.Text= query["correctivas"];
+				m_EPreventivas.Text= query["preventivas"];
+				tiempo.SetStringDateTime(query["proxima"]);
+				m_DTProxima.SetTime(tiempo);
+
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
+
+				m_LCParticipante.Mensaje="Cargando participantes";
+				CQuery participantes("participantes_acta_comite_" + m_szProceso);
+				participantes+="id";
+				participantes+="nombre";
+				participantes+="entidad";
+				m_pConector->Query(participantes.GetSelect("actacomite='" + m_szCurrentID +"'"), query_participantes, this);
+
+				m_LCAgenda.Mensaje="Cargando actividades";
+				CQuery agenda("actividades_acta_comite_" + m_szProceso);
+				agenda+="id";
+				agenda+="actividad";
+				agenda+="inicio";
+				agenda+="fin";
+				m_pConector->Query(agenda.GetSelect("actacomite='" + m_szCurrentID +"'"), query_agenda, this);
+
+				m_LCDesarrollo.Mensaje="Cargando temas";
+				CQuery desarrollo("desarrollo_acta_comite_" + m_szProceso);
+				desarrollo+="id";
+				desarrollo+="tema";
+				desarrollo+="compromisos";
+				desarrollo+="responsable";
+				desarrollo+="fechacumplimiento";
+				m_pConector->Query(desarrollo.GetSelect("actacomite='" + m_szCurrentID +"'"), query_desarrollo, this);
+				SetModificacion(m_szCurrentID);
+			} else if(query.GetID()==query_participantes) {
+				int pos=m_LCParticipante.AddItem(query["nombre"]);
+				m_LCParticipante.SetItemData(pos, atoi(query["id"]));
+				m_LCParticipante.SetItemText(pos, 1, query["entidad"]);
+			} else if(query.GetID()==query_agenda) {
+				int pos= m_LCAgenda.AddItem(query["actividad"]);
+				CMyTime tiempo;
+				CString temp= query["inicio"];
+				if(!temp.IsEmpty()) {
+					tiempo.SetTime(atoi(temp.Mid(0,2)), atoi(temp.Mid(3,2)),atoi(temp.Mid(6,2)));
+					m_LCAgenda.SetItemText(pos, 1, tiempo.GetHora());
+				}
+				temp= query["fin"];
+				if(!temp.IsEmpty()) {
+					tiempo.SetTime(atoi(temp.Mid(0,2)), atoi(temp.Mid(3,2)),atoi(temp.Mid(6,2)));
+					m_LCAgenda.SetItemText(pos, 2, tiempo.GetHora());
+				}
+				m_LCAgenda.SetItemData(pos, atoi(query["id"]));
+			} else if(query.GetID()==query_desarrollo) {
+				int pos= m_LCDesarrollo.AddItem(query["tema"]);
+				m_LCDesarrollo.SetItemText(pos, 1, query["compromisos"]);
+				m_LCDesarrollo.SetItemText(pos, 2, query["responsable"]);
+				m_LCDesarrollo.SetItemText(pos, 3, CMyTime(query["fechacumplimiento"]).GetFecha());
+				m_LCDesarrollo.SetItemData(pos, atoi(query["id"]));
+			}
+			break;
+		case QUERY_END:
+			if(query.GetID()==query_participantes) {
+				m_LCParticipante.Mensaje="No se encontraron participantes";
+				m_LCParticipante.AutoSizeColumns();
+			} else if(query.GetID()==query_agenda) {
+				m_LCAgenda.Mensaje="No se encontraron actividades";
+				m_LCAgenda.AutoSizeColumns();
+			} else if(query.GetID()==query_desarrollo) {
+				m_LCDesarrollo.Mensaje="No se encontraron temas";
+				m_LCDesarrollo.AutoSizeColumns();
+			}
+			break;
+	}
+	return 0;
+}
+
+void CActaComiteView::OnBnClickedBaddparticipante()
+{
+	m_LCParticipante.EditCampo(0, m_LCParticipante.AddItem("Nuevo"));
+}
+
+void CActaComiteView::OnBnClickedBdelparticipante()
+{
+	if(m_LCParticipante.SelectedIndex==-1)
+		return;
+	if(m_LCParticipante.GetItemData(m_LCParticipante.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
+		CString temp;
+		temp.Format("DELETE FROM participantes_acta_comite_" + m_szProceso + " WHERE id='%d'", m_LCParticipante.GetItemData(m_LCParticipante.SelectedIndex));
+		m_pConector->Query(temp);
+		m_pConector->Query(InsertModification(m_szCurrentID));
+	}
+	m_LCParticipante.DeleteItem(m_LCParticipante.SelectedIndex);
+}
+
+void CActaComiteView::OnBnClickedBaddagenda()
+{
+	CEditarAgendaDlg dlg;
+	if(dlg.DoModal()==IDOK) {
+		int pos= m_LCAgenda.AddItem(dlg.m_szActividades);
+		m_LCAgenda.SetItemText(pos, 1, dlg.m_dtInicio.GetHora());
+		m_LCAgenda.SetItemText(pos, 2, dlg.m_dtTerminacion.GetHora());
+	}
+}
+
+void CActaComiteView::OnBnClickedBdelagenda()
+{
+	if(m_LCAgenda.SelectedIndex==-1)
+		return;
+	if(m_LCAgenda.GetItemData(m_LCAgenda.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
+		CString temp;
+		temp.Format("DELETE FROM actividades_acta_comite_" + m_szProceso + "  WHERE id='%d'", m_LCAgenda.GetItemData(m_LCAgenda.SelectedIndex));
+		m_pConector->Query(temp);
+		m_pConector->Query(InsertModification(m_szCurrentID));
+	}
+	m_LCAgenda.DeleteItem(m_LCAgenda.SelectedIndex);
+}
+
+void CActaComiteView::OnBnClickedBadddesarrollo()
+{
+	m_LCDesarrollo.EditCampo(0, m_LCDesarrollo.AddItem("Nuevo"));
+}
+
+void CActaComiteView::OnBnClickedBdeldesarrollo()
+{
+	if(m_LCDesarrollo.SelectedIndex==-1)
+		return;
+	if(m_LCDesarrollo.GetItemData(m_LCDesarrollo.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
+		CString temp;
+		temp.Format("DELETE FROM desarrollo_acta_comite_" + m_szProceso + " WHERE id='%d'", m_LCDesarrollo.GetItemData(m_LCDesarrollo.SelectedIndex));
+		m_pConector->Query(temp);
+		m_pConector->Query(InsertModification(m_szCurrentID));
+	}
+	m_LCDesarrollo.DeleteItem(m_LCDesarrollo.SelectedIndex);
+}
+
+void CActaComiteView::Clean() {
+
+	m_szCurrentID="";
+	CMyTime tiempo(true);
+	m_DTFecha.SetTime(tiempo);
+	m_CBContrato.Text="";
+	m_CBComite.Text="";
+	m_EObjeto.Text="";
+	m_LCParticipante.DeleteAllItems();
+	m_LCAgenda.DeleteAllItems();
+	m_LCDesarrollo.DeleteAllItems();
+	m_ECorrectivas.Text="";;
+	m_EPreventivas.Text="";
+	tiempo.m_status=COleDateTime::error;
+	m_DTProxima.SetTime(tiempo);
+}
+
+void CActaComiteView::OnBnClickedCancel()
+{
+	Clean();
+	m_szCurrentID="";
+	m_szOldNumero="";
+	m_ENumero.Text="";
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
+	m_ENumero.SetFocus();
+	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM acta_comite_" + m_szProceso, query_numero, this);	
+}
+
+void CActaComiteView::OnBnClickedOk()
+{
+	CQuery query("acta_comite_" + m_szProceso);
+	CMyTime tiempo;
+	m_DTFecha.GetTime(tiempo);
+	CString temp;
+
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "actacomite");
+		return;
+	}
+
+	query["fecha"]=tiempo.GetFormatoMysql();
+	temp.Format("%d", m_CBContrato.SelectedData);
+	query["contrato"]=temp;
+	query["tipo"]= m_CBComite.Text;
+	query["objeto"]= m_EObjeto.Text;
+	query["correctivas"]=m_ECorrectivas.Text;
+	query["preventivas"]= m_EPreventivas.Text;
+	m_DTProxima.GetTime(tiempo);
+	query["proxima"]=tiempo.GetFormatoMysql();
+
+	if(m_szCurrentID.IsEmpty()) {
+		CStringArray valores;
+		if(m_pConector->Find(query.GetInsert(), this, &valores)<1) {
+			SetErrorEx(NULL, "Error conectando a la base de datos", 3, "actacomite");
+			return;
+		}
+		m_szCurrentID= valores[0];
+	} else {
+		m_pConector->Query(query.GetUpdate("id='" + m_szCurrentID +"'"));
+	}
+	m_pConector->Query(InsertModification(m_szCurrentID));
+
+	for(int i=0; i<m_LCParticipante.GetItemCount(); i++) {
+
+		CQuery participantes("participantes_acta_comite_" + m_szProceso);	
+		participantes["nombre"]=m_LCParticipante.GetItemText(i, 0);
+		participantes["entidad"]= m_LCParticipante.GetItemText(i, 1);
+		if(!m_LCParticipante.GetItemData(i)) {
+			participantes["actacomite"]= m_szCurrentID;
+			m_pConector->Query(participantes.GetInsert());
+		} else {
+			temp.Format("id='%d'", m_LCParticipante.GetItemData(i));
+			m_pConector->Query(participantes.GetUpdate(temp));
+		}
+	}
+
+	for(int i=0; i<m_LCAgenda.GetItemCount(); i++) {
+
+		CQuery agenda("actividades_acta_comite_" + m_szProceso);
+		agenda["actividad"]=m_LCAgenda.GetItemText(i, 0);
+		CMyTime tiempo;
+		tiempo.ParseDateTime(m_LCAgenda.GetItemText(i, 1));
+		agenda["inicio"]=tiempo.Format("%H:%M:%S");
+		tiempo.ParseDateTime(m_LCAgenda.GetItemText(i, 2));
+		agenda["fin"]=tiempo.Format("%H:%M:%S");
+		
+		if(!m_LCAgenda.GetItemData(i)) {
+			agenda["actacomite"]= m_szCurrentID;
+			m_pConector->Query(agenda.GetInsert());
+		} else {
+			temp.Format("id='%d'", m_LCAgenda.GetItemData(i));
+			m_pConector->Query(agenda.GetUpdate(temp));
+		}
+	}
+
+	for(int i=0; i<m_LCDesarrollo.GetItemCount(); i++) {
+
+		CQuery desarrollo("desarrollo_acta_comite_" + m_szProceso);
+		desarrollo["tema"]=m_LCDesarrollo.GetItemText(i, 0);
+		desarrollo["compromisos"]=m_LCDesarrollo.GetItemText(i, 1);
+		desarrollo["responsable"]=m_LCDesarrollo.GetItemText(i, 2);
+		CMyTime tiempo;
+		tiempo.ParseDateTime(m_LCDesarrollo.GetItemText(i, 3));
+		desarrollo["fechacumplimiento"]= tiempo.GetFormatoMysql();
+		
+		if(!m_LCDesarrollo.GetItemData(i)) {
+			desarrollo["actacomite"]= m_szCurrentID;
+			m_pConector->Query(desarrollo.GetInsert());
+		} else {
+			temp.Format("id='%d'", m_LCDesarrollo.GetItemData(i));
+			m_pConector->Query(desarrollo.GetUpdate(temp));
+		}
+	}
+	OnBnClickedCancel();
+}
+
+void CActaComiteView::OnEnKillfocusEnumero()
+{
+	CString temp= m_ENumero.Text;
+	if(temp.IsEmpty() || temp==m_szOldNumero) 
+		return;
+	m_szOldNumero=temp;
+	Clean();
+	CQuery query("acta_comite_" + m_szProceso);
+
+	query+="fecha";
+	query+="contrato";
+	query+="tipo";
+	query+="objeto";
+	query+="correctivas";
+	query+="preventivas";
+	query+="proxima";
+
+	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_acta, this);
+}
+
+void CActaComiteView::OnNMRClickLparticipantes(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+		CNewMenu menu;
+		menu.CreatePopupMenu();
+		menu.AppendMenu(MF_STRING, 2000, "&Editar");
+		menu.AppendMenu(MF_STRING, 2001, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
+}
+
+void CActaComiteView::OnNMRClickLagenda(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+		CNewMenu menu;
+		menu.CreatePopupMenu();
+		menu.AppendMenu(MF_STRING, 3000, "&Editar");
+		menu.AppendMenu(MF_STRING, 3001, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
+}
+
+void CActaComiteView::OnNMRClickLDesarrollo(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+		CNewMenu menu;
+		menu.CreatePopupMenu();
+		menu.AppendMenu(MF_STRING, 4000, "&Editar");
+		menu.AppendMenu(MF_STRING, 4001, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
+}
+
+void CActaComiteView::OnDestroy()
+{
+	m_ENumero.Text="";
+	CConectorFormView::OnDestroy();
+}
+
+void CActaComiteView::OnEditarParticipante() {
+	
+	if( m_LCParticipante.SelectedIndex!=-1) {
+		m_LCParticipante.EditCampo(0, m_LCParticipante.SelectedIndex);
+	}
+}
+
+void CActaComiteView::OnEditarAgenda() {
+
+	if( m_LCAgenda.SelectedIndex!=-1) {
+		CEditarAgendaDlg dlg;
+		int pos= m_LCAgenda.SelectedIndex;
+		dlg.m_szActividades= m_LCAgenda.GetItemText(pos, 0);
+		dlg.m_dtInicio.ParseDateTime(m_LCAgenda.GetItemText(pos, 1));
+		dlg.m_dtTerminacion.ParseDateTime(m_LCAgenda.GetItemText(pos, 2));
+
+		if(dlg.DoModal()==IDOK) {
+			m_LCAgenda.SetItemText(pos, 0, dlg.m_szActividades);
+			m_LCAgenda.SetItemText(pos, 1, dlg.m_dtInicio.GetHora());
+			m_LCAgenda.SetItemText(pos, 2, dlg.m_dtTerminacion.GetHora());
+		}
+	}
+}
+
+void CActaComiteView::OnEditarDesarrollo() {
+	if( m_LCDesarrollo.SelectedIndex!=-1) {
+		m_LCDesarrollo.EditCampo(0, m_LCDesarrollo.SelectedIndex);
+	}
+}
+
+void CActaComiteView::OnNMDblclkLagenda(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	OnEditarAgenda();
+	*pResult = 0;
+}
+
+void CActaComiteView::OnLvnKeydownLagenda(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBdelagenda();
+	*pResult = 0;
+}
+
+void CActaComiteView::OnLvnKeydownLdesarrollo(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBdeldesarrollo();
+	*pResult = 0;
+}
+
+void CActaComiteView::OnLvnKeydownLparticipantes(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBdelparticipante();
+	*pResult = 0;
+}

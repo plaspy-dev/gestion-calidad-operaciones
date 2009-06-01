@@ -63,7 +63,7 @@
     </Midl>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
@@ -72,7 +72,7 @@
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <AdditionalOptions>/Zc:forScope- /wd4430 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
     </ClCompile>
     <ResourceCompile>
@@ -98,7 +98,7 @@
       <ValidateAllParameters>false</ValidateAllParameters>
     </Midl>
     <ClCompile>
-      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;WINVER=0x0601;_WIN32_WINNT=0x0601;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>false</MinimalRebuild>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
@@ -106,7 +106,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <AdditionalOptions>/Zc:forScope- /wd4430 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
     </ClCompile>
     <ResourceCompile>
@@ -128,170 +128,32 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="AccionesCorrectivasPreventivasView.cpp" />
-    <ClCompile Include="AccionesPreventivasComprasYServiciosView.cpp" />
-    <ClCompile Include="AccionesPreventivasFinanciero.cpp" />
-    <ClCompile Include="AccionesPreventivasGerenciaView.cpp" />
-    <ClCompile Include="AccionesPreventivasPropuestasYLicitacionesView.cpp" />
-    <ClCompile Include="AccionesPreventivasRealizacionDeProductoView.cpp" />
-    <ClCompile Include="AccionesPreventivasRecursosHumanosView.cpp" />
-    <ClCompile Include="ActaComiteComprasView.cpp" />
-    <ClCompile Include="ActaComiteFinancieroView.cpp" />
-    <ClCompile Include="ActaComiteGerenciaView.cpp" />
-    <ClCompile Include="ActaComitePropuestasView.cpp" />
-    <ClCompile Include="ActaComiteRealizacionView.cpp" />
-    <ClCompile Include="ActaComiteRecursosHumanosView.cpp" />
-    <ClCompile Include="ActaComiteView.cpp" />
-    <ClCompile Include="AdquisicionesDeBienesYServicios.cpp" />
-    <ClCompile Include="ArchivosID.cpp" />
-    <ClCompile Include="AuditoriaDeLaPropuestaView.cpp" />
-    <ClCompile Include="AuditoriaInternaView.cpp" />
-    <ClCompile Include="BaseDeDatosRecusosHumanosView.cpp" />
-    <ClCompile Include="CajaMenorView.cpp" />
-    <ClCompile Include="ControlFotocopiasView.cpp" />
-    <ClCompile Include="ControlyEficaciaCapacitacionesView.cpp" />
-    <ClCompile Include="CorrespondenciaDlg.cpp" />
-    <ClCompile Include="CorrespondenciaRecibidaView.cpp" />
-    <ClCompile Include="CuentaDeCobroView.cpp" />
-    <ClCompile Include="CuentaPorDlg.cpp" />
-    <ClCompile Include="CuentasPorView.cpp" />
-    <ClCompile Include="EditarAgendaDlg.cpp" />
-    <ClCompile Include="EditToolBar.cpp" />
-    <ClCompile Include="EncuentaSatisfaccionAuditadoView.cpp" />
     <ClCompile Include="errorreport\ExceptionAttacher.cpp" />
     <ClCompile Include="errorreport\ExceptionHandler.cpp" />
     <ClCompile Include="errorreport\GetWinVer.cpp" />
     <ClCompile Include="errorreport\MiniVersion.cpp" />
-    <ClCompile Include="EvaluacionDesempeno.cpp" />
-    <ClCompile Include="EvaluacionProveedoresView.cpp" />
-    <ClCompile Include="FactibilidadYRevisionView.cpp" />
-    <ClCompile Include="FacturaView.cpp" />
-    <ClCompile Include="FichaTecnicaDocumentoDlg.cpp" />
-    <ClCompile Include="FichaTecnicaView.cpp" />
-    <ClCompile Include="FiltroDlg.cpp" />
-    <ClCompile Include="FiltroFichaTecnicaDlg.cpp" />
-    <ClCompile Include="FiltroProveedoresDlg.cpp" />
-    <ClCompile Include="HojaDeVidaView.cpp" />
-    <ClCompile Include="IndicadoresDeGestionComprasView.cpp" />
-    <ClCompile Include="IndicadoresDeGestionFinancieroView.cpp" />
-    <ClCompile Include="IndicadoresDeGestionGerenciaView.cpp" />
-    <ClCompile Include="IndicadoresDeGestionPropuestasView.cpp" />
-    <ClCompile Include="IndicadoresDeGestionRealizacionView.cpp" />
-    <ClCompile Include="IndicadoresDeGestionRecursosHumanosView.cpp" />
-    <ClCompile Include="IndicadoresDeGestionView.cpp" />
-    <ClCompile Include="InformeAuditoriaCalidad.cpp" />
-    <ClCompile Include="ItinerarioDlg.cpp" />
-    <ClCompile Include="ListaVerificacionAuditoriaView.cpp" />
     <ClCompile Include="MainFrm.cpp" />
-    <ClCompile Include="ManualDeFuncionesView.cpp" />
-    <ClCompile Include="MovimientoBancos.cpp" />
-    <ClCompile Include="NoConformidadesView.cpp" />
-    <ClCompile Include="NominaView.cpp" />
-    <ClCompile Include="NovedadesPersonalView.cpp" />
-    <ClCompile Include="OrdenDeCompraView.cpp" />
-    <ClCompile Include="PagoDlg.cpp" />
-    <ClCompile Include="PerfilDeCargoView.cpp" />
-    <ClCompile Include="ProgramaAuditoriaDlg.cpp" />
-    <ClCompile Include="ProgramaDeAuditoriaView.cpp" />
-    <ClCompile Include="ProgressComboBox.cpp" />
-    <ClCompile Include="ProveedorDlg.cpp" />
-    <ClCompile Include="RecibosDeCajaView.cpp" />
-    <ClCompile Include="RelacionDePropuestasView.cpp" />
-    <ClCompile Include="RequisicionView.cpp" />
-    <ClCompile Include="RevisionPorLaDireccionView.cpp" />
-    <ClCompile Include="StaticToolBar.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="Template.cpp" />
-    <ClCompile Include="TemplateView.cpp" />
-    <ClCompile Include="VerificacionDeCompetenciasView.cpp" />
-    <ClCompile Include="VerificacionDeOpcionesDeContratacionView.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="AccionesCorrectivasPreventivasView.h" />
-    <ClInclude Include="AccionesPreventivasComprasYServiciosView.h" />
-    <ClInclude Include="AccionesPreventivasFinanciero.h" />
-    <ClInclude Include="AccionesPreventivasGerenciaView.h" />
-    <ClInclude Include="AccionesPreventivasPropuestasYLicitacionesView.h" />
-    <ClInclude Include="AccionesPreventivasRealizacionDeProductoView.h" />
-    <ClInclude Include="AccionesPreventivasRecursosHumanosView.h" />
-    <ClInclude Include="ActaComiteComprasView.h" />
-    <ClInclude Include="ActaComiteFinancieroView.h" />
-    <ClInclude Include="ActaComiteGerenciaView.h" />
-    <ClInclude Include="ActaComitePropuestasView.h" />
-    <ClInclude Include="ActaComiteRealizacionView.h" />
-    <ClInclude Include="ActaComiteRecursosHumanosView.h" />
-    <ClInclude Include="ActaComiteView.h" />
-    <ClInclude Include="AdquisicionesDeBienesYServicios.h" />
-    <ClInclude Include="ArchivosID.h" />
-    <ClInclude Include="AuditoriaDeLaPropuestaView.h" />
-    <ClInclude Include="AuditoriaInternaView.h" />
-    <ClInclude Include="BaseDeDatosRecusosHumanosView.h" />
-    <ClInclude Include="CajaMenorView.h" />
-    <ClInclude Include="ControlFotocopiasView.h" />
-    <ClInclude Include="ControlyEficaciaCapacitacionesView.h" />
-    <ClInclude Include="CorrespondenciaDlg.h" />
-    <ClInclude Include="CorrespondenciaRecibidaView.h" />
-    <ClInclude Include="CuentaDeCobroView.h" />
-    <ClInclude Include="CuentaPorDlg.h" />
-    <ClInclude Include="CuentasPorView.h" />
-    <ClInclude Include="EditarAgendaDlg.h" />
-    <ClInclude Include="EditToolBar.h" />
-    <ClInclude Include="EncuentaSatisfaccionAuditadoView.h" />
     <ClInclude Include="errorreport\CrashFileNames.h" />
     <ClInclude Include="errorreport\Dbghelp.h" />
     <ClInclude Include="errorreport\ExceptionHandler.h" />
     <ClInclude Include="errorreport\GetWinVer.h" />
     <ClInclude Include="errorreport\MiniVersion.h" />
-    <ClInclude Include="EvaluacionDesempeno.h" />
-    <ClInclude Include="EvaluacionProveedoresView.h" />
-    <ClInclude Include="FactibilidadYRevision1.h" />
-    <ClInclude Include="FactibilidadYRevisionView.h" />
-    <ClInclude Include="FacturaView.h" />
-    <ClInclude Include="FichaTecnicaDocumentoDlg.h" />
-    <ClInclude Include="FichaTecnicaView.h" />
-    <ClInclude Include="FiltroDlg.h" />
-    <ClInclude Include="FiltroFichaTecnicaDlg.h" />
-    <ClInclude Include="FiltroProveedoresDlg.h" />
-    <ClInclude Include="HojaDeVidaView.h" />
-    <ClInclude Include="IndicadoresDeGestionComprasView.h" />
-    <ClInclude Include="IndicadoresDeGestionFinancieroView.h" />
-    <ClInclude Include="IndicadoresDeGestionGerenciaView.h" />
-    <ClInclude Include="IndicadoresDeGestionPropuestasView.h" />
-    <ClInclude Include="IndicadoresDeGestionRealizacionView.h" />
-    <ClInclude Include="IndicadoresDeGestionRecursosHumanosView.h" />
-    <ClInclude Include="IndicadoresDeGestionView.h" />
-    <ClInclude Include="InformeAuditoriaCalidad.h" />
-    <ClInclude Include="ItinerarioDlg.h" />
-    <ClInclude Include="ListaVerificacionAuditoriaView.h" />
     <ClInclude Include="MainFrm.h" />
-    <ClInclude Include="ManualDeFuncionesView.h" />
-    <ClInclude Include="MovimientoBancos.h" />
-    <ClInclude Include="NoConformidadesView.h" />
-    <ClInclude Include="NominaView.h" />
-    <ClInclude Include="NovedadesPersonalView.h" />
-    <ClInclude Include="OrdenDeCompraView.h" />
-    <ClInclude Include="PagoDlg.h" />
-    <ClInclude Include="PerfilDeCargoView.h" />
-    <ClInclude Include="ProgramaAuditoriaDlg.h" />
-    <ClInclude Include="ProgramaDeAuditoriaView.h" />
-    <ClInclude Include="ProgressComboBox.h" />
-    <ClInclude Include="ProveedorDlg.h" />
-    <ClInclude Include="RecibosDeCajaView.h" />
-    <ClInclude Include="RelacionDePropuestasView.h" />
-    <ClInclude Include="RequisicionView.h" />
     <ClInclude Include="Resource.h" />
-    <ClInclude Include="RevisionPorLaDireccionView.h" />
-    <ClInclude Include="StaticToolBar.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Template.h" />
-    <ClInclude Include="TemplateView.h" />
-    <ClInclude Include="VerificacionDeCompetenciasView.h" />
-    <ClInclude Include="VerificacionDeOpcionesDeContratacionView.h" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="res\buttons.bmp" />
+    <Image Include="res\filelarge.bmp" />
+    <Image Include="res\filesmall.bmp" />
     <Image Include="res\loading\loading0001.bmp" />
     <Image Include="res\loading\loading0002.bmp" />
     <Image Include="res\loading\loading0003.bmp" />
@@ -304,10 +166,13 @@
     <Image Include="res\loading\loading0010.bmp" />
     <Image Include="res\loading\loading0011.bmp" />
     <Image Include="res\loading\toolbar1.bmp" />
+    <Image Include="res\main.bmp" />
     <Image Include="res\Template.ico" />
     <Image Include="res\TemplateDoc.ico" />
     <Image Include="res\Toolbar.bmp" />
     <Image Include="res\toolbar1.bmp" />
+    <Image Include="res\writelarge.bmp" />
+    <Image Include="res\writesmall.bmp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Template.rc" />
@@ -317,6 +182,26 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\vendor\include\Componentes\Componentes.vcxproj">
+      <Project>{04F955E5-F846-431D-9CEC-D35BA071A51C}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\vendor\include\Conector\Conector.vcxproj">
+      <Project>{0B19BADA-CF07-45DD-ADC9-3B6920174E19}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\vendor\include\IOFile\IOFile.vcxproj">
+      <Project>{DF67D1C5-251E-428C-BF56-6CA742FCA08D}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\vendor\include\JLang\JLang.vcxproj">
+      <Project>{63916F02-80DE-4617-94DA-E266148F85C1}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\vendor\include\JPrint\JPrint.vcxproj">
+      <Project>{23FD442F-524C-42C8-BF28-B7835BD47309}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\vendor\include\LAppc\LAppc.vcxproj">
+      <Project>{FA2E85EF-3871-4C5D-815E-5BBDCCDE7EA3}</Project>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\vendor\include\Componentes\Componentes.vcxproj">

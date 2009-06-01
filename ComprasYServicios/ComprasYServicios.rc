@@ -1,0 +1,427 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#ifndef APSTUDIO_INVOKED
+#include "targetver.h"
+#endif
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904e4"
+        BEGIN
+            VALUE "CompanyName", "SDG"
+            VALUE "FileDescription", "Modulo de compras y servicios"
+            VALUE "FileVersion", "1.0.0.1"
+            VALUE "InternalName", "ComprasYServicios.dll"
+            VALUE "LegalCopyright", "SDG.  Reservados todos los derechos."
+            VALUE "OriginalFilename", "ComprasYServicios.dll"
+            VALUE "ProductName", "OrganizationExample17"
+            VALUE "ProductVersion", "1.0.0.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1252
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_EVALUACIONPROVEEDORESVIEW DIALOGEX 0, 0, 362, 214
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    COMBOBOX        IDC_CPROVEEDOR,49,7,101,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "&Filtrar",IDC_BFILTRAR,153,7,50,14
+    CONTROL         "",IDC_DDESDE,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,49,46,56,15
+    CONTROL         "",IDC_DHASTA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,153,46,56,15
+    CONTROL         "",IDC_LEVALUACION,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,14,75,334,90
+    PUSHBUTTON      "+",IDC_BMAS,317,168,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,334,168,14,14
+    EDITTEXT        IDC_EOBSERVACIONES,14,193,226,14,ES_MULTILINE | ES_AUTOVSCROLL
+    PUSHBUTTON      "&Aceptar",IDOK,250,193,50,14
+    PUSHBUTTON      "&Cancelar",IDCANCEL,305,193,50,14
+    EDITTEXT        IDC_ESERVICIOS,49,22,304,14,ES_MULTILINE | ES_AUTOVSCROLL | ES_READONLY
+    EDITTEXT        IDC_ETOTAL,49,168,40,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_EMAXIMO,153,168,40,14,ES_AUTOHSCROLL | ES_READONLY
+    GROUPBOX        "Periodo de evaluación",IDC_STATIC,7,37,348,28,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "Desde",IDC_STATIC,14,49,21,8
+    LTEXT           "Hasta",IDC_STATIC,125,49,20,8
+    LTEXT           "Proveedor",IDC_STATIC,14,9,34,8
+    LTEXT           "Servicios",IDC_STATIC,14,25,29,8
+    GROUPBOX        "Evaluación",IDC_STATIC,7,65,348,120,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "Total",IDC_STATIC,14,171,17,8
+    LTEXT           "De",IDC_STATIC,125,171,10,8
+END
+
+IDD_ORDENDECOMPRAVIEW DIALOGEX 0, 0, 296, 270
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,84,7,68,14,ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,84,22,68,15
+    COMBOBOX        IDC_CPROVEEDOR,83,47,198,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_ECOTIZACION,84,76,68,14,ES_AUTOHSCROLL
+    CONTROL         "",IDC_LCOMPRA,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,13,105,267,60
+    PUSHBUTTON      "+",IDC_BMAS,266,167,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,250,167,14,14
+    EDITTEXT        IDC_EGARANTIA,84,189,68,14,ES_AUTOHSCROLL
+    CONTROL         "",IDC_DENTREGA,"SysDateTimePick32",DTS_RIGHTALIGN | DTS_SHOWNONE | WS_TABSTOP,84,202,68,15
+    CONTROL         "",IDC_CAPROBADO,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,84,220,68,10
+    EDITTEXT        IDC_EOBSERVACIONES,13,249,163,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_ESUBTOTAL,230,189,50,14,ES_RIGHT | ES_AUTOHSCROLL | ES_READONLY | ES_NUMBER
+    EDITTEXT        IDC_EDESCUENTO,230,203,50,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EIVA,230,218,50,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    PUSHBUTTON      "Aceptar",IDOK,177,249,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,230,249,50,14
+    EDITTEXT        IDC_EDIRECCION,83,61,198,14,ES_AUTOHSCROLL | ES_READONLY
+    EDITTEXT        IDC_ETOTAL,230,233,50,14,ES_RIGHT | ES_AUTOHSCROLL | ES_READONLY | ES_NUMBER
+    LTEXT           "Fecha",IDC_STATIC,13,24,20,8
+    LTEXT           "Número",IDC_STATIC,13,9,26,8
+    LTEXT           "Proveedor",IDC_STATIC,13,49,34,8
+    LTEXT           "Direccion y Telefono",IDC_STATIC,13,64,66,8
+    LTEXT           "Numero cotización",IDC_STATIC,13,78,59,8
+    GROUPBOX        "Proveedor",IDC_STATIC,7,37,282,56,WS_GROUP,WS_EX_TRANSPARENT
+    GROUPBOX        "Descripción de la compra",IDC_STATIC,7,94,282,89,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "Subtotal",IDC_STATIC,191,192,28,8
+    LTEXT           "Descuento",IDC_STATIC,191,206,35,8
+    LTEXT           "IVA",IDC_STATIC,191,221,12,8
+    LTEXT           "Total",IDC_STATIC,191,236,17,8
+    LTEXT           "Garantía",IDC_STATIC,13,192,28,8
+    LTEXT           "Entrega",IDC_STATIC,13,206,26,8
+    LTEXT           "Aprobado",IDC_STATIC,13,221,32,8
+END
+
+IDD_CAJAMENORVIEW DIALOGEX 0, 0, 446, 171
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ECODIGO,41,12,60,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ECONCEPTO,142,12,297,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EVALOR,41,28,60,14,ES_AUTOHSCROLL
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,142,28,64,15
+    COMBOBOX        IDC_CTIPO,239,28,48,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Aprobado",IDC_CAPROBADO,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,291,30,47,10
+    PUSHBUTTON      "Agregar",IDOK,338,28,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,389,28,50,14
+    CONTROL         "",IDC_LCAJAMENOR,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,48,432,116
+    LTEXT           "Código",IDC_SCODIGO,12,15,23,8
+    LTEXT           "Concepto",IDC_SCONCEPTO,107,15,32,8
+    LTEXT           "Valor",IDC_SVALOR,12,31,17,8
+    LTEXT           "Fecha",IDC_SFECHA,107,31,20,8
+    LTEXT           "Tipo",IDC_STATIC,214,31,14,8
+END
+
+IDD_ADQUISICIONESDEBIENESYSERVICIOS DIALOGEX 0, 0, 330, 295
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,52,7,69,14,ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,52,23,69,15
+    COMBOBOX        IDC_CPROVEEDORCONTRATO,52,47,163,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Filtrar",IDC_BFILTRAR,220,46,50,14
+    CONTROL         "",IDC_LDOCUMENTOS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,14,71,303,47
+    PUSHBUTTON      "+",IDC_BMAS,303,119,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,287,119,14,14
+    COMBOBOX        IDC_CPROVEEDOR,52,146,163,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Agregar",IDC_BAGREGARPROVEEDOR,220,145,50,14
+    EDITTEXT        IDC_EBIEN,52,161,163,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "Agregar",IDC_BAGREGARBIEN,220,161,50,14
+    CONTROL         "",IDC_LBIENESYSERVICIOS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,14,177,303,91
+    EDITTEXT        IDC_EOBSERVACIONES,14,274,202,14,ES_MULTILINE | ES_AUTOVSCROLL
+    PUSHBUTTON      "Aceptar",IDOK,220,274,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,273,274,50,14
+    LTEXT           "Número",IDC_STATIC,14,10,26,8
+    LTEXT           "Fecha",IDC_STATIC,14,26,20,8
+    GROUPBOX        "Bienes o servicios",IDC_STATIC,7,136,316,135,WS_GROUP,WS_EX_TRANSPARENT
+    GROUPBOX        "Contrato",IDC_STATIC,7,38,316,98,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "Proveedor",IDC_STATIC,14,49,34,8
+    GROUPBOX        "Documentos",IDC_STATIC,7,60,316,75,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "Proveedor",IDC_STATIC,14,148,34,8
+    LTEXT           "Servicio",IDC_STATIC,14,164,26,8
+END
+
+IDD_CONTROLFOTOCOPIASVIEW DIALOGEX 0, 0, 339, 182
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    COMBOBOX        IDC_CSOLICITANTE,50,7,63,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,149,7,63,15
+    COMBOBOX        IDC_CCONTRATO,269,7,63,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_EPORDOCUMENTO,73,26,40,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_ETOTAL,172,26,40,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EOBSERVACIONES,13,47,199,14,ES_MULTILINE | ES_AUTOVSCROLL
+    PUSHBUTTON      "Aceptar",IDOK,229,47,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,282,47,50,14
+    CONTROL         "",IDC_LFOTOCOPIAS,"SysListView32",LVS_REPORT | LVS_SHOWSELALWAYS | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,64,325,110
+    LTEXT           "Solicitante",IDC_SOLICITANTE,13,8,34,8
+    LTEXT           "Fecha",IDC_STATIC,122,8,20,8
+    LTEXT           "Contrato",IDC_STATIC,229,8,30,8
+    LTEXT           "Por documento ",IDC_STATIC,13,29,51,8
+    GROUPBOX        "Fotocopias",IDC_STATIC,7,18,325,27,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "Total",IDC_STATIC,122,29,17,8
+END
+
+IDD_REQUISICIONVIEW DIALOGEX 0, 0, 320, 196
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,70,7,69,14,ES_AUTOHSCROLL
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,70,23,69,14
+    EDITTEXT        IDC_ESOLICITANTE,70,39,69,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_CCONTRATO,70,55,69,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_CESTADO,70,69,69,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "",IDC_LSOLICITUDES,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,14,93,295,56
+    EDITTEXT        IDC_EOBSERVACIONES,14,175,189,14,ES_MULTILINE | ES_AUTOVSCROLL
+    PUSHBUTTON      "Aceptar",IDOK,207,175,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,259,175,50,14
+    LTEXT           "Número",IDC_STATIC,14,9,26,8
+    LTEXT           "Fecha",IDC_STATIC,14,24,20,8
+    LTEXT           "Solicitante",IDC_STATIC,14,39,34,8
+    LTEXT           "Contrato",IDC_STATIC,14,54,30,8
+    GROUPBOX        "Solicitudes",IDC_STATIC,7,81,306,86,WS_GROUP,WS_EX_TRANSPARENT
+    PUSHBUTTON      "+",IDC_BMAS,295,150,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,278,150,14,14
+    LTEXT           "Estado",IDC_STATIC,14,69,23,8
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_EVALUACIONPROVEEDORESVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 355
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 207
+    END
+
+    IDD_ORDENDECOMPRAVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 289
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 263
+    END
+
+    IDD_CAJAMENORVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 439
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 164
+    END
+
+    IDD_ADQUISICIONESDEBIENESYSERVICIOS, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 323
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 288
+    END
+
+    IDD_CONTROLFOTOCOPIASVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 332
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 175
+    END
+
+    IDD_REQUISICIONVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 313
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 189
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// Spanish (Colombia) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ESO)
+#ifdef _WIN32
+LANGUAGE LANG_SPANISH, SUBLANG_SPANISH_COLOMBIA
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_FILTROPROVEEDORESDLG DIALOGEX 0, 0, 218, 115
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Evaluación proveedores"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL         "",IDC_LPROVEEDORES,"SysListView32",LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,7,203,83
+    DEFPUSHBUTTON   "Aceptar",IDOK,107,94,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,161,94,50,14
+END
+
+IDD_PROVEEDORDLG DIALOGEX 0, 0, 272, 79
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Nuevo proveedor"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    EDITTEXT        IDC_ENOMBRE,56,7,75,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ENIT,190,7,75,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIRECCION,56,22,75,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ETELEFONO,190,22,75,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_CPROVEEDORDE,56,38,75,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_ESERVICIOS,190,37,75,14,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "Aceptar",IDOK,161,58,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,215,58,50,14
+    LTEXT           "Nombre",IDC_STATIC,10,10,26,8
+    LTEXT           "Dirección",IDC_STATIC,10,25,30,8
+    LTEXT           "Proveedor de",IDC_STATIC,10,40,44,8
+    LTEXT           "NIT",IDC_STATIC,156,10,12,8
+    LTEXT           "Teléfono",IDC_STATIC,156,25,29,8
+    LTEXT           "Servicios",IDC_STATIC,156,40,29,8
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_FILTROPROVEEDORESDLG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 211
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 108
+    END
+
+    IDD_PROVEEDORDLG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 265
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 72
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#ifndef APSTUDIO_INVOKED\r\n"
+    "#include ""targetver.h""\r\n"
+    "#endif\r\n"
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#include ""res\\ComprasYServicios.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""afxres.rc""     // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+#endif    // Spanish (Colombia) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE 9, 1
+#pragma code_page(1252)
+#include "res\ComprasYServicios.rc2"  // non-Microsoft Visual C++ edited resources
+#include "afxres.rc"     // Standard components
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

@@ -1,0 +1,18 @@
+; Calidad.def : Declares the module parameters for the DLL.
+
+LIBRARY      "Calidad"
+
+EXPORTS
+    ; Explicit exports can go here
+LoadFunciones3		@1
+NoConformidadesView	@2
+AuditoriaInternaView	@3
+ProgramaDeAuditoriaView	@4
+ListaVerificacionAuditoriaView	@5
+InformeAuditoriaCalidad		@6
+EncuentaSatisfaccionAuditadoView	@7
+
+
+; Explicit exports can go here
+DllRegisterServer   @20 PRIVATE
+DllUnregisterServer	@21 PRIVATE

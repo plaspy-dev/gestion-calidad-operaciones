@@ -35,9 +35,10 @@
 
 
 #include <afxsock.h>		// Extensiones socket de MFC
+# include <afxcontrolbars.h>
 
 
-# define TEMPLATE_VERSION	"1.43"
+# define TEMPLATE_VERSION	"1.51"
 
 
 #if defined _M_IX86

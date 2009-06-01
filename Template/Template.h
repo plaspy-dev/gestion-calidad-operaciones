@@ -10,7 +10,7 @@
 # include <IOFile/IOFile.h>
 # include <JPrint/JPrint.h>
 
-class CTemplateApp : public CWinAppEx
+class CTemplateApp : public CWinAppXP
 {
 public:
 	CTemplateApp();

@@ -1,0 +1,30 @@
+; CalidadComun.def : Declares the module parameters for the DLL.
+
+LIBRARY      "CalidadComun"
+
+EXPORTS
+    ; Explicit exports can go here
+LoadFunciones3		@1
+AccionesPreventivasPropuestasYLicitacionesView	@2
+ActaComitePropuestasView	@3
+IndicadoresDeGestionPropuestasView	@4
+AccionesPreventivasRealizacionDeProductoView	@5
+ActaComiteRealizacionView	@6
+IndicadoresDeGestionRealizacionView	@7
+AccionesPreventivasComprasYServiciosView	@8
+ActaComiteComprasView		@9
+IndicadoresDeGestionComprasView	@10
+AccionesPreventivasFinanciero	@11
+ActaComiteFinancieroView		@12
+IndicadoresDeGestionFinancieroView	@13
+AccionesPreventivasRecursosHumanosView	@14
+ActaComiteRecursosHumanosView	@15
+IndicadoresDeGestionRecursosHumanosView	@16
+AccionesPreventivasGerenciaView	@17
+ActaComiteGerenciaView	@18
+IndicadoresDeGestionGerenciaView	@19
+
+
+; Explicit exports can go here
+DllRegisterServer   @20 PRIVATE
+DllUnregisterServer	@21 PRIVATE

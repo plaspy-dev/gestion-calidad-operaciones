@@ -121,6 +121,7 @@ LRESULT CEntidadesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCEntidades.SetItemText(pos, 4, mess["fax"]);
 				m_LCEntidades.SetItemText(pos, 5, mess["contacto"]);
 			} else if(mess.GetID()==query_insertar) {
+				m_pConector->Query(InsertModification(mess[0]));
 				for(int i=0; i<m_LCEntidades.GetItemCount(); i++) {
 					if(m_LCEntidades.GetItemData(i)==0) {
 						m_LCEntidades.SetItemData(i,atoi(mess[0]));
@@ -155,6 +156,9 @@ void CEntidadesView::OnEditar() {
 	m_BAceptar.SetWindowText("Editar");
 	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 	m_ENombre.SetFocus();
+	CString temp;
+	temp.Format("%d", m_dwCurrentID);
+	SetModificacion(temp);
 }
 
 void CEntidadesView::OnEliminar() {
@@ -172,6 +176,8 @@ void CEntidadesView::OnEliminar() {
 		while(m_LCEntidades.SelectedIndex!=-1) {
 			temp.Format("UPDATE entidades SET estado=-1 WHERE id='%d'", m_LCEntidades.GetItemData(m_LCEntidades.SelectedIndex));
 			m_pConector->Query(temp);
+			temp.Format("%d", m_LCEntidades.GetItemData(m_LCEntidades.SelectedIndex));
+			m_pConector->Query(InsertModification(temp));
 			m_LCEntidades.DeleteItem(m_LCEntidades.SelectedIndex);
 		}
 	}
@@ -229,6 +235,8 @@ void CEntidadesView::OnBnClickedOk()
 		}
 		temp.Format("id='%d'", m_dwCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
+		temp.Format("%d", m_dwCurrentID);
+		m_pConector->Query(InsertModification(temp));
 	} else {
 		pos= m_LCEntidades.AddItem("");
 		m_pConector->Query(query.GetInsert(), query_insertar, this);

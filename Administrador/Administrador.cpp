@@ -67,7 +67,7 @@ STDAPI DllRegisterServer(void)
 	CRegKey key;
 	HRESULT result;
 	// registramos la ruta del dll
-	if( (result= key.Create( HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey() + "\\Addins\\Administrador"))==ERROR_SUCCESS) {
+	if( (result= key.Create( HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey() + "\\Addins\\80Administrador"))==ERROR_SUCCESS) {
 
 		if( (result= key.SetStringValue( "Nombre", "Administración"))!= ERROR_SUCCESS)
 			return result;
@@ -94,8 +94,8 @@ STDAPI DllUnregisterServer(void)
 	HRESULT result;
 	if( (result= key.Open( HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey() + "\\addins\\"))==ERROR_SUCCESS) {
 
-		if( (result= key.DeleteSubKey("Administrador"))!=ERROR_SUCCESS)
-			if( (result= key.RecurseDeleteKey("Administrador"))!=ERROR_SUCCESS)
+		if( (result= key.DeleteSubKey("80Administrador"))!=ERROR_SUCCESS)
+			if( (result= key.RecurseDeleteKey("80Administrador"))!=ERROR_SUCCESS)
 				return result;
 		key.Close();
 		return S_OK;

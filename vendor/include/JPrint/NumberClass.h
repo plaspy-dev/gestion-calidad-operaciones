@@ -13,5 +13,5 @@ public:
 	CNumberClass(void);
 	~CNumberClass(void);
 	// solo recibe numeros enteros o sea dobles redondeados desprecia los valores despues del punto.
-	static CString ToLetras(double valor);
+	static CString ToLetras(double valor, bool comas=false);
 };

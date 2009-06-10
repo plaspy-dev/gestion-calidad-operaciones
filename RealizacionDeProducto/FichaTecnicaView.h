@@ -109,6 +109,8 @@ public:
 	afx_msg void OnLvnKeydownLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnLvnKeydownLpolizas(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnLvnKeydownLsuspenciones(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnEnChangePlazo();
+	afx_msg	void OnDTNTimeChangeTerminacion(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

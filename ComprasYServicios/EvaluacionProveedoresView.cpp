@@ -47,9 +47,9 @@ BEGIN_MESSAGE_MAP(CEvaluacionProveedoresView, CConectorFormView)
 	ON_BN_CLICKED(IDOK, &CEvaluacionProveedoresView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CEvaluacionProveedoresView::OnBnClickedCancel)
 	ON_MESSAGE(WM_MYSQL,OnMySQLMessage)
-	ON_MESSAGE(WM_LISTANOTIFICACION, OnListaNotificacion)
 	ON_WM_DESTROY()
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LEVALUACION, &CEvaluacionProveedoresView::OnLvnKeydownLevaluacion)
+	ON_NOTIFY(LVN_ENDLABELEDIT, IDC_LEVALUACION, OnLvnEndEditLabelLEvaluacion)
 END_MESSAGE_MAP()
 
 
@@ -359,15 +359,16 @@ void CEvaluacionProveedoresView::OnDestroy()
 	CConectorFormView::OnDestroy();
 }
 
-LRESULT CEvaluacionProveedoresView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
-	// wPAram==row
-	// lPAram==col
-	if(lParam==1) { // modifico el valor
-		CString valor= m_LCEvaluacion.GetItemText(wParam, 1);
+void CEvaluacionProveedoresView::OnLvnEndEditLabelLEvaluacion(NMHDR *pNMHDR, LRESULT *pResult) {
+
+	NMITEMACTIVATE *item= (NMITEMACTIVATE *)pNMHDR;
+	if(item->iSubItem==1) {
+
+		CString valor= m_LCEvaluacion.GetItemText(item->iItem, 1);
 		if(atoi(valor)>5) {
 			SetErrorEx(NULL, "Valor máximo 5", 2, "EvaluacionProveedoresNota");
-			m_LCEvaluacion.SetItemText(wParam, 1, "5");
-			m_LCEvaluacion.EditCampo(1, wParam);
+			m_LCEvaluacion.SetItemText(item->iItem, 1, "5");
+			m_LCEvaluacion.EditCampo(1, item->iItem);
 		}
 		int total=0;
 		for(int i=0; i<m_LCEvaluacion.GetItemCount(); i++) 
@@ -375,7 +376,6 @@ LRESULT CEvaluacionProveedoresView::OnListaNotificacion(WPARAM wParam, LPARAM lP
 		valor.Format("%d",total);
 		m_ETotal.Text=valor;
 	}
-	return 0;
 }
 
 BOOL CEvaluacionProveedoresView::PreTranslateMessage(MSG* pMsg)

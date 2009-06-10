@@ -61,7 +61,6 @@ public:
 	afx_msg void OnDestroy();
 	void OnEditar();
 	void OnEliminar();
-	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
 	CButtonXP m_BFiltro;
 	afx_msg void OnBnClickedBfiltro();
 	CComboBoxXP m_CBContrato;
@@ -70,6 +69,7 @@ public:
 	afx_msg void OnUpdateFilePrint(CCmdUI *pCmdUI);
 	afx_msg void OnFilePrintPreview();
 	void OnPrepareToPrint();
+	afx_msg void OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

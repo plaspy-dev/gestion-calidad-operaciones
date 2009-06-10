@@ -14,6 +14,7 @@ class CBaseDeDatosRecusosHumanosView : public CConectorFormView
 	enum {
 		query_recusoshumanos=1,
 		query_insertar,
+		query_tipos,
 	};
 protected:
 	CBaseDeDatosRecusosHumanosView();
@@ -44,7 +45,6 @@ public:
 	CEditXP m_EPregrado;
 	CEditXP m_EUniversidad;
 	CEditXP m_EPostgrado1;
-	CEditXP m_EPostgrado2;
 	CEditXP m_EExperiencia;
 	CEditXP m_EAnos;
 	CEditXP m_ECarpeta;
@@ -67,6 +67,7 @@ public:
 	CDateTimeCtrl m_DTFechaExpedición;
 	CButton m_CActivo;
 	afx_msg void OnLvnKeydownLlistado(NMHDR *pNMHDR, LRESULT *pResult);
+	CComboBoxXP m_CBTipo;
 };
 
 

@@ -48,8 +48,8 @@ BEGIN_MESSAGE_MAP(CRecibosDeCajaView, CConectorFormView)
 	ON_BN_CLICKED(IDC_BMENOS, &CRecibosDeCajaView::OnBnClickedBmenos)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CRecibosDeCajaView::OnEnKillfocusEnumero)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
-	ON_MESSAGE(WM_LISTANOTIFICACIONEX, OnListaNotificacion)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LDETALLE, &CRecibosDeCajaView::OnLvnKeydownLdetalle)
+	ON_NOTIFY(LVN_ENDLABELEDIT, IDC_LDETALLE, OnLvnEndEditLabelLDetalle)
 END_MESSAGE_MAP()
 
 
@@ -231,7 +231,11 @@ void CRecibosDeCajaView::OnBnClickedBmenos()
 		m_pConector->Query(InsertModification(m_szCurrentID));
 	}
 	m_LCDetalle.DeleteItem(m_LCDetalle.SelectedIndex);
-	OnListaNotificacion(MAKEWPARAM(0, 1),m_LCDetalle.GetDlgCtrlID());
+	NMITEMACTIVATE item;
+	item.iItem= 0;
+	item.iSubItem= 1;
+	LRESULT result;
+	OnLvnEndEditLabelLDetalle((NMHDR *)&item, &result);
 }
 
 LRESULT CRecibosDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -326,21 +330,20 @@ void CRecibosDeCajaView::OnEnKillfocusEnumero()
 	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_recibo, this);
 }
 
-LRESULT CRecibosDeCajaView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
+void CRecibosDeCajaView::OnLvnEndEditLabelLDetalle(NMHDR *pNMHDR, LRESULT *pResult) {
 
-	int col= LOWORD(wParam);
-	int row= HIWORD(wParam);
-	if(lParam==m_LCDetalle.GetDlgCtrlID()) {
-		if(col==1 || col==2) {
-			double total=0;
-			for(int i=0; i<m_LCDetalle.GetItemCount(); i++) {
-				total+=atof(CEditFloat::GetNormal(m_LCDetalle.GetItemText(i, 1)));
-				total-=atof(CEditFloat::GetNormal(m_LCDetalle.GetItemText(i, 2)));
-			}
-			m_ETotal.Number= fabs(total);
+	NMITEMACTIVATE *item= (NMITEMACTIVATE *)pNMHDR;
+	int col= item->iSubItem;
+	int row= item->iItem;
+	if(col==1 || col==2) {
+		double total=0;
+		for(int i=0; i<m_LCDetalle.GetItemCount(); i++) {
+			total+=atof(CEditFloat::GetNormal(m_LCDetalle.GetItemText(i, 1)));
+			total-=atof(CEditFloat::GetNormal(m_LCDetalle.GetItemText(i, 2)));
 		}
+		m_ETotal.Number= fabs(total);
 	}
-	return 0;
+	*pResult=0;
 }
 
 void CRecibosDeCajaView::OnLvnKeydownLdetalle(NMHDR *pNMHDR, LRESULT *pResult)

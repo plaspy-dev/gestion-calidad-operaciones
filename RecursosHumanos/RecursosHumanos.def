@@ -15,6 +15,7 @@ ControlyEficaciaCapacitacionesView	@7
 ManualDeFuncionesView	@8
 PerfilDeCargoView		@9
 VerificacionDeCompetenciasView	@10
+ContratoDeConsultoriaView	@11
 
 ; Explicit exports can go here
 DllRegisterServer   @20 PRIVATE

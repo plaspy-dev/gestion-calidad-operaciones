@@ -48,7 +48,7 @@ public:
 	CEditXP m_EReportaA;
 	CEditXP m_ETipoDeContrato;
 	CEditXP m_EVacantes;
-	CEditXP m_EMonto;
+	CEditFloat m_EMonto;
 	CEditXP m_ETipoSalario;
 	CEditXP m_EPlazo;
 	CEditXP m_EDescripcion;
@@ -76,7 +76,7 @@ public:
 	CEditXP m_ETiempoEjecucion;
 	CComboBoxXP m_CBGenero;
 	CComboBoxXP m_CBDisponibilidad;
-	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnLvnEndEditLabelLHabilidades(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

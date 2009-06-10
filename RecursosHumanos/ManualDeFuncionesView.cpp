@@ -34,6 +34,10 @@ void CManualDeFuncionesView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
+	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
+	DDX_Control(pDX, IDC_LACTIVIDADES, m_LCActividades);
+	DDX_Control(pDX, IDC_BMAS, m_BMas);
+	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 }
 
 BEGIN_MESSAGE_MAP(CManualDeFuncionesView, CConectorFormView)
@@ -43,6 +47,9 @@ BEGIN_MESSAGE_MAP(CManualDeFuncionesView, CConectorFormView)
 	ON_BN_CLICKED(IDCANCEL, &CManualDeFuncionesView::OnBnClickedCancel)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_BN_CLICKED(IDC_BFILTRO, &CManualDeFuncionesView::OnBnClickedBfiltro)
+	ON_BN_CLICKED(IDC_BMAS, &CManualDeFuncionesView::OnBnClickedBmas)
+	ON_BN_CLICKED(IDC_BMENOS, &CManualDeFuncionesView::OnBnClickedBmenos)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LACTIVIDADES, &CManualDeFuncionesView::OnLvnKeydownLactividades)
 END_MESSAGE_MAP()
 
 
@@ -72,6 +79,26 @@ void CManualDeFuncionesView::OnInitialUpdate()
 	
 	m_EFunciones.InitMultiline();
 	m_EPropositos.InitMultiline();
+	
+	m_LCActividades.SetEdit(m_LCActividades.AddColumn("Actividad"));
+	m_LCActividades.SetEdit(m_LCActividades.AddColumn("Meta"));
+	m_LCActividades.SetEdit(m_LCActividades.AddColumn("Indicador"));
+	m_LCActividades.SetEdit(m_LCActividades.AddColumn("Avance"));
+
+	m_LCActividades.AutoSizeColumns();
+	m_LCActividades.Init();
+	m_LCActividades.Mensaje="No hay actividades";
+
+	CImageList m_imageList2;
+	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
+	m_LCActividades.SetImageList(&m_imageList2, LVSIL_SMALL);
+
+	m_CBContrato.AddString("Oficina central");
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
@@ -89,6 +116,7 @@ void CManualDeFuncionesView::OnEnKillfocusEnumero()
 	CQuery query("funciones");
 
 	query+="fecha";
+	query+="contrato";
 	query+="cargo";
 	query+="unidadprincipal";
 	query+="responsableante";
@@ -104,7 +132,16 @@ void CManualDeFuncionesView::OnBnClickedOk()
 {
 	CQuery query("funciones");
 	CMyTime tiempo;
+	CString temp;
 
+	if(m_ENombre.Text.IsEmpty()) {
+		SetError("Por favor ingrese un nombre.", &m_ENombre, 2);
+		return;
+	}
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetError("Por favor seleccione un contrato", &m_CBContrato, 2);
+		return;
+	}
 
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]= tiempo.GetFormatoMysql();
@@ -115,17 +152,43 @@ void CManualDeFuncionesView::OnBnClickedOk()
 	query["elaboradopor"]=m_EElaborador.Text;
 	query["propositos"]=m_EPropositos.Text;
 	query["funciones"]=m_EFunciones.Text;
+	temp.Format("%d",m_CBContrato.SelectedData);
+	query["contrato"]= temp;
 	
 	if(m_szCurrentID.IsEmpty()) {
 
-		m_pConector->Query(query.GetInsert(), query_insertar, this);
+		CStringArray valores;
+		if(m_pConector->Find(query.GetInsert(), this, &valores)<1) {
+			SetErrorEx(NULL, valores[0], 3);
+			return;
+		}
+		m_szCurrentID= valores[0];
 	} else {
-
 		CString temp;
 		temp.Format("id='%s'", m_szCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
-		m_pConector->Query(InsertModification(m_szCurrentID));
 	}
+	m_pConector->Query(InsertModification(m_szCurrentID));
+
+	for(int i=0; i<m_LCActividades.GetItemCount(); i++) {
+
+		CQuery actividades("funciones_actividades");
+		actividades["actividad"]= m_LCActividades.GetItemText(i, 0);
+		actividades["meta"]= m_LCActividades.GetItemText(i, 1);
+		actividades["indicador"]= m_LCActividades.GetItemText(i, 2);
+		actividades["avance"]= m_LCActividades.GetItemText(i, 3);
+
+		if(m_LCActividades.GetItemData(i)) {
+			
+			temp.Format("id='%d'", m_LCActividades.GetItemData(i));
+			m_pConector->Query(actividades.GetUpdate(temp));
+		} else {
+			
+			actividades["funciones"]= m_szCurrentID;
+			m_pConector->Query(actividades.GetInsert());
+		}
+	}
+
 	OnBnClickedCancel();
 }
 
@@ -150,6 +213,8 @@ void CManualDeFuncionesView::Clean() {
 	m_EElaborador.Text="";
 	m_EPropositos.Text="";
 	m_EFunciones.Text="";
+	m_CBContrato.Text="";
+	m_LCActividades.DeleteAllItems();
 }
 
 LRESULT CManualDeFuncionesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -171,10 +236,36 @@ LRESULT CManualDeFuncionesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EElaborador.Text= query["elaboradopor"];
 				m_EPropositos.Text= query["propositos"];
 				m_EFunciones.Text= query["funciones"];
+				m_CBContrato.SelectedData= atoi(query["contrato"]);
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
+
+				m_LCActividades.Mensaje="Cargando actividades";
+				CQuery funciones_actividades("funciones_actividades");
+				
+				funciones_actividades+="id";
+				funciones_actividades+="actividad";
+				funciones_actividades+="meta";
+				funciones_actividades+="indicador";
+				funciones_actividades+="avance";
+
+				m_pConector->Query(funciones_actividades.GetSelect("funciones='" + m_szCurrentID + "'"), query_actividades, this);
 				SetModificacion(m_szCurrentID);
-			} else if(query.GetID()==query_insertar) {
-				m_pConector->Query(InsertModification(query[0]));
+			} else if(query.GetID()==query_contratos) {
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
+			} else if(query.GetID()==query_actividades) {
+
+				int pos= m_LCActividades.AddItem(query["actividad"]);
+				m_LCActividades.SetItemText(pos, 1, query["meta"]);
+				m_LCActividades.SetItemText(pos, 2, query["indicador"]);
+				m_LCActividades.SetItemText(pos, 3, query["avance"]);
+				m_LCActividades.SetItemData(pos, atoi(query["id"]));
+			}
+			break;
+		case QUERY_END:
+			if(query.GetID()==query_actividades) {
+				
+				m_LCActividades.AutoSizeColumns();
+				m_LCActividades.Mensaje="No hay actividades";
 			}
 			break;
 	}
@@ -184,22 +275,66 @@ LRESULT CManualDeFuncionesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 void CManualDeFuncionesView::OnBnClickedBfiltro()
 {
-	if(m_ENombre.Text.IsEmpty()) {
-		SetErrorEx(&m_ENombre, "Por favor ingrese un nombre", 2, "CManualDeFuncionesView");
+	if(m_ENombre.Text.IsEmpty() && m_CBContrato.SelectedIndex==-1) {
+		SetErrorEx(&m_ENombre, "Por favor ingrese un nombre o seleccione un contrato", 2, "CManualDeFuncionesView");
 		return ;
 	}
 
+	CString temp,titulo;
 	CQuery query("funciones");
 
-	query["Número"]="id";
-	query["Cargo"]="cargo";
-	query["Fecha"]="DATE_FORMAT(fecha,'%d/%m/%Y')";	
+	query["Número"]="funciones.id";
+	query["Cargo"]="funciones.cargo";
+	query["Contrato"]="IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central')";
+	query["Fecha"]="DATE_FORMAT(funciones.fecha,'%d/%m/%Y')";
 
-	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect("cargo LIKE '%"+ m_ENombre.Text + "%'"), "Nombre " + m_ENombre.Text);
+	if(m_CBContrato.SelectedIndex!=-1) {
+		titulo="Contrato " + m_CBContrato.Text;
+		temp.Format("funciones.contrato='%d'", m_CBContrato.SelectedData);
+	}
+	if(!m_ENombre.Text.IsEmpty()) {
+		if(!temp.IsEmpty()) {
+			temp+=" OR ";
+			titulo+=" y ";
+		}
+		temp+= "funciones.cargo LIKE '%"+ m_ENombre.Text + "%'";
+		titulo+="Nombre " + m_ENombre.Text;
+	}
+	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(temp, "LEFT JOIN contratos ON (contratos.id=funciones.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), titulo);
 	if(dlg) {
-		m_szOldNumero="";
+
 		m_szOldNumero= dlg->GetSeleccion();
 		OnEnKillfocusEnumero();
 		delete dlg;
-	}	
+	}
+}
+
+void CManualDeFuncionesView::OnBnClickedBmas()
+{
+	m_LCActividades.EditCampo(0,m_LCActividades.AddItem(""));
+}
+
+void CManualDeFuncionesView::OnBnClickedBmenos()
+{
+	if(m_LCActividades.SelectedIndex==-1)
+		return;
+	if(m_LCActividades.GetItemData(m_LCActividades.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
+		CString temp;
+		temp.Format("DELETE FROM funciones_actividades WHERE id='%d'", m_LCActividades.GetItemData(m_LCActividades.SelectedIndex));
+		m_pConector->Query(temp);
+		m_pConector->Query(InsertModification(m_szCurrentID));
+	}
+	m_LCActividades.DeleteItem(m_LCActividades.SelectedIndex);
+}
+
+void CManualDeFuncionesView::OnLvnKeydownLactividades(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenos();
+	*pResult = 0;
 }

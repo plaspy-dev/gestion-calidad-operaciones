@@ -27,6 +27,7 @@ public:
 
 	virtual CDocument* OpenDocumentFile(LPCTSTR lpszFileName);
 	afx_msg void OnFileSave();
+	afx_msg void OnUpdateSave(CCmdUI *pCmdUI);
 };
 
 extern CTemplateApp theApp;

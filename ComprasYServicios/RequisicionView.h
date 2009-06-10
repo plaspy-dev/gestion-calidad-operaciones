@@ -46,7 +46,7 @@ public:
 	CDateTimeCtrl m_DTFecha;
 	CEditXP m_ESolicitante;
 	CComboBoxXP m_CBContrato;
-	CListCtrlXP m_LCSolicitudes;
+	CListCtrlSize m_LCSolicitudes;
 	CEditXP m_EObservaciones;
 	CButtonXP m_BAceptar;
 	CButtonXP m_BCancelar;

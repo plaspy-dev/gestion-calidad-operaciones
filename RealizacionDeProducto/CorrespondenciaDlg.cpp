@@ -115,7 +115,7 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 	
 	if(m_szID.IsEmpty()) {
 		if(m_bEnviada)
-			query["envidada"]= "1";
+			query["enviada"]= "1";
 		if(!m_szIDRespuesta.IsEmpty()) 
 			query["respuesta"]=m_szIDRespuesta;
 
@@ -166,7 +166,11 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 		SetWindowText("Correspondencia recibida");
 	} else {
 		SetWindowText("Correspondencia enviada");
+		m_SRegistroCR.SetWindowText("Registro CE");
+		m_SRegistroCE.SetWindowText("Registro CR");
 	}
+	m_SArchivo.m_bDefaultClickProcess=true;
+	m_SRespuesta.m_bDefaultClickProcess=true;
 	
 	m_CBContrato.AddString("Oficina central");
 	m_pConector->Query("SELECT contratos.id AS id,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \

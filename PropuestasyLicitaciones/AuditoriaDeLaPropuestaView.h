@@ -2,9 +2,6 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
-
-
 // CAuditoriaDeLaPropuestaView form view
 
 class CAuditoriaDeLaPropuestaView : public CConectorFormView
@@ -13,6 +10,7 @@ class CAuditoriaDeLaPropuestaView : public CConectorFormView
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
 	CStringArray	m_saRequisitos;
+
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 protected:
@@ -44,7 +42,7 @@ public:
 	CDateTimeCtrl m_DTFecha;
 	CEditXP m_EAuditores;
 	CEditXP m_EEntidad;
-	CEditXP m_EPresupuesto;
+	CEditFloat m_EPresupuesto;
 	CEditXP m_EMedio;
 	CComboBoxXP m_CBClase;
 	CEditXP m_EObjeto;
@@ -67,6 +65,8 @@ public:
 	afx_msg void OnBnClickedCancel();
 	afx_msg void OnEditar();
 	afx_msg void OnLvnKeydownLrequisitos(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
 };
 
 

@@ -63,8 +63,8 @@ public:
 	CComboBoxXP m_CBNombre;
 	CButtonXP m_BFiltro;
 	afx_msg void OnBnClickedButton1();
-	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
 	CButton m_CAprobado;
+	afx_msg void OnLvnEndEditLabelLEvaluacion(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

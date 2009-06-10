@@ -23,4 +23,5 @@ public:
 	void	SetFile(const CString &archivo);
 	void	SetFile(const CByteArray *arreglo);
 	bool	SaveFile(const CString &archivo);
+	void	Clean();
 };

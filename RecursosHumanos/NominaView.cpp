@@ -39,7 +39,6 @@ BEGIN_MESSAGE_MAP(CNominaView, CConectorFormView)
 	ON_BN_CLICKED(IDCANCEL, &CNominaView::OnBnClickedCancel)
 	ON_NOTIFY(NM_KILLFOCUS, IDC_DDESDE, &CNominaView::OnNMKillfocusDdesde)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
-	ON_MESSAGE(WM_LISTANOTIFICACION, OnListaNotificacion)
 	ON_BN_CLICKED(IDC_BMENOS, &CNominaView::OnBnClickedBmenos)
 	ON_BN_CLICKED(IDC_BMAS, &CNominaView::OnBnClickedBmas)
 	ON_BN_CLICKED(IDC_BVER, &CNominaView::OnBnClickedBver)
@@ -49,6 +48,7 @@ BEGIN_MESSAGE_MAP(CNominaView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &CNominaView::OnUpdateFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CNominaView::OnFilePrintPreview)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LNOMINA, &CNominaView::OnLvnKeydownLnomina)
+	ON_NOTIFY(LVN_ENDLABELEDIT, IDC_LNOMINA, OnLvnEndEditLabelLNomina)
 END_MESSAGE_MAP()
 
 
@@ -246,7 +246,12 @@ LRESULT CNominaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCNomina.SetItemText(i, 1, CEditFloat::GetFormatNumber(query["valor"]));
 				m_LCNomina.SetItemText(i,2,CEditFloat::GetFormatNumber(query["retencion"]));
 				m_LCNomina.SetItemText(i,3,CEditFloat::GetFormatNumber(query["transporte"]));
-				OnListaNotificacion(i, 0);
+
+				NMITEMACTIVATE item;
+				item.iItem= i;
+				item.iSubItem= 0;
+				LRESULT result;
+				OnLvnEndEditLabelLNomina((NMHDR *)&item, &result);
 			}
 			break;
 		case QUERY_END:
@@ -280,42 +285,44 @@ void CNominaView::OnNMKillfocusDdesde(NMHDR *pNMHDR, LRESULT *pResult)
 	*pResult = 0;
 }
 
-LRESULT CNominaView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
+void CNominaView::OnLvnEndEditLabelLNomina(NMHDR *pNMHDR, LRESULT *pResult) {
 
+	NMITEMACTIVATE *item= (NMITEMACTIVATE *)pNMHDR;
 	double total=0, salario=0, totalempresa=0;
 	CString temp;
-	if(wParam!=-1) {
-		totalempresa= total= salario=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(wParam, 1)));
-		total-=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(wParam, 2)));
-		totalempresa+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(wParam, 3)));
-		total+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(wParam, 3)));
+
+	if(item->iItem!=-1) {
+		totalempresa= total= salario=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 1)));
+		total-=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 2)));
+		totalempresa+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 3)));
+		total+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 3)));
 
 		// pension
 		total-=salario*4/100;
 		totalempresa+=salario*12/100;
-		m_LCNomina.SetItemText(wParam, 4, CEditFloat::GetFormatNumber(salario*16/100));
+		m_LCNomina.SetItemText(item->iItem, 4, CEditFloat::GetFormatNumber(salario*16/100));
 
 		// eps
 		total-=salario*4/100;
 		totalempresa+=salario*8.5/100;
-		m_LCNomina.SetItemText(wParam, 5, CEditFloat::GetFormatNumber(salario*12.5/100));
+		m_LCNomina.SetItemText(item->iItem, 5, CEditFloat::GetFormatNumber(salario*12.5/100));
 
 		// Parafiscales
 		totalempresa+=salario*9/100;
-		m_LCNomina.SetItemText(wParam, 6, CEditFloat::GetFormatNumber(salario*9/100));
+		m_LCNomina.SetItemText(item->iItem, 6, CEditFloat::GetFormatNumber(salario*9/100));
 
 		// ARP
 		totalempresa+=salario*0.522/100;
-		m_LCNomina.SetItemText(wParam, 7, CEditFloat::GetFormatNumber(salario*0.522/100));
+		m_LCNomina.SetItemText(item->iItem, 7, CEditFloat::GetFormatNumber(salario*0.522/100));
 
 		// neto empleado
-		m_LCNomina.SetItemText(wParam, 8, CEditFloat::GetFormatNumber(total));
+		m_LCNomina.SetItemText(item->iItem, 8, CEditFloat::GetFormatNumber(total));
 		// neto empresa
 		totalempresa+=salario*21.83/100;
-		m_LCNomina.SetItemText(wParam, 9, CEditFloat::GetFormatNumber(totalempresa));
-		m_LCNomina.SetItemText(wParam, 10, CEditFloat::GetFormatNumber(salario*21.83/100));
+		m_LCNomina.SetItemText(item->iItem, 9, CEditFloat::GetFormatNumber(totalempresa));
+		m_LCNomina.SetItemText(item->iItem, 10, CEditFloat::GetFormatNumber(salario*21.83/100));
 	}
-	return 0;
+	*pResult=0;
 }
 
 void CNominaView::OnBnClickedBmenos()
@@ -338,7 +345,6 @@ void CNominaView::OnBnClickedBmenos()
 void CNominaView::OnBnClickedBmas()
 {
 	int pos= m_LCNomina.AddItem("Nuevo");
-	CString temp;
 	m_LCNomina.EditCampo(0, pos);
 }
 

@@ -49,7 +49,7 @@ BEGIN_MESSAGE_MAP(CEvaluacionDesempeno, CConectorFormView)
 	ON_BN_CLICKED(IDCANCEL, &CEvaluacionDesempeno::OnBnClickedCancel)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_BN_CLICKED(IDC_BUTTON1, &CEvaluacionDesempeno::OnBnClickedButton1)
-	ON_MESSAGE(WM_LISTANOTIFICACION, OnListaNotificacion)
+	ON_NOTIFY(LVN_ENDLABELEDIT, IDC_LEVALUACION, OnLvnEndEditLabelLEvaluacion)
 END_MESSAGE_MAP()
 
 
@@ -324,18 +324,22 @@ void CEvaluacionDesempeno::OnBnClickedButton1()
 	}	
 }
 
-LRESULT CEvaluacionDesempeno::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
+void CEvaluacionDesempeno::OnLvnEndEditLabelLEvaluacion(NMHDR *pNMHDR, LRESULT *pResult) {
 
-	if(wParam!=-1) {
-		if(lParam==2) {
+	NMITEMACTIVATE *item= (NMITEMACTIVATE *)pNMHDR;
+	int col= item->iSubItem;
+	int row= item->iItem;
+	
+	if(item->iItem!=-1) {
+		if(item->iSubItem==2) {
 			CString temp;
-			if(wParam!=m_LCEvaluacion.GetItemCount()-1) { // diferente al que tiene el total
-				temp= m_LCEvaluacion.GetItemText(wParam, lParam);
+			if(item->iItem!=m_LCEvaluacion.GetItemCount()-1) { // diferente al que tiene el total
+				temp= m_LCEvaluacion.GetItemText(item->iItem, item->iSubItem);
 				if(atoi(temp)>5) {
 					SetErrorEx(NULL, "Por favor ingrese un valor menor o igual a 5", 2, "EvaluacionDesempeno");
-					m_LCEvaluacion.SetItemText(wParam, lParam, "5");
-					m_LCEvaluacion.EditCampo(lParam,wParam);
-					return 0;
+					m_LCEvaluacion.SetItemText(item->iItem, item->iSubItem, "5");
+					m_LCEvaluacion.EditCampo(item->iItem,item->iSubItem);
+					return;
 				}
 			}
 			int total=0;
@@ -345,5 +349,6 @@ LRESULT CEvaluacionDesempeno::OnListaNotificacion(WPARAM wParam, LPARAM lParam) 
 			m_LCEvaluacion.SetItemText(m_LCEvaluacion.GetItemCount()-1, 2, temp);
 		}
 	}
-	return 0;
+
+	*pResult=0;
 }

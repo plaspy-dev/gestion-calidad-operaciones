@@ -189,6 +189,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\ContratoDeConsultoriaView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\ControlyEficaciaCapacitacionesView.cpp"
 				>
 			</File>
@@ -256,6 +260,10 @@
 			>
 			<File
 				RelativePath=".\BaseDeDatosRecusosHumanosView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\ContratoDeConsultoriaView.h"
 				>
 			</File>
 			<File
@@ -327,5 +335,9 @@
 		</File>
 	</Files>
 	<Globals>
+		<Global
+			Name="RESOURCE_FILE"
+			Value="RecursosHumanos.rc"
+		/>
 	</Globals>
 </VisualStudioProject>

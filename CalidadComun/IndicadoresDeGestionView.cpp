@@ -98,6 +98,10 @@ void CIndicadoresDeGestionView::OnInitialUpdate()
 	m_EEstrategia.InitMultiline();
 	m_EResponsableEjecucion.InitMultiline();
 	m_EResponsableSupervision.InitMultiline();
+	m_ENombre.InitMultiline();
+	m_EUnidad.InitMultiline();
+	m_EFormula.InitMultiline();
+	m_EFrecuencia.InitMultiline();
 
 	m_CBProceso.AddString("Propuestas y licitaciones");
 	m_CBProceso.AddString("Realización de producto");
@@ -470,6 +474,7 @@ void CIndicadoresDeGestionView::OnBnClickedBfiltrar()
 
 	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect("indicadores_gestion.contrato='" + temp + "'", "LEFT JOIN contratos ON (contratos.id=indicadores_gestion.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), "Contrato " + m_CBContrato.Text);
 	if(dlg) {
+
 		m_szOldNumero= dlg->GetSeleccion();
 		OnEnKillfocusEnumero();
 		delete dlg;

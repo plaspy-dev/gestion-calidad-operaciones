@@ -87,6 +87,7 @@ void CRequisicionView::OnInitialUpdate()
 
 	m_LCSolicitudes.AutoSizeColumns();
 	m_LCSolicitudes.Mensaje="No hay solicitudes";
+	m_LCSolicitudes.Init();
 
 	CQuery query("shared");
 	query+="id";

@@ -47,7 +47,7 @@ CFiltroDlg *GetDlgFiltro(CConector *conector, const CString &query, const CStrin
 
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
 	CFiltroDlg *dlg= new CFiltroDlg(conector, query, titulo);
-	if(dlg->DoModal())
+	if(dlg->DoModal()==IDOK)
 		return dlg;
 	delete dlg;
 	return NULL;
@@ -57,7 +57,7 @@ CFichaTecnicaDocumentoDlg *GetDlgDocumento(CConector *conector,const CArchivosID
 
 	AFX_MANAGE_STATE(AfxGetStaticModuleState());
 	CFichaTecnicaDocumentoDlg *dlg= new CFichaTecnicaDocumentoDlg(conector, archivo, fichatecnica);
-	if(dlg->DoModal())
+	if(dlg->DoModal()==IDOK)
 		return dlg;
 	delete dlg;
 	return NULL;

@@ -3,15 +3,6 @@
 // Used by RecursosHumanos.rc
 //
 #define IDP_SOCKETS_INIT_FAILED         101
-#define IDD_NOMINAVIEW                  5101
-#define IDD_EVALUACIONDESEMPENO         5102
-#define IDD_BASEDEDATOSRECUSOSHUMANOSVIEW 5103
-#define IDD_NOVEDADESPERSONALVIEW       5104
-#define IDD_HOJADEVIDAVIEW              5105
-#define IDD_CONTROLYEFICACIACAPACITACIONESVIEW 5106
-#define IDD_MANUALDEFUNCIONESVIEW       5107
-#define IDD_PERFILDECARGOVIEW           5108
-#define IDD_VERIFICACIONDECOMPETENCIASVIEW 5109
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
 #define IDC_EOBJETO                     1007
@@ -107,6 +98,33 @@
 #define IDC_CGENERO                     1581
 #define IDC_CDISPONIBILIDAD             1582
 #define IDC_LASISTENTES                 1583
+#define IDD_NOMINAVIEW                  5101
+#define IDD_EVALUACIONDESEMPENO         5102
+#define IDD_BASEDEDATOSRECUSOSHUMANOSVIEW 5103
+#define IDD_NOVEDADESPERSONALVIEW       5104
+#define IDD_HOJADEVIDAVIEW              5105
+#define IDD_CONTROLYEFICACIACAPACITACIONESVIEW 5106
+#define IDD_MANUALDEFUNCIONESVIEW       5107
+#define IDD_PERFILDECARGOVIEW           5108
+#define IDD_VERIFICACIONDECOMPETENCIASVIEW 5109
+#define IDD_CONTRATODECONSULTORIAVIEW   5110
+#define IDC_SARCHIVO                    6020
+#define IDC_EPROYECTOS                  7004
+#define IDC_ECCCONTRATANTE              7006
+#define IDC_ECALIDADCONTRATANTE         7007
+#define IDC_ENITCONTRATANTE             7008
+#define IDC_ECONSULTOR                  7009
+#define IDC_ECCCONSULTOR                7010
+#define IDC_ECALIDADCONSULTOR           7011
+#define IDC_LCLAUSULAS                  7013
+#define IDC_BADDCLAUSULA                7014
+#define IDC_BDELCLAUSULA                7015
+#define IDC_BCONSULTOR                  7017
+#define IDC_BEXPLORAR                   7018
+#define IDC_BUTTON6                     7019
+#define IDC_SARCHIVOLINK                7021
+#define IDC_LACTIVIDADES                7022
+#define IDC_COMBO1                      7024
 
 // Next default values for new objects
 // 
@@ -114,7 +132,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        7000
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         7000
-#define _APS_NEXT_SYMED_VALUE           7000
+#define _APS_NEXT_CONTROL_VALUE         7025
+#define _APS_NEXT_SYMED_VALUE           7001
 #endif
 #endif

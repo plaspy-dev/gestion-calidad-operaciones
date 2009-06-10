@@ -1,6 +1,7 @@
 #pragma once
 #include "afxwin.h"
 #include "afxdtctl.h"
+#include "afxcmn.h"
 
 
 
@@ -21,7 +22,8 @@ public:
 	enum {
 		query_funciones=1,
 		query_numero,
-		query_insertar,
+		query_contratos,
+		query_actividades
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -53,6 +55,13 @@ public:
 	CButtonXP m_BAceptar;
 	CButtonXP m_BFiltro;
 	afx_msg void OnBnClickedBfiltro();
+	CComboBoxXP m_CBContrato;
+	CListCtrlSize m_LCActividades;
+	CButtonXP m_BMas;
+	CButtonXP m_BMenos;
+	afx_msg void OnBnClickedBmas();
+	afx_msg void OnBnClickedBmenos();
+	afx_msg void OnLvnKeydownLactividades(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

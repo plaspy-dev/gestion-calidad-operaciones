@@ -15,6 +15,7 @@
 BEGIN_MESSAGE_MAP(CTemplateApp, CWinAppXP)
 	ON_COMMAND(ID_APP_ABOUT, OnAppAbout)
 	ON_COMMAND(ID_FILE_NEW, OnFileNew)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS, OnUpdateSave)
 END_MESSAGE_MAP()
 
 
@@ -125,3 +126,8 @@ void CTemplateApp::OnAppAbout()
 	AboutBox(TEMPLATE_VERSION);
 }
 
+
+void CTemplateApp::OnUpdateSave(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(false);
+}

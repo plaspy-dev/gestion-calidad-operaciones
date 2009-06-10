@@ -74,6 +74,7 @@ public:
 	afx_msg void OnUpdateFilePrint(CCmdUI *pCmdUI);
 	afx_msg void OnFilePrintPreview();
 	afx_msg void OnLvnKeydownLcompra(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnEndEditLabelLCompra(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

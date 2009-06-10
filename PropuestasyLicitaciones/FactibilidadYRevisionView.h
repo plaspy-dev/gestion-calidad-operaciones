@@ -47,7 +47,7 @@ public:
 	virtual void OnInitialUpdate();
 	afx_msg void OnDestroy();
 	CEditXP m_ENumero;
-	CEditXP m_EMeses;
+	CEditFloat m_EMeses;
 	CEditXP m_EObjeto;
 	CEditXP m_EConsorciados;
 	CEditXP m_EDatosConsorciados;
@@ -101,6 +101,11 @@ public:
 	afx_msg void OnLvnKeydownLcostosprevios(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnLvnKeydownLpersonal(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnLvnKeydownLvarios(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnEndEditLabelLvarios(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnEndEditLabelLPresupuesto(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnEndEditLabelLCostosPrevios(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnEndEditLabelLPersonal(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnEndEditLabelLAIU(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

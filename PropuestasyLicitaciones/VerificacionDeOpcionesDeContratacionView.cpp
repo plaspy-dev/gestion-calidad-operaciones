@@ -129,8 +129,8 @@ void CVerificacionDeOpcionesDeContratacionView::OnInitialUpdate()
 	m_LCFechas.AutoSizeColumns();
 	m_LCFechas.Mensaje="No hay Fechas";
 
-	m_LCRUP.SetEdit(m_LCRUP.AddColumn("Actividad"));
-	m_LCRUP.SetEdit(m_LCRUP.AddColumn("Especialidad"));
+	m_LCRUP.SetEdit(m_LCRUP.AddColumn("Actividad", CListCtrlXP::tipocol_numero), CListCtrlXP::tipocol_numero);
+	m_LCRUP.SetEdit(m_LCRUP.AddColumn("Especialidad", CListCtrlXP::tipocol_numero), CListCtrlXP::tipocol_numero);
 	m_LCRUP.SetEdit(m_LCRUP.AddColumn("Cumple"));
 	m_LCRUP.SetImageList(&m_imageList2,LVSIL_SMALL);
 	m_LCRUP.AutoSizeColumns();

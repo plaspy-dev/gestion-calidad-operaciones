@@ -1,0 +1,383 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#ifndef APSTUDIO_INVOKED
+#include "targetver.h"
+#endif
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x2L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904e4"
+        BEGIN
+            VALUE "CompanyName", "SDG"
+            VALUE "FileDescription", "Modulo de propuestas y licitaciones"
+            VALUE "FileVersion", "1.0.0.1"
+            VALUE "InternalName", "PropuestasyLicitaciones.dll"
+            VALUE "LegalCopyright", "SDG.  Reservados todos los derechos."
+            VALUE "OriginalFilename", "PropuestasyLicitaciones.dll"
+            VALUE "ProductName", "OrganizationExample17"
+            VALUE "ProductVersion", "1.0.0.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1252
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_RELACIONDEPROPUESTASVIEW DIALOGEX 0, 0, 303, 298
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,81,7,64,15
+    CONTROL         "",IDC_DPUBLICACION,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,228,7,64,15
+    EDITTEXT        IDC_ELUGAR,81,22,64,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_CTIPO,228,22,64,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_CUG,31,47,64,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_ECODIGO,123,47,64,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_CPRODUCTO,228,47,64,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_EENTIDAD,81,67,64,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ECIUDAD,228,67,64,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EEJECUCION,81,82,39,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EPROCESO,228,82,64,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EOBJETO,81,97,210,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EVPLIEGOS,81,113,64,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EVAPROXIMADO,228,113,64,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_ELUGARCIERRE,81,136,64,14,ES_AUTOHSCROLL
+    CONTROL         "",IDC_DFECHACIERRE,"SysDateTimePick32",DTS_RIGHTALIGN | DTS_SHOWNONE | WS_TABSTOP,228,136,64,15
+    CONTROL         "",IDC_DEXPRESIONINTERES,"SysDateTimePick32",DTS_RIGHTALIGN | DTS_SHOWNONE | WS_TABSTOP,81,161,64,15
+    CONTROL         "",IDC_DLISTACORTA,"SysDateTimePick32",DTS_RIGHTALIGN | DTS_SHOWNONE | WS_TABSTOP,228,161,64,15
+    CONTROL         "",IDC_DAPERTURAREAL,"SysDateTimePick32",DTS_RIGHTALIGN | DTS_SHOWNONE | WS_TABSTOP,81,177,64,15
+    CONTROL         "",IDC_DCIERREREAL,"SysDateTimePick32",DTS_RIGHTALIGN | DTS_SHOWNONE | WS_TABSTOP,228,177,64,15
+    EDITTEXT        IDC_EOBSERVACIONES,81,198,210,14,ES_MULTILINE | ES_AUTOVSCROLL
+    PUSHBUTTON      "Agregar",IDC_BAGREGAR,190,213,50,14
+    PUSHBUTTON      "Cancelar",IDC_BCANCELAR,241,213,50,14
+    CONTROL         "",IDC_LPROPUESTAS,"SysListView32",LVS_REPORT | LVS_SHOWSELALWAYS | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,230,289,61
+    LTEXT           "Fecha",IDC_STATIC,13,10,20,8
+    LTEXT           "Publicación",IDC_STATIC,155,10,36,8
+    LTEXT           "Lugar de publicación",IDC_STATIC,13,24,66,8
+    LTEXT           "Tipo",IDC_STATIC,154,24,14,8
+    GROUPBOX        "Clasificación",IDC_STATIC,7,37,289,28,BS_NOTIFY | WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "UG",IDC_STATIC,13,49,10,8
+    LTEXT           "Código",IDC_STATIC,97,49,23,8
+    LTEXT           "Producto",IDC_STATIC,192,49,30,8
+    LTEXT           "Ciudad",IDC_STATIC,154,70,23,8
+    LTEXT           "Entidad",IDC_STATIC,13,70,25,8
+    LTEXT           "Proceso",IDC_STATIC,154,85,26,8
+    LTEXT           "Objeto",IDC_STATIC,13,100,23,8
+    LTEXT           "Valor Pliegos",IDC_STATIC,13,116,41,8
+    LTEXT           "Valor aproximado",IDC_STATIC,154,116,56,8
+    GROUPBOX        "Cierre esperado",IDC_STATIC,7,126,289,28,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "Lugar",IDC_STATIC,13,139,19,8
+    LTEXT           "Fecha",IDC_STATIC,154,139,20,8
+    GROUPBOX        "Fechas reales",IDC_STATIC,7,154,289,41,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "Apertura",IDC_STATIC,13,180,30,8
+    LTEXT           "Cierre",IDC_STATIC,154,180,20,8
+    LTEXT           "Observaciones",IDC_STATIC,13,201,48,8
+    LTEXT           "Tiempo ejecución",IDC_STATIC,13,85,56,8
+    LTEXT           "Meses",IDC_STATIC,124,84,21,8
+    LTEXT           "Expresión de interés",IDC_STATIC,13,164,66,8
+    LTEXT           "Lista corta",IDC_STATIC,154,164,34,8
+END
+
+IDD_VERIFICACIONDEOPCIONESDECONTRATACIONVIEW DIALOGEX 0, 0, 279, 548
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,69,18,69,14,ES_AUTOHSCROLL
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,196,18,69,15
+    EDITTEXT        IDC_EENTIDAD,69,32,55,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "...",IDC_BFILTRAR,125,32,13,14
+    EDITTEXT        IDC_EVALOR,196,32,69,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EMEDIOCONSULTA,69,47,69,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_CCLASE,196,48,69,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_EOBJETO,69,62,196,14,ES_MULTILINE | ES_AUTOVSCROLL
+    CONTROL         "",IDC_LFECHAS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,13,88,252,50
+    PUSHBUTTON      "-",IDC_BMENOSFECHAS,236,139,14,14
+    PUSHBUTTON      "+",IDC_BMASFECHAS,251,139,14,14
+    CONTROL         "",IDC_LINSCRIPCIONES,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,13,177,252,50
+    PUSHBUTTON      "-",IDC_BMENOSRUP,236,228,14,14
+    PUSHBUTTON      "+",IDC_BADDRUP,251,228,14,14
+    EDITTEXT        IDC_EKCONTRATACION,69,250,69,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EARQK,196,250,69,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EKRESIDUAL,69,265,69,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EARQRESIDUAL,196,265,69,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "",IDC_LINDICES,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,13,287,252,50
+    PUSHBUTTON      "-",IDC_BMENOSINDICES,236,337,14,14
+    PUSHBUTTON      "+",IDC_BMASINDICES,251,337,14,14
+    CONTROL         "",IDC_LREQUISITOS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,13,362,252,50
+    PUSHBUTTON      "-",IDC_BMENOSREQUISITOS,236,413,14,14
+    PUSHBUTTON      "+",IDC_BMASREQUISITOS,251,413,14,14
+    CONTROL         "",IDC_LPERSONAL,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,13,442,252,50
+    PUSHBUTTON      "-",IDC_BMENOSPERSONAL,236,492,14,14
+    PUSHBUTTON      "+",IDC_BMASPERSONAL,251,492,14,14
+    EDITTEXT        IDC_EOBSERVACIONES,69,511,196,14,ES_MULTILINE | ES_AUTOVSCROLL
+    PUSHBUTTON      "Aceptar",IDOK,164,527,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,215,527,50,14
+    LTEXT           "Fecha",IDC_STATIC,158,21,20,8
+    LTEXT           "Número",IDC_STATIC,13,21,26,8
+    LTEXT           "Entidad",IDC_STATIC,13,35,25,8
+    LTEXT           "Valor",IDC_STATIC,158,35,17,8
+    LTEXT           "Medio consulta",IDC_STATIC,13,50,48,8
+    LTEXT           "Objeto",IDC_STATIC,13,65,23,8
+    LTEXT           "Clase",IDC_STATIC,158,50,18,8
+    GROUPBOX        "Fechas de programación del proceso",IDC_STATIC,7,78,265,78,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "1. Datos Básicos",IDC_SDATOSBASICOS,7,7,265,8
+    LTEXT           "2. Verificación",IDC_SVERIFICACION,7,156,265,8
+    GROUPBOX        "Incripción en el R.U.P.",IDC_STATIC,7,168,265,77,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "K de contratación",IDC_STATIC,13,253,57,8
+    LTEXT           "K residual",IDC_STATIC,13,268,32,8
+    GROUPBOX        "Indices",IDC_STATIC,7,278,265,75,WS_GROUP,WS_EX_TRANSPARENT
+    GROUPBOX        "Requisitos de experiencia",IDC_STATIC,7,352,265,78,WS_GROUP,WS_EX_TRANSPARENT
+    GROUPBOX        "Requisitos de personal",IDC_STATIC,7,432,265,77,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "Observaciones",IDC_STATIC,13,514,48,8
+    LTEXT           "De Obra",IDC_STATIC,158,253,26,8
+    LTEXT           "De Obra",IDC_STATIC,158,268,26,8
+END
+
+IDD_FACTIBILIDADYREVISIONVIEW DIALOGEX 0, 0, 330, 598
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,101,8,63,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EDURACION,253,8,63,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EOBJETO,101,23,215,14,ES_MULTILINE | ES_AUTOVSCROLL
+    CONTROL         "",IDC_LPRESUPUESTOOFICIAL,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,17,47,306,49
+    CONTROL         "Proyecto a ejecutar en consorcio o unión temporal",IDC_CUNIONTEMPORAL,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,21,103,301,10
+    LTEXT           "Numero de consorciados",IDC_STATIC,21,119,79,8
+    EDITTEXT        IDC_ECONSORCIADOS,101,116,63,14,ES_AUTOHSCROLL
+    LTEXT           "Datos consorciados",IDC_SDATOSCONSORCIADOS,21,135,63,8
+    EDITTEXT        IDC_EDATOSCONSORCIADOS,101,132,215,14,ES_MULTILINE | ES_AUTOVSCROLL
+    GROUPBOX        "Notas",IDC_SNOTAS,17,145,306,51,WS_GROUP,WS_EX_TRANSPARENT
+    EDITTEXT        IDC_ENOTASCONSORCIO,101,151,215,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_ENOTASADICION,101,166,215,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_ENOTASRECIBIR,101,180,215,14,ES_MULTILINE | ES_AUTOVSCROLL
+    CONTROL         "",IDC_LCOSTOSPREVIOS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,17,206,306,49
+    PUSHBUTTON      "+",IDC_BMASCOSTOSPREVIOS,309,255,14,14
+    PUSHBUTTON      "-",IDC_BMENOSCOSTOSPREVIOS,295,255,14,14
+    CONTROL         "",IDC_LPERSONAL,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,17,271,306,49
+    PUSHBUTTON      "+",IDC_BADDPERSONAL,309,321,14,14
+    PUSHBUTTON      "-",IDC_BMENOSPERSONAL,295,321,14,14
+    CONTROL         "",IDC_LVARIOS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,17,337,306,49
+    PUSHBUTTON      "+",IDC_BMASVARIOS,309,388,14,14
+    PUSHBUTTON      "-",IDC_BMENOSVARIOS,295,388,14,14
+    PUSHBUTTON      "Aceptar",IDOK,221,577,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,273,577,50,14
+    LTEXT           "Número",IDC_STATIC,21,11,26,8
+    LTEXT           "Objeto del contrato",IDC_STATIC,21,26,64,8
+    LTEXT           "Duración (meses)",IDC_STATIC,171,11,56,8
+    LTEXT           "Presupuesto oficial",IDC_SPRESUPUESTOOFICIAL,17,38,306,8
+    LTEXT           "Consorcio",IDC_STATIC,21,153,32,8
+    LTEXT           "Valor de la adición",IDC_STATIC,21,169,58,8
+    LTEXT           "Valor a recibir",IDC_STATIC,21,183,44,8
+    LTEXT           "Costos previos",IDC_SCOSTOSPREVIOS,17,196,306,8
+    LTEXT           "Costos de personal y recursos humanos",IDC_SPERSONAL,17,257,275,8
+    LTEXT           "Costos varios",IDC_SVARIOS,17,324,274,8
+    LTEXT           "A.I.U.",IDC_SAIU,17,454,306,8
+    CONTROL         "",IDC_LAIU,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,17,463,306,50
+    LTEXT           "SubTotal",IDC_SSUBTOTAL,17,391,275,8
+    CONTROL         "",IDC_LSUBTOTAL,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,17,404,306,50
+    CONTROL         "",IDC_LRESULTADOS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,17,524,306,50
+    LTEXT           "Resultados",IDC_SRESULTADOS,17,514,306,8
+END
+
+IDD_AUDITORIADELAPROPUESTAVIEW DIALOGEX 0, 0, 358, 262
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_ENUMERO,105,7,68,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,105,22,68,15
+    EDITTEXT        IDC_EAUDITORES,276,23,68,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EENTIDAD,105,38,68,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EPRESUPUESTO,276,38,68,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
+    EDITTEXT        IDC_EMEDIO,105,53,68,14,ES_AUTOHSCROLL
+    COMBOBOX        IDC_CCLASE,276,54,68,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_EOBJETO,105,68,239,14,ES_MULTILINE | ES_AUTOVSCROLL
+    CONTROL         "",IDC_DEAUDITORIA,"SysDateTimePick32",DTS_RIGHTALIGN | DTS_SHOWNONE | WS_TABSTOP,105,88,68,15
+    CONTROL         "",IDC_DEPROPUESTA,"SysDateTimePick32",DTS_RIGHTALIGN | DTS_SHOWNONE | WS_TABSTOP,276,88,68,15
+    CONTROL         "",IDC_LREQUISITOS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,17,118,325,70
+    PUSHBUTTON      "+",IDC_BADD,328,191,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,313,191,14,14
+    EDITTEXT        IDC_EOBSERVACIONES,105,210,239,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EOBSERVACIONESADICIONALES,105,225,239,14,ES_MULTILINE | ES_AUTOVSCROLL
+    PUSHBUTTON      "Aceptar",IDOK,295,241,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,243,241,50,14
+    LTEXT           "Número",IDC_STATIC,16,10,26,8
+    LTEXT           "Fecha",IDC_STATIC,16,26,20,8
+    LTEXT           "Auditores",IDC_STATIC,191,26,32,8
+    LTEXT           "Entidad",IDC_STATIC,16,41,25,8
+    LTEXT           "Presupuesto",IDC_STATIC,191,41,41,8
+    LTEXT           "Medio de consulta",IDC_STATIC,16,56,58,8
+    LTEXT           "Objeto",IDC_STATIC,16,71,23,8
+    LTEXT           "Clase",IDC_STATIC,191,56,18,8
+    LTEXT           "Entrega auditoría",IDC_STATIC,16,91,56,8
+    LTEXT           "Entrega de la propuesta",IDC_STATIC,191,91,78,8
+    GROUPBOX        "Cumplimiento de requisitos",IDC_STATIC,7,106,344,101,WS_GROUP,WS_EX_TRANSPARENT
+    LTEXT           "Observaciones ",IDC_STATIC,16,213,50,8
+    LTEXT           "Observaciones adicionales",IDC_STATIC,16,228,85,8
+    GROUPBOX        "Fechas límite",IDC_STATIC,7,80,344,26,WS_GROUP,WS_EX_TRANSPARENT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_RELACIONDEPROPUESTASVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 296
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 291
+    END
+
+    IDD_VERIFICACIONDEOPCIONESDECONTRATACIONVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 272
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 541
+    END
+
+    IDD_FACTIBILIDADYREVISIONVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 323
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 591
+    END
+
+    IDD_AUDITORIADELAPROPUESTAVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 351
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 255
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// Spanish (Colombia) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ESO)
+#ifdef _WIN32
+LANGUAGE LANG_SPANISH, SUBLANG_SPANISH_COLOMBIA
+#pragma code_page(1252)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#ifndef APSTUDIO_INVOKED\r\n"
+    "#include ""targetver.h""\r\n"
+    "#endif\r\n"
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#pragma code_page(1252)\r\n"
+    "#include ""res\\PropuestasyLicitaciones.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""afxres.rc""     // Standard components\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+#endif    // Spanish (Colombia) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE 9, 1
+#pragma code_page(1252)
+#include "res\PropuestasyLicitaciones.rc2"  // non-Microsoft Visual C++ edited resources
+#include "afxres.rc"     // Standard components
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

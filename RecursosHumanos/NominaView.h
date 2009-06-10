@@ -45,7 +45,6 @@ public:
 	afx_msg void OnBnClickedOk();
 	afx_msg void OnBnClickedCancel();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
-	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
 	void Clean();
 	afx_msg void OnNMKillfocusDdesde(NMHDR *pNMHDR, LRESULT *pResult);
 	CEditXP m_EObservaciones;
@@ -61,4 +60,5 @@ public:
 	afx_msg void OnFilePrintPreview();
 	void OnPrepareToPrint();
 	afx_msg void OnLvnKeydownLnomina(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnEndEditLabelLNomina(NMHDR *pNMHDR, LRESULT *pResult);
 };

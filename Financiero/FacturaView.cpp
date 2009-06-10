@@ -53,7 +53,6 @@ BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
 	ON_COMMAND(2000, OnEditar)
 	ON_COMMAND(2001, OnEliminar)
 	ON_MESSAGE(WM_MYSQL,OnMySQLMessage)
-	ON_MESSAGE(WM_LISTANOTIFICACIONEX, OnListaNotificacion)
 	ON_BN_CLICKED(IDC_BFILTRO, &CFacturaView::OnBnClickedBfiltro)
 	ON_EN_CHANGE(IDC_ERETENCION, &CFacturaView::OnEnChangeEretencion)
 	ON_EN_CHANGE(IDC_ERETEIVA, &CFacturaView::OnEnChangeEretencion)
@@ -63,6 +62,7 @@ BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &CFacturaView::OnUpdateFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CFacturaView::OnFilePrintPreview)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LCONCEPTO, &CFacturaView::OnLvnKeydownLconcepto)
+	ON_NOTIFY(LVN_ENDLABELEDIT, IDC_LCONCEPTO, OnLvnEndEditLabelLConcepto)
 END_MESSAGE_MAP()
 
 
@@ -264,7 +264,12 @@ void CFacturaView::OnBnClickedBmenos()
 		m_pConector->Query(InsertModification(m_szCurrentID));
 	}
 	m_LCConcepto.DeleteItem(m_LCConcepto.SelectedIndex);
-	OnListaNotificacion(MAKEWPARAM(0, 1),m_LCConcepto.GetDlgCtrlID());
+	
+	NMITEMACTIVATE item;
+	item.iItem= 0;
+	item.iSubItem= 1;
+	LRESULT result;
+	OnLvnEndEditLabelLConcepto((NMHDR *)&item, &result);
 }
 
 void CFacturaView::OnBnClickedCancel()
@@ -361,21 +366,20 @@ void CFacturaView::OnDestroy()
 	CConectorFormView::OnDestroy();
 }
 
-LRESULT CFacturaView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
+void CFacturaView::OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *pResult) {
 
-	int col= LOWORD(wParam);
-	int row= HIWORD(wParam);
-	if(lParam==m_LCConcepto.GetDlgCtrlID()) {
-		if(col==1) {
-			double total=0;
-			for(int i=0; i<m_LCConcepto.GetItemCount(); i++) 
-				 total+=atof(CEditFloat::GetNormal(m_LCConcepto.GetItemText(i, 1)));
-			m_ESubtotal.Number=total;
-			m_EIVA.Number= total*0.16;
-			m_ETotal.Number= total*1.16;
-		}
+	NMITEMACTIVATE *item= (NMITEMACTIVATE *)pNMHDR;
+	int col= item->iSubItem;
+	int row= item->iItem;
+	if(col==1) {
+		double total=0;
+		for(int i=0; i<m_LCConcepto.GetItemCount(); i++) 
+			total+=atof(CEditFloat::GetNormal(m_LCConcepto.GetItemText(i, 1)));
+		m_ESubtotal.Number=total;
+		m_EIVA.Number= total*0.16;
+		m_ETotal.Number= total*1.16;
 	}
-	return 0;
+	*pResult=0;
 }
 
 void CFacturaView::OnBnClickedBfiltro()

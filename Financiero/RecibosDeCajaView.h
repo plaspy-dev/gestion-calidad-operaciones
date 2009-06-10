@@ -61,8 +61,8 @@ public:
 	afx_msg void OnEnKillfocusEnumero();
 	CComboBoxXP m_CBContrato;
 	void Clean();
-	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnLvnKeydownLdetalle(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnEndEditLabelLDetalle(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

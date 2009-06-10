@@ -52,7 +52,6 @@ BEGIN_MESSAGE_MAP(COrdenDeCompraView, CConectorFormView)
 	ON_WM_DESTROY()
 	ON_BN_CLICKED(IDOK, &COrdenDeCompraView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &COrdenDeCompraView::OnBnClickedCancel)
-	ON_MESSAGE(WM_LISTANOTIFICACION, OnListaNotificacion)
 	ON_BN_CLICKED(IDC_BMAS, &COrdenDeCompraView::OnBnClickedBmas)
 	ON_BN_CLICKED(IDC_BMENOS, &COrdenDeCompraView::OnBnClickedBmenos)
 	ON_EN_CHANGE(IDC_EDESCUENTO, &COrdenDeCompraView::OnEnChangeEdescuento)
@@ -62,6 +61,7 @@ BEGIN_MESSAGE_MAP(COrdenDeCompraView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, &COrdenDeCompraView::OnUpdateFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &COrdenDeCompraView::OnFilePrintPreview)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LCOMPRA, &COrdenDeCompraView::OnLvnKeydownLcompra)
+	ON_NOTIFY(LVN_ENDLABELEDIT, IDC_LCOMPRA, OnLvnEndEditLabelLCompra)
 END_MESSAGE_MAP()
 
 
@@ -315,11 +315,13 @@ void COrdenDeCompraView::OnBnClickedCancel()
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM orden_de_compra", query_numero, this);
 }
 
-LRESULT COrdenDeCompraView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
+void COrdenDeCompraView::OnLvnEndEditLabelLCompra(NMHDR *pNMHDR, LRESULT *pResult) {
 
-	if(lParam==0 || lParam==2) {
-		m_LCCompra.SetItemText(wParam, 3, CEditFloat::GetFormatNumber(
-			atof(m_LCCompra.GetItemText(wParam, 0))*atof(CEditFloat::GetNormal(m_LCCompra.GetItemText(wParam, 2)))));
+	NMITEMACTIVATE *item= (NMITEMACTIVATE *)pNMHDR;
+	
+	if(item->iSubItem==0 || item->iSubItem==2) {
+		m_LCCompra.SetItemText(item->iItem, 3, CEditFloat::GetFormatNumber(
+			atof(m_LCCompra.GetItemText(item->iItem, 0))*atof(CEditFloat::GetNormal(m_LCCompra.GetItemText(item->iItem, 2)))));
 
 		double total=0;
 		for(int i=0; i<m_LCCompra.GetItemCount(); i++) {
@@ -330,7 +332,7 @@ LRESULT COrdenDeCompraView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
 		m_EIVA.SetNumero(total*0.16);
 		m_ETotal.SetNumero(total*1.16);
 	}
-	return 0;
+	*pResult=0;
 }
 
 void COrdenDeCompraView::OnBnClickedBmas() {
@@ -355,7 +357,13 @@ void COrdenDeCompraView::OnBnClickedBmenos() {
 		m_pConector->Query(InsertModification(m_szCurrentID));
 	}
 	m_LCCompra.DeleteItem(m_LCCompra.SelectedIndex);
-	OnListaNotificacion(0, 0);
+
+	NMITEMACTIVATE item;
+	item.iSubItem=0;
+	item.iItem=0;
+	LRESULT resultado;
+
+	OnLvnEndEditLabelLCompra((NMHDR *)&item, &resultado);
 }
 
 void COrdenDeCompraView::OnEnChangeEdescuento()

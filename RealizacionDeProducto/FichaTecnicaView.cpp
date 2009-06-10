@@ -92,6 +92,8 @@ BEGIN_MESSAGE_MAP(CFichaTecnicaView, CConectorFormView)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LDOCUMENTOS, &CFichaTecnicaView::OnLvnKeydownLdocumentos)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LPOLIZAS, &CFichaTecnicaView::OnLvnKeydownLpolizas)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LSUSPENCIONES, &CFichaTecnicaView::OnLvnKeydownLsuspenciones)
+	ON_EN_CHANGE(IDC_EPLAZO, OnEnChangePlazo)
+	ON_NOTIFY(DTN_DATETIMECHANGE, IDC_DFINAL, OnDTNTimeChangeTerminacion)
 END_MESSAGE_MAP()
 
 
@@ -935,4 +937,40 @@ void CFichaTecnicaView::OnLvnKeydownLsuspenciones(NMHDR *pNMHDR, LRESULT *pResul
 	if(pLVKeyDow->wVKey==VK_DELETE) 
 		OnBnClickedBmenossuspenciones();
 	*pResult = 0;
+}
+
+void CFichaTecnicaView::OnEnChangePlazo() {
+
+	if(atoi(m_EPlazo.Text)) {
+		
+		CMyTime inicio;
+		COleDateTimeSpan span(atoi(m_EPlazo.Text),0,0,0);
+		m_DTInicio.GetTime(inicio);
+		if(inicio.EsValido()) {
+			inicio= inicio+span;
+			m_DTFinal.SetTime(inicio);
+		}
+	} else {
+		CMyTime tiempo;
+		tiempo.m_status= COleDateTime::error;
+		m_DTFinal.SetTime(tiempo);
+	}
+}
+
+void CFichaTecnicaView::OnDTNTimeChangeTerminacion(NMHDR *pNMHDR, LRESULT *pResult) {
+
+	CMyTime inicio, final;
+	m_DTInicio.GetTime(inicio);
+	m_DTFinal.GetTime(final);
+	VERIFY(final.EsValido());
+	VERIFY(inicio.EsValido());
+	if(inicio.EsValido() && final.EsValido()) {
+
+		COleDateTimeSpan span;
+		span= final-inicio;
+		CString temp;
+		temp.Format("%d", span.GetDays());
+		m_EPlazo.Text= temp;
+	} else m_EPlazo.Text="";
+	*pResult= 0;
 }

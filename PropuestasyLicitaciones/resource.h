@@ -2,11 +2,6 @@
 // Microsoft Visual C++ generated include file.
 // Used by PropuestasyLicitaciones.rc
 //
-#define IDD_RELACIONDEPROPUESTASVIEW    20101
-#define IDD_VERIFICACIONDEOPCIONESDECONTRATACIONVIEW 20102
-#define IDD_FACTIBILIDADYREVISIONVIEW   20103
-#define IDD_AUDITORIADELAPROPUESTAVIEW  20104
-#define IDC_ENUMERO                     1214
 #define IDC_CTIPO                       1001
 #define IDC_EOBJETO                     1007
 #define IDC_EVALOR                      1012
@@ -16,6 +11,7 @@
 #define IDC_DFECHA                      1046
 #define IDC_BFILTRAR                    1063
 #define IDC_ECODIGO                     1106
+#define IDC_ENUMERO                     1214
 #define IDC_BAGREGAR                    1246
 #define IDC_BADD                        1273
 #define IDC_EPROCESO                    1278
@@ -91,6 +87,12 @@
 #define IDC_SSUBTOTAL                   1547
 #define IDC_SAIU                        1548
 #define IDC_SRESULTADOS                 1549
+#define IDC_BUTTON1                     2001
+#define IDC_BAJUSTAR                    2001
+#define IDD_RELACIONDEPROPUESTASVIEW    20101
+#define IDD_VERIFICACIONDEOPCIONESDECONTRATACIONVIEW 20102
+#define IDD_FACTIBILIDADYREVISIONVIEW   20103
+#define IDD_AUDITORIADELAPROPUESTAVIEW  20104
 
 // Next default values for new objects
 // 
@@ -98,7 +100,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        2000
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         2000
+#define _APS_NEXT_CONTROL_VALUE         2002
 #define _APS_NEXT_SYMED_VALUE           2000
 #endif
 #endif

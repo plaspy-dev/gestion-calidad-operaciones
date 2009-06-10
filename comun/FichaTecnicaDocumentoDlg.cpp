@@ -55,6 +55,7 @@ BOOL CFichaTecnicaDocumentoDlg::OnInitDialog()
 	m_EDocumento.Text= m_pArchivo.m_szDocumento;
 	m_EUbicacion.Text= m_pArchivo.m_szUbicacion;
 	m_SArchivo.SetURL("");
+	m_SArchivo.m_bDefaultClickProcess=true;
 	m_SArchivo.SetWindowText(m_pArchivo.m_szArchivo);
 	m_SArchivo.SetURL("");
 	m_BEliminar.EnableWindow(!m_pArchivo.m_szArchivo.IsEmpty());

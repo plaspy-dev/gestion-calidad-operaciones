@@ -12,7 +12,7 @@
 # include "ManualDeFuncionesView.h"
 # include "PerfilDeCargoView.h"
 # include "VerificacionDeCompetenciasView.h"
-
+# include "ContratoDeConsultoriaView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -104,6 +104,7 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	(*funciones).Add("BaseDeDatosRecusosHumanosView");
 	(*funciones).Add("NovedadesPersonalView");
 	(*funciones).Add("HojaDeVidaView");
+	(*funciones).Add("ContratoDeConsultoriaView");
 	(*funciones).Add("ControlyEficaciaCapacitacionesView");
 	(*funciones).Add("ManualDeFuncionesView");
 	(*funciones).Add("PerfilDeCargoView");
@@ -269,6 +270,24 @@ __declspec(dllexport) CMultiDocTemplateXP *VerificacionDeCompetenciasView(CStrin
 		RUNTIME_CLASS(CVerificacionDeCompetenciasView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Verificación de competencias";
+	*parent= "Gestión de recursos humanos";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *ContratoDeConsultoriaView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CContratoDeConsultoriaView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CContratoDeConsultoriaView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Contrato de consultoria";
 	*parent= "Gestión de recursos humanos";
 	return pDocTemplate;
 }

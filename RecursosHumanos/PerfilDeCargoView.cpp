@@ -60,7 +60,7 @@ BEGIN_MESSAGE_MAP(CPerfilDeCargoView, CConectorFormView)
 	ON_NOTIFY(NM_RCLICK, IDC_LHABILIDADES, &CPerfilDeCargoView::OnNMRClickLhabilidades)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_BN_CLICKED(IDC_BFILTRO, &CPerfilDeCargoView::OnBnClickedBfiltro)
-	ON_MESSAGE(WM_LISTANOTIFICACION, OnListaNotificacion)
+	ON_NOTIFY(LVN_ENDLABELEDIT, IDC_LHABILIDADES, OnLvnEndEditLabelLHabilidades)
 END_MESSAGE_MAP()
 
 
@@ -181,7 +181,7 @@ LRESULT CPerfilDeCargoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EPersonasACargo.Text=query["personasacargo"];
 				m_EReportaA.Text=query["reportaa"];
 				m_ETipoDeContrato.Text=query["tipocontrato"];
-				m_EMonto.Text=query["monto"];
+				m_EMonto.Number=query["monto"];
 				m_ETiempoEjecucion.Text=query["tejecucion"];
 				m_EVacantes.Text=query["vacantes"];
 				m_ETipoSalario.Text=query["tiposalario"];
@@ -312,7 +312,7 @@ void CPerfilDeCargoView::OnBnClickedOk()
 	query["personasacargo"]=m_EPersonasACargo.Text;
 	query["reportaa"]=m_EReportaA.Text;
 	query["tipocontrato"]=m_ETipoDeContrato.Text;
-	query["monto"]=m_EMonto.Text;
+	query["monto"]=m_EMonto.Number;
 	query["tejecucion"]= m_ETiempoEjecucion.Text;
 	query["vacantes"]=m_EVacantes.Text;
 	query["tiposalario"]=m_ETipoSalario.Text;
@@ -416,19 +416,21 @@ void CPerfilDeCargoView::OnBnClickedBfiltro()
 	}	
 }
 
-LRESULT CPerfilDeCargoView::OnListaNotificacion(WPARAM wParam, LPARAM lParam) {
+void CPerfilDeCargoView::OnLvnEndEditLabelLHabilidades(NMHDR *pNMHDR, LRESULT *pResult) {
 
-	if(wParam!=-1) {
-		if(lParam==1) {
+	NMITEMACTIVATE *item= (NMITEMACTIVATE *)pNMHDR;
+
+	if(item->iItem!=-1) {
+		if(item->iSubItem==1) {
 			CString temp;
-			temp= m_LCHabilidades.GetItemText(wParam, lParam);
+			temp= m_LCHabilidades.GetItemText(item->iItem, item->iSubItem);
 			if(atoi(temp)>10) {
 				SetErrorEx(NULL, "Por favor ingrese un valor menor o igual a 10", 2, "perfildecargo");
-				m_LCHabilidades.SetItemText(wParam, lParam, "10");
-				m_LCHabilidades.EditCampo(lParam,wParam);
-				return 0;
+				m_LCHabilidades.SetItemText(item->iItem, item->iSubItem, "10");
+				m_LCHabilidades.EditCampo(item->iSubItem,item->iItem);
+				return ;
 			}
 		}
 	}
-	return 0;
+	*pResult=0;
 }

@@ -1,0 +1,16 @@
+; PropuestasyLicitaciones.def : Declares the module parameters for the DLL.
+
+LIBRARY      "PropuestasyLicitaciones"
+
+EXPORTS
+    ; Explicit exports can go here
+LoadFunciones3		@1
+RelacionDePropuestasView	@2
+VerificacionDeOpcionesDeContratacionView	@3
+FactibilidadYRevisionView	@4
+AuditoriaDeLaPropuestaView	@5
+
+
+; Explicit exports can go here
+DllRegisterServer   @10 PRIVATE
+DllUnregisterServer	@11 PRIVATE

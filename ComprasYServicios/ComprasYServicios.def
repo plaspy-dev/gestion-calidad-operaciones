@@ -10,6 +10,7 @@ OrdenDeCompraView			@3
 CajaMenorView				@4
 AdquisicionesDeBienesYServicios	@5
 ControlFotocopiasView		@6
+RequisicionView				@7
 
 ; Explicit exports can go here
 DllRegisterServer   @10 PRIVATE

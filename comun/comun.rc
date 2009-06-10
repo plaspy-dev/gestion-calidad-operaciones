@@ -135,7 +135,6 @@ CAPTION "Documento"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
     EDITTEXT        IDC_EDOCUMENTO,50,9,109,14,ES_AUTOHSCROLL
-    LTEXT           "",IDC_SARCHIVO,50,27,109,8
     PUSHBUTTON      "...",IDC_BBUSCAR,161,24,13,14
     CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | DTS_SHOWNONE | WS_TABSTOP,50,40,109,15
     EDITTEXT        IDC_EUBICACION,50,58,109,14,ES_AUTOHSCROLL
@@ -146,26 +145,8 @@ BEGIN
     LTEXT           "Fecha",IDC_STATIC,7,44,20,8
     LTEXT           "Ubicación",IDC_STATIC,7,62,31,8
     PUSHBUTTON      "X",IDC_BELIMINARARCHIVO,175,24,13,14
+    PUSHBUTTON      "",IDC_SARCHIVO,50,25,109,14
 END
-
-
-/////////////////////////////////////////////////////////////////////////////
-//
-// DESIGNINFO
-//
-
-#ifdef APSTUDIO_INVOKED
-GUIDELINES DESIGNINFO 
-BEGIN
-    IDD_DLISTADO, DIALOG
-    BEGIN
-    END
-
-    IDD_FICHATECNICADOCUMENTODLG, DIALOG
-    BEGIN
-    END
-END
-#endif    // APSTUDIO_INVOKED
 
 #endif    // Spanish (Colombia) resources
 /////////////////////////////////////////////////////////////////////////////

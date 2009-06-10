@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2009-06-01 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2009-06-10 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -25,6 +25,7 @@ The 2009-06-01 snapshot contains the Win32 operator workspace. The navigator ope
 - Consult job duties in the manual of functions.
 - Open the audit form for a proposal.
 - Enter and review cash receipts.
+- Access consulting contracts from the human resources module.
 - Open management reviews to examine the decisions and actions recorded for the quality system.
 - Use the correspondence views to review incoming and outgoing items and their replies.
 - Review the records used to evaluate contracting options.
@@ -114,13 +115,13 @@ docker compose -f demo/compose.yaml up -d --wait
 
 Stop the test at the end with `docker compose -f demo/compose.yaml down --volumes`.
 
-### Verified local build
+### Windows build inputs
 
-This edition restores the Win32 solution and its archived libraries. The
-converted application metadata project uses explicit export aliases for MSVC.
-The original project definition and source files remain alongside the conversion.
-The Release trial confirms the fictional MySQL sign-in and the main window.
-The add-in installer and its workflows require a separate Windows trial.
+The reconstructed build reads the VBA, Microsoft Office and Excel type libraries
+from a compatible 32-bit Office installation. The converted project points to
+the local Office installation. Separate Office interop translation units adjust
+the archived include paths. The corresponding original sources keep their bytes.
+The fictional test covers sign-in and the main window.
 
 ## Español
 
@@ -131,7 +132,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2009-06-01 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2009-06-10 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -145,6 +146,7 @@ El corte del 2009-06-01 conserva el entorno Win32 del operador. El navegador abr
 - Consulta las responsabilidades de los cargos en el manual de funciones.
 - Abre el formulario de auditoría de una propuesta.
 - Registra y consulta los recibos de caja.
+- Consulta los contratos de consultoría desde el módulo de recursos humanos.
 - Abre revisiones por la dirección para consultar las decisiones y acciones del sistema de calidad.
 - Usa las vistas de correspondencia para consultar los elementos recibidos y enviados junto a sus respuestas.
 - Consulta los registros con que se evalúan las opciones de contratación.
@@ -232,10 +234,12 @@ docker compose -f demo/compose.yaml up -d --wait
 
 Al terminar, retira la base ficticia con `docker compose -f demo/compose.yaml down --volumes`.
 
-### Compilación local verificada
+La compilación reconstruida usa las bibliotecas de tipos de VBA, Microsoft
+Office y Excel de una instalación compatible de Office de 32 bits. El proyecto
+convertido apunta a la instalación local. Su unidad de interoperabilidad
+ajusta las rutas archivadas. Los fuentes correspondientes conservan sus bytes originales.
+La prueba con datos ficticios cubre el ingreso y la ventana principal.
 
-Esta edición recupera la solución Win32 y sus bibliotecas archivadas. El proyecto
-convertido de metadatos usa alias explícitos de exportación para MSVC. El proyecto
-original y sus fuentes acompañan a la conversión. La prueba de Release confirma
-el ingreso en MySQL ficticio y la ventana principal. La instalación y el recorrido
-de los complementos requieren una prueba aparte en Windows.
+### Insumos de compilación en Windows
+
+La compilación reconstruida lee las bibliotecas de tipos de VBA, Microsoft Office y Excel de una instalación de Office de 32 bits compatible. El proyecto convertido apunta a la instalación local de Office. Las unidades separadas de interoperabilidad ajustan las rutas de inclusión archivadas. Las fuentes originales correspondientes conservan sus bytes. La prueba ficticia comprueba el ingreso y la ventana principal.

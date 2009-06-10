@@ -49,6 +49,16 @@ bool CArchivosID::HasFile() const {
 	return !m_baArchivo.IsEmpty();
 }
 
+void CArchivosID::Clean() {
+
+	m_baArchivo.RemoveAll();
+	m_dwID=0;
+	m_szArchivo="";
+	m_szDocumento="";
+	m_dtFecha.m_status= COleDateTime::error;
+	m_szUbicacion= "";
+}
+
 CArchivosID &CArchivosID::operator=(const CArchivosID &archivo) {
 	if(&archivo!=this) {
 

@@ -18,6 +18,9 @@
     <ClCompile Include="AuditoriaDeLaPropuestaView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="BasicExcel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="FactibilidadYRevisionView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -47,6 +50,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AuditoriaDeLaPropuestaView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="BasicExcel.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="FactibilidadYRevisionView.h">

@@ -10,7 +10,7 @@
       <Platform>Win32</Platform>
     </ProjectConfiguration>
   </ItemGroup>
-  <PropertyGroup Label="Globals">
+  <PropertyGroup><OfficeSharedSdkDir Condition="'$(OfficeSharedSdkDir)'==''">$(ProgramW6432)\Microsoft Office\root\vfs\ProgramFilesCommonX86\Microsoft Shared\OFFICE16</OfficeSharedSdkDir></PropertyGroup><PropertyGroup><OfficeExcelSdkDir Condition="'$(OfficeExcelSdkDir)'==''">$(ProgramW6432)\Microsoft Office\root\Office16</OfficeExcelSdkDir></PropertyGroup><PropertyGroup><OfficeVbaSdkDir Condition="'$(OfficeVbaSdkDir)'==''">$(ProgramW6432)\Microsoft Office\root\vfs\ProgramFilesCommonX86\Microsoft Shared\VBA\VBA6</OfficeVbaSdkDir></PropertyGroup><PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <ProjectGuid>{9EB3873D-5F63-4F97-B0D6-FEAB73618B16}</ProjectGuid>
     <RootNamespace>PropuestasyLicitaciones</RootNamespace>
@@ -122,7 +122,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="AuditoriaDeLaPropuestaView.cpp" />
+    <ClCompile Include="AuditoriaDeLaPropuestaViewBuild.cpp"><MultiProcessorCompilation>false</MultiProcessorCompilation><AdditionalIncludeDirectories>$(OfficeVbaSdkDir);$(OfficeExcelSdkDir);$(OfficeSharedSdkDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
+    <ClCompile Include="BasicExcel.cpp" />
     <ClCompile Include="FactibilidadYRevisionView.cpp" />
     <ClCompile Include="PropuestasyLicitaciones.cpp" />
     <ClCompile Include="RelacionDePropuestasView.cpp" />
@@ -139,6 +140,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AuditoriaDeLaPropuestaView.h" />
+    <ClInclude Include="BasicExcel.h" />
     <ClInclude Include="FactibilidadYRevisionView.h" />
     <ClInclude Include="PropuestasyLicitaciones.h" />
     <ClInclude Include="RelacionDePropuestasView.h" />
@@ -179,4 +181,9 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties RESOURCE_FILE="PropuestasyLicitaciones.rc" />
+    </VisualStudio>
+  </ProjectExtensions>
 </Project>

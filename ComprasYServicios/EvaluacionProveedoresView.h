@@ -66,11 +66,11 @@ public:
 	afx_msg void OnBnClickedOk();
 	afx_msg void OnBnClickedCancel();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
-	LRESULT OnListaNotificacion(WPARAM wParam, LPARAM lParam);
 	void Clean();
 	afx_msg void OnDestroy();
 	virtual BOOL PreTranslateMessage(MSG* pMsg);
 	afx_msg void OnLvnKeydownLevaluacion(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnEndEditLabelLEvaluacion(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

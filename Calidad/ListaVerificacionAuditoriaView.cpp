@@ -53,6 +53,16 @@ BEGIN_MESSAGE_MAP(CListaVerificacionAuditoriaView, CConectorFormView)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_BN_CLICKED(IDC_BFILTRO, &CListaVerificacionAuditoriaView::OnBnClickedBfiltro)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LLISTA, &CListaVerificacionAuditoriaView::OnLvnKeydownLlista)
+	ON_COMMAND(ID_FILE_SAVE_AS, OnFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS_EXCEL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS_PDF, OnUpdateFileSave)
+	ON_COMMAND_RANGE(ID_FILE_SAVE_AS_EXCEL, ID_FILE_SAVE_AS_PDF, OnFileSaveAs)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_EXCEL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
+	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 END_MESSAGE_MAP()
 
 
@@ -352,3 +362,43 @@ void CListaVerificacionAuditoriaView::OnLvnKeydownLlista(NMHDR *pNMHDR, LRESULT 
 		OnBnClickedBmenos();
 	*pResult = 0;
 }
+
+void CListaVerificacionAuditoriaView::OnFileSaveAs(UINT id) {
+
+	CFileDialog dlg(false, id==ID_FILE_SAVE_AS_EXCEL ? "xls" : "pdf", GetDocument()->GetTitle() + (id==ID_FILE_SAVE_AS_EXCEL ? ".xls" : ".pdf"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,"Archivos de Excel|*.xls|Archivos de PDF|*.pdf||", this);
+	if(dlg.DoModal()!=IDOK)
+		return;
+	if(dlg.GetFileExt().CompareNoCase("xls")==0) 
+		SaveToExcel(this, dlg.GetPathName());
+	else 
+		SaveToPDF(this, dlg.GetPathName());
+}
+
+void CListaVerificacionAuditoriaView::OnFileSave() {
+
+	OnFileSaveAs(ID_FILE_SAVE_AS_EXCEL);
+}
+
+void CListaVerificacionAuditoriaView::OnUpdateFileSave(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+}
+
+void CListaVerificacionAuditoriaView::OnFileSendMail() {
+
+	OnFileSendMailRange(ID_FILE_SEND_MAIL_PDF);
+}
+
+void CListaVerificacionAuditoriaView::OnFileSendMailRange(UINT id) {
+
+	if(id==ID_FILE_SEND_MAIL_EXCEL) {
+		if(SaveToExcel(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"), false)) {
+			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"));
+		}
+	} else {
+		if(SaveToPDF(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"), false)) {
+			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"));
+		}
+	}
+}
+

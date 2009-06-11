@@ -57,6 +57,11 @@ public:
 	afx_msg void OnEditar();
 	afx_msg void OnNMRClickLasistentes(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnLvnKeydownLasistentes(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

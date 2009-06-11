@@ -68,6 +68,11 @@ public:
 	CButton m_CActivo;
 	afx_msg void OnLvnKeydownLlistado(NMHDR *pNMHDR, LRESULT *pResult);
 	CComboBoxXP m_CBTipo;
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

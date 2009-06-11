@@ -57,6 +57,11 @@ public:
 	CComboBoxXP m_CBSolicitante;
 	afx_msg void OnCbnSelchangeCsolicitante();
 	afx_msg void OnLvnKeydownLfotocopias(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

@@ -59,6 +59,11 @@ public:
 	afx_msg void OnUpdateFilePrint(CCmdUI *pCmdUI);
 	afx_msg void OnFilePrintPreview();
 	void OnPrepareToPrint();
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

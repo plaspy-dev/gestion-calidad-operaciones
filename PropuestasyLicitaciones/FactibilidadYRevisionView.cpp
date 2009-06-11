@@ -4,7 +4,8 @@
 #include "stdafx.h"
 # include "PropuestasyLicitaciones.h"
 #include "FactibilidadYRevisionView.h"
-
+# include "../comun/comun.h"
+# include <IOFile/IOFile.h>
 // CFactibilidadYRevisionView
 
 IMPLEMENT_DYNCREATE(CFactibilidadYRevisionView, CConectorFormView)
@@ -87,6 +88,16 @@ BEGIN_MESSAGE_MAP(CFactibilidadYRevisionView, CConectorFormView)
 	ON_NOTIFY(LVN_ENDLABELEDIT, IDC_LCOSTOSPREVIOS, OnLvnEndEditLabelLCostosPrevios)
 	ON_NOTIFY(LVN_ENDLABELEDIT, IDC_LPERSONAL, OnLvnEndEditLabelLPersonal)
 	ON_NOTIFY(LVN_ENDLABELEDIT, IDC_LAIU, OnLvnEndEditLabelLAIU)
+	ON_COMMAND(ID_FILE_SAVE_AS, OnFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS_EXCEL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS_PDF, OnUpdateFileSave)
+	ON_COMMAND_RANGE(ID_FILE_SAVE_AS_EXCEL, ID_FILE_SAVE_AS_PDF, OnFileSaveAs)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_EXCEL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
+	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 END_MESSAGE_MAP()
 
 
@@ -1206,3 +1217,43 @@ void CFactibilidadYRevisionView::OnLvnKeydownLvarios(NMHDR *pNMHDR, LRESULT *pRe
 		OnBnClickedBmenosvarios();
 	*pResult = 0;
 }
+
+void CFactibilidadYRevisionView::OnFileSaveAs(UINT id) {
+
+	CFileDialog dlg(false, id==ID_FILE_SAVE_AS_EXCEL ? "xls" : "pdf", GetDocument()->GetTitle() + (id==ID_FILE_SAVE_AS_EXCEL ? ".xls" : ".pdf"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,"Archivos de Excel|*.xls|Archivos de PDF|*.pdf||", this);
+	if(dlg.DoModal()!=IDOK)
+		return;
+	if(dlg.GetFileExt().CompareNoCase("xls")==0) 
+		SaveToExcel(this, dlg.GetPathName());
+	else 
+		SaveToPDF(this, dlg.GetPathName());
+}
+
+void CFactibilidadYRevisionView::OnFileSave() {
+
+	OnFileSaveAs(ID_FILE_SAVE_AS_EXCEL);
+}
+
+void CFactibilidadYRevisionView::OnUpdateFileSave(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+}
+
+void CFactibilidadYRevisionView::OnFileSendMail() {
+
+	OnFileSendMailRange(ID_FILE_SEND_MAIL_PDF);
+}
+
+void CFactibilidadYRevisionView::OnFileSendMailRange(UINT id) {
+
+	if(id==ID_FILE_SEND_MAIL_EXCEL) {
+		if(SaveToExcel(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"), false)) {
+			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"));
+		}
+	} else {
+		if(SaveToPDF(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"), false)) {
+			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"));
+		}
+	}
+}
+

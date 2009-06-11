@@ -38,6 +38,11 @@ public:
 	CListCtrlXP m_LCListado;
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnSize(UINT nType, int cx, int cy);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

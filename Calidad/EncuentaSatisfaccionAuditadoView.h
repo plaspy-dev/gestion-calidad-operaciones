@@ -60,6 +60,11 @@ public:
 	void OnEditar();
 	void Clean();
 	afx_msg void OnLvnKeydownLpreguntas(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

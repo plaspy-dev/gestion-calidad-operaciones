@@ -70,6 +70,11 @@ public:
 	void Clean();
 	afx_msg void OnLvnKeydownLclausulas(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnStnClickedSarchivo();
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

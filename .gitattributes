@@ -65,3 +65,10 @@
 "/vendor/src/JPrint/StringHelpers.cpp" -text
 "/vendor/src/LAppc/MD5Checksum.cpp" -text
 "/vendor/src/LAppc/XWinVer.cpp" -text
+"/comun/include/hpdf.h" -text
+"/comun/include/hpdf_consts.h" -text
+"/comun/include/hpdf_ext_gstate.h" -text
+"/comun/include/hpdf_fontdef.h" -text
+"/comun/include/hpdf_objects.h" -text
+"/comun/include/hpdf_page_label.h" -text
+"/comun/include/hpdf_types.h" -text

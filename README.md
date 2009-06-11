@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2009-06-10 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2009-06-11 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -56,7 +56,7 @@ The exact Visual C++, MFC and database client versions are unknown for this snap
 
 ### Getting started
 
-The cut retains project descriptors such as `Administrador/Administrador.sln`, `Gerencia/Gerencia.sln`, `Template/Template.sln`, `appt/appt.sln`, `comun/comun.sln`. Open them with the Visual C++ toolset of the edition. A complete build requires the matching shared projects, MFC headers and data-access libraries.
+The cut retains project descriptors such as `Administrador/Administrador.sln`, `Template/Template.sln`, `appt/appt.sln`, `comun/comun.sln`. Open them with the Visual C++ toolset of the edition. A complete build requires the matching shared projects, MFC headers and data-access libraries.
 
 For any runtime check, configure an isolated database with fictional records and the database structure required by this edition.
 
@@ -123,6 +123,10 @@ the local Office installation. Separate Office interop translation units adjust
 the archived include paths. The corresponding original sources keep their bytes.
 The fictional test covers sign-in and the main window.
 
+The archived descriptor links libHaru in Debug. The converted Release
+project links the same archived Win32 pair. The original descriptor and
+the binary files retain their bytes. The fictional test covers sign-in.
+
 ## Español
 
 Legado · aplicación Windows para gestionar solicitudes de compra, auditorías de calidad y operaciones internas
@@ -132,7 +136,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2009-06-10 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2009-06-11 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -177,7 +181,7 @@ Las versiones exactas de Visual C++, MFC y el cliente de base de datos son desco
 
 ### Cómo empezar
 
-El corte conserva los descriptores `Administrador/Administrador.sln`, `Gerencia/Gerencia.sln`, `Template/Template.sln`, `appt/appt.sln`, `comun/comun.sln`. Ábrelos con las herramientas de Visual C++ de la edición. La compilación completa requiere sus proyectos compartidos, las cabeceras MFC y las bibliotecas de acceso a datos.
+El corte conserva los descriptores `Administrador/Administrador.sln`, `Template/Template.sln`, `appt/appt.sln`, `comun/comun.sln`. Ábrelos con las herramientas de Visual C++ de la edición. La compilación completa requiere sus proyectos compartidos, las cabeceras MFC y las bibliotecas de acceso a datos.
 
 Para comprobar la ejecución, configura una base aislada con registros ficticios y la estructura que requiere esta edición.
 
@@ -239,6 +243,10 @@ Office y Excel de una instalación compatible de Office de 32 bits. El proyecto
 convertido apunta a la instalación local. Su unidad de interoperabilidad
 ajusta las rutas archivadas. Los fuentes correspondientes conservan sus bytes originales.
 La prueba con datos ficticios cubre el ingreso y la ventana principal.
+
+El descriptor archivado enlaza libHaru en Debug. El proyecto convertido
+enlaza en Release el mismo par Win32 archivado. El descriptor original y
+los binarios conservan sus bytes. La prueba ficticia cubre el ingreso.
 
 ### Insumos de compilación en Windows
 

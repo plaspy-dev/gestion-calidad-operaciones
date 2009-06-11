@@ -77,6 +77,11 @@ public:
 	CComboBoxXP m_CBGenero;
 	CComboBoxXP m_CBDisponibilidad;
 	afx_msg void OnLvnEndEditLabelLHabilidades(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

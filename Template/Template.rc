@@ -386,6 +386,18 @@ BEGIN
     AFX_IDS_MDICHILD        "Activar esta ventana"
 END
 
+STRINGTABLE 
+BEGIN
+    ID_FILE_SAVE_AS_EXCEL   "Guarda el archivo con formato compatible con Microsof Excel."
+    ID_FILE_SAVE_AS_PDF     "Guarda el archivo con formato de PDF"
+    ID_FILE_SEND_MAIL_PDF   "Envia el documento adjunto en formato PDF"
+END
+
+STRINGTABLE 
+BEGIN
+    ID_FILE_SEND_MAIL_EXCEL "Envia el documento adjunto en formato de Microsoft Excel"
+END
+
 #endif    // Spanish (Colombia) resources
 /////////////////////////////////////////////////////////////////////////////
 

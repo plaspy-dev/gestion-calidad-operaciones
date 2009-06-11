@@ -4,19 +4,8 @@
 #include "stdafx.h"
 # include "PropuestasyLicitaciones.h"
 #include "AuditoriaDeLaPropuestaView.h"
-#import "libid:2DF8D04C-5BFA-101B-BDE5-00AA0044DE52" rename_namespace("Office"), named_guids
-// #import "C:\Archivos de programa\Microsoft Office\Office\mso9.dll" rename_namespace("Office"), named_guids
-using namespace Office;
-
-#import "C:\\Program Files\\Common Files\\Microsoft Shared\\VBA\\VBA6\\VBE6EXT.OLB"
-using namespace VBIDE;
-
-#import "C:\\Program Files\\Microsoft Office\\OFFICE12\\EXCEL.EXE" \
-	rename( "DialogBox", "ExcelDialogBox" ) \
-	rename( "RGB", "ExcelRGB" ) \
-	rename( "CopyFile", "ExcelCopyFile" ) \
-	rename( "ReplaceText", "ExcelReplaceText" )
-
+# include "../comun/comun.h"
+# include <IOFile/IOFile.h>
 // CAuditoriaDeLaPropuestaView
 
 IMPLEMENT_DYNCREATE(CAuditoriaDeLaPropuestaView, CConectorFormView)
@@ -66,6 +55,14 @@ BEGIN_MESSAGE_MAP(CAuditoriaDeLaPropuestaView, CConectorFormView)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LREQUISITOS, &CAuditoriaDeLaPropuestaView::OnLvnKeydownLrequisitos)
 	ON_COMMAND(ID_FILE_SAVE_AS, OnFileSave)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS_EXCEL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS_PDF, OnUpdateFileSave)
+	ON_COMMAND_RANGE(ID_FILE_SAVE_AS_EXCEL, ID_FILE_SAVE_AS_PDF, OnFileSaveAs)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_EXCEL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
+	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 END_MESSAGE_MAP()
 
 
@@ -377,217 +374,42 @@ void CAuditoriaDeLaPropuestaView::OnLvnKeydownLrequisitos(NMHDR *pNMHDR, LRESULT
 	*pResult = 0;
 }
 
-# include "BasicExcel.h"
-using namespace YExcel;
+void CAuditoriaDeLaPropuestaView::OnFileSaveAs(UINT id) {
 
-inline void SetValor(BasicExcelWorksheet* sheet, const CString &valor, int row, int col, int tipo) {
-
-	CString actual;
-	switch(sheet->Cell(row, col)->Type()) {
-		case BasicExcelCell::INT:
-			actual.Format("%d", sheet->Cell(row, col)->GetInteger());
-			break;
-		case BasicExcelCell::DOUBLE:
-			actual.Format("%lf", sheet->Cell(row, col)->GetDouble());
-			break;
-		default:
-			actual = sheet->Cell(row, col)->GetString();
-			break;
-	}
-	if(!actual.IsEmpty()) 
-		SetValor(sheet, actual, row, col+1, sheet->Cell(row, col)->Type());
-	switch(tipo) {
-		case BasicExcelCell::INT:
-			sheet->Cell(row, col)->SetInteger(atoi(valor));
-			break;
-		case BasicExcelCell::DOUBLE:
-			sheet->Cell(row, col)->SetDouble(atof(valor));
-			break;
-		default:
-			sheet->Cell(row, col)->SetString(valor);
-			break;
-	}
-}
-
-inline char *GetRange(int col, int row) {
-
-	CString rango;
+	CFileDialog dlg(false, id==ID_FILE_SAVE_AS_EXCEL ? "xls" : "pdf", GetDocument()->GetTitle() + (id==ID_FILE_SAVE_AS_EXCEL ? ".xls" : ".pdf"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,"Archivos de Excel|*.xls|Archivos de PDF|*.pdf||", this);
+	if(dlg.DoModal()!=IDOK)
+		return;
+	if(dlg.GetFileExt().CompareNoCase("xls")==0) 
+		SaveToExcel(this, dlg.GetPathName());
+	else 
+		SaveToPDF(this, dlg.GetPathName());
 }
 
 void CAuditoriaDeLaPropuestaView::OnFileSave() {
 
-	CFileDialog dlg(false, "xls", GetDocument()->GetTitle() + ".xls", OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,"Archivos de Excel|*.xls|Todos los archivos (*.*)|*.*||");
-	if(dlg.DoModal()!=IDOK)
-		return;
-
-	CWaitCursor wait;
-
-	COleVariant
-		covTrue((short)TRUE),
-		covFalse((short)FALSE),
-		covOptional((long)DISP_E_PARAMNOTFOUND, VT_ERROR);
-
-	Excel::_ApplicationPtr pApplication;
-	Excel::WorkbooksPtr pWorkBooks=NULL;
-	Excel::_WorkbookPtr pBook=NULL;
-	Excel::_WorksheetPtr	pSheet=NULL;
-
-	if ( FAILED( pApplication.CreateInstance( _T("Excel.Application") ) ) )
-	{
-		MessageBox( "No se puede iniciar Microsoft Excel.", NULL, MB_ICONERROR);
-		return;
-	}
-
-	DeleteFile(dlg.GetPathName());
-
-	pWorkBooks= pApplication->GetWorkbooks();
-	pBook= pWorkBooks->Add(); // uno nuevo
-
-	pSheet= pBook->Worksheets->Item[1]; // primera hoja
-
-	CWnd *item= GetWindow(GW_CHILD);
-	CRect rect;
-	CString text;
-	int pos=0;
-	int tipo= BasicExcelCell::STRING;
-	CString rango;
-
-	CPtrArray pHorizontales;
-
-	while(item) {
-
-		tipo= BasicExcelCell::STRING;
-		if(item->IsKindOf(RUNTIME_CLASS(CButton))) { // es un boton
-
-		} else if(item->IsKindOf(RUNTIME_CLASS(CListCtrl))) {
-			
-			pos++;
-			pHorizontales.Add(NULL);
-			pos++;
-			pHorizontales.Add(NULL);
-			CListCtrl *lista= (CListCtrl *)item;
-			CHeaderCtrl *header=lista->GetHeaderCtrl();
-			for(int i=0; i<header->GetItemCount(); i++) {
-
-				char cadena[MAX_PATH];
-				HDITEMA itemheader;
-				itemheader.cchTextMax= MAX_PATH;
-				itemheader.mask= HDI_TEXT;
-				itemheader.pszText= cadena;
-				header->GetItem(i, &itemheader);
-				rango.Format("A%d", i+1);
-				// pSheet->Range[pos+1][i+1]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault]= itemheader.pszText;
-				pSheet->Range[rango.GetString()]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault]= itemheader.pszText;
-				pSheet->Range[rango.GetString()]->Font->Bold = VARIANT_TRUE;
-				// sheet->Cell(pos, i)->SetString(itemheader.pszText);
-			}
-			pHorizontales.Add(NULL);
-			pos++;
-			for(int i=0; i<lista->GetItemCount() ;i++) {
-				for(int j=0; j<header->GetItemCount(); j++) {
-					rango.Format("B%d", i+j+1);
-					pSheet->Range[rango.GetString()]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault]= lista->GetItemText(i, j).GetString();
-					// sheet->Cell(pos, j)->SetString(lista->GetItemText(i, j));
-				}
-				pHorizontales.Add(NULL);
-				pos++;
-			}
-		} else {
-			TCHAR clase[MAX_PATH];
-			if(GetClassName(*item, clase, MAX_PATH)) {
-				CString szClase= clase;
-				if(szClase=="Button" && item->GetStyle()&BS_GROUPBOX) { // es un group box
-					item= item->GetWindow(GW_HWNDNEXT);
-					continue;
-				}
-			}
-			item->GetWindowRect(rect);
-			if(item->IsKindOf(RUNTIME_CLASS(CEdit))) { // buscamos si es numerico
-				if(item->GetRuntimeClass()==RUNTIME_CLASS(CEditFloat)) {
-					text= ((CEditFloat *)item)->Number;
-					tipo= BasicExcelCell::DOUBLE;
-				} else if(item->GetStyle()&ES_NUMBER) { // es un entero
-					tipo= BasicExcelCell::INT;
-				}
-			}
-			if(tipo==BasicExcelCell::STRING || tipo==BasicExcelCell::INT)
-				item->GetWindowText(text);
-			if(item->IsKindOf(RUNTIME_CLASS(CDateTimeCtrl))) { // validamos el datetime a ver si tiene una fecha valida
-				CMyTime tiempo;
-				((CDateTimeCtrl *)item)->GetTime(tiempo);
-				if(!tiempo.EsValido()) {
-					text="";
-				}
-			}
-			
-			pos=-1;
-			CPtrArray *ptr=NULL;
-			for(int i=0; i<pHorizontales.GetCount(); i++) {
-				CPtrArray *temp=(CPtrArray *)pHorizontales[i];
-				if(temp) {
-					for(int j=0; j<temp->GetCount(); j++) {
-						CRect rect1;
-						CWnd *itemrect= (CWnd *)temp->GetAt(j);
-						itemrect->GetWindowRect(rect1);
-						if(rect1.top<rect.CenterPoint().y && rect1.bottom>rect.CenterPoint().y) { // esta en el punto
-							ptr= temp;
-							pos= i; // lo encontramos
-							break;
-						}
-					}
-				}
-				if(ptr)
-					break;
-			}
-			int col=-1;
-			if(!ptr) { // es nuevo
-				ptr= new CPtrArray();
-				ptr->Add(item);
-				pos= pHorizontales.Add(ptr);
-				col=0;
-			} else { // toca reubicar a los elementos
-				
-				for(int i=0; i<ptr->GetCount(); i++) {
-					CRect rect1;
-					CWnd *itemrect= (CWnd *)ptr->GetAt(i);
-					itemrect->GetWindowRect(rect1);
-
-					if(rect.CenterPoint().x<rect1.CenterPoint().x) { // es menor
-						col= i;
-						ptr->InsertAt(i, item);
-						break;
-					}
-				}
-				if(col==-1)
-					col= ptr->Add(item);
-			}
-			// SetValor(sheet, text, pos, col, tipo);
-		}
-		item= item->GetWindow(GW_HWNDNEXT);
-	}
-	for(int i=0; i<pHorizontales.GetCount(); i++) {
-		CPtrArray *temp= (CPtrArray *)pHorizontales[i];
-		if(temp)
-			delete temp;
-	}
-	COleVariant archivo(dlg.GetPathName());
-	if(FAILED(pBook->SaveAs(archivo, Excel::XlFileFormat::xlExcel8, covOptional, covOptional, covOptional, covOptional, Excel::XlSaveAsAccessMode::xlNoChange))) {
-		
-		pBook->Close( VARIANT_FALSE );
-		pApplication->Quit( );
-		MessageBox("No se puede crear el archivo '" + dlg.GetPathName() + "'.", NULL, MB_ICONERROR);
-		return;
-	}
-	pBook->Close( VARIANT_FALSE );
-	pApplication->Quit( );
-
-	if(MyMessageBox("¿Desea ver el archivo '" + dlg.GetPathName() + "'", MB_YESNOCANCEL | MB_ICONQUESTION, "verarchivo")==IDYES) {
-
-		ShellExecute(NULL, "open", dlg.GetPathName(), NULL, NULL, SW_NORMAL);
-	}
+	OnFileSaveAs(ID_FILE_SAVE_AS_EXCEL);
 }
 
 void CAuditoriaDeLaPropuestaView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(true);
+	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
 }
+
+void CAuditoriaDeLaPropuestaView::OnFileSendMail() {
+
+	OnFileSendMailRange(ID_FILE_SEND_MAIL_PDF);
+}
+
+void CAuditoriaDeLaPropuestaView::OnFileSendMailRange(UINT id) {
+
+	if(id==ID_FILE_SEND_MAIL_EXCEL) {
+		if(SaveToExcel(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"), false)) {
+			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"));
+		}
+	} else {
+		if(SaveToPDF(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"), false)) {
+			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"));
+		}
+	}
+}
+

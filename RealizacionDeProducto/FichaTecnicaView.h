@@ -111,6 +111,11 @@ public:
 	afx_msg void OnLvnKeydownLsuspenciones(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnEnChangePlazo();
 	afx_msg	void OnDTNTimeChangeTerminacion(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

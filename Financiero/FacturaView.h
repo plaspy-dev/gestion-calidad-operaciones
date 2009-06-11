@@ -76,6 +76,11 @@ public:
 	void OnPrepareToPrint();
 	afx_msg void OnLvnKeydownLconcepto(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

@@ -15,53 +15,41 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="AuditoriaDeLaPropuestaView.cpp">
+    <ClCompile Include="ArchivosID.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="BasicExcel.cpp">
+    <ClCompile Include="comun.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="FactibilidadYRevisionView.cpp">
+    <ClCompile Include="FichaTecnicaDocumentoDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="PropuestasyLicitaciones.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="RelacionDePropuestasView.cpp">
+    <ClCompile Include="FiltroDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="stdafx.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="VerificacionDeOpcionesDeContratacionView.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="PropuestasyLicitaciones.def">
+    <None Include="comun.def">
       <Filter>Source Files</Filter>
     </None>
-    <None Include="resource.hm">
-      <Filter>Header Files</Filter>
-    </None>
-    <None Include="res\PropuestasyLicitaciones.rc2">
+    <None Include="res\comun.rc2">
       <Filter>Resource Files</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="AuditoriaDeLaPropuestaView.h">
+    <ClInclude Include="ArchivosID.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="BasicExcel.h">
+    <ClInclude Include="comun.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="FactibilidadYRevisionView.h">
+    <ClInclude Include="FichaTecnicaDocumentoDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="PropuestasyLicitaciones.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="RelacionDePropuestasView.h">
+    <ClInclude Include="FiltroDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Resource.h">
@@ -73,12 +61,9 @@
     <ClInclude Include="targetver.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="VerificacionDeOpcionesDeContratacionView.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="PropuestasyLicitaciones.rc">
+    <ResourceCompile Include="comun.rc">
       <Filter>Resource Files</Filter>
     </ResourceCompile>
   </ItemGroup>

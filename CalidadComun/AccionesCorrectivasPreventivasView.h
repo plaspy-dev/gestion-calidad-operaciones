@@ -67,6 +67,11 @@ public:
 	CComboBoxXP m_CBEstado;
 	CEditXP m_ECierre;
 	afx_msg void OnLvnKeydownLplanes(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

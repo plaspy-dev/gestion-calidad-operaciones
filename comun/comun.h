@@ -13,8 +13,21 @@
 # include "ArchivosID.h"
 #include "FichaTecnicaDocumentoDlg.h"
 
+# define ID_FILE_SAVE_AS_EXCEL			32781
+# define ID_FILE_SAVE_AS_PDF			32782
+# define ID_FILE_SEND_MAIL_PDF			32783
+# define ID_FILE_SEND_MAIL_EXCEL		32784
+
 __declspec(dllexport) CFiltroDlg *GetDlgFiltro(CConector *conector, const CString &query, const CString &titulo);
 __declspec(dllexport) CFichaTecnicaDocumentoDlg *GetDlgDocumento(CConector *conector,const CArchivosID *archivo=NULL, bool fichatecnica=true);
+__declspec(dllexport) bool SaveToExcel(CFormView *view, const CString &archivo, bool show=true);
+__declspec(dllexport) bool SaveToPDF(CFormView *view, const CString &archivo, bool show=true);
+__declspec(dllexport) BOOL SendEmailEx(HWND    hWnd,			// parent window, must not be NULL
+									   LPCTSTR lpszTo,			// must NOT be NULL or empty
+									   LPCTSTR lpszToName,		// may be NULL
+									   LPCTSTR lpszSubject,		// may be NULL
+									   LPCTSTR lpszMessage,		// may be NULL
+									   LPCTSTR lpszAttachment);	// may be NULL
 // CcomunApp
 // See comun.cpp for the implementation of this class
 //

@@ -188,6 +188,9 @@
     <ProjectReference Include="..\vendor\include\LAppc\LAppc.vcxproj">
       <Project>{FA2E85EF-3871-4C5D-815E-5BBDCCDE7EA3}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\comun\comun.vcxproj">
+      <Project>{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

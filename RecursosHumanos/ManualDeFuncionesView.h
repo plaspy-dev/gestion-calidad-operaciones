@@ -62,6 +62,11 @@ public:
 	afx_msg void OnBnClickedBmas();
 	afx_msg void OnBnClickedBmenos();
 	afx_msg void OnLvnKeydownLactividades(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

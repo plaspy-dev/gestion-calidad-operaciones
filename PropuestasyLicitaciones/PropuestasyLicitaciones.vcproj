@@ -189,10 +189,6 @@
 				>
 			</File>
 			<File
-				RelativePath=".\BasicExcel.cpp"
-				>
-			</File>
-			<File
 				RelativePath=".\FactibilidadYRevisionView.cpp"
 				>
 			</File>
@@ -240,10 +236,6 @@
 			>
 			<File
 				RelativePath=".\AuditoriaDeLaPropuestaView.h"
-				>
-			</File>
-			<File
-				RelativePath=".\BasicExcel.h"
 				>
 			</File>
 			<File

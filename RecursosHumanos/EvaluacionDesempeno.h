@@ -65,6 +65,11 @@ public:
 	afx_msg void OnBnClickedButton1();
 	CButton m_CAprobado;
 	afx_msg void OnLvnEndEditLabelLEvaluacion(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

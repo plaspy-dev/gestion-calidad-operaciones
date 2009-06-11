@@ -5,7 +5,7 @@
 #include "calidadcomun.h"
 #include "ActaComiteView.h"
 #include "EditarAgendaDlg.h"
-
+# include "../comun/comun.h"
 // CActaComiteView
 
 IMPLEMENT_DYNCREATE(CActaComiteView, CConectorFormView)
@@ -69,6 +69,16 @@ BEGIN_MESSAGE_MAP(CActaComiteView, CConectorFormView)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LAGENDA, &CActaComiteView::OnLvnKeydownLagenda)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LDESARROLLO, &CActaComiteView::OnLvnKeydownLdesarrollo)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LPARTICIPANTES, &CActaComiteView::OnLvnKeydownLparticipantes)
+	ON_COMMAND(ID_FILE_SAVE_AS, OnFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS_EXCEL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS_PDF, OnUpdateFileSave)
+	ON_COMMAND_RANGE(ID_FILE_SAVE_AS_EXCEL, ID_FILE_SAVE_AS_PDF, OnFileSaveAs)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_EXCEL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
+	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 END_MESSAGE_MAP()
 
 
@@ -560,3 +570,43 @@ void CActaComiteView::OnLvnKeydownLparticipantes(NMHDR *pNMHDR, LRESULT *pResult
 		OnBnClickedBdelparticipante();
 	*pResult = 0;
 }
+
+void CActaComiteView::OnFileSaveAs(UINT id) {
+
+	CFileDialog dlg(false, id==ID_FILE_SAVE_AS_EXCEL ? "xls" : "pdf", GetDocument()->GetTitle() + (id==ID_FILE_SAVE_AS_EXCEL ? ".xls" : ".pdf"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,"Archivos de Excel|*.xls|Archivos de PDF|*.pdf||", this);
+	if(dlg.DoModal()!=IDOK)
+		return;
+	if(dlg.GetFileExt().CompareNoCase("xls")==0) 
+		SaveToExcel(this, dlg.GetPathName());
+	else 
+		SaveToPDF(this, dlg.GetPathName());
+}
+
+void CActaComiteView::OnFileSave() {
+
+	OnFileSaveAs(ID_FILE_SAVE_AS_EXCEL);
+}
+
+void CActaComiteView::OnUpdateFileSave(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+}
+
+void CActaComiteView::OnFileSendMail() {
+
+	OnFileSendMailRange(ID_FILE_SEND_MAIL_PDF);
+}
+
+void CActaComiteView::OnFileSendMailRange(UINT id) {
+
+	if(id==ID_FILE_SEND_MAIL_EXCEL) {
+		if(SaveToExcel(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"), false)) {
+			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"));
+		}
+	} else {
+		if(SaveToPDF(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"), false)) {
+			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"));
+		}
+	}
+}
+

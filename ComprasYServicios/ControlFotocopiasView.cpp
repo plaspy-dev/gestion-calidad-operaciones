@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "ComprasYServicios.h"
 #include "ControlFotocopiasView.h"
-
+# include "../comun/comun.h"
 
 // CControlFotocopiasView
 
@@ -46,6 +46,16 @@ BEGIN_MESSAGE_MAP(CControlFotocopiasView, CConectorFormView)
 	ON_COMMAND(2001,OnEliminar)
 	ON_CBN_SELCHANGE(IDC_CSOLICITANTE, &CControlFotocopiasView::OnCbnSelchangeCsolicitante)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LFOTOCOPIAS, &CControlFotocopiasView::OnLvnKeydownLfotocopias)
+	ON_COMMAND(ID_FILE_SAVE_AS, OnFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS_EXCEL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS_PDF, OnUpdateFileSave)
+	ON_COMMAND_RANGE(ID_FILE_SAVE_AS_EXCEL, ID_FILE_SAVE_AS_PDF, OnFileSaveAs)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_EXCEL, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
+	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 END_MESSAGE_MAP()
 
 
@@ -338,3 +348,43 @@ void CControlFotocopiasView::OnLvnKeydownLfotocopias(NMHDR *pNMHDR, LRESULT *pRe
 		OnEliminar();
 	*pResult = 0;
 }
+
+
+void CControlFotocopiasView::OnFileSaveAs(UINT id) {
+
+	CFileDialog dlg(false, id==ID_FILE_SAVE_AS_EXCEL ? "xls" : "pdf", GetDocument()->GetTitle() + (id==ID_FILE_SAVE_AS_EXCEL ? ".xls" : ".pdf"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,"Archivos de Excel|*.xls|Archivos de PDF|*.pdf||", this);
+	if(dlg.DoModal()!=IDOK)
+		return;
+	if(dlg.GetFileExt().CompareNoCase("xls")==0) 
+		SaveToExcel(this, dlg.GetPathName());
+	else 
+		SaveToPDF(this, dlg.GetPathName());
+}
+
+void CControlFotocopiasView::OnFileSave() {
+
+	OnFileSaveAs(ID_FILE_SAVE_AS_EXCEL);
+}
+
+void CControlFotocopiasView::OnUpdateFileSave(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(true);
+}
+void CControlFotocopiasView::OnFileSendMail() {
+
+	OnFileSendMailRange(ID_FILE_SEND_MAIL_PDF);
+}
+
+void CControlFotocopiasView::OnFileSendMailRange(UINT id) {
+
+	if(id==ID_FILE_SEND_MAIL_EXCEL) {
+		if(SaveToExcel(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"), false)) {
+			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"));
+		}
+	} else {
+		if(SaveToPDF(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"), false)) {
+			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"));
+		}
+	}
+}
+

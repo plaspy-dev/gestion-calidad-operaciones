@@ -79,6 +79,11 @@ public:
 	afx_msg void OnCbnKillfocusCcontrato();
 	afx_msg void OnCbnKillfocusCproceso();
 	afx_msg void OnLvnKeydownLdefiniciones(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

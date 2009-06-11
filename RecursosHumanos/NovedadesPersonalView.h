@@ -59,6 +59,11 @@ public:
 	CComboBoxXP m_CBNombre;
 	CButtonXP m_BFiltro;
 	afx_msg void OnBnClickedBfiltro();
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

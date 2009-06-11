@@ -106,6 +106,11 @@ public:
 	afx_msg void OnLvnEndEditLabelLCostosPrevios(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnLvnEndEditLabelLPersonal(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnLvnEndEditLabelLAIU(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

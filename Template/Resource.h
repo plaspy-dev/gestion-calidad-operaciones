@@ -48,7 +48,10 @@
 #define ID_BUTTON32779                  32779
 #define ID_BSELECCIONAR                 32779
 #define ID_NUEVO                        32780
-
+# define ID_FILE_SAVE_AS_EXCEL			32781
+# define ID_FILE_SAVE_AS_PDF			32782
+# define ID_FILE_SEND_MAIL_PDF			32783
+# define ID_FILE_SEND_MAIL_EXCEL		32784
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED

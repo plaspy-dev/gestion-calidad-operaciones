@@ -62,6 +62,11 @@ public:
 	CButtonXP m_BFiltro;
 	afx_msg void OnBnClickedBfiltro();
 	afx_msg void OnLvnKeydownLitinerario(NMHDR *pNMHDR, LRESULT *pResult);
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs(UINT id);
+	void OnFileSendMail();
+	void OnFileSendMailRange(UINT id);
 };
 
 

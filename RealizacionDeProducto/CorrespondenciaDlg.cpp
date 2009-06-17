@@ -100,10 +100,7 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 
 	temp.Format("%d", m_CBContrato.SelectedData);
 	query["contrato"]= temp;
-	if(m_CBResponsable.SelectedIndex!=-1)
-		temp.Format("%d", m_CBResponsable.SelectedData);
-	else temp.Empty();
-	query["responsable"]= temp;
+	query["responsable"]= m_CBResponsable.Text;
 	query["destinatario"]= m_EDestinatario.Text;
 	query["anexos"]= m_EAnexos.Text;
 	query["titulo"]= m_EAsunto.Text;
@@ -263,7 +260,9 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EDepartamento.Text=query["departamento"];
 				m_EMunicipio.Text=query["municipio"];
 				m_CBContrato.SelectedData=atoi(query["contrato"]);
-				m_CBResponsable.SelectedData=atoi(query["responsable"]);
+				m_CBResponsable.SelectedData=atoi(query["responsable"]); // solo por compatibilidad con versiones anteriores donde se guardaba el ID
+				if(m_CBResponsable.SelectedIndex==-1)
+					m_CBResponsable.Text= query["responsable"];
 				m_EDestinatario.Text=query["destinatario"];
 				m_EAnexos.Text=query["anexos"];
 				m_EAsunto.Text=query["titulo"];
@@ -284,6 +283,8 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EMunicipio.Text=query["municipio"];
 				m_EDestinatario.Text=query["destinatario"];
 				m_CBResponsable.SelectedData=atoi(query["responsable"]);
+				if(m_CBResponsable.SelectedIndex==-1)
+					m_CBResponsable.Text= query["responsable"];
 				m_szLinkRespuesta= query["respuesta"];
 				if(!m_szLinkRespuesta.IsEmpty()) 
 					m_SRespuesta.SetWindowText("Ver correspondencia recibida");

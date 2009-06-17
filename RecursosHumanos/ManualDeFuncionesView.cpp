@@ -60,6 +60,7 @@ BEGIN_MESSAGE_MAP(CManualDeFuncionesView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
+	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
 END_MESSAGE_MAP()
 
 
@@ -103,15 +104,24 @@ void CManualDeFuncionesView::OnInitialUpdate()
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
 	m_LCActividades.SetImageList(&m_imageList2, LVSIL_SMALL);
 
+	OnUpdateContratos(0,0);	
+
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
+	OnBnClickedCancel();
+}
+
+LRESULT CManualDeFuncionesView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
+
+	m_CBContrato.ResetContent(false);
 	m_CBContrato.AddString("Oficina central");
+
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 
-	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
-	OnBnClickedCancel();
+	return 0;
 }
 
 void CManualDeFuncionesView::OnDestroy()

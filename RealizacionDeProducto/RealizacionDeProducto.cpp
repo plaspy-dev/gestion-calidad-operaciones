@@ -130,3 +130,93 @@ __declspec(dllexport) CMultiDocTemplateXP *FichaTecnicaView(CString *strLabel, c
 	*parent= "Realización de producto";
 	return pDocTemplate;
 }
+
+__declspec(dllexport) CMultiDocTemplateXP *CorrespondenciaRecibidaViewPYL(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CCorrespondenciaRecibidaViewPYL")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CCorrespondenciaRecibidaViewPYL));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Correspondencia";
+	*parent= "Propuestas y licitaciones";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *CorrespondenciaRecibidaViewCYS(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CCorrespondenciaRecibidaViewCYS")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CCorrespondenciaRecibidaViewCYS));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Correspondencia";
+	*parent= "Compras y servicios";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *CorrespondenciaRecibidaViewF(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CCorrespondenciaRecibidaViewF")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CCorrespondenciaRecibidaViewF));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Correspondencia";
+	*parent= "Financiero";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *CorrespondenciaRecibidaViewGRH(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CCorrespondenciaRecibidaViewGRH")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CCorrespondenciaRecibidaViewGRH));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Correspondencia";
+	*parent= "Gestión de recursos humanos";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *CorrespondenciaRecibidaViewG(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CCorrespondenciaRecibidaViewG")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CCorrespondenciaRecibidaViewG));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Correspondencia";
+	*parent= "Gerencia";
+	return pDocTemplate;
+}

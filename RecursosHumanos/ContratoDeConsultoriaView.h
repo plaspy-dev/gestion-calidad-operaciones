@@ -11,6 +11,7 @@ class CContratoDeConsultoriaView : public CConectorFormView
 	CString		m_szOldNumero;
 	CString		m_szCurrentID;
 	CArchivosID	m_pArchivos;
+	CMiscelaneosEx	m_pClausulas;
 protected:
 	CContratoDeConsultoriaView();           // protected constructor used by dynamic creation
 	virtual ~CContratoDeConsultoriaView();
@@ -23,6 +24,7 @@ public:
 		query_clausulas,
 		query_nombrearchivo,
 		query_archivo,
+		query_clausulas_predeterminadas
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;

@@ -11,6 +11,7 @@ CajaMenorView				@4
 AdquisicionesDeBienesYServicios	@5
 ControlFotocopiasView		@6
 RequisicionView				@7
+CorrespondenciaRecibidaViewCYS	@8
 
 ; Explicit exports can go here
 DllRegisterServer   @10 PRIVATE

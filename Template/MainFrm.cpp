@@ -385,10 +385,10 @@ void CMainFrame::InitializeRibbon()
 	pBtnSave->AddSubItem(new CMFCRibbonButton(ID_FILE_SAVE_AS_PDF, "PDF", 17, 15, TRUE));
 	pMainPanel->Add(pBtnSave);
 
-	CMFCRibbonButton* pBtnSend = new CMFCRibbonButton(ID_FILE_SEND_MAIL, "Enviar por correo", 4, 4);
+	CMFCRibbonButton* pBtnSend = new CMFCRibbonButton(ID_FILE_SEND_MAIL, "Enviar por correo", 5, 5);
 	pBtnSend->AddSubItem(new CMFCRibbonLabel("Enviar una copia del archivo"));
-	pBtnSend->AddSubItem(new CMFCRibbonButton(ID_FILE_SEND_MAIL_PDF, "PDF", 17, 15, TRUE));
-	pBtnSend->AddSubItem(new CMFCRibbonButton(ID_FILE_SEND_MAIL_EXCEL, "Documento de Excel", 16, 14, TRUE));
+	pBtnSend->AddSubItem(new CMFCRibbonButton(ID_FILE_SEND_MAIL_PDF, "Como PDF", 17, 15, TRUE));
+	pBtnSend->AddSubItem(new CMFCRibbonButton(ID_FILE_SEND_MAIL_EXCEL, "Como documento de Excel", 16, 14, TRUE));
 	pMainPanel->Add(pBtnSend);	
 
 	CMFCRibbonButton* pBtnPrint = new CMFCRibbonButton(ID_FILE_PRINT, "Imprimir", 6, 6);

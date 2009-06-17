@@ -40,6 +40,7 @@ void CFacturaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_ERETENCION, m_ERetencion);
 	DDX_Control(pDX, IDC_ERETEIVA, m_ERenteIVA);
 	DDX_Control(pDX, IDC_ERETEICA, m_EReteICA);
+	DDX_Control(pDX, IDC_CIVA, m_CBIVA);
 }
 
 BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
@@ -73,6 +74,8 @@ BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
+	ON_CBN_SELCHANGE(IDC_CIVA, &CFacturaView::OnCbnSelchangeCiva)
+	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
 END_MESSAGE_MAP()
 
 
@@ -110,15 +113,27 @@ void CFacturaView::OnInitialUpdate()
 	m_LCConcepto.SetImageList(&m_imageList2, LVSIL_SMALL);
 	m_LCConcepto.Init();
 
+	m_CBIVA.AddString("16%");
+	m_CBIVA.AddString("10%");
+	m_CBIVA.Text="16%";
+
+	OnUpdateContratos(0,0);
+
+	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
+	OnBnClickedCancel();
+}
+
+LRESULT CFacturaView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
+
+	m_CBContrato.ResetContent(false);
 	m_CBContrato.AddString("Oficina central");
+
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
-
-	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
-	OnBnClickedCancel();
+	return 0;
 }
 
 void CFacturaView::OnEnKillfocusEnumero()
@@ -146,6 +161,7 @@ void CFacturaView::OnEnKillfocusEnumero()
 void CFacturaView::Clean() {
 
 	m_szCurrentID="";
+	m_CBIVA.Text="16%";
 	m_CBContrato.Text="";
 	m_ERenteIVA.Number="";
 	m_EReteICA.Number="";
@@ -169,11 +185,15 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ENumero.Text=m_szCurrentNumero=query[0];
 			} else if(query.GetID()==query_factura) {
 
+				CString temp;
 				m_szCurrentID=m_szCurrentNumero;
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
 				m_CBContrato.SelectedData= atoi(query["contrato"]);
 				m_ESubtotal.Number= query["subtotal"];
 				m_EIVA.Number= query["iva"];
+				double iva= atof(query["iva"])*100/atof(query["subtotal"]);
+				temp.Format("%d",(int)iva);
+				m_CBIVA.Text=temp;
 				m_ERetencion.Number=query["retencion"];
 				m_ERenteIVA.Number=query["reteiva"];
 				m_EReteICA.Number=query["reteica"];
@@ -386,8 +406,8 @@ void CFacturaView::OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *pResult) {
 		for(int i=0; i<m_LCConcepto.GetItemCount(); i++) 
 			total+=atof(CEditFloat::GetNormal(m_LCConcepto.GetItemText(i, 1)));
 		m_ESubtotal.Number=total;
-		m_EIVA.Number= total*0.16;
-		m_ETotal.Number= total*1.16;
+		m_EIVA.Number= total*atof(m_CBIVA.Text)/100;
+		m_ETotal.Number= total+ (total*atof(m_CBIVA.Text)/100);
 	}
 	*pResult=0;
 }
@@ -422,7 +442,11 @@ void CFacturaView::OnBnClickedBfiltro()
 
 void CFacturaView::OnEnChangeEretencion()
 {
-	double subtotal= atof(m_ESubtotal.Number)*1.16;
+	CString text;
+	double subtotal= atof(m_ESubtotal.Number)*atof(m_CBIVA.Text)/100;
+	text.Format("%lf", subtotal);
+	m_EIVA.Number= text;
+	subtotal+=atof(m_ESubtotal.Number);
 	subtotal-=atof(m_ERetencion.Number);
 	subtotal-=atof(m_ERenteIVA.Number);
 	subtotal-=atof(m_EReteICA.Number);
@@ -523,3 +547,8 @@ void CFacturaView::OnFileSendMailRange(UINT id) {
 	}
 }
 
+
+void CFacturaView::OnCbnSelchangeCiva()
+{
+	OnEnChangeEretencion();
+}

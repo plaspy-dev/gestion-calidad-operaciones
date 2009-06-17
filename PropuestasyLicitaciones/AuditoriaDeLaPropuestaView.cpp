@@ -13,10 +13,13 @@ IMPLEMENT_DYNCREATE(CAuditoriaDeLaPropuestaView, CConectorFormView)
 CAuditoriaDeLaPropuestaView::CAuditoriaDeLaPropuestaView()
 	: CConectorFormView(CAuditoriaDeLaPropuestaView::IDD)
 {
+	m_pFormViewPrint=NULL;
 }
 
 CAuditoriaDeLaPropuestaView::~CAuditoriaDeLaPropuestaView()
 {
+	if( m_pFormViewPrint) 
+		delete m_pFormViewPrint;
 }
 
 void CAuditoriaDeLaPropuestaView::DoDataExchange(CDataExchange* pDX)
@@ -63,6 +66,9 @@ BEGIN_MESSAGE_MAP(CAuditoriaDeLaPropuestaView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_DIRECT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, OnUpdateFileSave)
 END_MESSAGE_MAP()
 
 
@@ -413,3 +419,42 @@ void CAuditoriaDeLaPropuestaView::OnFileSendMailRange(UINT id) {
 	}
 }
 
+
+BOOL CAuditoriaDeLaPropuestaView::OnPreparePrinting(CPrintInfo* pInfo)
+{
+	if( m_pFormViewPrint)
+		delete m_pFormViewPrint;
+	m_pFormViewPrint= new CPrintFormView();
+
+	m_pFormViewPrint->SetFormView(this);
+	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
+	m_pFormViewPrint->SetDocTitle(GetDocument()->GetTitle());
+	m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
+
+	m_pFormViewPrint->OnPreparePrinting(pInfo);
+
+	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
+	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
+	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
+	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+
+	return DoPreparePrinting(pInfo);
+}
+
+void CAuditoriaDeLaPropuestaView::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
+}
+
+void CAuditoriaDeLaPropuestaView::OnPrint(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnPrint(pDC, pInfo);
+}
+
+void CAuditoriaDeLaPropuestaView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
+	delete m_pFormViewPrint;
+	m_pFormViewPrint= NULL;
+	// CConectorFormView::OnEndPrinting(pDC, pInfo);
+}

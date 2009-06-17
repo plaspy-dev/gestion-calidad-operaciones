@@ -1,13 +1,12 @@
 #pragma once
 # include <Conector/Conector.h>
-// # include "edittoolbar.h"
-// # include "StaticToolBar.h"
-// # include "ProgressComboBox.h"
 // CCorrespondenciaRecibidaView form view
+# define ID_CORRESPONDENCIA_TOOLBAR	501
 
 class CCorrespondenciaRecibidaView : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CCorrespondenciaRecibidaView)
+	UINT		m_nToolBarID;
 
 protected:
 	CCorrespondenciaRecibidaView();           // protected constructor used by dynamic creation
@@ -64,4 +63,50 @@ public:
 	afx_msg void OnUpdateVerRange(CCmdUI *pCmdUI);
 	void OnArchivoNuevo();
 	void UpdateCorrespondencia();
+};
+
+
+class CCorrespondenciaRecibidaViewPYL : public CCorrespondenciaRecibidaView {
+	DECLARE_DYNCREATE(CCorrespondenciaRecibidaViewPYL)
+public:
+	CCorrespondenciaRecibidaViewPYL(){
+		m_nToolBarID= ID_CORRESPONDENCIA_TOOLBAR+1;
+	}
+	~CCorrespondenciaRecibidaViewPYL(){}
+};
+
+class CCorrespondenciaRecibidaViewCYS : public CCorrespondenciaRecibidaView {
+	DECLARE_DYNCREATE(CCorrespondenciaRecibidaViewCYS)
+public:
+	CCorrespondenciaRecibidaViewCYS(){
+		m_nToolBarID= ID_CORRESPONDENCIA_TOOLBAR+2;
+	}
+	~CCorrespondenciaRecibidaViewCYS(){}
+};
+
+class CCorrespondenciaRecibidaViewF : public CCorrespondenciaRecibidaView {
+	DECLARE_DYNCREATE(CCorrespondenciaRecibidaViewF)
+public:
+	CCorrespondenciaRecibidaViewF(){
+		m_nToolBarID= ID_CORRESPONDENCIA_TOOLBAR+3;
+	}
+	~CCorrespondenciaRecibidaViewF(){}
+};
+
+class CCorrespondenciaRecibidaViewGRH : public CCorrespondenciaRecibidaView {
+	DECLARE_DYNCREATE(CCorrespondenciaRecibidaViewGRH)
+public:
+	CCorrespondenciaRecibidaViewGRH(){
+		m_nToolBarID= ID_CORRESPONDENCIA_TOOLBAR+4;
+	}
+	~CCorrespondenciaRecibidaViewGRH(){}
+};
+
+class CCorrespondenciaRecibidaViewG : public CCorrespondenciaRecibidaView {
+	DECLARE_DYNCREATE(CCorrespondenciaRecibidaViewG)
+public:
+	CCorrespondenciaRecibidaViewG(){
+		m_nToolBarID= ID_CORRESPONDENCIA_TOOLBAR+5;
+	}
+	~CCorrespondenciaRecibidaViewG(){}
 };

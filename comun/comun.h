@@ -13,6 +13,8 @@
 # include "ArchivosID.h"
 #include "FichaTecnicaDocumentoDlg.h"
 
+# define WM_CHANGECONTRATOS				WM_USER+1500
+
 # define ID_FILE_SAVE_AS_EXCEL			32781
 # define ID_FILE_SAVE_AS_PDF			32782
 # define ID_FILE_SEND_MAIL_PDF			32783

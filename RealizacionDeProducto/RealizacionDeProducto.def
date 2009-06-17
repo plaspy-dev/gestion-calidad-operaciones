@@ -7,6 +7,11 @@ EXPORTS
 LoadFunciones3		@1
 CorrespondenciaRecibidaView	@2
 FichaTecnicaView			@3
+CorrespondenciaRecibidaViewPYL	@4
+CorrespondenciaRecibidaViewCYS	@5
+CorrespondenciaRecibidaViewF	@6
+CorrespondenciaRecibidaViewGRH	@7
+CorrespondenciaRecibidaViewG	@8
 
 ; Explicit exports can go here
 DllRegisterServer   @10 PRIVATE

@@ -146,6 +146,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
+				AdditionalDependencies="$(OutDir)\libhpdf.lib"
 				LinkIncremental="1"
 				ModuleDefinitionFile=".\comun.def"
 				GenerateDebugInformation="true"

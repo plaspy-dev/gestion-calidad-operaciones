@@ -68,6 +68,7 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
 };
 
 

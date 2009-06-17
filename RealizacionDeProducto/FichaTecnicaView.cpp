@@ -383,6 +383,7 @@ void CFichaTecnicaView::OnBnClickedOk()
 		}
 	}
 
+	((CMDIFrameWndXP *) AfxGetMainWnd())->SendMessageBroadCast(WM_CHANGECONTRATOS);
 	OnBnClickedCancel();
 }
 

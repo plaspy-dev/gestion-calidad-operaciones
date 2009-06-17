@@ -9,7 +9,7 @@ RelacionDePropuestasView	@2
 VerificacionDeOpcionesDeContratacionView	@3
 FactibilidadYRevisionView	@4
 AuditoriaDeLaPropuestaView	@5
-
+CorrespondenciaRecibidaViewPYL	@6
 
 ; Explicit exports can go here
 DllRegisterServer   @10 PRIVATE

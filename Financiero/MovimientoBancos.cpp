@@ -61,6 +61,7 @@ BEGIN_MESSAGE_MAP(CMovimientoBancos, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
+	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
 END_MESSAGE_MAP()
 
 
@@ -114,12 +115,7 @@ void CMovimientoBancos::OnInitialUpdate()
 	query+="descripcion";
 	m_pConector->Query(query.GetSelect("nReservado=7 AND (szReservado IS NULL OR szReservado!=-1)"), query_cuentas, this);
 
-	m_CBContrato.AddString("Oficina central");
-	CQuery contratos("contratos");
-	contratos["id"]="contratos.id";
-	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
-	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
-											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+	OnUpdateContratos(0,0);
 
 	CQuery cheques("cheque");
 
@@ -137,6 +133,20 @@ void CMovimientoBancos::OnInitialUpdate()
 	m_pConector->Query(cheques.GetSelect("", "ORDER BY fecha ASC"), query_cheques, this);
 	m_BAceptar.SetWindowText("&Agregar");
 }
+
+LRESULT CMovimientoBancos::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
+
+	m_CBContrato.ResetContent(false);
+	m_CBContrato.AddString("Oficina central");
+
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+	return 0;
+}
+
 
 void CMovimientoBancos::OnDestroy()
 {

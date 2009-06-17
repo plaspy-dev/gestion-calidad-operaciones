@@ -7,7 +7,6 @@
 # include "correspondenciadlg.h"
 
 # define IDC_TREERECIBIDOS			1001
-# define ID_CORRESPONDENCIA_TOOLBAR	501
 
 # define ID_BVER		2451
 # define ID_BESPACIO	2452
@@ -18,10 +17,17 @@
 
 // CCorrespondenciaRecibidaView
 
+IMPLEMENT_DYNCREATE(CCorrespondenciaRecibidaViewPYL, CCorrespondenciaRecibidaView)
+IMPLEMENT_DYNCREATE(CCorrespondenciaRecibidaViewCYS, CCorrespondenciaRecibidaView)
+IMPLEMENT_DYNCREATE(CCorrespondenciaRecibidaViewF, CCorrespondenciaRecibidaView)
+IMPLEMENT_DYNCREATE(CCorrespondenciaRecibidaViewGRH, CCorrespondenciaRecibidaView)
+IMPLEMENT_DYNCREATE(CCorrespondenciaRecibidaViewG, CCorrespondenciaRecibidaView)
+
 IMPLEMENT_DYNCREATE(CCorrespondenciaRecibidaView, CConectorFormView)
 
 CCorrespondenciaRecibidaView::CCorrespondenciaRecibidaView() : CConectorFormView(CCorrespondenciaRecibidaView::IDD)
 {
+	m_nToolBarID= ID_CORRESPONDENCIA_TOOLBAR;
 	m_dwSelectedItem=0;
 	m_CBUsuarios=NULL;
 }
@@ -118,7 +124,7 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 	CConectorFormView::OnInitialUpdate();
 	CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
 
-	CMFCRibbonCategory* pCategory = main->m_wndRibbonBar.AddContextCategory("Correspondencia", "Correspondencia", ID_CORRESPONDENCIA_TOOLBAR, AFX_CategoryColor_Green, IDB_BPEQUENO, IDB_BGRANDE);
+	CMFCRibbonCategory* pCategory = main->m_wndRibbonBar.AddContextCategory("Correspondencia", "Correspondencia", m_nToolBarID, AFX_CategoryColor_Green, IDB_BPEQUENO, IDB_BGRANDE);
 	CMFCRibbonPanel* pPanelAlmacen;
 	
 	pPanelAlmacen= pCategory->AddPanel(_T("Nueva"));
@@ -467,10 +473,10 @@ void CCorrespondenciaRecibidaView::OnVer() {
 	bool enviada=true;
 	switch(AfxGetApp()->GetProfileInt("correspondencia", "ver", 0)) {
 		case 0:
-			enviada=true;
+			enviada=false;
 			break;
 		case 1:
-			enviada=false;
+			enviada=true;
 			break;
 		default:
 			{
@@ -671,9 +677,9 @@ void CCorrespondenciaRecibidaView::OnActivateView(BOOL bActivate, CView* pActiva
 
 			CView *view= ((CMDIChildWnd *) mdi)->GetActiveView();
 			if(view==this) {
-				main->m_wndRibbonBar.ShowContextCategories(ID_CORRESPONDENCIA_TOOLBAR);
+				main->m_wndRibbonBar.ShowContextCategories(m_nToolBarID);
 				if(main->m_wndRibbonBar.GetHideFlags()==0)
-					main->m_wndRibbonBar.ActivateContextCategory(ID_CORRESPONDENCIA_TOOLBAR);
+					main->m_wndRibbonBar.ActivateContextCategory(m_nToolBarID);
 				recal=true;
 			}
 		}
@@ -694,7 +700,7 @@ void CCorrespondenciaRecibidaView::OnDestroy()
 		for(int i=0; i<main->m_wndRibbonBar.GetCategoryCount(); i++) {
 
 			CMFCRibbonCategory *cat= main->m_wndRibbonBar.GetCategory(i);
-			if(cat->GetContextID()==ID_CORRESPONDENCIA_TOOLBAR) {
+			if(cat->GetContextID()==m_nToolBarID) {
 				main->m_wndRibbonBar.RemoveCategory(i);
 				i--;
 			}

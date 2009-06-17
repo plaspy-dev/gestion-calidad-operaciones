@@ -2,7 +2,9 @@
 //
 
 #include "stdafx.h"
+# include <iofile/IOFile.h>
 #include <mapi.h>
+# include <math.h>
 
 #include "comun.h"
 # include "include/hpdf.h"
@@ -86,62 +88,180 @@ inline CString GetRange(int row, int col) {
 	return rango;
 }
 
-CPtrArray *SortComponentes(CFormView *view) {
+void error_handler  (HPDF_STATUS   error_no,
+				HPDF_STATUS   detail_no,
+				void         *user_data)
+{
+	TRACE("ERROR: error_no=%04X, detail_no=%u\n", (HPDF_UINT)error_no,(HPDF_UINT)detail_no);
+}
 
-	CPtrArray *pHorizontales= new CPtrArray();
-	CWnd *item= view->GetWindow(GW_CHILD);
-	CRect rect;
+# define DELTA	14
+# define TOP	100
 
-	// organizamos los elementos
-	while(item) {
+void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, CUIntArray *tamanos, const CString &text,int pos=0, HPDF_TextAlignment align= HPDF_TALIGN_LEFT) {
+	
+	if(!pos) { // es el primero de la lista
+		rect.top= rect.bottom;
+		rect.bottom= rect.top-DELTA;
 
-		item->GetWindowRect(rect);
-		TCHAR clase[MAX_PATH];
-		if(GetClassName(*item, clase, MAX_PATH)) {
-			CString szClase= clase;
-			if(szClase=="Button") { // es un group box o boton
-				item= item->GetWindow(GW_HWNDNEXT);
-				continue;
-			}
+		if(rect.bottom<50) { // nueva pagina
+
+			HPDF_Page_EndText (page);
+
+			page = HPDF_AddPage (doc);
+			HPDF_Page_SetSize (page, HPDF_PAGE_SIZE_LETTER, HPDF_PAGE_PORTRAIT);
+
+			HPDF_REAL height = HPDF_Page_GetHeight (page);
+			HPDF_REAL width = HPDF_Page_GetWidth (page);
+
+			/* Print the lines of the page. */
+			HPDF_Page_SetLineWidth (page, 1);
+			HPDF_Page_Rectangle (page, 50, 50, width - 100, height - 110);
+			HPDF_Page_Stroke (page);
+
+			HPDF_Page_BeginText (page);
+			HPDF_Page_SetFontAndSize (page, def_font, 12);
+
+			rect.top= height-TOP;
+			rect.bottom= rect.top-DELTA;
 		}
-		CPtrArray *ptr=NULL;
-		for(int i=0; i<pHorizontales->GetCount(); i++) {
-			CPtrArray *temp=(CPtrArray *)pHorizontales->GetAt(i);
-			if(temp) {
-				for(int j=0; j<temp->GetCount(); j++) {
-					CRect rect1;
-					CWnd *itemrect= (CWnd *)temp->GetAt(j);
-					itemrect->GetWindowRect(rect1);
-					if(rect1.top<rect.CenterPoint().y && rect1.bottom>rect.CenterPoint().y) { // esta en el punto
-						ptr= temp;
-						break;
-					}
+	}
+
+	CRect final= rect;
+	for(int i=0; i<tamanos->GetCount(); i++) {
+		if(i==pos) 
+			break;
+		final.left+= tamanos->GetAt(i);
+	}
+	final.right= final.left+tamanos->GetAt(pos);
+	HPDF_REAL tamano= HPDF_Page_TextWidth (page, text);
+	if(tamano>final.Width()) {
+		int cantidad=(int)ceil(tamano/final.Width())+1;
+		ASSERT(cantidad>1);
+		final.bottom= rect.bottom= rect.top-DELTA*cantidad;
+	}
+	HPDF_Page_SetFontAndSize (page, def_font, 12);
+	HPDF_Page_TextRect (page, final.left, final.top, final.right, final.bottom, text, align, NULL);
+}
+
+void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, int countmax, const CString &text,
+			  int count, int pos=0, HPDF_TextAlignment align= HPDF_TALIGN_LEFT) {
+
+	if(!pos) { // es el primero de la lista
+		rect.top= rect.bottom;
+		rect.bottom= rect.top-DELTA;
+
+		if(rect.bottom<50) { // nueva pagina
+
+			HPDF_Page_EndText (page);
+
+			page = HPDF_AddPage (doc);
+			HPDF_Page_SetSize (page, HPDF_PAGE_SIZE_LETTER, HPDF_PAGE_PORTRAIT);
+
+			HPDF_REAL height = HPDF_Page_GetHeight (page);
+			HPDF_REAL width = HPDF_Page_GetWidth (page);
+
+			/* Print the lines of the page. */
+			HPDF_Page_SetLineWidth (page, 1);
+			HPDF_Page_Rectangle (page, 50, 50, width - 100, height - 110);
+			HPDF_Page_Stroke (page);
+
+			HPDF_Page_BeginText (page);
+			HPDF_Page_SetFontAndSize (page, def_font, 12);
+
+			rect.top= height-TOP;
+			rect.bottom= rect.top-DELTA;
+		}
+	}
+	
+	CRect final= rect;
+	if(count==countmax) {
+		int particion= rect.Width()/countmax;
+		final.left+= particion*pos;
+		final.right= final.left+particion;
+	} else {
+		int particion= rect.Width()/countmax;
+		final.left+= particion*pos;
+		if(count-1!=pos || align!=HPDF_TALIGN_LEFT) {
+			final.right= final.left+particion;
+		}
+	}
+	HPDF_REAL tamano= HPDF_Page_TextWidth (page, text);
+	if(tamano>final.Width()) {
+		int cantidad=(int)ceil(tamano/final.Width())+1;
+		ASSERT(cantidad>1);
+		final.bottom= rect.bottom= rect.top-DELTA*cantidad;
+	}
+	HPDF_Page_SetFontAndSize (page, def_font, 12);
+	HPDF_Page_TextRect (page, final.left, final.top, final.right, final.bottom, text, align, NULL);
+}
+
+CUIntArray *CalculateList(HPDF_Page page, CListCtrl *lista, HPDF_Font def_font, HPDF_Font bold_font, int maximo) {
+
+	CUIntArray temporales;
+	HPDF_REAL temp;
+	CHeaderCtrl *header=lista->GetHeaderCtrl();
+	HPDF_Page_SetFontAndSize (page, bold_font, 12);
+
+	for(int i=0; i<header->GetItemCount(); i++) {
+
+		char cadena[MAX_PATH];
+		HDITEMA itemheader;
+		itemheader.cchTextMax= MAX_PATH;
+		itemheader.mask= HDI_TEXT;
+		itemheader.pszText= cadena;
+		header->GetItem(i, &itemheader);
+		temp= HPDF_Page_TextWidth(page, itemheader.pszText);
+		temp= ceil(HPDF_Page_TextWidth(page, itemheader.pszText));
+		temporales.Add((UINT)temp);
+	}
+
+	HPDF_Page_SetFontAndSize (page, def_font, 12);
+	for(int i=0; i<lista->GetItemCount() ;i++) {
+		for(int j=0; j<header->GetItemCount(); j++) {
+
+			temp= ceil(HPDF_Page_TextWidth(page, lista->GetItemText(i, j)));
+			if(temp>temporales.GetAt(j)) 
+				temporales.SetAt(j, (UINT)temp);
+		}
+	}
+	int sobrante=0;
+	CUIntArray *tamanos= new CUIntArray();
+	for(int i=0; i<temporales.GetCount(); i++) {
+		tamanos->Add(0);
+		if(temporales.GetAt(i)<maximo) {
+			if(temporales.GetAt(i))
+				sobrante+=maximo-temporales.GetAt(i);
+			tamanos->SetAt(i, temporales.GetAt(i) ? temporales[i] : maximo);
+		}
+	}
+	while(sobrante) { // nos quedaron sobrantes
+		int faltantes=0;
+		for(int i=0; i<tamanos->GetCount(); i++) { // buscamos los que no tienen tamaño fijo
+			if(!tamanos->GetAt(i) && temporales[i]!=0)
+				faltantes++;
+		}
+		if(!faltantes)
+			break;
+		maximo+= sobrante/faltantes;
+		sobrante=0;
+		for(int i=0; i<tamanos->GetCount(); i++) { // buscamos los que no tienen tamaño fijo
+			if(!tamanos->GetAt(i)) {
+				if(temporales.GetAt(i)<maximo) {
+					if(temporales.GetAt(i))
+						sobrante+=maximo-temporales.GetAt(i);
+					tamanos->SetAt(i, temporales.GetAt(i) ? temporales[i] : maximo);
 				}
 			}
-			if(ptr)
-				break;
 		}
-		if(!ptr) {
-			ptr= new CPtrArray();
-			pHorizontales->Add(ptr);
-		}
-		ASSERT(ptr);
-		int col=-1;
-		for(int i=0; i<ptr->GetCount(); i++) {
-			CRect rect1;
-			CWnd *itemrect= (CWnd *)ptr->GetAt(i);
-			itemrect->GetWindowRect(rect1);
-			if(rect.CenterPoint().x<rect1.CenterPoint().x) { // es menor
-				col= i;
-				ptr->InsertAt(i, item);
-				break;
+		if(!sobrante) {
+			for(int i=0; i<tamanos->GetCount(); i++) { // buscamos los que no tienen tamaño fijo
+				if(!tamanos->GetAt(i))
+					tamanos->SetAt(i, maximo);
 			}
 		}
-		if(col==-1)
-			ptr->Add(item);
-		item= item->GetWindow(GW_HWNDNEXT);
 	}
-	return pHorizontales;
+	return tamanos;
 }
 
 bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/) {
@@ -157,13 +277,14 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/) {
 	HPDF_REAL width;
 	HPDF_UINT i;
 	
-	pdf = HPDF_New (NULL, NULL);
+	pdf = HPDF_New (error_handler, NULL);
 	if (!pdf) {
 		AfxMessageBox("No se puede iniciar la libreria pdf", MB_ICONERROR);
 		return false;
 	}
 	/* Add a new page object. */
 	page = HPDF_AddPage (pdf);
+	HPDF_SetPageMode (pdf, HPDF_PAGE_MODE_USE_NONE);
 	HPDF_Page_SetSize (page, HPDF_PAGE_SIZE_LETTER, HPDF_PAGE_PORTRAIT);
 
 	height = HPDF_Page_GetHeight (page);
@@ -190,8 +311,15 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/) {
 	
 	CWnd *item;
 	CRect rect;
-	CPtrArray *pHorizontales= SortComponentes(view);
+	// guardamos las coordenadas de la página
+	rect.top= height-TOP;
+	rect.bottom= rect.top-DELTA;
+	rect.left= 60;
+	rect.right= width-60;
 
+	int horizontales;
+	CPtrArray *pHorizontales= SortComponentes(view, horizontales);
+	HPDF_TextAlignment align= HPDF_TALIGN_LEFT;
 	CString text;
 
 	for(int p=0; p<pHorizontales->GetCount(); p++) {
@@ -204,7 +332,10 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/) {
 
 				CListCtrl *lista= (CListCtrl *)item;
 				CHeaderCtrl *header=lista->GetHeaderCtrl();
-				HPDF_Page_SetFontAndSize (page, bold_font, 12);
+				CUIntArray *tamanos= CalculateList(page, lista, def_font, bold_font, rect.Width()/header->GetItemCount());
+
+				DrawText(pdf, bold_font,page, rect, 1, "", 1, 0);
+
 				for(int i=0; i<header->GetItemCount(); i++) {
 
 					char cadena[MAX_PATH];
@@ -213,51 +344,58 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/) {
 					itemheader.mask= HDI_TEXT;
 					itemheader.pszText= cadena;
 					header->GetItem(i, &itemheader);
-					HPDF_Page_ShowText (page, itemheader.pszText);
+					DrawText(pdf,bold_font, page, rect, tamanos, itemheader.pszText, i);
 				}
-				HPDF_Page_MoveTextPos (page, 0, -18);
-				HPDF_Page_SetFontAndSize (page, def_font, 12);
+
+				HPDF_Page_EndText(page);
+				HPDF_Page_SetLineWidth (page, 1);
+				HPDF_Page_Rectangle (page, rect.left, rect.top, rect.Width(), rect.Height());
+				int ancho=0;
+				for( int i=0; i<tamanos->GetCount()-1; i++) {
+					ancho+=tamanos->GetAt(i);
+					HPDF_Page_Rectangle (page, rect.left, rect.top, ancho, rect.Height());
+				}
+				HPDF_Page_Stroke (page);
+				HPDF_Page_BeginText (page);
+
+				// HPDF_Page_MoveTextPos (page, 0, -18);
 				for(int i=0; i<lista->GetItemCount() ;i++) {
+
 					for(int j=0; j<header->GetItemCount(); j++) {
 
-						//if(item->IsKindOf(RUNTIME_CLASS(CListCtrlXP))) {
-						//	CListCtrlXP *listxp= (CListCtrlXP*)lista;
-						//	if(listxp->GetColumnType(j)==CListCtrlXP::tipocol_double) {
-						//		pSheet->Range[(const char *)GetRange(pos, j)]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault]= atof(CEditFloat::GetNormal(lista->GetItemText(i, j)));
-						//		continue;
-						//	} else if(listxp->GetColumnType(j)==CListCtrlXP::tipocol_numero) {
-						//		pSheet->Range[(const char *)GetRange(pos, j)]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault]= atoi(lista->GetItemText(i, j));
-						//		continue;
-						//	} else if(listxp->GetColumnType(j)==CListCtrlXP::tipocol_fechahora) {
-						//		CMyTime tiempo;
-						//		if(tiempo.ParseDateTime(lista->GetItemText(i, j)) && tiempo.EsValido()) {
-						//			pSheet->Range[(const char *)GetRange(pos, j)]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault]= tiempo.m_dt;
-						//			pSheet->Range[(const char *)GetRange(pos, j)]->NumberFormat ="dd/mm/yyyy";
-						//			continue;
-						//		}
-						//	}
-						//}
-						HPDF_Page_ShowText (page, lista->GetItemText(i, j));
+						align= HPDF_TALIGN_LEFT;
+						if(item->IsKindOf(RUNTIME_CLASS(CListCtrlXP))) {
+							CListCtrlXP *listxp= (CListCtrlXP*)lista;
+							if(listxp->GetColumnType(j)==CListCtrlXP::tipocol_double || listxp->GetColumnType(j)==CListCtrlXP::tipocol_numero || listxp->GetColumnType(j)==CListCtrlXP::tipocol_fechahora) 
+								align= HPDF_TALIGN_RIGHT;
+						}
+						DrawText(pdf,def_font, page, rect, tamanos, lista->GetItemText(i, j), j, align);
 					}
-					HPDF_Page_MoveTextPos (page, 0, -18);
+
+					// estas son las lineas de la grilla
+					HPDF_Page_EndText(page);
+					HPDF_Page_SetLineWidth (page, 1);
+					HPDF_Page_Rectangle (page, rect.left, rect.top, rect.Width(), rect.Height());
+					ancho=0;
+					for( int j=0; j<tamanos->GetCount()-1; j++) {
+						ancho+=tamanos->GetAt(j);
+						HPDF_Page_Rectangle (page, rect.left, rect.top, ancho, rect.Height());
+					}
+					HPDF_Page_Stroke (page);
+					HPDF_Page_BeginText (page);
 				}
+
+				DrawText(pdf,page, def_font, rect, 1, "", 1, 0);
+				delete tamanos;
 			} else {
-				TCHAR clase[MAX_PATH];
-				if(GetClassName(*item, clase, MAX_PATH)) {
-					CString szClase= clase;
-					if(szClase=="Static") 
-						HPDF_Page_SetFontAndSize (page, bold_font, 12);
-					else HPDF_Page_SetFontAndSize (page, def_font, 12);
-				}
 				int tipo=0;
-				item->GetWindowRect(rect);
 				if(item->IsKindOf(RUNTIME_CLASS(CEdit))) { // buscamos si es numerico
 					if(item->GetRuntimeClass()==RUNTIME_CLASS(CEditFloat)) {
-						HPDF_Page_ShowText (page, ((CEditFloat *)item)->Text);
+						DrawText(pdf,def_font, page, rect, horizontales, ((CEditFloat *)item)->Text, pWindows->GetCount(), l/*, HPDF_TALIGN_RIGHT*/);
 						tipo= 2;
 					} else if(item->GetStyle()&ES_NUMBER) { // es un entero
 						item->GetWindowText(text);
-						HPDF_Page_ShowText (page, text);
+						DrawText(pdf,def_font, page, rect, horizontales, text, pWindows->GetCount(), l/*,HPDF_TALIGN_RIGHT*/);
 						tipo= 1;
 					}
 				}
@@ -270,21 +408,29 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/) {
 						if(!tiempo.EsValido()) {
 							text="";
 						} else {
-							HPDF_Page_ShowText (page, text);
+							DrawText(pdf,def_font, page, rect, horizontales, text, pWindows->GetCount(), l/*, HPDF_TALIGN_RIGHT*/);
 						}
 					} else {
-						HPDF_Page_ShowText (page, text);
+						TCHAR clase[MAX_PATH];
+						if(GetClassName(*item, clase, MAX_PATH)) {
+							CString szClase= clase;
+							if(szClase=="Static") {
+								DrawText(pdf,bold_font,  page, rect, horizontales, text, pWindows->GetCount(), l);
+							} else {
+								DrawText(pdf,def_font, page, rect, horizontales, text, pWindows->GetCount(), l);
+							}
+						}
 					}
 				}
 			}
 		}
-		HPDF_Page_MoveTextPos (page, 0, -18);
 		if(pWindows)
 			delete pWindows;
 	}
 	delete pHorizontales;
 
 	HPDF_Page_EndText (page);
+
 	if(HPDF_SaveToFile (pdf, archivo)!=HPDF_OK) {
 
 		HPDF_Free (pdf);
@@ -328,7 +474,8 @@ bool SaveToExcel(CFormView *view, const CString &archivo, bool show/*=true*/) {
 	
 	CWnd *item;
 	CRect rect;
-	CPtrArray *pHorizontales= SortComponentes(view);
+	int horizontales;
+	CPtrArray *pHorizontales= SortComponentes(view,horizontales);
 
 	CString text;
 	int pos=0;
@@ -384,7 +531,6 @@ bool SaveToExcel(CFormView *view, const CString &archivo, bool show/*=true*/) {
 				}
 			} else {
 				int tipo=0;
-				item->GetWindowRect(rect);
 				if(item->IsKindOf(RUNTIME_CLASS(CEdit))) { // buscamos si es numerico
 					if(item->GetRuntimeClass()==RUNTIME_CLASS(CEditFloat)) {
 						text= ((CEditFloat *)item)->Number;

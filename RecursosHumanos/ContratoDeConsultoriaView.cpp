@@ -112,6 +112,12 @@ void CContratoDeConsultoriaView::OnInitialUpdate()
 	m_SArchivo.SetWindowText("");
 	m_SArchivo.SetURL("");
 
+	CQuery shared("shared");
+	shared+="id";
+	shared+="nombre";
+	shared+="descripcion";
+	m_pConector->Query(shared.GetSelect("nReservado=27 AND (szReservado IS NULL OR szReservado!=-1)"), query_clausulas_predeterminadas, this);
+
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
@@ -139,6 +145,7 @@ LRESULT CContratoDeConsultoriaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
+				m_LCClausulas.DeleteAllItems();
 				m_LCClausulas.Mensaje="Cargando clausulas";
 				CQuery clausulas("contrato_consultoria_clausulas");
 
@@ -171,6 +178,10 @@ LRESULT CContratoDeConsultoriaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				AfxGetApp()->EndWaitCursor();
 				if(m_pArchivos.HasFile())
 					OnStnClickedSarchivo();
+			} else if(query.GetID()==query_clausulas_predeterminadas) {
+				CMiscelaneosEx *clausula= m_pClausulas.Add(query["nombre"], atoi(query["id"]), query["descripcion"]);
+				int pos= m_LCClausulas.AddItem(clausula->GetNombre());
+				m_LCClausulas.SetItemText(pos, 1, clausula->GetExtra());
 			}
 			break;
 		case QUERY_END:
@@ -204,6 +215,13 @@ void CContratoDeConsultoriaView::Clean() {
 	m_SArchivo.SetWindowText("");
 	m_SArchivo.SetURL("");
 	m_BQuitarArchivo.EnableWindow(false);
+
+	for(int i=0; i<m_pClausulas.GetCount(); i++) {
+
+		CMiscelaneosEx *clausula= m_pClausulas[i];
+		int pos= m_LCClausulas.AddItem(clausula->GetNombre());
+		m_LCClausulas.SetItemText(pos, 1, clausula->GetExtra());
+	}
 }
 
 void CContratoDeConsultoriaView::OnEnKillfocusEnumero()

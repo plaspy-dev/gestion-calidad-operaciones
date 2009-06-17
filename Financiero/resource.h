@@ -36,11 +36,12 @@
 #define IDD_MOVIMIENTOBANCOS            4101
 #define IDD_CUENTASPORVIEW              4102
 #define IDD_CUENTAPORDLG                6000
+#define IDC_COMBO1                      6000
+#define IDC_CIVA                        6000
 #define IDD_PAGODLG                     6001
 #define IDD_FACTURAVIEW                 6002
 #define IDB_BGRANDE                     6002
 #define IDD_CUENTADECOBROVIEW           6003
-#define IDB_BITMAP2                     6003
 #define IDB_BPEQUENO                    6003
 #define IDD_RECIBOSDECAJAVIEW           6004
 
@@ -50,7 +51,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        6004
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         6000
+#define _APS_NEXT_CONTROL_VALUE         6001
 #define _APS_NEXT_SYMED_VALUE           6000
 #endif
 #endif

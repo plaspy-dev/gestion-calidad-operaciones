@@ -79,6 +79,7 @@ BEGIN_MESSAGE_MAP(CActaComiteView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
+	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
 END_MESSAGE_MAP()
 
 
@@ -137,13 +138,7 @@ void CActaComiteView::OnInitialUpdate()
 	m_LCDesarrollo.Mensaje="No hay temas";
 	m_LCDesarrollo.Init();
 	
-	
-	m_CBContrato.AddString("Oficina central");
-	CQuery contratos("contratos");
-	contratos["id"]="contratos.id";
-	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
-	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
-											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+	OnUpdateContratos(0,0);
 
 	CQuery query("shared");
 	query+="id";
@@ -152,6 +147,19 @@ void CActaComiteView::OnInitialUpdate()
 
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
+}
+
+LRESULT CActaComiteView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
+
+	m_CBContrato.ResetContent(false);
+	m_CBContrato.AddString("Oficina central");
+
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+	return 0;
 }
 
 LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {

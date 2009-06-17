@@ -112,6 +112,7 @@
       <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
+      <AdditionalDependencies>$(SolutionDir)vendor\libharu\libhpdf.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ModuleDefinitionFile>.\comun.def</ModuleDefinitionFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
@@ -120,7 +121,7 @@
       <TargetMachine>MachineX86</TargetMachine>
       <AdditionalLibraryDirectories>$(OutDir);$(MySqlSdkDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
-    <AdditionalDependencies>$(SolutionDir)vendor\libharu\libhpdf.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+    </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="ArchivosID.cpp" />

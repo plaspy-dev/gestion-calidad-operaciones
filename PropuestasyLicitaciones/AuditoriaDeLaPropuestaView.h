@@ -2,6 +2,7 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
+# include <JPrint/JPrint.h>
 // CAuditoriaDeLaPropuestaView form view
 
 class CAuditoriaDeLaPropuestaView : public CConectorFormView
@@ -10,6 +11,7 @@ class CAuditoriaDeLaPropuestaView : public CConectorFormView
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
 	CStringArray	m_saRequisitos;
+	CPrintFormView	*m_pFormViewPrint;
 
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
@@ -70,6 +72,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

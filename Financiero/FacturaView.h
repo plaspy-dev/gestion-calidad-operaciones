@@ -81,6 +81,9 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+	CComboBoxXP m_CBIVA;
+	afx_msg void OnCbnSelchangeCiva();
+	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
 };
 
 

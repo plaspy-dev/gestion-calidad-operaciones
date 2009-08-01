@@ -8,7 +8,7 @@
 #endif
 
 #include "resource.h"		// main symbols
-
+# include <JPrint/JPrint.h>
 
 // CRealizacionDeProductoApp
 // See RealizacionDeProducto.cpp for the implementation of this class

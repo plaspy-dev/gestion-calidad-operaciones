@@ -59,10 +59,11 @@ BEGIN_MESSAGE_MAP(CCuentaPorDlg, CDialog)
 	ON_BN_CLICKED(IDC_BMENOS, &CCuentaPorDlg::OnBnClickedBmenos)
 	ON_NOTIFY(NM_DBLCLK, IDC_LPAGOS, &CCuentaPorDlg::OnNMDblclkLpagos)
 	ON_NOTIFY(NM_RCLICK, IDC_LPAGOS, &CCuentaPorDlg::OnNMRClickLpagos)
-	ON_COMMAND(2000, OnEditar)
-	ON_COMMAND(2001, OnBnClickedBmenos)
+	ON_COMMAND(5000, &CCuentaPorDlg::OnEditar)
+	ON_COMMAND(5001, &CCuentaPorDlg::OnBnClickedBmenos)
+	ON_COMMAND(5002, &CCuentaPorDlg::OnImprimir)
+	ON_UPDATE_COMMAND_UI(5002, &CCuentaPorDlg::UpdateImprimir)
 END_MESSAGE_MAP()
-
 
 // CCuentaPorDlg message handlers
 BOOL CCuentaPorDlg::OnInitDialog()
@@ -181,6 +182,9 @@ void CCuentaPorDlg::OnBnClickedOk()
 		m_pConector->Query(query.GetUpdate("id='" + m_szID +"'"));
 	}
 	m_pConector->Query(m_pParent->InsertModification(m_szID));
+
+	CUIntArray	uaImpresiones;
+
 	for(int i=0; i<m_LCPagos.GetItemCount(); i++) {
 		CQuery cheques("cheque");
 		if(m_LCPagos.GetItemData(i)==0) {
@@ -208,10 +212,20 @@ void CCuentaPorDlg::OnBnClickedOk()
 		else cheques["credito"]= CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 3));
 
 		if(m_LCPagos.GetItemData(i)==0) {
+			uaImpresiones.Add(i);
 			m_pConector->Query(cheques.GetInsert());
 		} else {
 			temp.Format("id='%d'", m_LCPagos.GetItemData(i));
 			m_pConector->Query(cheques.GetUpdate(temp));
+		}
+	}
+	for(int i=0; i<uaImpresiones.GetCount(); i++) {
+		
+		temp.Format("¿Desea imprimir %s con el valor de %s", m_bCobrar ? "la nota débito" : "el cheque", m_LCPagos.GetItemText(uaImpresiones[i], 3));
+		if(MyMessageBox(temp, MB_YESNO, m_bCobrar ?  "impresioncheque" : "impresionnotadebito")==IDYES) {
+			
+			OnPrepareToPrint(uaImpresiones[i]);
+			m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath(m_bCobrar ? "impresion\\notadebito.html" : "impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());
 		}
 	}
 	OnOK();
@@ -338,12 +352,20 @@ void CCuentaPorDlg::OnEditar() {
 
 	if(m_LCPagos.SelectedIndex==-1)
 		return;
+
 	CPagoDlg dlg(m_pConector);
 	int pos= m_LCPagos.SelectedIndex;
 	dlg.m_dtFecha.ParseDateTime(m_LCPagos.GetItemText(pos, 0));
 	dlg.m_szCuenta= m_LCPagos.GetItemText(pos, 1);
 	dlg.m_szCheque= m_LCPagos.GetItemText(pos, 2);
 	dlg.m_dValor= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 3)));
+	dlg.m_szBeneficiario=m_EBeneficiario.Text;
+	if(m_LCPagos.GetItemData(pos))
+		dlg.m_szCurrentID.Format("%d", m_LCPagos.GetItemData(pos));
+	dlg.m_szConcepto= m_EConcepto.Text;
+	dlg.m_bCobrar=m_bCobrar;
+	dlg.m_pUsuario3= m_pUsuario3;
+
 	if(dlg.DoModal()==IDOK) {
 
 		m_LCPagos.SetItemText(pos, 0, dlg.m_dtFecha.GetFecha());
@@ -370,11 +392,56 @@ void CCuentaPorDlg::OnNMRClickLpagos(NMHDR *pNMHDR, LRESULT *pResult)
 	CNewMenu menu;
 	menu.CreatePopupMenu();
 
-	menu.AppendMenu(MF_STRING, 2000, "&Editar");
-	menu.AppendMenu(MF_STRING, 2001, "&Eliminar");
+	menu.AppendMenu(MF_STRING, 5000, "&Editar");
+	menu.AppendMenu(MF_STRING, 5001, "&Eliminar");
+	menu.AppendMenu(MF_STRING, 5002, "&Imprimir");
+
+	menu.SetDefaultItem(5000);
 
 	POINT point;
 	GetCursorPos( &point );
-	menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, this);
 	*pResult = 0;
+}
+
+void CCuentaPorDlg::UpdateImprimir(CCmdUI *pCmdUI) {
+
+	if(m_LCPagos.SelectedIndex==-1) {
+		pCmdUI->Enable(false);
+	} else {
+		pCmdUI->Enable(m_LCPagos.GetItemData(m_LCPagos.SelectedIndex));
+	}
+}
+
+void CCuentaPorDlg::OnPrepareToPrint(int pos) {
+
+	CString temp;
+	CMyTime tiempo;
+	tiempo.ParseDateTime(m_LCPagos.GetItemText(pos, 0));
+
+	m_pHtmlPrint["$direccion"]="";
+	m_pHtmlPrint["$nit"]= "";
+	m_pHtmlPrint["$ano"]=tiempo.Format("%Y");
+	m_pHtmlPrint["$mes"]=tiempo.Format("%m");
+	m_pHtmlPrint["$dia"]=tiempo.Format("%d");
+	m_pHtmlPrint["$fecha"]= tiempo.GetFecha();
+	m_pHtmlPrint["$beneficiario"]=m_EBeneficiario.Text;
+	temp=CNumberClass::ToLetras(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 3))));
+	temp.MakeUpper();
+	m_pHtmlPrint["$valorenletras"]=temp + " PESOS";
+	m_pHtmlPrint["$valor"]=m_LCPagos.GetItemText(pos, 3);
+	temp.Format("%d", m_LCPagos.GetItemData(pos));
+	m_pHtmlPrint["$numero"]=temp;
+	m_pHtmlPrint["$puc"]="";
+	m_pHtmlPrint["$concepto"]=m_EConcepto.Text;
+	m_pHtmlPrint["$banco"]=m_LCPagos.GetItemText(pos, 1);
+	m_pHtmlPrint["$cheque"]=m_LCPagos.GetItemText(pos, 2);
+}
+
+void CCuentaPorDlg::OnImprimir() {
+
+	if(m_LCPagos.SelectedIndex==-1 || m_LCPagos.GetItemData(m_LCPagos.SelectedIndex))
+		return;
+	OnPrepareToPrint(m_LCPagos.SelectedIndex);
+	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath(m_bCobrar ? "impresion\\notadebito.html" : "impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());
 }

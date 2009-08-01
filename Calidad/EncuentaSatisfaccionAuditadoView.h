@@ -14,6 +14,7 @@ class CEncuentaSatisfaccionAuditadoView : public CConectorFormView
 	CString m_szCurrentID;
 	CString m_szOldNumero;
 	CStringArray m_saPreguntas;
+	CPrintFormView	*m_pFormViewPrint;
 protected:
 	CEncuentaSatisfaccionAuditadoView();           // protected constructor used by dynamic creation
 	virtual ~CEncuentaSatisfaccionAuditadoView();
@@ -65,6 +66,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

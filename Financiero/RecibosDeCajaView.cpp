@@ -14,11 +14,13 @@ IMPLEMENT_DYNCREATE(CRecibosDeCajaView, CConectorFormView)
 CRecibosDeCajaView::CRecibosDeCajaView()
 	: CConectorFormView(CRecibosDeCajaView::IDD)
 {
-
+	m_pFormViewPrint=NULL;
 }
 
 CRecibosDeCajaView::~CRecibosDeCajaView()
 {
+	if( m_pFormViewPrint) 
+		delete m_pFormViewPrint;
 }
 
 void CRecibosDeCajaView::DoDataExchange(CDataExchange* pDX)
@@ -61,6 +63,12 @@ BEGIN_MESSAGE_MAP(CRecibosDeCajaView, CConectorFormView)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_DIRECT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -296,6 +304,12 @@ LRESULT CRecibosDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCDetalle.SetItemData(pos, atoi(query["id"]));
 				m_LCDetalle.SetItemText(pos, 1, CEditFloat::GetFormatNumber(query["debito"]));
 				m_LCDetalle.SetItemText(pos, 2, CEditFloat::GetFormatNumber(query["credito"]));
+
+				NMITEMACTIVATE item;
+				item.iItem= pos;
+				item.iSubItem= 1;
+				LRESULT result;
+				OnLvnEndEditLabelLDetalle((NMHDR *)&item, &result);
 			} else if(query.GetID()==query_contratos) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
 			} else if(query.GetID()==query_cuentas) {
@@ -411,3 +425,41 @@ void CRecibosDeCajaView::OnFileSendMailRange(UINT id) {
 	}
 }
 
+
+BOOL CRecibosDeCajaView::OnPreparePrinting(CPrintInfo* pInfo)
+{
+	if( m_pFormViewPrint)
+		delete m_pFormViewPrint;
+	m_pFormViewPrint= new CPrintFormView();
+
+	m_pFormViewPrint->SetFormView(this);
+	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
+	m_pFormViewPrint->SetDocTitle(GetDocument()->GetTitle());
+	m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
+
+	m_pFormViewPrint->OnPreparePrinting(pInfo);
+
+	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
+	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
+	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
+	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+
+	return DoPreparePrinting(pInfo);
+}
+
+void CRecibosDeCajaView::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
+}
+
+void CRecibosDeCajaView::OnPrint(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnPrint(pDC, pInfo);
+}
+
+void CRecibosDeCajaView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
+	delete m_pFormViewPrint;
+	m_pFormViewPrint= NULL;
+}

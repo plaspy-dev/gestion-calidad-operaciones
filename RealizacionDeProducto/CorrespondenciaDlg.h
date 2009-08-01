@@ -30,7 +30,8 @@ public:
 		query_respuesta,
 		query_documentacion,
 		query_archivo,
-		query_destinatarios
+		query_destinatarios,
+		query_consecutivo
 	};
 
 protected:

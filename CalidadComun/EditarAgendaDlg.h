@@ -31,4 +31,5 @@ public:
 	CButton m_BCancelar;
 	virtual BOOL OnInitDialog();
 	afx_msg void OnBnClickedOk();
+	afx_msg void OnDtnDatetimechangeDinicion(NMHDR *pNMHDR, LRESULT *pResult);
 };

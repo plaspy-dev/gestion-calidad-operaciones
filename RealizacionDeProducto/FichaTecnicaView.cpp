@@ -17,11 +17,13 @@ IMPLEMENT_DYNCREATE(CFichaTecnicaView, CConectorFormView)
 CFichaTecnicaView::CFichaTecnicaView()
 	: CConectorFormView(CFichaTecnicaView::IDD)
 {
-	
+	m_pFormViewPrint=NULL;
 }
 
 CFichaTecnicaView::~CFichaTecnicaView()
 {
+	if( m_pFormViewPrint) 
+		delete m_pFormViewPrint;
 }
 
 void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
@@ -104,6 +106,15 @@ BEGIN_MESSAGE_MAP(CFichaTecnicaView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
+	ON_EN_CHANGE(IDC_EVALOR, &CFichaTecnicaView::OnEnChangeEvalor)
+	ON_EN_CHANGE(IDC_ETOTAL, &CFichaTecnicaView::OnEnChangeEtotal)
+	ON_NOTIFY(LVN_ENDLABELEDIT, IDC_LADICIONES, &CFichaTecnicaView::OnLvnEndlabeleditLadiciones)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_DIRECT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -177,9 +188,9 @@ void CFichaTecnicaView::OnInitialUpdate() {
 	}
 
 	m_LCAdiciones.Init();
-	m_LCAdiciones.SetEdit(m_LCAdiciones.AddColumn("Valor"), CListCtrlXP::tipocol_double);
-	m_LCAdiciones.SetEdit(m_LCAdiciones.AddColumn("Tiempo"), CListCtrlXP::tipocol_numero);
-	m_LCAdiciones.SetDateTimePicker(m_LCAdiciones.AddColumn("Fecha"));
+	m_LCAdiciones.SetEdit(m_LCAdiciones.AddColumn("Valor", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
+	m_LCAdiciones.SetEdit(m_LCAdiciones.AddColumn("Tiempo", CListCtrlXP::tipocol_numero), CListCtrlXP::tipocol_numero);
+	m_LCAdiciones.SetDateTimePicker(m_LCAdiciones.AddColumn("Fecha", CListCtrlXP::tipocol_fechahora));
 
 	m_LCAdiciones.Mensaje="No hay adiciones";
 	m_LCAdiciones.AutoSizeColumns();
@@ -668,6 +679,7 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			} else if(query.GetID()==query_adiciones) {
 				m_LCAdiciones.AutoSizeColumns();
 				m_LCAdiciones.Mensaje="No se encontraron adiciones";
+				OnEnChangeEvalor();
 			}
 			break;
 	}
@@ -1024,3 +1036,64 @@ void CFichaTecnicaView::OnFileSendMailRange(UINT id) {
 	}
 }
 
+
+void CFichaTecnicaView::OnEnChangeEvalor()
+{
+	double total= atof(m_EValor.Number);
+	for(int i=0; i<m_LCAdiciones.GetItemCount(); i++) 
+		total+=atof(CEditFloat::GetNormal(m_LCAdiciones.GetItemText(i, 0)));
+	m_ETotal.SetNumero(total);
+}
+
+void CFichaTecnicaView::OnEnChangeEtotal()
+{
+	
+}
+
+void CFichaTecnicaView::OnLvnEndlabeleditLadiciones(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	NMITEMACTIVATE *pDispInfo = reinterpret_cast<NMITEMACTIVATE*>(pNMHDR);
+	if(pDispInfo->iSubItem==0) 
+		OnEnChangeEvalor();
+	*pResult = 0;
+}
+
+
+
+BOOL CFichaTecnicaView::OnPreparePrinting(CPrintInfo* pInfo)
+{
+	if( m_pFormViewPrint)
+		delete m_pFormViewPrint;
+	m_pFormViewPrint= new CPrintFormView();
+
+	m_pFormViewPrint->SetFormView(this);
+	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
+	m_pFormViewPrint->SetDocTitle(GetDocument()->GetTitle());
+	m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
+
+	m_pFormViewPrint->OnPreparePrinting(pInfo);
+
+	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
+	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
+	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
+	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+
+	return DoPreparePrinting(pInfo);
+}
+
+void CFichaTecnicaView::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
+}
+
+void CFichaTecnicaView::OnPrint(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnPrint(pDC, pInfo);
+}
+
+void CFichaTecnicaView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
+	delete m_pFormViewPrint;
+	m_pFormViewPrint= NULL;
+}

@@ -455,5 +455,9 @@
 		</File>
 	</Files>
 	<Globals>
+		<Global
+			Name="RESOURCE_FILE"
+			Value="CalidadComun.rc"
+		/>
 	</Globals>
 </VisualStudioProject>

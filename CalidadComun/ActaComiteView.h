@@ -4,7 +4,7 @@
 #include "afxcmn.h"
 # include <Conector/Conector.h>
 # include "resource.h"
-
+# include <JPrint/JPrint.h>
 
 // CActaComiteView form view
 
@@ -13,7 +13,8 @@ class CActaComiteView : public CConectorFormView
 	DECLARE_DYNCREATE(CActaComiteView)
 	CString		m_szCurrentID;
 	CString		m_szOldNumero;
-
+	DWORD		m_dwOldContrato;
+	CPrintFormView	*m_pFormViewPrint;
 protected:
 	CString		m_szProceso;
 protected:
@@ -91,6 +92,12 @@ public:
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnCbnKillfocusCcontrato();
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

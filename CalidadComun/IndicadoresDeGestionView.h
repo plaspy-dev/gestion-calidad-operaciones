@@ -3,7 +3,7 @@
 #include "afxcmn.h"
 # include <Conector/Conector.h>
 # include "resource.h"
-
+# include <JPrint/JPrint.h>
 
 // CIndicadoresDeGestionView form view
 
@@ -12,6 +12,7 @@ class CIndicadoresDeGestionView : public CConectorFormView
 	DECLARE_DYNCREATE(CIndicadoresDeGestionView)
 
 protected:
+	CPrintFormView	*m_pFormViewPrint;
 	CIndicadoresDeGestionView();           // protected constructor used by dynamic creation
 	virtual ~CIndicadoresDeGestionView();
 	CString		m_szCurrentID;
@@ -57,7 +58,7 @@ public:
 	CEditXP m_EResponsableEjecucion;
 	CEditXP m_EResponsableSupervision;
 	CButtonXP m_BAgregar;
-	CListCtrlXP m_LCDefiniciones;
+	CListCtrlSize m_LCDefiniciones;
 	CButtonXP m_BCancelar;
 	CButtonXP m_BAceptar;
 	afx_msg void OnEnKillfocusEnumero();
@@ -84,6 +85,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

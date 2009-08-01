@@ -16,7 +16,7 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// English (U.S.) resources
+// Inglés (Estados Unidos) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
 #ifdef _WIN32
@@ -133,24 +133,26 @@ BEGIN
     LTEXT           "Aprobado",IDC_STATIC,13,221,32,8
 END
 
-IDD_CAJAMENORVIEW DIALOGEX 0, 0, 446, 171
+IDD_CAJAMENORVIEW DIALOGEX 0, 0, 387, 191
 STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
 FONT 8, "MS Shell Dlg", 400, 0, 0x0
 BEGIN
-    EDITTEXT        IDC_ECODIGO,41,12,60,14,ES_AUTOHSCROLL
-    EDITTEXT        IDC_ECONCEPTO,142,12,297,14,ES_MULTILINE | ES_AUTOVSCROLL
-    EDITTEXT        IDC_EVALOR,41,28,60,14,ES_AUTOHSCROLL
-    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,142,28,64,15
-    COMBOBOX        IDC_CTIPO,239,28,48,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
-    CONTROL         "Aprobado",IDC_CAPROBADO,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,291,30,47,10
-    PUSHBUTTON      "Agregar",IDOK,338,28,50,14
-    PUSHBUTTON      "Cancelar",IDCANCEL,389,28,50,14
-    CONTROL         "",IDC_LCAJAMENOR,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,48,432,116
-    LTEXT           "Código",IDC_SCODIGO,12,15,23,8
-    LTEXT           "Concepto",IDC_SCONCEPTO,107,15,32,8
-    LTEXT           "Valor",IDC_SVALOR,12,31,17,8
-    LTEXT           "Fecha",IDC_SFECHA,107,31,20,8
-    LTEXT           "Tipo",IDC_STATIC,214,31,14,8
+    EDITTEXT        IDC_ECODIGO,43,7,60,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EBENEFICIARIO,156,7,124,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ECONCEPTO,43,22,237,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EVALOR,43,37,60,14,ES_AUTOHSCROLL
+    CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,156,37,64,15
+    COMBOBOX        IDC_CTIPO,43,52,60,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Aprobado",IDC_CAPROBADO,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,156,55,47,10
+    PUSHBUTTON      "Agregar",IDOK,279,53,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,330,53,50,14
+    CONTROL         "",IDC_LCAJAMENOR,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,68,373,116
+    LTEXT           "Código",IDC_SCODIGO,9,10,23,8
+    LTEXT           "Concepto",IDC_SCONCEPTO,9,25,32,8
+    LTEXT           "Valor",IDC_SVALOR,9,39,17,8
+    LTEXT           "Fecha",IDC_SFECHA,117,39,20,8
+    LTEXT           "Tipo",IDC_STIPO,9,55,14,8
+    LTEXT           "Beneficiario",IDC_SBENEFICIARIO,117,10,38,8
 END
 
 IDD_ADQUISICIONESDEBIENESYSERVICIOS DIALOGEX 0, 0, 330, 295
@@ -203,7 +205,7 @@ BEGIN
     LTEXT           "Total",IDC_STATIC,122,29,17,8
 END
 
-IDD_REQUISICIONVIEW DIALOGEX 0, 0, 320, 196
+IDD_REQUISICIONVIEW DIALOGEX 0, 0, 320, 206
 STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
 FONT 8, "MS Shell Dlg", 400, 0, 0x0
 BEGIN
@@ -213,16 +215,17 @@ BEGIN
     COMBOBOX        IDC_CCONTRATO,70,55,69,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
     COMBOBOX        IDC_CESTADO,70,69,69,30,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
     CONTROL         "",IDC_LSOLICITUDES,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,14,93,295,56
-    EDITTEXT        IDC_EOBSERVACIONES,14,175,189,14,ES_MULTILINE | ES_AUTOVSCROLL
-    PUSHBUTTON      "Aceptar",IDOK,207,175,50,14
-    PUSHBUTTON      "Cancelar",IDCANCEL,259,175,50,14
+    PUSHBUTTON      "+",IDC_BMAS,295,150,14,14
+    PUSHBUTTON      "-",IDC_BMENOS,278,150,14,14
+    EDITTEXT        IDC_EOBJETIVO,14,170,189,14,ES_MULTILINE | ES_AUTOVSCROLL
+    EDITTEXT        IDC_EOBSERVACIONES,14,185,189,14,ES_MULTILINE | ES_AUTOVSCROLL
+    PUSHBUTTON      "Aceptar",IDOK,207,185,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,259,185,50,14
     LTEXT           "Número",IDC_STATIC,14,9,26,8
     LTEXT           "Fecha",IDC_STATIC,14,24,20,8
     LTEXT           "Solicitante",IDC_STATIC,14,39,34,8
     LTEXT           "Contrato",IDC_STATIC,14,54,30,8
     GROUPBOX        "Solicitudes",IDC_STATIC,7,81,306,86,WS_GROUP,WS_EX_TRANSPARENT
-    PUSHBUTTON      "+",IDC_BMAS,295,150,14,14
-    PUSHBUTTON      "-",IDC_BMENOS,278,150,14,14
     LTEXT           "Estado",IDC_STATIC,14,69,23,8
 END
 
@@ -254,9 +257,9 @@ BEGIN
     IDD_CAJAMENORVIEW, DIALOG
     BEGIN
         LEFTMARGIN, 7
-        RIGHTMARGIN, 439
+        RIGHTMARGIN, 380
         TOPMARGIN, 7
-        BOTTOMMARGIN, 164
+        BOTTOMMARGIN, 184
     END
 
     IDD_ADQUISICIONESDEBIENESYSERVICIOS, DIALOG
@@ -280,17 +283,17 @@ BEGIN
         LEFTMARGIN, 7
         RIGHTMARGIN, 313
         TOPMARGIN, 7
-        BOTTOMMARGIN, 189
+        BOTTOMMARGIN, 199
     END
 END
 #endif    // APSTUDIO_INVOKED
 
-#endif    // English (U.S.) resources
+#endif    // Inglés (Estados Unidos) resources
 /////////////////////////////////////////////////////////////////////////////
 
 
 /////////////////////////////////////////////////////////////////////////////
-// Spanish (Colombia) resources
+// Español (Colombia) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ESO)
 #ifdef _WIN32
@@ -400,7 +403,7 @@ END
 
 #endif    // APSTUDIO_INVOKED
 
-#endif    // Spanish (Colombia) resources
+#endif    // Español (Colombia) resources
 /////////////////////////////////////////////////////////////////////////////
 
 

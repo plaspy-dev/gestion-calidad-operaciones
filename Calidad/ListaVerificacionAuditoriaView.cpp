@@ -13,11 +13,13 @@ IMPLEMENT_DYNCREATE(CListaVerificacionAuditoriaView, CConectorFormView)
 CListaVerificacionAuditoriaView::CListaVerificacionAuditoriaView()
 	: CConectorFormView(CListaVerificacionAuditoriaView::IDD)
 {
-
+	m_pFormViewPrint=NULL;
 }
 
 CListaVerificacionAuditoriaView::~CListaVerificacionAuditoriaView()
 {
+	if( m_pFormViewPrint) 
+		delete m_pFormViewPrint;
 }
 
 void CListaVerificacionAuditoriaView::DoDataExchange(CDataExchange* pDX)
@@ -64,6 +66,12 @@ BEGIN_MESSAGE_MAP(CListaVerificacionAuditoriaView, CConectorFormView)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_DIRECT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -89,10 +97,13 @@ void CListaVerificacionAuditoriaView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
 	GetDocument()->SetTitle("Lista de verificación de auditoría interna");
+
+	m_LCLista.Init();
+
 	m_LCLista.SetEdit(m_LCLista.AddColumn("Item"));
 	m_LCLista.SetEdit(m_LCLista.AddColumn("Requisito"));
 	m_LCLista.SetEdit(m_LCLista.AddColumn("Cumple si/no"));
-	m_LCLista.SetEdit(m_LCLista.AddColumn("Hallazgos"));
+	m_LCLista.SetEdit(m_LCLista.AddColumn("Hallazgos", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
 	
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
@@ -411,3 +422,41 @@ void CListaVerificacionAuditoriaView::OnFileSendMailRange(UINT id) {
 	}
 }
 
+
+BOOL CListaVerificacionAuditoriaView::OnPreparePrinting(CPrintInfo* pInfo)
+{
+	if( m_pFormViewPrint)
+		delete m_pFormViewPrint;
+	m_pFormViewPrint= new CPrintFormView();
+
+	m_pFormViewPrint->SetFormView(this);
+	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
+	m_pFormViewPrint->SetDocTitle(GetDocument()->GetTitle());
+	m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
+
+	m_pFormViewPrint->OnPreparePrinting(pInfo);
+
+	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
+	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
+	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
+	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+
+	return DoPreparePrinting(pInfo);
+}
+
+void CListaVerificacionAuditoriaView::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
+}
+
+void CListaVerificacionAuditoriaView::OnPrint(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnPrint(pDC, pInfo);
+}
+
+void CListaVerificacionAuditoriaView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
+	delete m_pFormViewPrint;
+	m_pFormViewPrint= NULL;
+}

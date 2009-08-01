@@ -14,6 +14,7 @@ class CManualDeFuncionesView : public CConectorFormView
 protected:
 	CManualDeFuncionesView();
 	virtual ~CManualDeFuncionesView();
+	CPrintFormView	*m_pFormViewPrint;
 
 	CString m_szCurrentID;
 	CString m_szOldNumero;
@@ -68,6 +69,11 @@ public:
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

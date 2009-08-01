@@ -17,6 +17,8 @@ CPagoDlg::CPagoDlg(CConector *conector, CWnd* pParent /*=NULL*/)
 	m_dwCuenta=0;
 	m_dValor=0;
 	m_dtFecha= CMyTime(true);
+	m_bCobrar=false;
+	m_pUsuario3=NULL;
 }
 
 CPagoDlg::~CPagoDlg()
@@ -30,12 +32,16 @@ void CPagoDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CCUENTA, m_CBCuenta);
 	DDX_Control(pDX, IDC_ECHEQUE, m_ECheque);
 	DDX_Control(pDX, IDC_EVALOR, m_EValor);
+	DDX_Control(pDX, IDC_BIMPRIMIR, m_BImprimir);
+	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 }
 
 
 BEGIN_MESSAGE_MAP(CPagoDlg, CDialog)
 	ON_BN_CLICKED(IDOK, &CPagoDlg::OnBnClickedOk)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_BN_CLICKED(IDC_BIMPRIMIR, &CPagoDlg::OnBnClickedBimprimir)
 END_MESSAGE_MAP()
 
 
@@ -70,6 +76,8 @@ BOOL CPagoDlg::OnInitDialog()
 	m_EValor.SetNumero(m_dValor);
 	m_CBCuenta.Text= m_szCuenta;
 
+	m_BImprimir.Enable= !m_szCurrentID.IsEmpty();
+
 	CQuery query("shared");
 	query+="id";
 	query+="nombre";
@@ -94,4 +102,34 @@ LRESULT CPagoDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			break;
 	}
 	return 0;
+}
+
+void CPagoDlg::OnPrepareToPrint() {
+
+	CString temp;
+	CMyTime tiempo;
+	m_DTFecha.GetTime(tiempo);
+
+	m_pHtmlPrint["$direccion"]="";
+	m_pHtmlPrint["$nit"]= "";
+	m_pHtmlPrint["$ano"]=tiempo.Format("%Y");
+	m_pHtmlPrint["$mes"]=tiempo.Format("%m");
+	m_pHtmlPrint["$dia"]=tiempo.Format("%d");
+	m_pHtmlPrint["$fecha"]= tiempo.GetFecha();
+	m_pHtmlPrint["$beneficiario"]=m_szBeneficiario;
+	temp=CNumberClass::ToLetras(atof(m_EValor.Number));
+	temp.MakeUpper();
+	m_pHtmlPrint["$valorenletras"]=temp + " PESOS";
+	m_pHtmlPrint["$valor"]=m_EValor.Text;
+	m_pHtmlPrint["$numero"]=m_szCurrentID;
+	m_pHtmlPrint["$puc"]="";
+	m_pHtmlPrint["$concepto"]=m_szConcepto;
+	m_pHtmlPrint["$banco"]=m_CBCuenta.Text;
+	m_pHtmlPrint["$cheque"]=m_ECheque.Text;
+}
+
+void CPagoDlg::OnBnClickedBimprimir()
+{
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath(m_bCobrar ? "impresion\\notadebito.html" : "impresion\\cheque.html"), m_pUsuario3 ? m_pUsuario3->GetNombreCompleto() : "");
 }

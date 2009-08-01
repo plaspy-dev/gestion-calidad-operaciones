@@ -13,6 +13,7 @@ class CVerificacionDeCompetenciasView : public CConectorFormView
 
 	CString m_szCurrentID;
 	CString m_szOldNumero;
+	CPrintFormView	*m_pFormViewPrint;
 protected:
 	CVerificacionDeCompetenciasView();           // protected constructor used by dynamic creation
 	virtual ~CVerificacionDeCompetenciasView();
@@ -63,6 +64,11 @@ public:
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

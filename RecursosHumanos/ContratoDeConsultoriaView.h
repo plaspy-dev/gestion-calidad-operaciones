@@ -9,6 +9,7 @@ class CContratoDeConsultoriaView : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CContratoDeConsultoriaView)
 	CString		m_szOldNumero;
+	CPrintFormView	*m_pFormViewPrint;
 	CString		m_szCurrentID;
 	CArchivosID	m_pArchivos;
 	CMiscelaneosEx	m_pClausulas;
@@ -50,7 +51,7 @@ public:
 	CButtonXP m_EBuscarConsultor;
 	CEditXP m_ECCConsultor;
 	CEditXP m_ECalidadConsultor;
-	CListCtrlXP m_LCClausulas;
+	CListCtrlSize m_LCClausulas;
 	CButtonXP m_BAddClausula;
 	CButtonXP m_BMenosClausula;
 	CHyperLink m_SArchivo;
@@ -77,6 +78,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

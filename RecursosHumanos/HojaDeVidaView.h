@@ -12,6 +12,7 @@ class CHojaDeVidaView : public CConectorFormView
 	DECLARE_DYNCREATE(CHojaDeVidaView)
 
 protected:
+	CPrintFormView	*m_pFormViewPrint;
 	CHojaDeVidaView();
 	virtual ~CHojaDeVidaView();
 	CString m_szCurrentID;
@@ -101,6 +102,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

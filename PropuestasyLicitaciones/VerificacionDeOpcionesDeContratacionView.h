@@ -4,7 +4,6 @@
 #include "afxcmn.h"
 
 
-
 // CVerificacionDeOpcionesDeContratacionView form view
 
 class CVerificacionDeOpcionesDeContratacionView : public CConectorFormView
@@ -13,6 +12,7 @@ class CVerificacionDeOpcionesDeContratacionView : public CConectorFormView
 
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
+	CPrintFormView	*m_pFormViewPrint;
 	enum {
 		query_numero=1,
 		query_verificacion,
@@ -110,6 +110,12 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

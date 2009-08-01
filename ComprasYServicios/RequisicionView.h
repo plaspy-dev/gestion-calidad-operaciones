@@ -12,6 +12,7 @@ class CRequisicionView : public CConectorFormView
 	DECLARE_DYNCREATE(CRequisicionView)
 
 protected:
+	CPrintFormView	*m_pFormViewPrint;
 	CRequisicionView();           // protected constructor used by dynamic creation
 	virtual ~CRequisicionView();
 	CString		m_szCurrentNumero;
@@ -67,6 +68,12 @@ public:
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
+	CEditXP m_EObjetivo;
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

@@ -209,6 +209,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\FormadePagoView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\MovimientoBancos.cpp"
 				>
 			</File>
@@ -264,6 +268,10 @@
 			</File>
 			<File
 				RelativePath=".\Financiero.h"
+				>
+			</File>
+			<File
+				RelativePath=".\FormadePagoView.h"
 				>
 			</File>
 			<File

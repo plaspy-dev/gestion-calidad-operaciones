@@ -11,6 +11,7 @@ class CFactibilidadYRevisionView : public CConectorFormView
 	DECLARE_DYNCREATE(CFactibilidadYRevisionView)
 
 protected:
+	CPrintFormView	*m_pFormViewPrint;
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
 	CStringArray	m_saCostosPrevios;
@@ -111,6 +112,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

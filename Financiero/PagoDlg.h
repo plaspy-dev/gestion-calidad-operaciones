@@ -18,7 +18,12 @@ public:
 	double			m_dValor;
 	DWORD_PTR		m_dwCuenta;
 	CString			m_szCuenta;
-
+	CHtmlPrint		m_pHtmlPrint;
+	CString			m_szBeneficiario;
+	CString			m_szCurrentID;
+	CString			m_szConcepto;
+	bool			m_bCobrar;
+	CUsuario3		*m_pUsuario3;
 // Dialog Data
 	enum { IDD = IDD_PAGODLG };
 
@@ -34,4 +39,9 @@ public:
 	afx_msg void OnBnClickedOk();
 	virtual BOOL OnInitDialog();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnBnClickedBimprimir();
+	CButtonXP m_BImprimir;
+	CButtonXP m_BAceptar;
+	CButtonXP m_BCancelar;
+	void OnPrepareToPrint();
 };

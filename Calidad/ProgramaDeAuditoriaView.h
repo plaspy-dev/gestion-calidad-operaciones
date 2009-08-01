@@ -10,7 +10,7 @@
 class CProgramaDeAuditoriaView : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CProgramaDeAuditoriaView)
-
+	CPrintFormView	*m_pFormViewPrint;
 protected:
 	CProgramaDeAuditoriaView();           // protected constructor used by dynamic creation
 	virtual ~CProgramaDeAuditoriaView();
@@ -38,7 +38,7 @@ protected:
 public:
 	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
-	CListCtrlXP m_LCProgramas;
+	CListCtrlSize m_LCProgramas;
 	CButtonXP m_BMas;
 	CButtonXP m_BMenos;
 	CButtonXP m_BCancelar;
@@ -61,6 +61,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

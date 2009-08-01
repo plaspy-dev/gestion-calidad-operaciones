@@ -21,7 +21,7 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// English (U.S.) resources
+// Inglés (Estados Unidos) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
 #ifdef _WIN32
@@ -86,7 +86,7 @@ BEGIN
     EDITTEXT        IDC_ENUMEROCONTRATO,295,52,111,14,ES_AUTOHSCROLL
     EDITTEXT        IDC_EOBJETO,86,68,321,14,ES_MULTILINE | ES_AUTOVSCROLL
     EDITTEXT        IDC_EVALOR,86,84,111,14,ES_RIGHT | ES_AUTOHSCROLL
-    EDITTEXT        IDC_ETOTAL,295,84,111,14,ES_RIGHT | ES_AUTOHSCROLL
+    EDITTEXT        IDC_ETOTAL,295,84,111,14,ES_RIGHT | ES_AUTOHSCROLL | ES_READONLY
     EDITTEXT        IDC_EREPRESENTANTE,86,106,111,14,ES_AUTOHSCROLL
     EDITTEXT        IDC_EDIRECTOR,295,106,111,14,ES_AUTOHSCROLL
     EDITTEXT        IDC_EINTERVENTOR,86,122,111,14,ES_AUTOHSCROLL
@@ -180,12 +180,12 @@ BEGIN
 END
 #endif    // APSTUDIO_INVOKED
 
-#endif    // English (U.S.) resources
+#endif    // Inglés (Estados Unidos) resources
 /////////////////////////////////////////////////////////////////////////////
 
 
 /////////////////////////////////////////////////////////////////////////////
-// Spanish (Colombia) resources
+// Español (Colombia) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ESO)
 #ifdef _WIN32
@@ -326,7 +326,7 @@ END
 
 IDB_BGRANDE             BITMAP                  "res\\grande.bmp"
 IDB_BPEQUENO            BITMAP                  "res\\pequeno.bmp"
-#endif    // Spanish (Colombia) resources
+#endif    // Español (Colombia) resources
 /////////////////////////////////////////////////////////////////////////////
 
 

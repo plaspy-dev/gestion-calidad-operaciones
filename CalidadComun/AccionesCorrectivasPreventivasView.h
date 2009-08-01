@@ -3,6 +3,7 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 # include <Conector/Conector.h>
+# include <JPrint/JPrint.h>
 # include "resource.h"
 
 // CAccionesCorrectivasPreventivasView form view
@@ -13,6 +14,7 @@ class CAccionesCorrectivasPreventivasView : public CConectorFormView
 	CString		m_szProceso;
 
 protected:
+	CPrintFormView	*m_pFormViewPrint;
 	CAccionesCorrectivasPreventivasView();           // protected constructor used by dynamic creation
 	virtual ~CAccionesCorrectivasPreventivasView();
 	CString		m_szCurrentID;
@@ -72,6 +74,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

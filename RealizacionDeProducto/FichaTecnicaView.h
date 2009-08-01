@@ -10,6 +10,7 @@ class CFichaTecnicaView : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CFichaTecnicaView)
 protected:
+	CPrintFormView	*m_pFormViewPrint;
 	CFichaTecnicaView();           // protected constructor used by dynamic creation
 	virtual ~CFichaTecnicaView();
 	CString m_szNumero;
@@ -116,6 +117,14 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+	afx_msg void OnEnChangeEvalor();
+	afx_msg void OnEnChangeEtotal();
+	afx_msg void OnLvnEndlabeleditLadiciones(NMHDR *pNMHDR, LRESULT *pResult);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

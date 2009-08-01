@@ -229,6 +229,9 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 		CMyTime tiempo(true);
 		COleDateTime ocho_dias= tiempo-COleDateTimeSpan(8,0,0,0);
 		m_DTFecha.SetRange(&ocho_dias, &tiempo);
+		if(m_bEnviada)
+			m_pConector->Query("SELECT IFNULL(MAX(registrocr)+1,1) FROM correspondencia WHERE enviada=1",query_consecutivo,this);
+		else m_pConector->Query("SELECT IFNULL(MAX(registrocr)+1,1) FROM correspondencia WHERE enviada IS NULL",query_consecutivo,this);
 		m_BAceptar.EnableWindow(m_pUsuario3->CanInsert("CCorrespondenciaRecibidaView"));
 	}
 	
@@ -310,6 +313,8 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_BArchivado.SetCheck(m_pArchivos.m_dtFecha.EsValido());
 				m_BArchivado.UpdateControlledDlgItems();
+			} else if(query.GetID()==query_consecutivo) { // este es el consecutivo
+				m_ERegistroCR.Text= query[0];
 			}
 			break;
 		case THREAD_END:

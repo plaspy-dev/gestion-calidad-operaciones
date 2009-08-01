@@ -13,7 +13,6 @@ IMPLEMENT_DYNCREATE(COrdenDeCompraView, CConectorFormView)
 COrdenDeCompraView::COrdenDeCompraView()
 	: CConectorFormView(COrdenDeCompraView::IDD)
 {
-
 }
 
 COrdenDeCompraView::~COrdenDeCompraView()
@@ -101,7 +100,7 @@ void COrdenDeCompraView::OnInitialUpdate()
 	m_EObservaciones.Mensaje="Observaciones";
 
 	m_LCCompra.AddColumn("Cantidad", CListCtrlXP::tipocol_numero);
-	m_LCCompra.AddColumn("Concepto");
+	m_LCCompra.AddColumn("Concepto", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
 	m_LCCompra.AddColumn("Valor unitario", CListCtrlXP::tipocol_double);
 	m_LCCompra.AddColumn("Valor total", CListCtrlXP::tipocol_double);
 	
@@ -110,7 +109,7 @@ void COrdenDeCompraView::OnInitialUpdate()
 	m_LCCompra.SetImageList(&m_imageList2,LVSIL_SMALL);
 
 	m_LCCompra.SetEdit(0, CListCtrlXP::tipocol_numero);
-	m_LCCompra.SetEdit(1);
+	m_LCCompra.SetEdit(1, CListCtrlXP::tipocol_textomultiline);
 	m_LCCompra.SetEdit(2, CListCtrlXP::tipocol_double);
 
 	m_LCCompra.AutoSizeColumns();
@@ -480,4 +479,3 @@ void COrdenDeCompraView::OnFileSendMailRange(UINT id) {
 		}
 	}
 }
-

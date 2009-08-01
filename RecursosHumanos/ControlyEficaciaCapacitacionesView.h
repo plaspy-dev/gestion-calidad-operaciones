@@ -12,6 +12,7 @@ class CControlyEficaciaCapacitacionesView : public CConectorFormView
 	DECLARE_DYNCREATE(CControlyEficaciaCapacitacionesView)
 
 protected:
+	CPrintFormView	*m_pFormViewPrint;
 	CControlyEficaciaCapacitacionesView();           // protected constructor used by dynamic creation
 	virtual ~CControlyEficaciaCapacitacionesView();
 	CString m_szCurrentID;
@@ -62,6 +63,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

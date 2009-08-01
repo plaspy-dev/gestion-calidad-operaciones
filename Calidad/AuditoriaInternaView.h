@@ -10,7 +10,7 @@
 class CAuditoriaInternaView : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CAuditoriaInternaView)
-
+	CPrintFormView	*m_pFormViewPrint;
 protected:
 	CAuditoriaInternaView();           // protected constructor used by dynamic creation
 	virtual ~CAuditoriaInternaView();
@@ -67,6 +67,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

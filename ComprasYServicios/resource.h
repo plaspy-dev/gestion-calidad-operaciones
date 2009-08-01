@@ -59,8 +59,12 @@
 #define IDD_ADQUISICIONESDEBIENESYSERVICIOS 3104
 #define IDD_CONTROLFOTOCOPIASVIEW       3105
 #define IDD_REQUISICIONVIEW             3106
+#define IDC_STIPO                       5000
 #define IDD_FILTROPROVEEDORESDLG        5001
+#define IDC_EOBJETIVO                   5001
 #define IDD_PROVEEDORDLG                5002
+#define IDC_EBENEFICIARIO               5002
+#define IDC_SBENEFICIARIO               5003
 
 // Next default values for new objects
 // 
@@ -68,7 +72,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        5003
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         5000
+#define _APS_NEXT_CONTROL_VALUE         5004
 #define _APS_NEXT_SYMED_VALUE           5000
 #endif
 #endif

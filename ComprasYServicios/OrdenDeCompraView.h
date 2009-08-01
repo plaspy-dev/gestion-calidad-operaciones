@@ -11,7 +11,6 @@ class COrdenDeCompraView : public CConectorFormView
 protected:
 	COrdenDeCompraView();           // protected constructor used by dynamic creation
 	virtual ~COrdenDeCompraView();
-
 	CString			m_szCurrentNumero;
 	CString			m_szCurrentID;
 	CHtmlPrint		m_pHtmlPrint;

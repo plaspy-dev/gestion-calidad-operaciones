@@ -48,6 +48,12 @@ CMainFrame::CMainFrame()
 
 CMainFrame::~CMainFrame()
 {
+	// borramos todos los archivos
+	CFileInfoArray fileinfo;
+	fileinfo.AddDir(CImport::GetTemporalPath(""), "*.*", true);
+	for(int i=0; i<fileinfo.GetCount(); i++) 
+		DeleteFile(((CFileInfo )fileinfo.GetAt(i)).GetFilePath());
+	RemoveDirectory(CImport::GetTemporalPath(""));
 	if(m_pUsuario)
 		delete m_pUsuario;
 }
@@ -227,7 +233,7 @@ LRESULT CMainFrame::OnQueryUsuario(WPARAM wParam, LPARAM lParam) {
 
 int CMainFrame::OnMySQLThreadEnd(MySQLMessage *hilo) {
 
-	PostMessage(WM_STATUSBAR, 2);
+	OnStatusBar(2, 0);
 	if( hilo->GetID()>49000 || TIMER_EVENT==hilo->GetID()) {
 		return 0;
 	} else if( hilo->GetID()>99) {
@@ -251,7 +257,7 @@ int CMainFrame::OnMySQLQueryResult(MySQLMessage *message) {
 			return 0;
 	}
 	if( message->GetID()>99) {
-		PostMessage(WM_STATUSBAR, 1);
+		OnStatusBar(1, 0);
 	} else Messages(message); // SOLO en el caso de NEW_XML
 	return 0;
 }
@@ -286,16 +292,16 @@ LRESULT CMainFrame::OnMySQL(WPARAM wParam, LPARAM lParam) {
 		if(mensaje->GetParent()==this)
 			OnMySQLThreadEnd(mensaje);
 		else 
-			PostMessage( WM_STATUSBAR, 2);
+			OnStatusBar(2, 0);
 		break;
 	case QUERY_COUNT2:
-		PostMessage( WM_STATUSBAR, 0, mensaje->GetCount());
+		OnStatusBar(0, mensaje->GetCount());
 		break;
 	case QUERY_RESULT:
 		if(mensaje->GetParent()==this)
 			OnMySQLQueryResult(mensaje);
 		else 
-			PostMessage( WM_STATUSBAR, 1);
+			OnStatusBar(1, 0);
 		break;
 	case QUERY_TITLE:
 		if(mensaje->GetParent()==this)
@@ -319,7 +325,7 @@ bool CMainFrame::DeleteHilos( MySQLMessage *hilo) {
 bool CMainFrame::Messages( MySQLMessage *contenido) {
 
 	FUNCTION_STACK_TRACE("AAAAAAAE");
-	PostMessage( WM_STATUSBAR, 1);
+	OnStatusBar(1, 0);
 	return true;
 }
 

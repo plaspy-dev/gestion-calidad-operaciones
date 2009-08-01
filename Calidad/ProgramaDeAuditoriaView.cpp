@@ -13,11 +13,13 @@ IMPLEMENT_DYNCREATE(CProgramaDeAuditoriaView, CConectorFormView)
 CProgramaDeAuditoriaView::CProgramaDeAuditoriaView()
 	: CConectorFormView(CProgramaDeAuditoriaView::IDD)
 {
-
+	m_pFormViewPrint=NULL;
 }
 
 CProgramaDeAuditoriaView::~CProgramaDeAuditoriaView()
 {
+	if( m_pFormViewPrint) 
+		delete m_pFormViewPrint;
 }
 
 void CProgramaDeAuditoriaView::DoDataExchange(CDataExchange* pDX)
@@ -55,6 +57,12 @@ BEGIN_MESSAGE_MAP(CProgramaDeAuditoriaView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_DIRECT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -88,13 +96,19 @@ void CProgramaDeAuditoriaView::OnInitialUpdate()
 	CConectorFormView::OnInitialUpdate();
 	GetDocument()->SetTitle("Programa de auditorías internas de calidad");
 	
-	m_LCProgramas.AddColumn("Proyecto");
-	m_LCProgramas.AddColumn("Macroproceso");
-	m_LCProgramas.AddColumn("Proceso");
-	m_LCProgramas.AddColumn("Numerales ISO");
+	m_LCProgramas.Init();
+
+	m_LCProgramas.AddColumn("Proyecto", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+	m_LCProgramas.AddColumn("Macroproceso", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+	m_LCProgramas.AddColumn("Proceso", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+	m_LCProgramas.AddColumn("Numerales ISO", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
 	m_LCProgramas.AddColumn("Auditor");
 	m_LCProgramas.AddColumn("Auditado");
-	m_LCProgramas.AddColumn("Procedimiento");
+	m_LCProgramas.AddColumn("Procedimiento", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+
+	CImageList m_imageList2;
+	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
+	m_LCProgramas.SetImageList(&m_imageList2,LVSIL_SMALL);
 
 	m_LCProgramas.AutoSizeColumns();
 	m_LCProgramas.Mensaje="No hay programas";
@@ -358,3 +372,41 @@ void CProgramaDeAuditoriaView::OnFileSendMailRange(UINT id) {
 	}
 }
 
+
+BOOL CProgramaDeAuditoriaView::OnPreparePrinting(CPrintInfo* pInfo)
+{
+	if( m_pFormViewPrint)
+		delete m_pFormViewPrint;
+	m_pFormViewPrint= new CPrintFormView();
+
+	m_pFormViewPrint->SetFormView(this);
+	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
+	m_pFormViewPrint->SetDocTitle(GetDocument()->GetTitle());
+	m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
+
+	m_pFormViewPrint->OnPreparePrinting(pInfo);
+
+	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
+	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
+	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
+	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+
+	return DoPreparePrinting(pInfo);
+}
+
+void CProgramaDeAuditoriaView::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
+}
+
+void CProgramaDeAuditoriaView::OnPrint(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnPrint(pDC, pInfo);
+}
+
+void CProgramaDeAuditoriaView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
+	delete m_pFormViewPrint;
+	m_pFormViewPrint= NULL;
+}

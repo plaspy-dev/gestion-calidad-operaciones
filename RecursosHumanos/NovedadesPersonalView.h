@@ -9,7 +9,7 @@
 class CNovedadesPersonalView : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CNovedadesPersonalView)
-
+	CPrintFormView	*m_pFormViewPrint;
 	CString m_szCurrentID;
 	CString m_szOldNumero;
 protected:
@@ -64,6 +64,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

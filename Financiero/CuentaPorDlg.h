@@ -15,6 +15,7 @@ class CCuentaPorDlg : public CDialog
 	CStringArray	m_saBancos;
 	CStringArray	m_saBancosID;
 	CConectorFormView	*m_pParent;
+	CHtmlPrint		m_pHtmlPrint;
 
 	enum {
 		query_cuenta=1,
@@ -65,4 +66,7 @@ public:
 	afx_msg void OnNMDblclkLpagos(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnNMRClickLpagos(NMHDR *pNMHDR, LRESULT *pResult);
 	void OnEditar();
+	void OnImprimir();
+	void UpdateImprimir(CCmdUI *pCmdUI);
+	void OnPrepareToPrint(int pos);
 };

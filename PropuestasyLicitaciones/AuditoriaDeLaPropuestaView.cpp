@@ -69,6 +69,9 @@ BEGIN_MESSAGE_MAP(CAuditoriaDeLaPropuestaView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, OnUpdateFileSave)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_DIRECT, OnUpdateFileSave)
 	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -456,5 +459,4 @@ void CAuditoriaDeLaPropuestaView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
-	// CConectorFormView::OnEndPrinting(pDC, pInfo);
 }

@@ -30,6 +30,9 @@
     <ClCompile Include="Financiero.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="FormadePagoView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="MovimientoBancos.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -65,6 +68,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Financiero.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="FormadePagoView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="MovimientoBancos.h">

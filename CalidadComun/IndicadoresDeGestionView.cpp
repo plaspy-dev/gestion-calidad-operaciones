@@ -14,10 +14,13 @@ CIndicadoresDeGestionView::CIndicadoresDeGestionView()
 	: CConectorFormView(CIndicadoresDeGestionView::IDD)
 {
 	m_dwCurrentID=0;
+	m_pFormViewPrint=NULL;
 }
 
 CIndicadoresDeGestionView::~CIndicadoresDeGestionView()
 {
+	if( m_pFormViewPrint) 
+		delete m_pFormViewPrint;
 }
 
 void CIndicadoresDeGestionView::DoDataExchange(CDataExchange* pDX)
@@ -72,6 +75,12 @@ BEGIN_MESSAGE_MAP(CIndicadoresDeGestionView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_DIRECT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -120,19 +129,20 @@ void CIndicadoresDeGestionView::OnInitialUpdate()
 	m_CBProceso.AddString("Gestión de recursos humanos");
 	m_CBProceso.AddString("Gerencia");
 
-	m_LCDefiniciones.AddColumn("Código");
-	m_LCDefiniciones.AddColumn("T.R.");
-	m_LCDefiniciones.AddColumn("Objetivo estratégico");
-	m_LCDefiniciones.AddColumn("Meta");
-	m_LCDefiniciones.AddColumn("Indicador");
+	m_LCDefiniciones.Init();
+	m_LCDefiniciones.AddColumn("Código", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+	m_LCDefiniciones.AddColumn("T.R.", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+	m_LCDefiniciones.AddColumn("Objetivo estratégico", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+	m_LCDefiniciones.AddColumn("Meta", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+	m_LCDefiniciones.AddColumn("Indicador", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
 	m_LCDefiniciones.AddColumn("Nombre");
 	m_LCDefiniciones.AddColumn("Fórmula de cálculo");
 	m_LCDefiniciones.AddColumn("unidad");
 	m_LCDefiniciones.AddColumn("Frecuencia");
-	m_LCDefiniciones.AddColumn("Producto");
-	m_LCDefiniciones.AddColumn("Estrategia");
-	m_LCDefiniciones.AddColumn("Responsable ejecución");
-	m_LCDefiniciones.AddColumn("Responsable supervisión");
+	m_LCDefiniciones.AddColumn("Producto", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+	m_LCDefiniciones.AddColumn("Estrategia", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+	m_LCDefiniciones.AddColumn("Responsable ejecución", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+	m_LCDefiniciones.AddColumn("Responsable supervisión", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
 
 	m_LCDefiniciones.AutoSizeColumns();
 	m_LCDefiniciones.Mensaje="No hay objetivos";
@@ -537,3 +547,42 @@ void CIndicadoresDeGestionView::OnFileSendMailRange(UINT id) {
 	}
 }
 
+
+
+BOOL CIndicadoresDeGestionView::OnPreparePrinting(CPrintInfo* pInfo)
+{
+	if( m_pFormViewPrint)
+		delete m_pFormViewPrint;
+	m_pFormViewPrint= new CPrintFormView();
+
+	m_pFormViewPrint->SetFormView(this);
+	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
+	m_pFormViewPrint->SetDocTitle(GetDocument()->GetTitle());
+	m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
+
+	m_pFormViewPrint->OnPreparePrinting(pInfo);
+
+	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
+	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
+	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
+	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+
+	return DoPreparePrinting(pInfo);
+}
+
+void CIndicadoresDeGestionView::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
+}
+
+void CIndicadoresDeGestionView::OnPrint(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnPrint(pDC, pInfo);
+}
+
+void CIndicadoresDeGestionView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
+	delete m_pFormViewPrint;
+	m_pFormViewPrint= NULL;
+}

@@ -16,6 +16,7 @@ protected:
 	virtual ~CListaVerificacionAuditoriaView();
 	CString m_szOldNumero;
 	CString m_szCurrentID;
+	CPrintFormView	*m_pFormViewPrint;
 
 public:
 	enum { IDD = IDD_LISTAVERIFICACIONAUDITORIAVIEW };
@@ -46,7 +47,7 @@ public:
 	CEditXP m_EAuditado;
 	CDateTimeCtrl m_DTInicio;
 	CDateTimeCtrl m_DTFin;
-	CListCtrlXP m_LCLista;
+	CListCtrlSize m_LCLista;
 	CButtonXP m_BMas;
 	CButtonXP m_BMenos;
 	CButtonXP m_BCancelar;
@@ -71,6 +72,11 @@ public:
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

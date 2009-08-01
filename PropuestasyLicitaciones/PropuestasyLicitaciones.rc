@@ -16,7 +16,7 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// English (U.S.) resources
+// Inglés (Estados Unidos) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
 #ifdef _WIN32
@@ -167,7 +167,7 @@ BEGIN
     GROUPBOX        "Fechas de programación del proceso",IDC_STATIC,7,78,265,78,WS_GROUP,WS_EX_TRANSPARENT
     LTEXT           "1. Datos Básicos",IDC_SDATOSBASICOS,7,7,265,8
     LTEXT           "2. Verificación",IDC_SVERIFICACION,7,156,265,8
-    GROUPBOX        "Incripción en el R.U.P.",IDC_STATIC,7,168,265,77,WS_GROUP,WS_EX_TRANSPARENT
+    GROUPBOX        "Inscripción en el R.U.P.",IDC_STATIC,7,168,265,77,WS_GROUP,WS_EX_TRANSPARENT
     LTEXT           "K de contratación",IDC_STATIC,13,253,57,8
     LTEXT           "K residual",IDC_STATIC,13,268,32,8
     GROUPBOX        "Indices",IDC_STATIC,7,278,265,75,WS_GROUP,WS_EX_TRANSPARENT
@@ -305,12 +305,12 @@ BEGIN
 END
 #endif    // APSTUDIO_INVOKED
 
-#endif    // English (U.S.) resources
+#endif    // Inglés (Estados Unidos) resources
 /////////////////////////////////////////////////////////////////////////////
 
 
 /////////////////////////////////////////////////////////////////////////////
-// Spanish (Colombia) resources
+// Español (Colombia) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ESO)
 #ifdef _WIN32
@@ -356,7 +356,7 @@ END
 
 #endif    // APSTUDIO_INVOKED
 
-#endif    // Spanish (Colombia) resources
+#endif    // Español (Colombia) resources
 /////////////////////////////////////////////////////////////////////////////
 
 

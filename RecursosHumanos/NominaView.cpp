@@ -402,9 +402,9 @@ void CNominaView::OnPrepareToPrint() {
 	CMyTime tiempo;
 
 	m_DTDesde.GetTime(tiempo);
-	m_pHtmlPrint["$desde"]=tiempo.GetFechaLargaFormat();
+	m_pHtmlPrint["$fechainicial"]=tiempo.GetFecha(true);
 	m_DTDesde.GetTime(tiempo);
-	m_pHtmlPrint["$hasta"]=tiempo.GetFechaLargaFormat();
+	m_pHtmlPrint["$fechafinal"]=tiempo.GetFecha(true);
 
 	for(int i=0; i<m_LCNomina.GetItemCount(); i++) {
 		temp.Format("$nombre[%d]", i);

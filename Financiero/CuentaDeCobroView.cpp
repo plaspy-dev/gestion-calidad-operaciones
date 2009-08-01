@@ -97,7 +97,7 @@ void CCuentaDeCobroView::OnInitialUpdate()
 
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
-	m_LCConcepto.SetEdit(m_LCConcepto.AddColumn("Concepto"));
+	m_LCConcepto.SetEdit(m_LCConcepto.AddColumn("Concepto", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
 	m_LCConcepto.SetEdit(m_LCConcepto.AddColumn("Valor", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
 
 	m_LCConcepto.Mensaje="No hay conceptos";
@@ -428,7 +428,9 @@ void CCuentaDeCobroView::OnPrepareToPrint() {
 	}
 
 	m_pHtmlPrint["$total"]=m_ETotal.Text;
-	m_pHtmlPrint["$valorletras"]=CNumberClass::ToLetras(atof(m_ETotal.Number));
+	temp=CNumberClass::ToLetras(atof(m_ETotal.Number));
+	temp.MakeUpper();
+	m_pHtmlPrint["$valorletras"]=temp;
 }
 
 

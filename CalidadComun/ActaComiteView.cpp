@@ -13,11 +13,14 @@ IMPLEMENT_DYNCREATE(CActaComiteView, CConectorFormView)
 CActaComiteView::CActaComiteView()
 	: CConectorFormView(CActaComiteView::IDD)
 {
-
+	m_dwOldContrato=-1;
+	m_pFormViewPrint=NULL;
 }
 
 CActaComiteView::~CActaComiteView()
 {
+	if( m_pFormViewPrint) 
+		delete m_pFormViewPrint;
 }
 
 void CActaComiteView::DoDataExchange(CDataExchange* pDX)
@@ -80,6 +83,13 @@ BEGIN_MESSAGE_MAP(CActaComiteView, CConectorFormView)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
+	ON_CBN_KILLFOCUS(IDC_CCONTRATO, &CActaComiteView::OnCbnKillfocusCcontrato)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_DIRECT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -122,16 +132,18 @@ void CActaComiteView::OnInitialUpdate()
 	m_LCParticipante.Mensaje="No hay participantes";
 	m_LCParticipante.Init();
 
-	m_LCAgenda.AddColumn("Actividades");
+	m_LCAgenda.AddColumn("Actividades", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
 	m_LCAgenda.AddColumn("Hora inicio");
 	m_LCAgenda.AddColumn("Hora terminación");
 	m_LCAgenda.AutoSizeColumns();
 	m_LCAgenda.Mensaje="No hay actividades";
 	m_LCAgenda.Init();
 
-	m_LCDesarrollo.SetImageList(&m_imageList2,LVSIL_SMALL);
-	m_LCDesarrollo.SetEdit(m_LCDesarrollo.AddColumn("Temas tratados"));
-	m_LCDesarrollo.SetEdit(m_LCDesarrollo.AddColumn("Compromisos pactados"));
+	CImageList m_imageList3;
+	m_imageList3.Create(1,20,ILC_COLOR4,1,1);
+	m_LCDesarrollo.SetImageList(&m_imageList3,LVSIL_SMALL);
+	m_LCDesarrollo.SetEdit(m_LCDesarrollo.AddColumn("Temas tratados", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
+	m_LCDesarrollo.SetEdit(m_LCDesarrollo.AddColumn("Compromisos pactados", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
 	m_LCDesarrollo.SetEdit(m_LCDesarrollo.AddColumn("Responsable"));
 	m_LCDesarrollo.SetDateTimePicker(m_LCDesarrollo.AddColumn("Fecha cumplimiento", CListCtrlXP::tipocol_fechahora), true);
 	m_LCDesarrollo.AutoSizeColumns();
@@ -175,7 +187,7 @@ LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_CBComite.SetItemData(m_CBComite.AddString(query["nombre"]), atoi(query["id"]));
 			} else if(query.GetID()==query_acta) {
 				
-				m_szCurrentID= m_szOldNumero;
+				m_szCurrentID= query["id"];
 				CMyTime tiempo(query["fecha"]);
 				m_DTFecha.SetTime(tiempo);
 				m_CBContrato.SelectedData= atoi(query["contrato"]);
@@ -330,7 +342,6 @@ void CActaComiteView::Clean() {
 	m_szCurrentID="";
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
-	m_CBContrato.Text="";
 	m_CBComite.Text="";
 	m_EObjeto.Text="";
 	m_LCParticipante.DeleteAllItems();
@@ -347,10 +358,12 @@ void CActaComiteView::OnBnClickedCancel()
 	Clean();
 	m_szCurrentID="";
 	m_szOldNumero="";
+	m_dwOldContrato=-1;
 	m_ENumero.Text="";
+	m_CBContrato.Text="";
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
-	m_ENumero.SetFocus();
-	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM acta_comite_" + m_szProceso, query_numero, this);	
+	m_CBContrato.SetFocus();
+	// m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM acta_comite_" + m_szProceso, query_numero, this);
 }
 
 void CActaComiteView::OnBnClickedOk()
@@ -376,7 +389,15 @@ void CActaComiteView::OnBnClickedOk()
 	query["proxima"]=tiempo.GetFormatoMysql();
 
 	if(m_szCurrentID.IsEmpty()) {
+		
 		CStringArray valores;
+		temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM acta_comite_%s WHERE contrato='%d'", m_szProceso, m_CBContrato.SelectedData);
+		if(m_pConector->Find(temp, this, &valores)<1) {
+			SetErrorEx(NULL, "Error obteniendo el consecutivo", 3, "actacomite");
+			return;
+		}
+		query["consecutivo"]=valores[0];
+
 		if(m_pConector->Find(query.GetInsert(), this, &valores)<1) {
 			SetErrorEx(NULL, "Error conectando a la base de datos", 3, "actacomite");
 			return;
@@ -444,12 +465,13 @@ void CActaComiteView::OnBnClickedOk()
 void CActaComiteView::OnEnKillfocusEnumero()
 {
 	CString temp= m_ENumero.Text;
-	if(temp.IsEmpty() || temp==m_szOldNumero) 
+	if(temp.IsEmpty() || temp==m_szOldNumero || m_CBContrato.SelectedIndex==-1) 
 		return;
 	m_szOldNumero=temp;
 	Clean();
 	CQuery query("acta_comite_" + m_szProceso);
 
+	query+="id";
 	query+="fecha";
 	query+="contrato";
 	query+="tipo";
@@ -458,7 +480,8 @@ void CActaComiteView::OnEnKillfocusEnumero()
 	query+="preventivas";
 	query+="proxima";
 
-	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_acta, this);
+	temp.Format("consecutivo='" + temp + "' AND contrato='%d'", m_CBContrato.SelectedData); // este es el consecutivo
+	m_pConector->Query(query.GetSelect(temp), query_acta, this);
 }
 
 void CActaComiteView::OnNMRClickLparticipantes(NMHDR *pNMHDR, LRESULT *pResult)
@@ -515,6 +538,7 @@ void CActaComiteView::OnNMRClickLDesarrollo(NMHDR *pNMHDR, LRESULT *pResult)
 void CActaComiteView::OnDestroy()
 {
 	m_ENumero.Text="";
+	m_CBContrato.Text="";
 	CConectorFormView::OnDestroy();
 }
 
@@ -618,3 +642,52 @@ void CActaComiteView::OnFileSendMailRange(UINT id) {
 	}
 }
 
+
+void CActaComiteView::OnCbnKillfocusCcontrato()
+{
+	if(m_CBContrato.SelectedIndex==-1 || m_dwOldContrato==m_CBContrato.SelectedData)
+		return;
+	m_dwOldContrato= m_CBContrato.SelectedData;
+	m_szOldNumero="";
+	CString temp;
+	temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM acta_comite_%s WHERE contrato='%d'", m_szProceso, m_dwOldContrato);
+	m_pConector->Query(temp, query_numero, this);
+}
+
+BOOL CActaComiteView::OnPreparePrinting(CPrintInfo* pInfo)
+{
+	if( m_pFormViewPrint)
+		delete m_pFormViewPrint;
+	m_pFormViewPrint= new CPrintFormView();
+
+	m_pFormViewPrint->SetFormView(this);
+	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
+	m_pFormViewPrint->SetDocTitle(GetDocument()->GetTitle());
+	m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
+
+	m_pFormViewPrint->OnPreparePrinting(pInfo);
+
+	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
+	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
+	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
+	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+
+	return DoPreparePrinting(pInfo);
+}
+
+void CActaComiteView::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
+}
+
+void CActaComiteView::OnPrint(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnPrint(pDC, pInfo);
+}
+
+void CActaComiteView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
+	delete m_pFormViewPrint;
+	m_pFormViewPrint= NULL;
+}

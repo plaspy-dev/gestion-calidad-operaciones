@@ -13,11 +13,13 @@ IMPLEMENT_DYNCREATE(CRequisicionView, CConectorFormView)
 CRequisicionView::CRequisicionView()
 	: CConectorFormView(CRequisicionView::IDD)
 {
-
+	m_pFormViewPrint=NULL;
 }
 
 CRequisicionView::~CRequisicionView()
 {
+	if( m_pFormViewPrint) 
+		delete m_pFormViewPrint;
 }
 
 void CRequisicionView::DoDataExchange(CDataExchange* pDX)
@@ -34,6 +36,7 @@ void CRequisicionView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 	DDX_Control(pDX, IDC_CESTADO, m_CBEstado);
+	DDX_Control(pDX, IDC_EOBJETIVO, m_EObjetivo);
 }
 
 BEGIN_MESSAGE_MAP(CRequisicionView, CConectorFormView)
@@ -56,6 +59,12 @@ BEGIN_MESSAGE_MAP(CRequisicionView, CConectorFormView)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_DIRECT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -84,6 +93,8 @@ void CRequisicionView::OnInitialUpdate()
 	GetDocument()->SetTitle("Requisición");
 	m_EObservaciones.InitMultiline();
 	m_EObservaciones.Mensaje="Observaciones";
+	m_EObjetivo.InitMultiline();
+	m_EObjetivo.Mensaje="Objetivos";
 	
 	m_LCSolicitudes.AddColumn("Cantidad", CListCtrlXP::tipocol_numero);
 	m_LCSolicitudes.AddColumn("Descripción");
@@ -146,6 +157,7 @@ LRESULT CRequisicionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ESolicitante.Text= query["solicitante"];
 				m_CBContrato.SelectedData= atoi(query["contrato"]);
 				m_EObservaciones.Text= query["observaciones"];
+				m_EObjetivo.Text=query["objetivos"];
 				m_CBEstado.SelectedData= atoi(query["estado"]);
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
@@ -183,6 +195,7 @@ void CRequisicionView::Clean() {
 
 	m_szCurrentID="";
 	m_EObservaciones.Text="";
+	m_EObjetivo.Text="";
 	m_DTFecha.SetTime(CMyTime(true));
 	m_ESolicitante.Text="";
 	m_CBEstado.Text="";
@@ -204,6 +217,7 @@ void CRequisicionView::OnEnKillfocusEnumero()
 	query+="solicitante";
 	query+="contrato";
 	query+="observaciones";
+	query+="objetivos";
 	query+="estado";
 
 	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_requisicion, this);
@@ -232,6 +246,7 @@ void CRequisicionView::OnBnClickedOk()
 	temp.Format("%d", m_CBEstado.SelectedData);
 	query["estado"]= temp;
 	query["observaciones"]= m_EObservaciones.Text;
+	query["objetivos"]=m_EObjetivo.Text;
 
 	if(m_szCurrentID.IsEmpty()) {
 
@@ -344,3 +359,41 @@ void CRequisicionView::OnFileSendMailRange(UINT id) {
 	}
 }
 
+
+BOOL CRequisicionView::OnPreparePrinting(CPrintInfo* pInfo)
+{
+	if( m_pFormViewPrint)
+		delete m_pFormViewPrint;
+	m_pFormViewPrint= new CPrintFormView();
+
+	m_pFormViewPrint->SetFormView(this);
+	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
+	m_pFormViewPrint->SetDocTitle(GetDocument()->GetTitle());
+	m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
+
+	m_pFormViewPrint->OnPreparePrinting(pInfo);
+
+	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
+	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
+	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
+	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+
+	return DoPreparePrinting(pInfo);
+}
+
+void CRequisicionView::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
+}
+
+void CRequisicionView::OnPrint(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnPrint(pDC, pInfo);
+}
+
+void CRequisicionView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
+	delete m_pFormViewPrint;
+	m_pFormViewPrint= NULL;
+}

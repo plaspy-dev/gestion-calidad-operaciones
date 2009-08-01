@@ -9,7 +9,7 @@
 
 #include "resource.h"		// main symbols
 # include <Conector/Conector.h>
-
+# include <JPrint/JPrint.h>
 // CPropuestasyLicitacionesApp
 // See PropuestasyLicitaciones.cpp for the implementation of this class
 //

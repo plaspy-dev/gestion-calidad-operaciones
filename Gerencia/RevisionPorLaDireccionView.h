@@ -16,6 +16,7 @@ protected:
 	virtual ~CRevisionPorLaDireccionView();
 	CString		m_szOldNumero;
 	CString		m_szCurrentID;
+	CPrintFormView	*m_pFormViewPrint;
 
 public:
 	enum { IDD = IDD_REVISIONPORLADIRECCIONVIEW };
@@ -49,7 +50,7 @@ public:
 	CEditXP m_EIndicadores;
 	CEditXP m_ECorrectivas;
 	CEditXP m_EPreventivas;
-	CListCtrlXP m_LCAcciones;
+	CListCtrlSize m_LCAcciones;
 	CButtonXP m_BMas;
 	CButtonXP m_BMenos;
 	CEditXP m_EFortalezas;
@@ -70,6 +71,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

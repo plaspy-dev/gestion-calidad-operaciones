@@ -36,7 +36,6 @@
 #define IDD_MOVIMIENTOBANCOS            4101
 #define IDD_CUENTASPORVIEW              4102
 #define IDD_CUENTAPORDLG                6000
-#define IDC_COMBO1                      6000
 #define IDC_CIVA                        6000
 #define IDD_PAGODLG                     6001
 #define IDD_FACTURAVIEW                 6002
@@ -44,6 +43,12 @@
 #define IDD_CUENTADECOBROVIEW           6003
 #define IDB_BPEQUENO                    6003
 #define IDD_RECIBOSDECAJAVIEW           6004
+#define IDD_FORMADEPAGOVIEW             6005
+#define IDC_ETOTALPAGADO                6005
+#define IDC_ETOTALSINIVA                6006
+#define IDC_ETOTALCONTRATO              6010
+#define IDC_BUTTON1                     6012
+#define IDC_BIMPRIMIR                   6012
 
 // Next default values for new objects
 // 
@@ -51,7 +56,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        6004
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         6001
-#define _APS_NEXT_SYMED_VALUE           6000
+#define _APS_NEXT_CONTROL_VALUE         6013
+#define _APS_NEXT_SYMED_VALUE           6006
 #endif
 #endif

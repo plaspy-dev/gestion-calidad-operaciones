@@ -10,7 +10,7 @@
 class CInformeAuditoriaCalidad : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CInformeAuditoriaCalidad)
-
+	CPrintFormView	*m_pFormViewPrint;
 protected:
 	CInformeAuditoriaCalidad();           // protected constructor used by dynamic creation
 	virtual ~CInformeAuditoriaCalidad();
@@ -68,6 +68,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

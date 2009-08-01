@@ -636,7 +636,7 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 		   LEFT JOIN entidades ON (entidades.id=contratos.cliente) \
 		   LEFT JOIN correspondencia AS respuesta ON (respuesta.id=correspondencia.respuesta) \
-		   WHERE (correspondencia.estado IS NULL OR correspondencia.estado!=-1) " + toda + " ORDER BY " + columna + " " + ordenar;
+		   WHERE (correspondencia.estado IS NULL OR correspondencia.estado!=-1) " + toda + " ORDER BY " + columna + " " + ordenar + " LIMIT " + AfxGetApp()->GetProfileString("correspondencia", "limite", "2000");
 	m_pConector->Query(query, query_correspondencia, this);
 	if(pResult)
 		*pResult=0;

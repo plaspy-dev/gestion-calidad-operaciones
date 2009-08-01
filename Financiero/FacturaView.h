@@ -84,6 +84,7 @@ public:
 	CComboBoxXP m_CBIVA;
 	afx_msg void OnCbnSelchangeCiva();
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
+	CDateTimeCtrl m_DTVencimiento;
 };
 
 

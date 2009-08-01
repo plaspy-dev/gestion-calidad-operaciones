@@ -11,6 +11,7 @@ class CEvaluacionDesempeno : public CConectorFormView
 	DECLARE_DYNCREATE(CEvaluacionDesempeno)
 
 protected:
+	CPrintFormView	*m_pFormViewPrint;
 	CEvaluacionDesempeno();           // protected constructor used by dynamic creation
 	virtual ~CEvaluacionDesempeno();
 	CString		m_szCurrentID;
@@ -70,6 +71,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 };
 
 

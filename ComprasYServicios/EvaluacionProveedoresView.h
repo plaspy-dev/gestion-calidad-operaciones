@@ -12,6 +12,7 @@ class CEvaluacionProveedoresView : public CConectorFormView
 	DECLARE_DYNCREATE(CEvaluacionProveedoresView)
 
 protected:
+	CPrintFormView	*m_pFormViewPrint;
 	CEvaluacionProveedoresView();           // protected constructor used by dynamic creation
 	CString			m_szNumero;
 	CString			m_szCurrentNumero;
@@ -50,7 +51,7 @@ public:
 	CEditXP m_EServicios;
 	CDateTimeCtrl m_DTDesde;
 	CDateTimeCtrl m_DTHasta;
-	CListCtrlXP m_LCEvaluacion;
+	CListCtrlSize m_LCEvaluacion;
 	CEditXP m_ETotal;
 	CEditXP m_EDe;
 	CButtonXP m_BMas;
@@ -76,6 +77,11 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+protected:
+	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
+	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
+	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 
 };
 

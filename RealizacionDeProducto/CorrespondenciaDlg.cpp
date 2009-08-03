@@ -18,6 +18,7 @@ CCorrespondenciaDlg::CCorrespondenciaDlg(CConector *conector,CUsuario3 *usuario,
 	m_szIDRespuesta= respuesta;
 	m_szID=id;
 	m_pUsuario3= usuario;
+	m_bEstado=true;
 	m_pParent= (CConectorFormView *)pParent;
 }
 
@@ -93,7 +94,7 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 		
 		OnBnClickedBexaminar();
 		if(!m_pArchivos.HasFile()) {
-			SetErrorEx(NULL, "Por favor adjente un archivo.", 2, "correspondencia");
+			SetErrorEx(NULL, "Por favor adjunte un archivo.", 2, "correspondencia");
 			return;
 		}
 	}
@@ -179,9 +180,12 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 
 		m_BAceptar.EnableWindow(false);
 
-		CQuery marcar("correspondencia");
-		marcar["estado"]="1";
-		m_pConector->Query(marcar.GetUpdate("id='" + m_szID + "'"));
+		if(!m_bEstado) {
+			CQuery marcar("correspondencia");
+			marcar["estado"]="1";
+			marcar["modificacion"]="SYSDATE()";
+			m_pConector->Query(marcar.GetUpdate("id='" + m_szID + "'"));
+		}
 
 		CQuery query("correspondencia");
 		query+="contrato";
@@ -274,9 +278,11 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_DTFechaRespuesta.SetTime(tiempo);
 				m_ERegistroCE.Text=query["registroce"];
 				m_szLinkRespuesta= query["respuesta"];
-				if(!m_szLinkRespuesta.IsEmpty()) 
+				if(!m_szLinkRespuesta.IsEmpty()) {
 					m_SRespuesta.SetWindowText("Ver correspondencia recibida");
-
+				} else {
+					m_pConector->Query("SELECT id FROM correspondencia WHERE respuesta='" + m_szID + "'", query_respondido,this);
+				}
 				m_pParent->SetModificacion(m_szID);
 			} else if(query.GetID()==query_respuesta) {
 
@@ -315,6 +321,10 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_BArchivado.UpdateControlledDlgItems();
 			} else if(query.GetID()==query_consecutivo) { // este es el consecutivo
 				m_ERegistroCR.Text= query[0];
+			} else if(query.GetID()==query_respondido) {
+				m_szLinkRespuesta= query[0];
+				if(!m_szLinkRespuesta.IsEmpty()) 
+					m_SRespuesta.SetWindowText("Ver respuesta");
 			}
 			break;
 		case THREAD_END:
@@ -380,7 +390,7 @@ void CCorrespondenciaDlg::OnStnClickedSrespuesta()
 {
 	if(!m_szLinkRespuesta.IsEmpty()) {
 		
-		CCorrespondenciaDlg dlg(m_pConector,m_pUsuario3, GetParent(), m_szLinkRespuesta, !m_bEnviada);
+		CCorrespondenciaDlg dlg(m_pConector,m_pUsuario3, m_pParent, m_szLinkRespuesta, !m_bEnviada);
 		dlg.DoModal();
 	}
 }

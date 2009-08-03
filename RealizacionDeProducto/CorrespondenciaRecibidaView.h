@@ -13,6 +13,7 @@ protected:
 	virtual ~CCorrespondenciaRecibidaView();
 	enum {
 		query_correspondencia=1,
+		query_updatecorrespondencia,
 		query_usuarios,
 	};
 	DWORD		m_dwSelectedItem;

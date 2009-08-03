@@ -15,6 +15,7 @@ class CCorrespondenciaDlg : public CDialog
 	bool		m_bEnviada;
 	CArchivosID	m_pArchivos;
 	CUsuario3	*m_pUsuario3;
+	bool		m_bEstado;
 	CConectorFormView	*m_pParent;
 
 public:
@@ -31,7 +32,8 @@ public:
 		query_documentacion,
 		query_archivo,
 		query_destinatarios,
-		query_consecutivo
+		query_consecutivo,
+		query_respondido
 	};
 
 protected:

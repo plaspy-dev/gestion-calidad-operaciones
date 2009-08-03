@@ -197,49 +197,78 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 
 void CCorrespondenciaRecibidaView::UpdateCorrespondencia() {
 
-	OnColumnClick( NULL, NULL);
-	// CWaitCursor wait;
-	//m_TLResultados.SetMessageLista("Cargando correspondencia");
-	//HTREELISTITEM item=m_TLResultados.GetSelectedItem();
-	//m_dwSelectedItem=0;
-	//if(item)
-	//	m_dwSelectedItem= m_TLResultados.GetItemData(item);
-	//if(m_CBUsuarios && m_CBUsuarios->GetCurSel()==-1)
-	//	return;
-	//m_pConector->KillQuery(query_correspondencia, this);
-	//m_TLResultados.DeleteAllItems();
-	//m_TLResultados.DeleteColumn(6);
-	//// columna que se ordeno
-	//CString query;
-	//CString toda;
-	//switch(AfxGetApp()->GetProfileInt("correspondencia", "ver", 0)) {
-	//	case 0:
-	//		toda=" AND correspondencia.enviada IS NULL ";
-	//		break;
-	//	case 1:
-	//		toda=" AND correspondencia.enviada IS NOT NULL ";
-	//		break;
-	//}
-	//CString buscar= m_EBuscar->GetEditText();
-	//if(!buscar.IsEmpty()) {
-	//	toda+=" AND (correspondencia.titulo LIKE '%" + buscar + "%' ";
-	//	toda+=" OR correspondencia.asunto LIKE '%" + buscar + "%'";
-	//	toda+=" OR correspondencia.destinatario LIKE '%" + buscar + "%'";
-	//	toda+=") ";
-	//}
-	//if(!m_CBUsuarios || m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel())!=0) {
-	//	CString temp;
-	//	temp.Format(" AND correspondencia.responsable='%d' ", m_CBUsuarios ? m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetID());
-	//	toda+=temp;
-	//}
-	//query= "SELECT correspondencia.id,correspondencia.fecha,IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central') AS contrato \
-	//	   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,respuesta.fecha AS repuesta,correspondencia.modificacion AS modificacion FROM correspondencia \
-	//	   LEFT JOIN contratos ON (contratos.id=correspondencia.contrato) \
-	//	   LEFT JOIN shared ON (shared.id=contratos.unidad) \
-	//	   LEFT JOIN entidades ON (entidades.id=contratos.cliente) \
-	//	   LEFT JOIN correspondencia AS respuesta ON (respuesta.id=correspondencia.respuesta) \
-	//	   WHERE (correspondencia.estado IS NULL OR correspondencia.estado!=-1) " + toda + " ORDER BY " + columna + " " + ordenar;
-	//m_pConector->Query(query, query_correspondencia, this);
+	CWaitCursor wait;
+	m_TLResultados.SetMessageLista("Cargando correspondencia");
+	HTREELISTITEM item=m_TLResultados.GetSelectedItem();
+	m_dwSelectedItem=0;
+	if(item)
+		m_dwSelectedItem= m_TLResultados.GetItemData(item);
+	if(m_CBUsuarios && m_CBUsuarios->GetCurSel()==-1)
+		return;
+
+	m_pConector->KillQuery(query_correspondencia, this);
+	m_pConector->KillQuery(query_updatecorrespondencia, this);
+	// columna que se ordeno
+	CString query,columna,ordenar;
+	switch(m_TLResultados.GetSortedColumn()) {
+		case 0:
+			columna="correspondencia.destinatario";
+			break;
+		case 1:
+			columna= "correspondencia.titulo";
+			break;
+		case 2:
+			columna="correspondencia.contrato";
+			break;
+		case 3:
+			columna="correspondencia.fecha";
+			break;
+		case 4:
+			columna="respuesta.fecha";
+			break;
+		case 5:
+			columna="correspondencia.enviada";
+			break;
+		case 6:
+			columna="correspondencia.estado";
+			break;
+	}
+	if(!m_TLResultados.GetAscendentSort())
+		ordenar= "DESC";
+	CString toda;
+	switch(AfxGetApp()->GetProfileInt("correspondencia", "ver", 0)) {
+		case 0:
+			toda=" AND correspondencia.enviada IS NULL ";
+			break;
+		case 1:
+			toda=" AND correspondencia.enviada IS NOT NULL ";
+			break;
+	}
+	CString buscar= m_EBuscar->GetEditText();
+	if(!buscar.IsEmpty()) {
+		toda+=" AND (correspondencia.titulo LIKE '%" + buscar + "%' ";
+		toda+=" OR correspondencia.asunto LIKE '%" + buscar + "%'";
+		toda+=" OR correspondencia.destinatario LIKE '%" + buscar + "%'";
+		toda+=") ";
+	}
+	if(!m_CBUsuarios || m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel())!=0) {
+		CString temp;
+		temp.Format(" AND (correspondencia.responsable='%d' OR correspondencia.responsable='%s')", m_CBUsuarios ? m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetID(), m_CBUsuarios ? m_CBUsuarios->GetItem(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetNombre());
+		toda+=temp;
+	}
+	if(m_dtModificacion.EsValido()) {
+		CString temp;
+		temp.Format(" AND correspondencia.modificacion>'%s'", m_dtModificacion.GetFormatoMysql(true, true));
+		toda+=temp;
+	}
+	query= "SELECT correspondencia.id,correspondencia.fecha,IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central') AS contrato \
+		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,respuesta.fecha AS repuesta,correspondencia.modificacion AS modificacion FROM correspondencia \
+		   LEFT JOIN contratos ON (contratos.id=correspondencia.contrato) \
+		   LEFT JOIN shared ON (shared.id=contratos.unidad) \
+		   LEFT JOIN entidades ON (entidades.id=contratos.cliente) \
+		   LEFT JOIN correspondencia AS respuesta ON (respuesta.respuesta=correspondencia.id) \
+		   WHERE (correspondencia.estado IS NULL OR correspondencia.estado!=-1) " + toda + " ORDER BY " + columna + " " + ordenar + " LIMIT " + AfxGetApp()->GetProfileString("correspondencia", "limite", "2000");
+	m_pConector->Query(query, query_updatecorrespondencia, this);
 }
 
 void CCorrespondenciaRecibidaView::OnArchivoNuevo() {
@@ -358,7 +387,7 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 	CMySQLMessage query(lParam);
 	switch(wParam) {
 		case QUERY_RESULT:
-			if(query.GetID()==query_correspondencia) {
+			if(query.GetID()==query_correspondencia || query.GetID()==query_updatecorrespondencia) {
 				
 				CMyTime fecha(query["fecha"]);
 				CMyTime respuesta(query["repuesta"]);
@@ -396,7 +425,11 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 						}
 						break;
 				}
-				item= m_TLResultados.InsertItem(query["destinatario"], item);
+				if(query.GetID()==query_updatecorrespondencia) {
+					item= m_TLResultados.InsertItem(query["destinatario"], item, TLI_FIRST); // lo ponemos de primera
+				} else {
+					item= m_TLResultados.InsertItem(query["destinatario"], item);
+				}
 				m_TLResultados.SetItemData(item, atoi(query["id"]));
 				m_TLResultados.SetItemText(item, query["titulo"], 1);
 				m_TLResultados.SetItemText(item, query["contrato"], 2);
@@ -410,7 +443,9 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 					CMyTime tiempo(query["modificacion"]);
 					if(tiempo>m_dtModificacion)
 						m_dtModificacion= tiempo;
-				} else m_dtModificacion.SetStringDateTime(query["modificacion"]);
+				} else {
+					m_dtModificacion.SetStringDateTime(query["modificacion"]);
+				}
 
 				if(m_dwSelectedItem==m_TLResultados.GetItemData(item)) 
 					m_TLResultados.SelectItem(item);
@@ -487,7 +522,9 @@ void CCorrespondenciaRecibidaView::OnVer() {
 	}
 
 	CCorrespondenciaDlg dlg(m_pConector,m_pUsuario3, this, temp, enviada);
-	if(dlg.DoModal()==IDOK || enviada) {
+	dlg.m_bEstado=strcmp(m_TLResultados.GetItemText(item, 5),"Si")==0;
+	if(dlg.DoModal()==IDOK || !dlg.m_bEstado) {
+		m_TLResultados.DeleteItem(m_TLResultados.GetSelectedItem());
 		UpdateCorrespondencia();
 	}
 }
@@ -516,7 +553,7 @@ void CCorrespondenciaRecibidaView::OnResponder() {
 	}
 
 	CCorrespondenciaDlg dlg(m_pConector, m_pUsuario3,this, "",enviada, temp);
-	if(dlg.DoModal()==IDOK || enviada) {
+	if(dlg.DoModal()==IDOK) {
 		UpdateCorrespondencia();
 	}
 }
@@ -562,6 +599,7 @@ void CCorrespondenciaRecibidaView::OnExpand( NMHDR* pNMHDR, LRESULT* pResult) {
 void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResult) {
 
 	CWaitCursor wait;
+	m_dtModificacion.m_status= COleDateTime::error; // reset al tiempo
 	m_TLResultados.SetMessageLista("Cargando correspondencia");
 	HTREELISTITEM item=m_TLResultados.GetSelectedItem();
 	m_dwSelectedItem=0;
@@ -571,6 +609,7 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		return;
 
 	m_pConector->KillQuery(query_correspondencia, this);
+	m_pConector->KillQuery(query_updatecorrespondencia, this);
 	m_TLResultados.DeleteAllItems();
 	m_TLResultados.DeleteColumn(6);
 	// columna que se ordeno
@@ -627,7 +666,7 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 	}
 	if(!m_CBUsuarios || m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel())!=0) {
 		CString temp;
-		temp.Format(" AND correspondencia.responsable='%d' ", m_CBUsuarios ? m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetID());
+		temp.Format(" AND (correspondencia.responsable='%d' OR correspondencia.responsable='%s')", m_CBUsuarios ? m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetID(), m_CBUsuarios ? m_CBUsuarios->GetItem(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetNombre());
 		toda+=temp;
 	}
 	query= "SELECT correspondencia.id,correspondencia.fecha,IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central') AS contrato \
@@ -635,7 +674,7 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		   LEFT JOIN contratos ON (contratos.id=correspondencia.contrato) \
 		   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 		   LEFT JOIN entidades ON (entidades.id=contratos.cliente) \
-		   LEFT JOIN correspondencia AS respuesta ON (respuesta.id=correspondencia.respuesta) \
+		   LEFT JOIN correspondencia AS respuesta ON (respuesta.respuesta=correspondencia.id) \
 		   WHERE (correspondencia.estado IS NULL OR correspondencia.estado!=-1) " + toda + " ORDER BY " + columna + " " + ordenar + " LIMIT " + AfxGetApp()->GetProfileString("correspondencia", "limite", "2000");
 	m_pConector->Query(query, query_correspondencia, this);
 	if(pResult)

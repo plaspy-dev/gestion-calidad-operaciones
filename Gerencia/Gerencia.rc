@@ -16,7 +16,7 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// English (U.S.) resources
+// Inglés (Estados Unidos) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
 #ifdef _WIN32
@@ -123,18 +123,55 @@ BEGIN
 END
 #endif    // APSTUDIO_INVOKED
 
-#endif    // English (U.S.) resources
+#endif    // Inglés (Estados Unidos) resources
 /////////////////////////////////////////////////////////////////////////////
 
 
 /////////////////////////////////////////////////////////////////////////////
-// Spanish (Colombia) resources
+// Español (Colombia) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ESO)
 #ifdef _WIN32
 LANGUAGE LANG_SPANISH, SUBLANG_SPANISH_COLOMBIA
 #pragma code_page(1252)
 #endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_FLUJODECAJAVIEW DIALOGEX 0, 0, 251, 166
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_DDESDE,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,33,7,66,15
+    CONTROL         "",IDC_DHASTA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,125,7,66,15
+    PUSHBUTTON      "Generar",IDC_BGENERAR,194,7,50,14
+    CONTROL         "",IDC_LRESULTADO,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,25,237,134
+    LTEXT           "Desde",IDC_STATIC,7,10,21,8
+    LTEXT           "Hasta",IDC_STATIC,102,10,20,8
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_FLUJODECAJAVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 244
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 159
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
 
 #ifdef APSTUDIO_INVOKED
 /////////////////////////////////////////////////////////////////////////////
@@ -174,7 +211,7 @@ END
 
 #endif    // APSTUDIO_INVOKED
 
-#endif    // Spanish (Colombia) resources
+#endif    // Español (Colombia) resources
 /////////////////////////////////////////////////////////////////////////////
 
 

@@ -7,6 +7,7 @@ EXPORTS
 LoadFunciones3		@1
 RevisionPorLaDireccionView	@2
 CorrespondenciaRecibidaViewG	@3
+FlujoDeCajaView				@4
 
 ; Explicit exports can go here
 DllRegisterServer   @20 PRIVATE

@@ -58,6 +58,7 @@ BEGIN_MESSAGE_MAP(CMovimientoBancos, CConectorFormView)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
+	ON_MESSAGE(WM_CHANGEFACTURAS, OnChangeFacturas)
 END_MESSAGE_MAP()
 
 
@@ -112,21 +113,8 @@ void CMovimientoBancos::OnInitialUpdate()
 	m_pConector->Query(query.GetSelect("nReservado=7 AND (szReservado IS NULL OR szReservado!=-1)"), query_cuentas, this);
 
 	OnUpdateContratos(0,0);
+	OnUpdateContratos(0, 0);
 
-	CQuery cheques("cheque");
-
-	cheques+="id";
-	cheques+="contrato";
-	cheques+="fecha";
-	cheques+="cuenta";
-	cheques+="concepto";
-	cheques+="cheque";
-	cheques+="beneficiario";
-	cheques+="credito";
-	cheques+="debito";
-
-	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
-	m_pConector->Query(cheques.GetSelect("", "ORDER BY fecha ASC"), query_cheques, this);
 	m_BAceptar.SetWindowText("&Agregar");
 }
 
@@ -257,6 +245,7 @@ void CMovimientoBancos::OnBnClickedOk()
 	m_LCCheques.Items[pos][9]=CEditFloat::GetFormatNumber(valor);
 
 	OnBnClickedCancel();
+	((CMDIFrameWndXP *)AfxGetMainWnd())->SendMessageBroadCast(WM_CHANGEFACTURAS, NULL, (LPARAM)this);
 }
 
 void CMovimientoBancos::OnBnClickedCancel()
@@ -460,3 +449,26 @@ void CMovimientoBancos::OnFileSendMailRange(UINT id) {
 	}
 }
 
+LRESULT CMovimientoBancos::OnChangeFacturas(WPARAM wParam, LPARAM lParam) {
+
+	if(lParam!=(LPARAM)this) {
+
+		m_LCCheques.DeleteAllItems();
+
+		CQuery cheques("cheque");
+
+		cheques+="id";
+		cheques+="contrato";
+		cheques+="fecha";
+		cheques+="cuenta";
+		cheques+="concepto";
+		cheques+="cheque";
+		cheques+="beneficiario";
+		cheques+="credito";
+		cheques+="debito";
+
+		m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
+		m_pConector->Query(cheques.GetSelect("", "ORDER BY fecha ASC"), query_cheques, this);
+	}
+	return 0;
+}

@@ -4,6 +4,7 @@
 #include "stdafx.h"
 #include "Gerencia.h"
 # include "RevisionPorLaDireccionView.h"
+#include "FlujoDeCajaView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -97,6 +98,7 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	new CDynLinkLibrary(GerenciaDLL);
 	(*funciones).Add("RevisionPorLaDireccionView");
 	(*funciones).Add("CorrespondenciaRecibidaViewG");
+	(*funciones).Add("FlujoDeCajaView");
 	return 1;
 }
 __declspec(dllexport) CMultiDocTemplateXP *CorrespondenciaRecibidaViewG(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent) {
@@ -130,6 +132,23 @@ __declspec(dllexport) CMultiDocTemplateXP *RevisionPorLaDireccionView(CString *s
 	return pDocTemplate;
 }
 
+__declspec(dllexport) CMultiDocTemplateXP *FlujoDeCajaView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CFlujoDeCajaView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CFlujoDeCajaView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Flujo de caja";
+	*parent= "Gerencia";
+	return pDocTemplate;
+}
 
 //__declspec(dllexport) CMultiDocTemplateXP *(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
 //{
@@ -145,6 +164,6 @@ __declspec(dllexport) CMultiDocTemplateXP *RevisionPorLaDireccionView(CString *s
 //		RUNTIME_CLASS(C));
 //	pApp->AddDocTemplate(pDocTemplate);
 //	*strLabel = "";
-//	*parent= "Gestión de recursos humanos";
+//	*parent= "Gerencia";
 //	return pDocTemplate;
 //}

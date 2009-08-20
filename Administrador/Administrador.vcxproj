@@ -73,7 +73,7 @@
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>false</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
-    </ClCompile>
+    <ForcedIncludeFiles>$(ProjectDir)resource.h;%(ForcedIncludeFiles)</ForcedIncludeFiles></ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <Culture>0x0409</Culture>
@@ -112,7 +112,7 @@
       <AdditionalIncludeDirectories>$(SolutionDir)compat;$(ProjectDir);$(SolutionDir)vendor\include;$(MySqlSdkDir);$(MySqlSdkDir)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>false</MultiProcessorCompilation>
       <ProcessorNumber>4</ProcessorNumber>
-    </ClCompile>
+    <ForcedIncludeFiles>$(ProjectDir)resource.h;%(ForcedIncludeFiles)</ForcedIncludeFiles></ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <Culture>0x0409</Culture>

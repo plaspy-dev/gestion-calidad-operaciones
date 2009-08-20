@@ -469,8 +469,7 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				m_LCCostosPrevios.SetItemData(pos, atoi(query["id"]));
 				OnEditLista(MAKEWPARAM(pos, 0),m_LCCostosPrevios.GetDlgCtrlID());
 			} else if(query.GetID()==query_recursoshumanos) {
-
-				
+	
 				int pos= m_LCRecursosHumanos.AddItem(query["codigo"]);
 				m_LCRecursosHumanos.SetItemText(pos, 1,query["numero"]);
 				m_LCRecursosHumanos.SetItemText(pos, 2, query["item"]);
@@ -909,12 +908,14 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLvarios(NMHDR *pNMHDR, LRESULT
 	CString temp;
 	int col= item->iSubItem;
 	int row= item->iItem;
+	double valor;
 
 	temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCVarios.GetItemText(row, 5)))*atof(CEditFloat::GetNormal(m_LCVarios.GetItemText(row, 4))));
 	m_LCVarios.SetItemText(row, 6, CEditFloat::GetFormatNumber(temp));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4))))
-		temp.Format("%lf", atof(temp)/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)))*100);
+	valor= atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)));
+	if(valor)
+		temp.Format("%lf", atof(temp)/valor*100);
 	else temp="";
 	m_LCVarios.SetItemText(row, 3, CEditFloat::GetFormatNumber(temp));
 
@@ -925,8 +926,9 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLvarios(NMHDR *pNMHDR, LRESULT
 	temp.Format("%lf", total);
 	m_LCSubtotal.SetItemText(2, 4, CEditFloat::GetFormatNumber(temp));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4))))
-		temp.Format("%lf", atof(temp)/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)))*100);
+	valor= atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)));
+	if(valor)
+		temp.Format("%lf", atof(temp)/valor*100);
 	else temp="";
 	m_LCSubtotal.SetItemText(2, 3, CEditFloat::GetFormatNumber(temp));
 
@@ -939,6 +941,7 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLPresupuesto(NMHDR *pNMHDR, LR
 	CString temp;
 	int col= item->iSubItem;
 	int row= item->iItem;
+	double valor;
 
 	temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(1, 1)))* atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(1, 3)))/100);		
 	m_LCPresupuesto.SetItemText(1, 4, CEditFloat::GetFormatNumber(temp));
@@ -957,8 +960,9 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLPresupuesto(NMHDR *pNMHDR, LR
 
 	m_LCPresupuesto.SetItemText(6, 3, m_LCPresupuesto.GetItemText(1, 3));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(3, 4))))
-		temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(7, 4)))/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(3, 4))));
+	valor= atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(3, 4)));
+	if(valor)
+		temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(7, 4)))/valor);
 	else temp="";
 	m_LCPresupuesto.SetItemText(7, 2, CEditFloat::GetFormatNumber(temp));
 
@@ -971,8 +975,9 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLPresupuesto(NMHDR *pNMHDR, LR
 	temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(14, 3)))+atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(15, 3)))+atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(16, 3))));
 	m_LCPresupuesto.SetItemText(13, 4, CEditFloat::GetFormatNumber(temp));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(11, 3))))
-		temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(13, 4)))/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(11, 3)))*100);
+	valor=atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(11, 3)));
+	if(valor)
+		temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(13, 4)))/valor*100);
 	else temp="";
 	m_LCPresupuesto.SetItemText(13, 2, CEditFloat::GetFormatNumber(temp));
 
@@ -988,16 +993,18 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLPresupuesto(NMHDR *pNMHDR, LR
 	temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(11, 3)))-atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(13, 4))));
 	m_LCPresupuesto.SetItemText(17, 4, CEditFloat::GetFormatNumber(temp));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(11, 3))))
-		temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(17, 4)))/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(11, 3)))*100);
+	valor= atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(11, 3)));
+	if(valor)
+		temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(17, 4)))/valor*100);
 	else temp="";
 	m_LCPresupuesto.SetItemText(17, 2, CEditFloat::GetFormatNumber(temp));
 
 	temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(19, 3)))+atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(20, 3))));
 	m_LCPresupuesto.SetItemText(18, 4, CEditFloat::GetFormatNumber(temp));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(11, 3))))
-		temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(18, 4)))/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(11, 3)))*100);
+	valor= atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(11, 3)));
+	if(valor)
+		temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(18, 4)))/valor*100);
 	else temp="";
 	m_LCPresupuesto.SetItemText(18, 2, CEditFloat::GetFormatNumber(temp));
 
@@ -1031,12 +1038,14 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLCostosPrevios(NMHDR *pNMHDR, 
 	CString temp;
 	int col= item->iSubItem;
 	int row= item->iItem;
+	double valor;
 
 	temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCCostosPrevios.GetItemText(row, 6)))*atof(CEditFloat::GetNormal(m_LCCostosPrevios.GetItemText(row, 5))));
 	m_LCCostosPrevios.SetItemText(row, 7, CEditFloat::GetFormatNumber(temp));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4))))
-		temp.Format("%lf", atof(temp)/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)))*100);
+	valor= atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)));
+	if(valor)
+		temp.Format("%lf", atof(temp)/valor*100);
 	else temp="";
 	m_LCCostosPrevios.SetItemText(row, 4, CEditFloat::GetFormatNumber(temp));
 
@@ -1047,8 +1056,9 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLCostosPrevios(NMHDR *pNMHDR, 
 	temp.Format("%lf", total);
 	m_LCSubtotal.SetItemText(0, 4, CEditFloat::GetFormatNumber(temp));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4))))
-		temp.Format("%lf", atof(temp)/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)))*100);
+	valor=atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)));
+	if(valor)
+		temp.Format("%lf", atof(temp)/valor*100);
 	else temp="";
 	m_LCSubtotal.SetItemText(0, 3, CEditFloat::GetFormatNumber(temp));
 
@@ -1061,12 +1071,14 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLPersonal(NMHDR *pNMHDR, LRESU
 	CString temp;
 	int col= item->iSubItem;
 	int row= item->iItem;
+	double valor;
 
 	temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCRecursosHumanos.GetItemText(row, 7)))*atof(CEditFloat::GetNormal(m_LCRecursosHumanos.GetItemText(row, 6)))/100*atof(CEditFloat::GetNormal(m_LCRecursosHumanos.GetItemText(row, 5))));
 	m_LCRecursosHumanos.SetItemText(row, 8, CEditFloat::GetFormatNumber(temp));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4))))
-		temp.Format("%lf", atof(temp)/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)))*100);
+	valor= atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)));
+	if(valor)
+		temp.Format("%lf", atof(temp)/valor*100);
 	else temp="";
 	m_LCRecursosHumanos.SetItemText(row, 4, CEditFloat::GetFormatNumber(temp));
 
@@ -1077,8 +1089,9 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLPersonal(NMHDR *pNMHDR, LRESU
 	temp.Format("%lf", total);
 	m_LCSubtotal.SetItemText(1, 4, CEditFloat::GetFormatNumber(temp));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4))))
-		temp.Format("%lf", atof(temp)/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)))*100);
+	valor=atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)));
+	if(valor)
+		temp.Format("%lf", atof(temp)/valor*100);
 	else temp="";
 	m_LCSubtotal.SetItemText(1, 3, CEditFloat::GetFormatNumber(temp));
 
@@ -1091,12 +1104,14 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLAIU(NMHDR *pNMHDR, LRESULT *p
 	CString temp;
 	int col= item->iSubItem;
 	int row= item->iItem;
+	double valor;
 
 	temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)))*atof(CEditFloat::GetNormal(m_LCAIU.GetItemText(row, 5)))/100);
 	m_LCAIU.SetItemText(row, 6, CEditFloat::GetFormatNumber(temp));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4))))
-		temp.Format("%lf", atof(temp)/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)))*100);
+	valor= atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)));
+	if(valor)
+		temp.Format("%lf", atof(temp)/valor*100);
 	else temp="";
 	m_LCAIU.SetItemText(row, 3, CEditFloat::GetFormatNumber(temp));
 
@@ -1107,8 +1122,9 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLAIU(NMHDR *pNMHDR, LRESULT *p
 	temp.Format("%lf", total);
 	m_LCResultados.SetItemText(0, 2,CEditFloat::GetFormatNumber(temp));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4))))
-		temp.Format("%lf", atof(temp)/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)))*100);
+	valor=atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)));
+	if(valor)
+		temp.Format("%lf", atof(temp)/valor*100);
 	else temp="";
 	m_LCResultados.SetItemText(0, 1, CEditFloat::GetFormatNumber(temp));
 
@@ -1126,13 +1142,45 @@ LRESULT CFactibilidadYRevisionView::OnEditLista(WPARAM wParam, LPARAM lParam) {
 	nm.iItem = HIWORD(wParam);
 	nm.iSubItem	= LOWORD(wParam);
 
-	return SendMessage(WM_NOTIFY, GetDlgCtrlID(), (LPARAM)&nm );	
+	LRESULT resultado=0;
+
+	switch(lParam) {
+
+		case IDC_LVARIOS:
+			OnLvnEndEditLabelLvarios((NMHDR *) &nm, &resultado);
+			break;
+		case IDC_LPRESUPUESTOOFICIAL:
+			OnLvnEndEditLabelLPresupuesto((NMHDR *) &nm, &resultado);
+			break;
+		case IDC_LCOSTOSPREVIOS:
+			OnLvnEndEditLabelLCostosPrevios((NMHDR *) &nm, &resultado);
+			break;
+		case IDC_LPERSONAL:
+			OnLvnEndEditLabelLPersonal((NMHDR *) &nm, &resultado);
+			break;
+		case IDC_LAIU:
+			OnLvnEndEditLabelLAIU((NMHDR *) &nm, &resultado);
+			break;
+		default:
+			ASSERT(FALSE);
+			break;
+	}
+	return resultado;
+	// return SendMessage(WM_NOTIFY, GetDlgCtrlID(), (LPARAM)&nm );	
 }
 
 void CFactibilidadYRevisionView::UpdateTotal() {
 
+	static int referencia= 0;
+
+	if(referencia>10) // ya se realizaron muchos chequeos en la llamada recursiva.
+		return;
+
+	referencia++;
+
 	CString temp;
 	double total=0;
+	double valor;
 
 	for(int i=0; i<m_LCSubtotal.GetItemCount(); i++) 
 		total+=atof(CEditFloat::GetNormal(m_LCSubtotal.GetItemText(i, 4)));
@@ -1140,8 +1188,9 @@ void CFactibilidadYRevisionView::UpdateTotal() {
 	temp.Format("%lf", total);
 	m_LCResultados.SetItemText(1, 2,CEditFloat::GetFormatNumber(temp));
 
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4))))
-		temp.Format("%lf", atof(temp)/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)))*100);
+	valor=atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)));
+	if(valor)
+		temp.Format("%lf", atof(temp)/valor*100);
 	else temp="";
 	m_LCResultados.SetItemText(1, 1, CEditFloat::GetFormatNumber(temp));
 
@@ -1166,8 +1215,9 @@ void CFactibilidadYRevisionView::UpdateTotal() {
 	bool change=false;
 	double utilidad= atof(CEditFloat::GetNormal(m_LCAIU.GetItemText(2, 6)))+chequeo;
 	double porcentaje= 0;
-	if(atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4))))
-		porcentaje=utilidad*100/atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)));
+	valor=atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)));
+	if(valor)
+		porcentaje=utilidad*100/valor;
 	temp.Format("%lf", porcentaje);
 	if(m_LCAIU.GetItemText(2, 5)!= CEditFloat::GetFormatNumber(porcentaje)) {
 
@@ -1183,8 +1233,9 @@ void CFactibilidadYRevisionView::UpdateTotal() {
 	temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCCostosPrevios.GetItemText(0, 7)))+ atof(CEditFloat::GetNormal(m_LCCostosPrevios.GetItemText(1, 7)))+atof(CEditFloat::GetNormal(m_LCCostosPrevios.GetItemText(5, 7)))+atof(CEditFloat::GetNormal(m_LCCostosPrevios.GetItemText(6, 7))));
 	m_LCResultados.SetItemText(7,2, CEditFloat::GetFormatNumber(temp));
 
-	if(change || (abs(chequeo)*100/utilidad)>0.01) 
+	if(change || (abs(chequeo)*100/utilidad)>0.02) 
 		OnEditLista(MAKEWPARAM(0, 2),m_LCAIU.GetDlgCtrlID());
+	referencia--;
 }
 
 void CFactibilidadYRevisionView::OnEnKillfocusEduracion()

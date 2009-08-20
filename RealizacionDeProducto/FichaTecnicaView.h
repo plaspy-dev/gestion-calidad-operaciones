@@ -17,6 +17,7 @@ protected:
 	CString m_szID;
 	CString m_szDetalleID;
 	CString m_szTiemposID;
+	CString	m_szOldFactibilidad;
 
 	enum {
 		query_contrato=1,
@@ -30,6 +31,7 @@ protected:
 		query_adiciones,
 		query_file,
 		query_suspenciones,
+		query_factibilidad,
 	};
 
 public:
@@ -125,6 +127,11 @@ protected:
 	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
+public:
+	CEditXP m_EFactibilidad;
+	CButtonXP m_BFiltrarFactibilidad;
+	afx_msg void OnEnKillfocusEfactibilidad();
+	afx_msg void OnBnClickedBfiltrarfactibiliada();
 };
 
 

@@ -16,6 +16,7 @@ class CCorrespondenciaDlg : public CDialog
 	CArchivosID	m_pArchivos;
 	CUsuario3	*m_pUsuario3;
 	bool		m_bEstado;
+	CString		m_szConsecutivo;
 	CConectorFormView	*m_pParent;
 
 public:

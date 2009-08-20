@@ -16,7 +16,7 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// English (U.S.) resources
+// Inglés (Estados Unidos) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
 #ifdef _WIN32
@@ -62,12 +62,12 @@ BEGIN
     END
 END
 
-#endif    // English (U.S.) resources
+#endif    // Inglés (Estados Unidos) resources
 /////////////////////////////////////////////////////////////////////////////
 
 
 /////////////////////////////////////////////////////////////////////////////
-// Spanish (Colombia) resources
+// Español (Colombia) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ESO)
 #ifdef _WIN32
@@ -119,14 +119,15 @@ END
 // Dialog
 //
 
-IDD_DLISTADO DIALOGEX 0, 0, 316, 174
-STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+IDD_DLISTADO DIALOGEX 0, 0, 309, 166
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_MAXIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+EXSTYLE WS_EX_WINDOWEDGE
 CAPTION "Dialog"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
-    DEFPUSHBUTTON   "Aceptar",IDOK,205,152,50,14
-    PUSHBUTTON      "Cancelar",IDCANCEL,259,152,50,14
-    CONTROL         "",IDC_LLISTADO,"SysListView32",LVS_REPORT | LVS_SHOWSELALWAYS | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,7,7,302,143
+    DEFPUSHBUTTON   "Aceptar",IDOK,202,148,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,256,148,50,14
+    CONTROL         "",IDC_LLISTADO,"SysListView32",LVS_REPORT | LVS_SHOWSELALWAYS | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,4,3,302,143
 END
 
 IDD_FICHATECNICADOCUMENTODLG DIALOGEX 0, 0, 195, 98
@@ -148,7 +149,7 @@ BEGIN
     PUSHBUTTON      "",IDC_SARCHIVO,50,25,109,14
 END
 
-#endif    // Spanish (Colombia) resources
+#endif    // Español (Colombia) resources
 /////////////////////////////////////////////////////////////////////////////
 
 

@@ -57,7 +57,7 @@ BOOL CFiltroFichaTecnicaDlg::OnInitDialog()
 
 	CResizableDialog::OnInitDialog();
 
-	m_LCContratos.SetExtendedStyle(LVS_EX_GRIDLINES);
+	m_LCContratos.SetExtendedStyle(LVS_EX_GRIDLINES | LVS_EX_FULLROWSELECT);
 	m_LCContratos.AddColumn("Contrato");
 	m_LCContratos.AddColumn("Objeto");
 	m_LCContratos.Mensaje="Cargando contratos";

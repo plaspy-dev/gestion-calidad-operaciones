@@ -14,6 +14,7 @@
 #include "FichaTecnicaDocumentoDlg.h"
 
 # define WM_CHANGECONTRATOS				WM_USER+1500
+# define WM_CHANGEFACTURAS				WM_USER+1501
 
 # define ID_FILE_SAVE_AS_EXCEL			32781
 # define ID_FILE_SAVE_AS_PDF			32782

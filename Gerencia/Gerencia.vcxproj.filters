@@ -15,6 +15,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="FlujoDeCajaView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="Gerencia.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -34,6 +37,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="FlujoDeCajaView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Gerencia.h">
       <Filter>Header Files</Filter>
     </ClInclude>

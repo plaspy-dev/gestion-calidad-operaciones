@@ -6,26 +6,26 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\Acciones preventivas">
-      <UniqueIdentifier>{bb17e9cc-6f08-4231-bf72-25de6902d3ba}</UniqueIdentifier>
+      <UniqueIdentifier>{c4d55033-52e5-4469-8f3e-a9882e3a991f}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Acta de comite">
-      <UniqueIdentifier>{dcf21737-bbe2-4bf5-ad02-15eaa7a4558f}</UniqueIdentifier>
+      <UniqueIdentifier>{0f2269be-5f91-47cd-beca-ad75ceceb7c7}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\indicadores de gestion">
-      <UniqueIdentifier>{922b8e7b-1eb5-4893-9e4a-782288fb0b75}</UniqueIdentifier>
+      <UniqueIdentifier>{fa9e7bd6-8fe7-4210-bb26-52f88c645910}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\Acciones preventivas">
-      <UniqueIdentifier>{ff67ead0-f820-42c3-a3f4-3e0d5c2ec73c}</UniqueIdentifier>
+      <UniqueIdentifier>{24d1aaa3-9e0f-4b58-bb99-bd405fc59ff7}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\Acta de comite">
-      <UniqueIdentifier>{4b15e51f-f9e4-4d30-b17e-74a0b5df5b6b}</UniqueIdentifier>
+      <UniqueIdentifier>{6a64a301-3214-42bd-90a1-6cf2b800c58c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\indicadores de gestion">
-      <UniqueIdentifier>{65d2b5cd-fd4f-4593-a43a-91e905bbdfab}</UniqueIdentifier>
+      <UniqueIdentifier>{0b67f911-99ec-4b36-81f2-91244c9245d7}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>

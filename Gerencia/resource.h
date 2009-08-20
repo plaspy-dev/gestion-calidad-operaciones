@@ -3,7 +3,6 @@
 // Used by Gerencia.rc
 //
 #define IDP_SOCKETS_INIT_FAILED         101
-#define IDD_REVISIONPORLADIRECCIONVIEW  6101
 #define IDC_ENUMERO                     1000
 #define IDC_BACEPTAR                    1016
 #define IDC_BCANCELAR                   1017
@@ -21,6 +20,13 @@
 #define IDC_EINDICADORES                1284
 #define IDC_LACCIONES                   1287
 #define IDC_EFORTALEZAS                 1292
+#define IDD_REVISIONPORLADIRECCIONVIEW  6101
+#define IDD_FLUJODECAJAVIEW             8000
+#define IDC_DDESDE                      8000
+#define IDC_DHASTA                      8001
+#define IDC_BUTTON1                     8002
+#define IDC_BGENERAR                    8002
+#define IDC_LRESULTADO                  8003
 
 // Next default values for new objects
 // 
@@ -28,7 +34,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        8000
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         8000
-#define _APS_NEXT_SYMED_VALUE           8000
+#define _APS_NEXT_CONTROL_VALUE         8004
+#define _APS_NEXT_SYMED_VALUE           8001
 #endif
 #endif

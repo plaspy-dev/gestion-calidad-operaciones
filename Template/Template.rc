@@ -13,7 +13,7 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// Spanish (Colombia) resources
+// Español (Colombia) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ESO)
 #ifdef _WIN32
@@ -230,8 +230,8 @@ END
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,5,3,1
- PRODUCTVERSION 1,5,3,1
+ FILEVERSION 1,6,3,1
+ PRODUCTVERSION 1,6,3,1
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -248,12 +248,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "SDG (Software Developers Group)"
             VALUE "FileDescription", "Sistema Obra"
-            VALUE "FileVersion", "1.5.3.1"
+            VALUE "FileVersion", "1.6.3.1"
             VALUE "InternalName", "Template.exe"
             VALUE "LegalCopyright", "SDG (c). Reservados todos los derechos."
             VALUE "OriginalFilename", "OrganizationExample17.exe"
             VALUE "ProductName", "Sistema Obra"
-            VALUE "ProductVersion", "1.5.3.1"
+            VALUE "ProductVersion", "1.6.3.1"
         END
     END
     BLOCK "VarFileInfo"
@@ -398,7 +398,7 @@ BEGIN
     ID_FILE_SEND_MAIL_EXCEL "Envia el documento adjunto en formato de Microsoft Excel"
 END
 
-#endif    // Spanish (Colombia) resources
+#endif    // Español (Colombia) resources
 /////////////////////////////////////////////////////////////////////////////
 
 

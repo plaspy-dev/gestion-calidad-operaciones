@@ -5,6 +5,7 @@
 #include "financiero.h"
 #include "CuentasPorView.h"
 # include "CuentaPorDlg.h"
+# include "../comun/comun.h"
 
 # define IDC_TCUENTASPOR			1001
 # define ID_CUENTASPORPAGAR_TOOLBAR	3245
@@ -51,6 +52,7 @@ BEGIN_MESSAGE_MAP(CCuentasPorView, CConectorFormView)
 	ON_COMMAND(2001, OnEliminar)
 	ON_COMMAND(2000, OnVer)
 	ON_WM_SIZE()
+	ON_MESSAGE(WM_CHANGEFACTURAS, OnChangeFacturas)
 END_MESSAGE_MAP()
 
 
@@ -294,7 +296,7 @@ void CCuentasPorView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResult) {
 
 	CWaitCursor wait;
 	m_pConector->KillQuery(query_cuentas,this);
-	m_TLResultados.SetMessageLista("Cargando correspondencia");
+	m_TLResultados.SetMessageLista("Cargando cuentas");
 	HTREELISTITEM item=m_TLResultados.GetSelectedItem();
 	m_dwSelectedItem=0;
 	if(item)
@@ -369,8 +371,10 @@ void CCuentasPorView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResult) {
 void CCuentasPorView::OnFileNew() {
 
 	CCuentaPorDlg dlg(m_pConector, m_pUsuario3,this, AfxGetApp()->GetProfileInt("cuentaspor", "nueva", 4200)==4200);
-	if(dlg.DoModal()==IDOK)
+	if(dlg.DoModal()==IDOK) {
 		OnColumnClick( NULL, NULL);
+		((CMDIFrameWndXP *)AfxGetMainWnd())->SendMessageBroadCast(WM_CHANGEFACTURAS, NULL, (LPARAM)this);
+	}
 }
 
 void CCuentasPorView::OnCuentasPorPagar() {
@@ -546,8 +550,10 @@ void CCuentasPorView::OnVer() {
 	}
 
 	CCuentaPorDlg dlg(m_pConector, m_pUsuario3, this, cobrar, temp);
-	if(dlg.DoModal()==IDOK)
+	if(dlg.DoModal()==IDOK) {
+		((CMDIFrameWndXP *)AfxGetMainWnd())->SendMessageBroadCast(WM_CHANGEFACTURAS, NULL, (LPARAM)this);
 		OnColumnClick( NULL, NULL);
+	}
 }
 
 void CCuentasPorView::OnSize(UINT nType, int cx, int cy)
@@ -588,4 +594,12 @@ void CCuentasPorView::OnActivateView(BOOL bActivate, CView* pActivateView, CView
 		main->m_wndRibbonBar.RedrawWindow();
 	}
 	CConectorFormView::OnActivateView(bActivate, pActivateView, pDeactiveView);
+}
+
+LRESULT CCuentasPorView::OnChangeFacturas(WPARAM wParam, LPARAM lParam) {
+
+	if(lParam!=(LPARAM)this) {
+		OnColumnClick( NULL, NULL);
+	}
+	return 0;
 }

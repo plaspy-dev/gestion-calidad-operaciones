@@ -14,7 +14,7 @@ IMPLEMENT_DYNCREATE(CFacturaView, CConectorFormView)
 CFacturaView::CFacturaView()
 	: CConectorFormView(CFacturaView::IDD)
 {
-
+	m_bEliminado=false;
 }
 
 CFacturaView::~CFacturaView()
@@ -77,6 +77,7 @@ BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 	ON_CBN_SELCHANGE(IDC_CIVA, &CFacturaView::OnCbnSelchangeCiva)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
+	ON_MESSAGE(WM_CHANGEFACTURAS, OnChangeFacturas)
 END_MESSAGE_MAP()
 
 
@@ -106,7 +107,7 @@ void CFacturaView::OnInitialUpdate()
 
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
-	m_LCConcepto.SetEdit(m_LCConcepto.AddColumn("Concepto", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
+	m_LCConcepto.SetEdit(m_LCConcepto.AddColumn("Concepto", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200)*2), CListCtrlXP::tipocol_textomultiline);
 	((CEditFloat *)m_LCConcepto.SetEdit(m_LCConcepto.AddColumn("Valor", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double))->EnableMinus();
 
 	m_LCConcepto.Mensaje="No hay conceptos";
@@ -177,6 +178,7 @@ void CFacturaView::Clean() {
 	m_ESubtotal.Number="";
 	m_EIVA.Number="";
 	m_ETotal.Number="";
+	m_bEliminado=false;
 }
 
 LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -293,13 +295,17 @@ void CFacturaView::OnBnClickedBmenos()
 			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
 		}
-		
+
 		CString temp;
 		temp.Format("DELETE FROM facturaitems WHERE id='%d'", m_LCConcepto.GetItemData(m_LCConcepto.SelectedIndex));
 		m_pConector->Query(temp);
 		m_pConector->Query(InsertModification(m_szCurrentID));
+		m_bEliminado=true;
 	}
 	m_LCConcepto.DeleteItem(m_LCConcepto.SelectedIndex);
+	if(m_bEliminado) {
+		OnBnClickedOk();
+	}
 	
 	NMITEMACTIVATE item;
 	item.iItem= 0;
@@ -379,7 +385,6 @@ void CFacturaView::OnBnClickedOk()
 		m_pConector->Query(cuenta.GetUpdate(m_szCurrentID));
 	}
 
-
 	for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {
 		
 		CQuery items("facturaitems");
@@ -394,7 +399,18 @@ void CFacturaView::OnBnClickedOk()
 		}
 	}
 
-	OnBnClickedCancel();
+	((CMDIFrameWndXP *)AfxGetMainWnd())->SendMessageBroadCast(WM_CHANGEFACTURAS, NULL, (LPARAM)this);
+	if(!m_bEliminado)
+		OnBnClickedCancel();
+	m_bEliminado=false;
+}
+
+LRESULT CFacturaView::OnChangeFacturas(WPARAM wParam, LPARAM lParam) {
+
+	if(lParam!=(LPARAM)this) {
+
+	}
+	return 0;
 }
 
 void CFacturaView::OnDestroy()

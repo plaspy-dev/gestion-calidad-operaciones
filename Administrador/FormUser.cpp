@@ -157,7 +157,7 @@ void CFormUser::AgregarUsuario(CUsuario *usuario, CString passwd) {
 	if( metodo.IsEmpty())
 		return;
 
-	if( !passwd.IsEmpty()) // realizar grant con contrasena
+	if( !passwd.IsEmpty() && passwd!="-1") // realizar grant con contrasena
 		realpasswd.Format(" IDENTIFIED BY '%s' ", passwd);
 	// o simplemente grant sencillo
 

@@ -15,6 +15,7 @@ class CFacturaView : public CConectorFormView
 	CHtmlPrint		m_pHtmlPrint;
 	CString		m_szNIT;
 	CString		m_szNombreCliente;
+	bool		m_bEliminado;
 
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
@@ -85,6 +86,7 @@ public:
 	afx_msg void OnCbnSelchangeCiva();
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
 	CDateTimeCtrl m_DTVencimiento;
+	LRESULT OnChangeFacturas(WPARAM wParam, LPARAM lParam);
 };
 
 

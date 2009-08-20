@@ -53,6 +53,7 @@ BOOL CFiltroDlg::OnInitDialog()
 
 	CResizableDialog::OnInitDialog();
 	m_LCListado.Mensaje="Cargando elementos";
+	m_LCListado.SetExtendedStyle(LVS_EX_GRIDLINES | LVS_EX_FULLROWSELECT);
 	SetWindowText(m_szTitulo);
 	m_pConector->Query(m_szQuery, 1, this);
 	m_szTitulo.Empty();

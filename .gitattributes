@@ -72,3 +72,4 @@
 "/comun/include/hpdf_objects.h" -text
 "/comun/include/hpdf_page_label.h" -text
 "/comun/include/hpdf_types.h" -text
+/comun/include/hpdf_version.h -text

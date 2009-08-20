@@ -67,6 +67,8 @@ void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMENOSSUSPENCIONES, m_BMenosSuspenciones);
 	DDX_Control(pDX, IDC_EDIRECTORPROYECTO, m_EDirectorProyecto);
 	DDX_Control(pDX, IDC_ENUMEROCONTRATO, m_ENumeroContrato);
+	DDX_Control(pDX, IDC_EFACTIBILIDAD, m_EFactibilidad);
+	DDX_Control(pDX, IDC_BFILTRARFACTIBILIADA, m_BFiltrarFactibilidad);
 }
 
 BEGIN_MESSAGE_MAP(CFichaTecnicaView, CConectorFormView)
@@ -115,6 +117,8 @@ BEGIN_MESSAGE_MAP(CFichaTecnicaView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
+	ON_EN_KILLFOCUS(IDC_EFACTIBILIDAD, &CFichaTecnicaView::OnEnKillfocusEfactibilidad)
+	ON_BN_CLICKED(IDC_BFILTRARFACTIBILIADA, &CFichaTecnicaView::OnBnClickedBfiltrarfactibiliada)
 END_MESSAGE_MAP()
 
 
@@ -251,6 +255,7 @@ void CFichaTecnicaView::OnBnClickedOk()
 	contrato["final"]= tiempo.GetFormatoMysql();
 	contrato["valor"]= m_EValor.Number;
 	contrato["director"]= m_EDirectorProyecto.Text;
+	contrato["factibilidad"]= m_EFactibilidad.Text;
 	
 	if(m_szID.IsEmpty()) { // nuevo
 		CStringArray valores;
@@ -423,6 +428,7 @@ void CFichaTecnicaView::OnBnClickedCancel()
 void CFichaTecnicaView::Clean() {
 
 	m_szID="";
+	m_szOldFactibilidad="";
 	m_szDetalleID="";
 	m_szTiemposID="";
 	m_EObjeto.Text="";
@@ -447,6 +453,7 @@ void CFichaTecnicaView::Clean() {
 	m_EObservacionesGeneral.Text="";
 	m_CBCliente.Text="";
 	m_EAno.Text="";
+	m_EFactibilidad.Text="";
 
 	// tiempos
 	m_DTActaInicio.SetTime(tiempo);
@@ -494,8 +501,12 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EValor.Number= query["valor"];
 				m_EDirectorProyecto.Text= query["director"];
 				m_ENumeroContrato.Text=query["numero"];
+				m_EFactibilidad.Text=query["factibilidad"];
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
-				
+
+				if(m_EObjeto.Text.IsEmpty())
+					OnEnKillfocusEfactibilidad();
+				else m_szOldFactibilidad= m_EFactibilidad.Text;
 				
 				CQuery detalle("datos_generales_contrato");
 				detalle+="plazo";
@@ -652,6 +663,8 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				} else {
 					AfxGetApp()->EndWaitCursor();
 				}
+			} else if(query.GetID()==query_factibilidad) {
+				m_EObjeto.Text=query["objeto"];
 			}
 			break;
 		case QUERY_EMPTY:
@@ -688,6 +701,7 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 void CFichaTecnicaView::OnDestroy()
 {
 	m_ENumero.Text="";
+	m_EFactibilidad.Text="";
 	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
 		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
 		delete info;
@@ -715,6 +729,7 @@ void CFichaTecnicaView::OnEnKillfocusEcontrato()
 	query+="ano";
 	query+="director";
 	query+="numero";
+	query+="factibilidad";
 	m_pConector->Query(query.GetSelect("id=" + m_szNumero), query_contrato, this);
 }
 
@@ -1096,4 +1111,40 @@ void CFichaTecnicaView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
+}
+
+void CFichaTecnicaView::OnEnKillfocusEfactibilidad()
+{
+	CString temp= m_EFactibilidad.Text;
+	if(temp==m_szOldFactibilidad || temp.IsEmpty())
+		return;
+	m_szOldFactibilidad= temp;
+
+	CQuery query("factibilidad");
+
+	query["objeto"]="factibilidad.objeto";
+	// query["entidad"]=".entidad";
+	
+	m_pConector->Query(query.GetSelect("factibilidad.id='" + m_szOldFactibilidad+ "'"), query_factibilidad, this);
+}
+
+void CFichaTecnicaView::OnBnClickedBfiltrarfactibiliada()
+{
+
+	if(m_EObjeto.Text.IsEmpty()) {
+		this->SetError("Por favor ingrese una parte del objeto", &m_EObjeto, 2);
+		return;
+	}
+	CQuery query("factibilidad");
+
+	query["Número"]="id";
+	query["Objeto"]="objeto";
+
+	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect("objeto LIKE '%" + m_EObjeto.Text + "%'"), "Objeto " + m_EObjeto.Text);
+	if(dlg) {
+		m_szOldFactibilidad="";
+		m_EFactibilidad.Text= dlg->GetSeleccion();
+		OnEnKillfocusEfactibilidad();
+		delete dlg;
+	}
 }

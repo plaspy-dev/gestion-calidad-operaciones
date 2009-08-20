@@ -388,7 +388,7 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 	switch(wParam) {
 		case QUERY_RESULT:
 			if(query.GetID()==query_correspondencia || query.GetID()==query_updatecorrespondencia) {
-				
+
 				CMyTime fecha(query["fecha"]);
 				CMyTime respuesta(query["repuesta"]);
 				HTREELISTITEM item= NULL;
@@ -426,7 +426,26 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 						break;
 				}
 				if(query.GetID()==query_updatecorrespondencia) {
-					item= m_TLResultados.InsertItem(query["destinatario"], item, TLI_FIRST); // lo ponemos de primera
+					// toca buscarlo
+					HTREELISTITEM padre= item;
+					HTREELISTITEM parent=m_TLResultados.GetRootItem();
+					int id= atoi(query["id"]);
+
+					while(parent) {
+
+						item= m_TLResultados.GetChildItem(parent);
+						while(item) {
+							if(m_TLResultados.GetItemData(item)==id) {
+								m_TLResultados.DeleteItem(item);
+								break;
+							}
+							item= m_TLResultados.GetNextSiblingItem(item);
+						}
+						if(item)
+							break;
+						parent= m_TLResultados.GetNextSiblingItem(parent);
+					}
+					item= m_TLResultados.InsertItem(query["destinatario"], padre, TLI_FIRST); // lo ponemos de primera
 				} else {
 					item= m_TLResultados.InsertItem(query["destinatario"], item);
 				}
@@ -524,7 +543,7 @@ void CCorrespondenciaRecibidaView::OnVer() {
 	CCorrespondenciaDlg dlg(m_pConector,m_pUsuario3, this, temp, enviada);
 	dlg.m_bEstado=strcmp(m_TLResultados.GetItemText(item, 5),"Si")==0;
 	if(dlg.DoModal()==IDOK || !dlg.m_bEstado) {
-		m_TLResultados.DeleteItem(m_TLResultados.GetSelectedItem());
+		// m_TLResultados.DeleteItem(m_TLResultados.GetSelectedItem());
 		UpdateCorrespondencia();
 	}
 }
@@ -579,6 +598,8 @@ void CCorrespondenciaRecibidaView::OnRClickArbol( NMHDR* pNMHDR, LRESULT* pResul
 		menu.AppendMenu(MF_SEPARATOR);
 		menu.AppendMenu(MF_STRING, 2001, "&Eliminar");
 		menu.AppendMenu(MF_SEPARATOR);
+
+		menu.SetDefaultItem(2000);
 	}
 	
 	m_TLResultados.GetMenuContextual(&menu);

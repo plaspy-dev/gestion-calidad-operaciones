@@ -190,7 +190,7 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 	m_TLResultados.SetSortColumn(3, false);
 
 	if(m_pUsuario3->IsAdmin(this))
-		m_pConector->Query("SELECT id,nombre FROM usuario WHERE estado IS NULL OR estado!=-1", query_usuarios, this);
+		m_pConector->Query("SELECT id,nombre FROM usuario WHERE estado IS NULL OR estado!=-1 ORDER BY nombre", query_usuarios, this);
 
 	OnColumnClick( NULL, NULL);
 }
@@ -294,7 +294,7 @@ void CCorrespondenciaRecibidaView::OnVerChange(UINT id) {
 
 	AfxGetApp()->WriteProfileInt("correspondencia", "ver", id-4100);
 	OnColumnClick( NULL, NULL);
-	switch(AfxGetApp()->GetProfileInt("correspondencia", "ver", 0)) {
+	switch(id-4100) {
 		case 0:
 			m_BVer->SetText("Recibida");
 			break;
@@ -460,7 +460,7 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 
 				if(m_dtModificacion.EsValido()) { // actualizamos la fecha de la ultima modificacion
 					CMyTime tiempo(query["modificacion"]);
-					if(tiempo>m_dtModificacion)
+					if(tiempo.EsValido() && tiempo>m_dtModificacion)
 						m_dtModificacion= tiempo;
 				} else {
 					m_dtModificacion.SetStringDateTime(query["modificacion"]);
@@ -519,7 +519,7 @@ void CCorrespondenciaRecibidaView::OnEliminar() {
 void CCorrespondenciaRecibidaView::OnVer() {
 
 	HTREELISTITEM item= m_TLResultados.GetSelectedItem();
-	if(!item)
+	if(!item || !m_TLResultados.GetItemData(item))
 		return;
 	CString temp;
 	temp.Format("%d", m_TLResultados.GetItemData(item));
@@ -620,6 +620,10 @@ void CCorrespondenciaRecibidaView::OnExpand( NMHDR* pNMHDR, LRESULT* pResult) {
 void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResult) {
 
 	CWaitCursor wait;
+
+	m_pConector->KillQuery(query_correspondencia, this);
+	m_pConector->KillQuery(query_updatecorrespondencia, this);
+
 	m_dtModificacion.m_status= COleDateTime::error; // reset al tiempo
 	m_TLResultados.SetMessageLista("Cargando correspondencia");
 	HTREELISTITEM item=m_TLResultados.GetSelectedItem();
@@ -629,8 +633,6 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 	if(m_CBUsuarios && m_CBUsuarios->GetCurSel()==-1)
 		return;
 
-	m_pConector->KillQuery(query_correspondencia, this);
-	m_pConector->KillQuery(query_updatecorrespondencia, this);
 	m_TLResultados.DeleteAllItems();
 	m_TLResultados.DeleteColumn(6);
 	// columna que se ordeno
@@ -720,7 +722,6 @@ void CCorrespondenciaRecibidaView::OnSize(UINT nType, int cx, int cy)
 
 void CCorrespondenciaRecibidaView::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView)
 {
-
 	CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
 
 	bool recal= main->m_wndRibbonBar.HideAllContextCategories();

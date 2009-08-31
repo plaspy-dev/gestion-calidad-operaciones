@@ -13,7 +13,7 @@ IMPLEMENT_DYNCREATE(CCuentaDeCobroView, CConectorFormView)
 CCuentaDeCobroView::CCuentaDeCobroView()
 	: CConectorFormView(CCuentaDeCobroView::IDD)
 {
-
+	m_dwOldContrato=-1;
 }
 
 CCuentaDeCobroView::~CCuentaDeCobroView()
@@ -66,6 +66,7 @@ BEGIN_MESSAGE_MAP(CCuentaDeCobroView, CConectorFormView)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
+	ON_CBN_KILLFOCUS(IDC_CCONTRATO, &CCuentaDeCobroView::OnCbnKillfocusCcontrato)
 END_MESSAGE_MAP()
 
 
@@ -129,26 +130,27 @@ LRESULT CCuentaDeCobroView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 void CCuentaDeCobroView::OnEnKillfocusEnumero()
 {
 	CString temp= m_ENumero.Text;
-	if(temp.IsEmpty() || temp==m_szCurrentNumero) 
+	if(temp.IsEmpty() || temp==m_szCurrentNumero || m_CBContrato.SelectedIndex==-1) 
 		return;
 	m_szCurrentNumero=temp;
 	Clean();
 	CQuery query("cuenta_de_cobro");
 
+	query+="id";
 	query+="fecha";
 	query+="subtotal";
 	query+="contrato";
 	query+="total";
 	query+="observaciones";
 
-	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_cuenta, this);
+	temp.Format("consecutivo='%s' AND contrato='%d'", m_szCurrentNumero, m_CBContrato.SelectedData);
+	m_pConector->Query(query.GetSelect(temp), query_cuenta, this);
 }
 
 void CCuentaDeCobroView::Clean() {
 
 	m_szCurrentID="";
 	m_DTFecha.SetTime(CMyTime(true));
-	m_CBContrato.Text="";
 	m_LCConcepto.DeleteAllItems();
 	m_EObservaciones.Text="";
 	m_ESubtotal.Number="";
@@ -166,7 +168,7 @@ LRESULT CCuentaDeCobroView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ENumero.Text=m_szCurrentNumero=query[0];
 			} else if(query.GetID()==query_cuenta) {
 
-				m_szCurrentID=m_szCurrentNumero;
+				m_szCurrentID= query["id"];
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
 				m_CBContrato.SelectedData= atoi(query["contrato"]);
 				m_ESubtotal.Number= query["subtotal"];
@@ -278,11 +280,13 @@ void CCuentaDeCobroView::OnBnClickedBmenos()
 void CCuentaDeCobroView::OnBnClickedCancel()
 {
 	Clean();
+	m_dwOldContrato=-1;
 	m_szCurrentNumero="";
 	m_ENumero.Text="";
-	m_ENumero.SetFocus();
+	m_CBContrato.Text="";
+	m_CBContrato.SetFocus();
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
-	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM cuenta_de_cobro", query_numero, this);
+	// m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM cuenta_de_cobro", query_numero, this);
 }
 
 void CCuentaDeCobroView::OnBnClickedOk()
@@ -306,10 +310,18 @@ void CCuentaDeCobroView::OnBnClickedOk()
 	if(m_szCurrentID.IsEmpty()) {
 
 		CStringArray valores;
+		temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM cuenta_de_cobro WHERE contrato='%d'", m_CBContrato.SelectedData);
+		if(m_pConector->Find(temp, this, &valores)<1) {
+			SetError("Error obteniendo el consecutivo", NULL, 2);
+			return;
+		}
+		query["consecutivo"]=valores[0];
+
 		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
 			return ;
 		m_szCurrentID=valores[0];
 	} else {
+		query["consecutivo"]= m_ENumero.Text;
 		temp.Format("id='%s'", m_szCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
 	}
@@ -472,3 +484,13 @@ void CCuentaDeCobroView::OnFileSendMailRange(UINT id) {
 	}
 }
 
+void CCuentaDeCobroView::OnCbnKillfocusCcontrato()
+{
+	if(m_CBContrato.SelectedIndex==-1 || m_dwOldContrato==m_CBContrato.SelectedData)
+		return;
+	m_dwOldContrato= m_CBContrato.SelectedData;
+	m_szCurrentNumero="";
+	CString temp;
+	temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM cuenta_de_cobro WHERE contrato='%d'", m_dwOldContrato);
+	m_pConector->Query(temp, query_numero, this);
+}

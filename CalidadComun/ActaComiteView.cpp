@@ -404,6 +404,7 @@ void CActaComiteView::OnBnClickedOk()
 		}
 		m_szCurrentID= valores[0];
 	} else {
+		query["consecutivo"]= m_ENumero.Text;
 		m_pConector->Query(query.GetUpdate("id='" + m_szCurrentID +"'"));
 	}
 	m_pConector->Query(InsertModification(m_szCurrentID));

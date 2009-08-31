@@ -17,6 +17,7 @@ protected:
 	CHtmlPrint		m_pHtmlPrint;
 	CString		m_szNIT;
 	CString		m_szNombreCliente;
+	DWORD		m_dwOldContrato;
 
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
@@ -76,6 +77,7 @@ public:
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnCbnKillfocusCcontrato();
 };
 
 

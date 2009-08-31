@@ -522,6 +522,7 @@ void CFacturaView::OnPrepareToPrint() {
 	temp= CNumberClass::ToLetras(atof(m_ETotal.Number));
 	temp.MakeUpper();
 	m_pHtmlPrint["$valorletras"]= temp;
+	m_pHtmlPrint.SetMargins(20,20,20,20);
 }
 
 void CFacturaView::OnLvnKeydownLconcepto(NMHDR *pNMHDR, LRESULT *pResult)

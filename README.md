@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2009-08-20 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2009-08-31 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -121,8 +121,8 @@ Stop the test at the end with `docker compose -f demo/compose.yaml down --volume
 
 The reconstructed build reads the VBA, Microsoft Office and Excel type libraries
 from a compatible 32-bit Office installation. The converted project points to
-the local Office installation. Its Office interop translation unit adjusts
-the archived include paths, while `comun/comun.cpp` keeps its original bytes.
+the local Office installation. Separate Office interop translation units adjust
+the archived include paths. The corresponding original sources keep their bytes.
 The fictional test covers sign-in and the main window.
 
 ## Español
@@ -134,7 +134,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2009-08-20 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2009-08-31 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -241,7 +241,7 @@ Al terminar, retira la base ficticia con `docker compose -f demo/compose.yaml do
 La compilación reconstruida usa las bibliotecas de tipos de VBA, Microsoft
 Office y Excel de una instalación compatible de Office de 32 bits. El proyecto
 convertido apunta a la instalación local. Su unidad de interoperabilidad
-ajusta las rutas archivadas y `comun/comun.cpp` conserva sus bytes originales.
+ajusta las rutas archivadas. Los fuentes correspondientes conservan sus bytes originales.
 La prueba con datos ficticios cubre el ingreso y la ventana principal.
 
 ### Insumos de compilación en Windows

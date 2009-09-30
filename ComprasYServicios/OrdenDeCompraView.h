@@ -1,7 +1,7 @@
 #pragma once
 #include "afxwin.h"
 #include "afxdtctl.h"
-
+# include "../comun/ArchivosID.h"
 // COrdenDeCompraView form view
 
 class COrdenDeCompraView : public CConectorFormView
@@ -16,12 +16,16 @@ protected:
 	CHtmlPrint		m_pHtmlPrint;
 	CString			m_szDireccion;
 	CString			m_szTelefono;
+	int				m_nAprobado;
 	enum {
 		query_proveedores=1,
 		query_orden,
 		query_proveedor,
 		query_numero,
-		query_descripcion
+		query_descripcion,
+		query_nombrearchivo,
+		query_archivo,
+		query_aprobador,
 	};
 public:
 	enum { IDD = IDD_ORDENDECOMPRAVIEW };
@@ -79,6 +83,14 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+	CHyperLink m_SArchivo;
+	CButtonXP m_BExplorar;
+	CButtonXP m_BQuitarArchivo;
+	CArchivosID	m_pArchivos;
+	void OnBnClickedBcancelar();
+	void OnBnClickedBexplorar();
+	void OnStnClickedSarchivo();
+	afx_msg void OnBnClickedCaprobado();
 };
 
 

@@ -17,6 +17,7 @@ protected:
 	virtual ~CRecibosDeCajaView();
 	CString	m_szCurrentNumero;
 	CString m_szCurrentID;
+	CString	m_szOldTime;
 
 public:
 	enum { IDD = IDD_RECIBOSDECAJAVIEW };
@@ -75,6 +76,8 @@ protected:
 	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
+public:
+	afx_msg void OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

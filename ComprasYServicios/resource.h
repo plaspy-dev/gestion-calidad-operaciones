@@ -6,6 +6,7 @@
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
 #define IDC_EVALOR                      1012
+#define IDC_BCANCELAR                   1017
 #define IDC_ETOTAL                      1027
 #define IDC_ETELEFONO                   1031
 #define IDC_EOBSERVACIONES              1034
@@ -65,6 +66,20 @@
 #define IDD_PROVEEDORDLG                5002
 #define IDC_EBENEFICIARIO               5002
 #define IDC_SBENEFICIARIO               5003
+#define IDD_APROBACIONVIAJESVIEW        5004
+#define IDC_EOBJETO                     5007
+#define IDC_EDESTINO                    5008
+#define IDC_EVIAJERO                    5009
+#define IDC_ECEDULA                     5010
+#define IDC_EDURACION                   5011
+#define IDC_LTRANSPORTE                 5013
+#define IDC_BADD                        5014
+#define IDC_EDIARIO                     5018
+#define IDC_ETOTALVIATICOS              5019
+#define IDC_ETOTALVIAJE                 5020
+#define IDC_BUTTON1                     5023
+#define IDC_BEXPLORAR                   7018
+#define IDC_SARCHIVOLINK                7021
 
 // Next default values for new objects
 // 
@@ -72,7 +87,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        5003
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         5004
-#define _APS_NEXT_SYMED_VALUE           5000
+#define _APS_NEXT_CONTROL_VALUE         5024
+#define _APS_NEXT_SYMED_VALUE           5005
 #endif
 #endif

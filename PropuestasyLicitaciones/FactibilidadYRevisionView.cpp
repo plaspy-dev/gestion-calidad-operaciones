@@ -13,7 +13,7 @@ IMPLEMENT_DYNCREATE(CFactibilidadYRevisionView, CConectorFormView)
 CFactibilidadYRevisionView::CFactibilidadYRevisionView()
 	: CConectorFormView(CFactibilidadYRevisionView::IDD)
 {
-m_pFormViewPrint=NULL;
+	m_pFormViewPrint=NULL;
 }
 
 CFactibilidadYRevisionView::~CFactibilidadYRevisionView()
@@ -56,6 +56,8 @@ void CFactibilidadYRevisionView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_SSUBTOTAL, m_SSubTotal);
 	DDX_Control(pDX, IDC_SAIU, m_SAIU);
 	DDX_Control(pDX, IDC_SRESULTADOS, m_SResultados);
+	DDX_Control(pDX, IDC_EDIT1, m_EVerificacion);
+	DDX_Control(pDX, IDC_SOBJETO, m_SObjetoVerificacion);
 }
 
 BEGIN_MESSAGE_MAP(CFactibilidadYRevisionView, CConectorFormView)
@@ -106,6 +108,7 @@ BEGIN_MESSAGE_MAP(CFactibilidadYRevisionView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
+	ON_EN_KILLFOCUS(IDC_EDIT1, &CFactibilidadYRevisionView::OnEnKillfocusEdit1)
 END_MESSAGE_MAP()
 
 
@@ -242,6 +245,7 @@ void CFactibilidadYRevisionView::OnInitialUpdate()
 	query+="nombre";
 	m_pConector->Query(query.GetSelect("nReservado=22 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedpresupuesto, this);
 	m_pConector->Query(query.GetSelect("nReservado=23 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedcostosprevios, this);
+	m_pConector->Query(query.GetSelect("nReservado=28 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedcostosvarios, this);
 
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 }
@@ -257,6 +261,7 @@ void CFactibilidadYRevisionView::Clean() {
 	CString temp;
 
 	m_szCurrentID="";
+	m_szVerificacion="";
 	m_EMeses.Text="";
 	m_EObjeto.Text="";
 	m_EConsorciados.Text="";
@@ -264,6 +269,8 @@ void CFactibilidadYRevisionView::Clean() {
 	m_ENotasConsorcio.Text="";
 	m_ENotasAdicion.Text="";
 	m_ENotasValorARecibir.Text="";
+	m_EVerificacion.Text="";
+	m_SObjetoVerificacion.SetWindowText("");
 
 	for(int i=0; i<m_LCPresupuesto.GetItemCount(); i++) {
 		for(int j=1; j<m_LCPresupuesto.GetColumnCount(); j++) {
@@ -283,8 +290,6 @@ void CFactibilidadYRevisionView::Clean() {
 	m_LCPresupuesto.SetItemText(15,1,CEditFloat::GetFormatNumber("0.69"));
 	m_LCPresupuesto.SetItemText(16,1,CEditFloat::GetFormatNumber("2"));
 	m_LCPresupuesto.SetItemText(19,1,CEditFloat::GetFormatNumber("50"));
-	
-
 
 	m_LCCostosPrevios.DeleteAllItems();
 	for(int i=0; i<m_saCostosPrevios.GetCount(); i++) {
@@ -292,6 +297,14 @@ void CFactibilidadYRevisionView::Clean() {
 		m_LCCostosPrevios.SetItemText(pos, 2, m_saCostosPrevios[i]);
 		temp.Format("%d", i+1);
 		m_LCCostosPrevios.SetItemText(pos, 1, temp);
+	}
+
+	m_LCVarios.DeleteAllItems();
+	for(int i=0; i<m_saCostosVarios.GetCount(); i++) { // estos son los costos varios predefinidos
+		int pos= m_LCVarios.AddItem("5.3");
+		m_LCVarios.SetItemText(pos, 2, m_saCostosVarios[i]);
+		temp.Format("%d", i+1);
+		m_LCVarios.SetItemText(pos, 1, temp);
 	}
 
 	m_LCSubtotal.DeleteAllItems();
@@ -333,7 +346,6 @@ void CFactibilidadYRevisionView::Clean() {
 
 	m_LCRecursosHumanos.DeleteAllItems();
 	
-	m_LCVarios.DeleteAllItems();
 	m_CUnionTemporal.SetCheck(0);
 	m_CUnionTemporal.UpdateControlledDlgItems();
 }
@@ -342,6 +354,11 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 
 	CMySQLMessage query(lParam);
 	switch(wParam) {
+		case QUERY_EMPTY:
+			 if(query.GetID()==query_objetoverificacion) {
+				 m_SObjetoVerificacion.SetWindowText("");
+			 }
+			break;
 		case QUERY_RESULT:
 			if(query.GetID()==query_numero) {
 				m_ENumero.Text=m_szCurrentNumero=query[0];
@@ -358,7 +375,11 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				m_ENotasConsorcio.Text=query["notasconsorcio"];
 				m_ENotasAdicion.Text=query["notasvaloradicion"];
 				m_ENotasValorARecibir.Text=query["notasvalorarecibir"];
+				m_EVerificacion.Text= m_szVerificacion= query["verificacion"];
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
+
+				if(!m_szVerificacion.IsEmpty())
+					m_pConector->Query("SELECT objeto FROM verificacion_opciones_contratacion WHERE id='" + m_szVerificacion + "'", query_objetoverificacion, this);
 
 				CString temp;
 				temp.Format("factibilidad='%s'", m_szCurrentID);
@@ -521,7 +542,29 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				m_LCCostosPrevios.SetItemText(pos, 2, query["nombre"]);
 				temp.Format("%d", pos+1);
 				m_LCCostosPrevios.SetItemText(pos, 1, temp);
-			} 
+			} else if(query.GetID()==query_sharedcostosvarios) {
+
+				CString temp;
+				m_saCostosVarios.Add(query["nombre"]);
+
+				int pos=m_LCVarios.AddItem("5.3");
+				m_LCVarios.SetItemText(pos, 2, query["nombre"]);
+				temp.Format("%d", pos+1);
+				m_LCVarios.SetItemText(pos, 1, temp);
+			} else if(query.GetID()==query_verificacion) {
+
+				
+				CString temp;
+
+				int pos=m_LCRecursosHumanos.AddItem("5.2");
+				m_LCRecursosHumanos.SetItemText(pos, 2, query["cargo"]);
+				m_LCRecursosHumanos.SetItemText(pos, 3, query["nombre"]);
+				m_LCRecursosHumanos.SetItemText(pos, 5, m_EMeses.Text);
+				temp.Format("%d", pos+1);
+				m_LCRecursosHumanos.SetItemText(pos, 1, temp);
+			} else if(query.GetID()==query_objetoverificacion) {
+				m_SObjetoVerificacion.SetWindowText(query[0]);
+			}
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_presupuesto) {
@@ -585,6 +628,7 @@ void CFactibilidadYRevisionView::OnEnKillfocusEnumero()
 	query+="notasconsorcio";
 	query+="notasvaloradicion";
 	query+="notasvalorarecibir";
+	query+="verificacion";
 	
 	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_factibilidad, this);
 }
@@ -709,6 +753,7 @@ void CFactibilidadYRevisionView::OnBnClickedOk()
 	query["notasconsorcio"]= m_ENotasConsorcio.Text;
 	query["notasvaloradicion"]= m_ENotasAdicion.Text;
 	query["notasvalorarecibir"]= m_ENotasValorARecibir.Text;
+	query["verificacion"]=m_EVerificacion.Text;
 
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
@@ -1240,7 +1285,14 @@ void CFactibilidadYRevisionView::UpdateTotal() {
 
 void CFactibilidadYRevisionView::OnEnKillfocusEduracion()
 {
-	
+	for(int i=0; i<m_LCRecursosHumanos.GetItemCount(); i++) {
+
+		m_LCRecursosHumanos.SetItemText(i, 5, m_EMeses.Text);
+	}
+	for(int i=0; i<m_LCVarios.GetItemCount(); i++) {
+
+		m_LCVarios.SetItemText(i, 4, m_EMeses.Text);
+	}
 }
 
 void CFactibilidadYRevisionView::OnBnClickedCuniontemporal()
@@ -1353,4 +1405,21 @@ void CFactibilidadYRevisionView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
+}
+
+void CFactibilidadYRevisionView::OnEnKillfocusEdit1()
+{
+	CString temp= m_EVerificacion.Text;
+	if(temp.IsEmpty() || temp==m_szVerificacion) 
+		return;
+	m_szVerificacion= m_EVerificacion.Text;
+	
+	m_pConector->Query("SELECT objeto FROM verificacion_opciones_contratacion WHERE id='" + m_szVerificacion + "'", query_objetoverificacion, this);
+
+	CQuery verificacion("personal_verifiacion_opciones_contratacion");
+
+	verificacion+="cargo";
+	verificacion+="nombre";
+
+	m_pConector->Query(verificacion.GetSelect("verificacion='" + m_szVerificacion + "'"), query_verificacion, this);
 }

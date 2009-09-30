@@ -429,8 +429,8 @@ void CFacturaView::OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *pResult) {
 		for(int i=0; i<m_LCConcepto.GetItemCount(); i++) 
 			total+=atof(CEditFloat::GetNormal(m_LCConcepto.GetItemText(i, 1)));
 		m_ESubtotal.Number=total;
-		m_EIVA.Number= total*atof(m_CBIVA.Text)/100;
-		m_ETotal.Number= total+ (total*atof(m_CBIVA.Text)/100);
+		m_EIVA.Number= floor((total*atof(m_CBIVA.Text)/100) + 0.5);
+		m_ETotal.Number= floor( (total+(total*atof(m_CBIVA.Text)/100)) + 0.5);
 	}
 	*pResult=0;
 }
@@ -466,7 +466,7 @@ void CFacturaView::OnBnClickedBfiltro()
 void CFacturaView::OnEnChangeEretencion()
 {
 	CString text;
-	double subtotal= atof(m_ESubtotal.Number)*atof(m_CBIVA.Text)/100;
+	double subtotal= floor((atof(m_ESubtotal.Number)*atof(m_CBIVA.Text)/100)+0.5); // redondeamos
 	text.Format("%lf", subtotal);
 	m_EIVA.Number= text;
 	subtotal+=atof(m_ESubtotal.Number);
@@ -522,6 +522,9 @@ void CFacturaView::OnPrepareToPrint() {
 	temp= CNumberClass::ToLetras(atof(m_ETotal.Number));
 	temp.MakeUpper();
 	m_pHtmlPrint["$valorletras"]= temp;
+
+	m_pHtmlPrint.SetFooter(" ");
+	m_pHtmlPrint.SetHeader(" ");
 	m_pHtmlPrint.SetMargins(20,20,20,20);
 }
 

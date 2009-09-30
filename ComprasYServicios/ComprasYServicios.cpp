@@ -9,7 +9,7 @@
 # include "AdquisicionesDeBienesYServicios.h"
 # include "ControlFotocopiasView.h"
 # include "RequisicionView.h"
-
+#include "AprobacionViajesView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -98,6 +98,7 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	// (*funciones).Add("AdquisicionesDeBienesYServicios");
 	(*funciones).Add("ControlFotocopiasView");
 	(*funciones).Add("RequisicionView");
+	(*funciones).Add("AprobacionViajesView");
 	(*funciones).Add("CorrespondenciaRecibidaViewCYS");
 	return 1;
 }
@@ -206,6 +207,24 @@ __declspec(dllexport) CMultiDocTemplateXP *RequisicionView(CString *strLabel, co
 		RUNTIME_CLASS(CRequisicionView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Requisición";
+	*parent= "Compras y servicios";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *AprobacionViajesView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CAprobacionViajesView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CAprobacionViajesView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Aprobación de viajes";
 	*parent= "Compras y servicios";
 	return pDocTemplate;
 }

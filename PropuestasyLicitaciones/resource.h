@@ -89,6 +89,8 @@
 #define IDC_SRESULTADOS                 1549
 #define IDC_BUTTON1                     2001
 #define IDC_BAJUSTAR                    2001
+#define IDC_EDIT1                       2002
+#define IDC_SOBJETO                     2003
 #define IDD_RELACIONDEPROPUESTASVIEW    20101
 #define IDD_VERIFICACIONDEOPCIONESDECONTRATACIONVIEW 20102
 #define IDD_FACTIBILIDADYREVISIONVIEW   20103
@@ -100,7 +102,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        2000
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         2002
+#define _APS_NEXT_CONTROL_VALUE         2004
 #define _APS_NEXT_SYMED_VALUE           2000
 #endif
 #endif

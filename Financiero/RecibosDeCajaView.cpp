@@ -69,6 +69,7 @@ BEGIN_MESSAGE_MAP(CRecibosDeCajaView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
+	ON_NOTIFY(DTN_DATETIMECHANGE, IDC_DFECHA, &CRecibosDeCajaView::OnDtnDatetimechangeDfecha)
 END_MESSAGE_MAP()
 
 
@@ -139,6 +140,9 @@ LRESULT CRecibosDeCajaView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 
 void CRecibosDeCajaView::OnDestroy()
 {
+	CMyTime tiempo;
+	m_DTFecha.GetTime(tiempo);
+	m_szOldTime= tiempo.Format("%y%m");
 	m_ENumero.Text="";
 	CConectorFormView::OnDestroy();
 }
@@ -165,10 +169,25 @@ void CRecibosDeCajaView::OnBnClickedOk()
 	if(m_szCurrentID.IsEmpty()) {
 
 		CStringArray valores;
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+		CMyTime tiempo;
+		m_DTFecha.GetTime(tiempo);
+
+		temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM recibo_caja WHERE DATE_FORMAT(fecha,'%%y%%m')='%s'", tiempo.Format("%y%m"));
+		if(m_pConector->Find(temp, this, &valores)<1) {
+			SetErrorEx(NULL, "Error obteniendo el consecutivo", 3, "actacomite");
+			return;
+		}
+		query["consecutivo"]=valores[0];
+
+		if(m_pConector->Find(query.GetInsert(), this, &valores)<1) {
+
+			SetErrorEx(NULL, "Error obteniendo el consecutivo", 3, "actacomite");
 			return ;
+		}
 		m_szCurrentID=valores[0];
 	} else {
+		
+		query["consecutivo"]= m_ENumero.Text;
 		temp.Format("id='%s'", m_szCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
 	}
@@ -227,10 +246,16 @@ void CRecibosDeCajaView::OnBnClickedCancel()
 {
 	Clean();
 	m_szCurrentNumero="";
+	m_szOldTime="";
 	m_ENumero.Text="";
 	m_ENumero.SetFocus();
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
-	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM recibo_caja", query_numero, this);
+
+	CMyTime tiempo;
+	m_DTFecha.GetTime(tiempo);
+	CString temp;
+	temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM recibo_caja WHERE DATE_FORMAT(fecha,'%%y%%m')='%s'", tiempo.Format("%y%m"));
+	m_pConector->Query(temp, query_numero, this);
 }
 
 void CRecibosDeCajaView::OnBnClickedBadd()
@@ -275,7 +300,7 @@ LRESULT CRecibosDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ENumero.Text=m_szCurrentNumero=query[0];
 			} else if(query.GetID()==query_recibo) {
 				
-				m_szCurrentID=m_szCurrentNumero;
+				m_szCurrentID=query["id"];
 				m_EConcepto.Text=query["concepto"];
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
 				m_CBContrato.SelectedData=atoi(query["contrato"]);
@@ -350,6 +375,7 @@ void CRecibosDeCajaView::OnEnKillfocusEnumero()
 	Clean();
 	CQuery query("recibo_caja");
 
+	query+="id";
 	query+="fecha";
 	query+="contrato";
 	query+="recibido";
@@ -359,7 +385,11 @@ void CRecibosDeCajaView::OnEnKillfocusEnumero()
 	query+="total";
 	query+="observaciones";
 
-	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_recibo, this);
+	CMyTime tiempo;
+	m_DTFecha.GetTime(tiempo);
+	temp.Format("consecutivo='" + temp + "' AND DATE_FORMAT(fecha,'%%y%%m')='%s'", tiempo.Format("%y%m"));
+
+	m_pConector->Query(query.GetSelect(temp), query_recibo, this);
 }
 
 void CRecibosDeCajaView::OnLvnEndEditLabelLDetalle(NMHDR *pNMHDR, LRESULT *pResult) {
@@ -462,4 +492,18 @@ void CRecibosDeCajaView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
+}
+
+void CRecibosDeCajaView::OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMDATETIMECHANGE pDTChange = reinterpret_cast<LPNMDATETIMECHANGE>(pNMHDR);
+	CMyTime tiempo;
+	m_DTFecha.GetTime(tiempo);
+	CString temp= tiempo.Format("%y%m");
+	if(temp==m_szOldTime)
+		return;
+	m_szOldTime= temp;
+	temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM recibo_caja WHERE DATE_FORMAT(fecha,'%%y%%m')='%s'", tiempo.Format("%y%m"));
+	m_pConector->Query(temp, query_numero, this);
+	*pResult = 0;
 }

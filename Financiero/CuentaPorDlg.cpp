@@ -197,11 +197,11 @@ void CCuentaPorDlg::OnBnClickedOk()
 		tiempo.ParseDateTime(m_LCPagos.GetItemText(i,0));
 		cheques["fecha"]=tiempo.GetFormatoMysql();
 		cheques["concepto"]=m_EConcepto.Text;
-		cheques["cheque"]=m_LCPagos.GetItemText(i, 1);
+		cheques["cheque"]=m_LCPagos.GetItemText(i, 2);
 		cheques["beneficiario"]=m_EBeneficiario.Text;
 
 		for(int j=0; j<m_saBancos.GetCount(); j++) {
-			if(m_LCPagos.GetItemText(i, 2)==m_saBancos[j]) {
+			if(m_LCPagos.GetItemText(i, 1)==m_saBancos[j]) {
 				cheques["cuenta"]=m_saBancosID[j];
 				break;
 			}
@@ -325,8 +325,8 @@ void CCuentaPorDlg::OnBnClickedBmas()
 	if(dlg.DoModal()==IDOK) {
 
 		int pos=m_LCPagos.InsertItem(0, dlg.m_dtFecha.GetFecha());
-		m_LCPagos.SetItemText(pos, 1, dlg.m_szCheque);
-		m_LCPagos.SetItemText(pos, 2, dlg.m_szCuenta);
+		m_LCPagos.SetItemText(pos, 1, dlg.m_szCuenta);
+		m_LCPagos.SetItemText(pos, 2, dlg.m_szCheque);
 		m_ESaldo.SetNumero(atof(m_ESaldo.GetNumero())-dlg.m_dValor);
 		m_LCPagos.SetItemText(pos, 3, CEditFloat::GetFormatNumber(dlg.m_dValor));
 	}
@@ -338,6 +338,8 @@ void CCuentaPorDlg::OnBnClickedBmenos()
 		return;
 	if(m_LCPagos.GetItemData(m_LCPagos.SelectedIndex)) {
 		if(!m_pUsuario3->CanDelete("CCuentasPorView"))
+			return;
+		if(MessageBox("¿Esta seguro de eliminar el pago seleccionado?", NULL, MB_ICONQUESTION | MB_YESNOCANCEL)!=IDYES)
 			return;
 		CString temp;
 		DWORD_PTR id= m_LCPagos.GetItemData(m_LCPagos.SelectedIndex);
@@ -369,8 +371,8 @@ void CCuentaPorDlg::OnEditar() {
 	if(dlg.DoModal()==IDOK) {
 
 		m_LCPagos.SetItemText(pos, 0, dlg.m_dtFecha.GetFecha());
-		m_LCPagos.SetItemText(pos, 1, dlg.m_szCheque);
-		m_LCPagos.SetItemText(pos, 2, dlg.m_szCuenta);
+		m_LCPagos.SetItemText(pos, 1, dlg.m_szCuenta);
+		m_LCPagos.SetItemText(pos, 2, dlg.m_szCheque);
 		m_ESaldo.SetNumero(atof(m_ESaldo.GetNumero())-(dlg.m_dValor-atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 3)))));
 		m_LCPagos.SetItemText(pos, 3, CEditFloat::GetFormatNumber(dlg.m_dValor));
 	}

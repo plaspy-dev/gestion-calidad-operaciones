@@ -534,7 +534,7 @@ void CCuentasPorView::OnVer() {
 	temp.Format("%d", m_TLResultados.GetItemData(item));
 
 	bool cobrar=true;
-	switch(AfxGetApp()->GetProfileInt("cuentas", "ver", 2)) {
+	switch(AfxGetApp()->GetProfileInt("cuentaspor", "ver", 2)) {
 		case 0:
 			cobrar=true;
 			break;

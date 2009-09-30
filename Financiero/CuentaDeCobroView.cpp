@@ -372,7 +372,7 @@ void CCuentaDeCobroView::OnBnClickedBfiltro()
 
 	CQuery query("cuenta_de_cobro");
 
-	query["Número"]="cuenta_de_cobro.id";
+	query["Número"]="cuenta_de_cobro.consecutivo";
 	query["Fecha"]="cuenta_de_cobro.fecha";
 	query["Contrato"]= "IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central')";
 	query["Total"]="cuenta_de_cobro.total";
@@ -443,6 +443,10 @@ void CCuentaDeCobroView::OnPrepareToPrint() {
 	temp=CNumberClass::ToLetras(atof(m_ETotal.Number));
 	temp.MakeUpper();
 	m_pHtmlPrint["$valorletras"]=temp;
+
+	m_pHtmlPrint.SetFooter(" ");
+	m_pHtmlPrint.SetHeader(" ");
+	m_pHtmlPrint.SetMargins(20,20,20,20);
 }
 
 

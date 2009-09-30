@@ -123,6 +123,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AdquisicionesDeBienesYServicios.cpp" />
+    <ClCompile Include="AprobacionViajesView.cpp" />
     <ClCompile Include="CajaMenorView.cpp" />
     <ClCompile Include="ComprasYServicios.cpp" />
     <ClCompile Include="ControlFotocopiasView.cpp" />
@@ -142,6 +143,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AdquisicionesDeBienesYServicios.h" />
+    <ClInclude Include="AprobacionViajesView.h" />
     <ClInclude Include="CajaMenorView.h" />
     <ClInclude Include="ComprasYServicios.h" />
     <ClInclude Include="ControlFotocopiasView.h" />

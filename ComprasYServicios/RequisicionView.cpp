@@ -169,6 +169,7 @@ LRESULT CRequisicionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				requisicion+="cantidad";
 
 				m_pConector->Query(requisicion.GetSelect("requisicion='" + m_szCurrentNumero + "'"), query_descripcion, this);
+				SetModificacion(m_szCurrentID);
 			} else if(query.GetID()==query_descripcion) {
 
 				int pos=m_LCSolicitudes.AddItem(query["cantidad"]);
@@ -258,6 +259,7 @@ void CRequisicionView::OnBnClickedOk()
 		temp.Format("id='%s'", m_szCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
 	}
+	m_pConector->Query(InsertModification(m_szCurrentID));
 
 	for(int i=0; i<m_LCSolicitudes.GetItemCount(); i++) {
 

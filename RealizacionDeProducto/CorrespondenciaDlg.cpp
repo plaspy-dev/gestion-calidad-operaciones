@@ -211,7 +211,7 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 		archivo+="fecha";
 		archivo+="nombre";
 		m_pConector->Query(archivo.GetSelect("correspondencia='" + m_szID + "'"), query_documentacion, this);
-		m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate("CCorrespondenciaRecibidaView"));
+		m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(m_pParent));
 
 	} else if(!m_szIDRespuesta.IsEmpty()) {
 
@@ -226,7 +226,7 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 		query+="respuesta";
 		m_pConector->Query(query.GetSelect("id='" + m_szIDRespuesta +"'"), query_respuesta, this);
 
-		m_BAceptar.EnableWindow(m_pUsuario3->CanInsert("CCorrespondenciaRecibidaView"));
+		m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(m_pParent));
 		
 		CMyTime tiempo(true);
 		COleDateTime ocho_dias= tiempo-COleDateTimeSpan(8,0,0,0);
@@ -239,7 +239,7 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 			m_pConector->Query("SELECT IFNULL(MAX(consecutivo)+1,1) FROM correspondencia WHERE enviada=1",query_consecutivo,this);
 		else 
 			m_pConector->Query("SELECT IFNULL(MAX(consecutivo)+1,1) FROM correspondencia WHERE enviada IS NULL",query_consecutivo,this);
-		m_BAceptar.EnableWindow(m_pUsuario3->CanInsert("CCorrespondenciaRecibidaView"));
+		m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(m_pParent));
 	}
 	
 	m_BEliminar.EnableWindow(false);
@@ -300,7 +300,7 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_szLinkRespuesta= query["respuesta"];
 				if(!m_szLinkRespuesta.IsEmpty()) 
 					m_SRespuesta.SetWindowText("Ver correspondencia recibida");
-				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate("CCorrespondenciaRecibidaView"));
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(m_pParent));
 				m_pParent->SetModificacion(m_szID);
 			} else if(query.GetID()==query_archivo) {
 				m_pArchivos.SetFile(query.GetBinaryData());
@@ -332,7 +332,7 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			break;
 		case THREAD_END:
 			if(query.GetID()==query_documentacion) {
-				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate("CCorrespondenciaRecibidaView"));
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(m_pParent));
 			}
 			break;
 	}

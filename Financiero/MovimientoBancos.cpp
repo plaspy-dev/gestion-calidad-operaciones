@@ -14,6 +14,8 @@ CMovimientoBancos::CMovimientoBancos()
 	: CConectorFormView(CMovimientoBancos::IDD)
 {
 	m_dwCurrentID=0;
+	m_bChange=true;
+	m_nOldSeleccion=-1;
 }
 
 CMovimientoBancos::~CMovimientoBancos()
@@ -59,6 +61,7 @@ BEGIN_MESSAGE_MAP(CMovimientoBancos, CConectorFormView)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
 	ON_MESSAGE(WM_CHANGEFACTURAS, OnChangeFacturas)
+	ON_CBN_SELCHANGE(IDC_CCUENTAS, OnCbnSelChangeCuentas)
 END_MESSAGE_MAP()
 
 
@@ -113,7 +116,7 @@ void CMovimientoBancos::OnInitialUpdate()
 	m_pConector->Query(query.GetSelect("nReservado=7 AND (szReservado IS NULL OR szReservado!=-1)"), query_cuentas, this);
 
 	OnUpdateContratos(0,0);
-	OnUpdateContratos(0, 0);
+	OnChangeFacturas(0, 0);
 
 	m_BAceptar.SetWindowText("&Agregar");
 }
@@ -347,11 +350,15 @@ LRESULT CMovimientoBancos::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				int pos= m_LCCheques.InsertItem(0, tiempo.GetFecha());
 				m_LCCheques.SetItemData(pos, atoi(query["id"]));
 
+				m_bChange=false;
+
 				int sel= m_CBCuenta.SelectedIndex;
 				m_CBCuenta.SelectedData= atoi(query["cuenta"]);
 				if(m_CBCuenta.SelectedIndex!=-1)
 					m_LCCheques.SetItemText(pos, 1, m_CBCuenta.Text);
 				m_CBCuenta.SelectedIndex=sel;
+				
+				m_bChange=true;
 
 				sel= m_CBContrato.SelectedIndex;
 				m_CBContrato.SelectedData= atoi(query["contrato"]);
@@ -467,8 +474,25 @@ LRESULT CMovimientoBancos::OnChangeFacturas(WPARAM wParam, LPARAM lParam) {
 		cheques+="credito";
 		cheques+="debito";
 
+		CString condicion;
+		CString order;
+		if(m_CBCuenta.SelectedIndex!=-1) {
+			condicion.Format("cuenta='%d' ORDER BY fecha ASC", m_CBCuenta.SelectedData);
+		} else {
+			order="ORDER BY fecha ASC";
+		}
+
 		m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
-		m_pConector->Query(cheques.GetSelect("", "ORDER BY fecha ASC"), query_cheques, this);
+		m_pConector->Query(cheques.GetSelect(condicion, order), query_cheques, this);
 	}
 	return 0;
+}
+
+void CMovimientoBancos::OnCbnSelChangeCuentas() {
+
+	if(m_nOldSeleccion==m_CBCuenta.SelectedIndex)
+		return;
+	m_nOldSeleccion= m_CBCuenta.SelectedIndex;
+	if(m_bChange)
+		OnChangeFacturas(0,0);
 }

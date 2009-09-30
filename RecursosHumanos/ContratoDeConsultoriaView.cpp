@@ -108,7 +108,7 @@ void CContratoDeConsultoriaView::OnInitialUpdate()
 
 	m_LCClausulas.Init();
 	m_LCClausulas.SetEdit(m_LCClausulas.AddColumn("Número"));
-	m_LCClausulas.SetEdit(m_LCClausulas.AddColumn("Texto", CListCtrlXP::tipocol_textomultiline, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
+	m_LCClausulas.SetEdit(m_LCClausulas.AddColumn("Texto", CListCtrlXP::tipocol_textomultiline, AfxGetApp()->GetProfileInt("listas", "anchocontrato", 400)), CListCtrlXP::tipocol_textomultiline);
 
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);

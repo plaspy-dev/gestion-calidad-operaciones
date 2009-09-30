@@ -13,6 +13,7 @@ IMPLEMENT_DYNCREATE(COrdenDeCompraView, CConectorFormView)
 COrdenDeCompraView::COrdenDeCompraView()
 	: CConectorFormView(COrdenDeCompraView::IDD)
 {
+	m_nAprobado=0;
 }
 
 COrdenDeCompraView::~COrdenDeCompraView()
@@ -40,6 +41,9 @@ void COrdenDeCompraView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EGARANTIA, m_EGarantia);
 	DDX_Control(pDX, IDC_DENTREGA, m_DTEntrega);
 	DDX_Control(pDX, IDC_CAPROBADO, m_CAprobado);
+	DDX_Control(pDX, IDC_SARCHIVOLINK, m_SArchivo);
+	DDX_Control(pDX, IDC_BEXPLORAR, m_BExplorar);
+	DDX_Control(pDX, IDC_BCANCELAR, m_BQuitarArchivo);
 }
 
 BEGIN_MESSAGE_MAP(COrdenDeCompraView, CConectorFormView)
@@ -71,6 +75,10 @@ BEGIN_MESSAGE_MAP(COrdenDeCompraView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
+	ON_BN_CLICKED(IDC_BCANCELAR, &COrdenDeCompraView::OnBnClickedBcancelar)
+	ON_BN_CLICKED(IDC_BEXPLORAR, &COrdenDeCompraView::OnBnClickedBexplorar)
+	ON_STN_CLICKED(IDC_SARCHIVOLINK, &COrdenDeCompraView::OnStnClickedSarchivo)
+	ON_BN_CLICKED(IDC_CAPROBADO, &COrdenDeCompraView::OnBnClickedCaprobado)
 END_MESSAGE_MAP()
 
 
@@ -98,6 +106,10 @@ void COrdenDeCompraView::OnInitialUpdate()
 	GetDocument()->SetTitle("Orden de compra");
 	m_EObservaciones.InitMultiline();
 	m_EObservaciones.Mensaje="Observaciones";
+
+	m_SArchivo.m_bDefaultClickProcess=true;
+	m_SArchivo.SetWindowText("");
+	m_SArchivo.SetURL("");
 
 	m_LCCompra.AddColumn("Cantidad", CListCtrlXP::tipocol_numero);
 	m_LCCompra.AddColumn("Concepto", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
@@ -188,6 +200,9 @@ LRESULT COrdenDeCompraView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EGarantia.Text= query["garantia"];
 				m_DTEntrega.SetTime(CMyTime(query["entrega"]));
 				m_CAprobado.SetCheck(atoi(query["aprobado"]));
+				m_nAprobado= atoi(query["aprobado"]);
+				if(m_CAprobado.GetCheck()) 
+					m_pConector->Query("SELECT nombre FROM usuario WHERE id='" + query["aprobado"] + "'", query_aprobador, this);
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCCompra.Mensaje="Cargando objetos";
@@ -198,6 +213,13 @@ LRESULT COrdenDeCompraView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				descripcion+="vrunitario";
 				
 				m_pConector->Query(descripcion.GetSelect("orden_de_compra='" + m_szCurrentNumero + "'"), query_descripcion, this);
+
+				CQuery archivo("orden_de_compra_archivo");
+
+				archivo+="nombre";
+				m_pConector->Query(archivo.GetSelect("orden_de_compra='" + m_szCurrentNumero + "'"), query_nombrearchivo, this);
+				m_pArchivos.SetID(atoi(m_szCurrentID));
+
 				SetModificacion(m_szCurrentID);
 			} else if(query.GetID()==query_descripcion) {
 				int pos= m_LCCompra.AddItem(query["cantidad"]);
@@ -215,6 +237,19 @@ LRESULT COrdenDeCompraView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EDireccion.Text=  temp;
 			} else if(query.GetID()==query_proveedores) {
 				m_CBProveedor.SetItemData(m_CBProveedor.AddString(query["nombre"]), atoi(query["id"]));
+			} else if(query.GetID()==query_nombrearchivo) {
+
+				m_pArchivos.m_szArchivo= query["nombre"];
+				m_SArchivo.SetWindowText(query["nombre"]);
+				m_SArchivo.SetURL("");
+				m_BQuitarArchivo.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
+			} else if(query.GetID()==query_archivo) {
+				m_pArchivos.SetFile(query.GetBinaryData());
+				AfxGetApp()->EndWaitCursor();
+				if(m_pArchivos.HasFile())
+					OnStnClickedSarchivo();
+			} else if(query.GetID()==query_aprobador) {
+				m_CAprobado.SetWindowText("Por " + query[0]);
 			}
 			break;
 		case QUERY_END:
@@ -240,8 +275,15 @@ void COrdenDeCompraView::Clean() {
 	m_EDescuento.Text="";
 	m_EIVA.Text="";
 	m_ETotal.Text="";
+	m_BQuitarArchivo.EnableWindow(false);
+	m_pArchivos.Clean();
+	m_SArchivo.SetWindowText("");
+	m_SArchivo.SetURL("");
+	m_BQuitarArchivo.EnableWindow(false);
 	m_EGarantia.Text="";
 	m_CAprobado.SetCheck(0);
+	m_nAprobado=0;
+	OnBnClickedCaprobado();
 	tiempo.m_status= COleDateTime::error;
 	m_DTEntrega.SetTime(tiempo);
 	m_szCurrentID="";
@@ -280,8 +322,12 @@ void COrdenDeCompraView::OnBnClickedOk()
 	query["garantia"]=m_EGarantia.Text;
 	m_DTEntrega.GetTime(tiempo);
 	query["entrega"]= tiempo.GetFormatoMysql();
-	temp.Format("%d", m_CAprobado.GetCheck());
-	query["aprobado"]=temp;
+	if(m_nAprobado && m_CAprobado.GetCheck()) {
+		// no se hace nada
+	} else {
+		temp.Format("%d", m_CAprobado.GetCheck() ? m_pUsuario3->GetID() : 0);
+		query["aprobado"]=temp;
+	}
 	
 	if(m_szCurrentID.IsEmpty()) {
 
@@ -311,6 +357,23 @@ void COrdenDeCompraView::OnBnClickedOk()
 			m_pConector->Query(descripcion.GetInsert());
 		}
 	}
+
+	CQuery archivo("orden_de_compra_archivo");
+
+	archivo["nombre"]= m_pArchivos.m_szArchivo;
+	if(m_pArchivos.HasFile()) {
+		archivo.SetBinario("archivo", *m_pArchivos.GetArchivo());
+	} else if(m_pArchivos.GetID() && m_pArchivos.m_szArchivo.IsEmpty()) {
+		archivo["archivo"]="";
+	}
+
+	if(m_pArchivos.GetID())
+		m_pConector->Query(archivo.GetUpdate("orden_de_compra='" + m_szCurrentID + "'"));
+	else {
+		archivo["orden_de_compra"]= m_szCurrentID;
+		m_pConector->Query(archivo.GetInsert());
+	}
+
 	OnBnClickedCancel();
 }
 
@@ -408,7 +471,8 @@ void COrdenDeCompraView::OnPrepareToPrint() {
 	m_pHtmlPrint["$garantia"]=m_EGarantia.Text;
 	m_DTEntrega.GetWindowText(temp);
 	m_pHtmlPrint["$entrega"]=temp;
-	temp= m_CAprobado.GetCheck() ? "Si" : "No";
+	m_CAprobado.GetWindowText(temp);
+	// temp= m_CAprobado.GetCheck() ? "Si" : "No";
 	m_pHtmlPrint["$aprobado"]=temp;
 	m_pHtmlPrint["$observaciones"]=m_EObservaciones.Text;
 	m_pHtmlPrint["$subtotal"]=m_ESubTotal.Text;
@@ -478,4 +542,48 @@ void COrdenDeCompraView::OnFileSendMailRange(UINT id) {
 			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"));
 		}
 	}
+}
+
+void COrdenDeCompraView::OnBnClickedBcancelar()
+{
+	m_pArchivos.m_szArchivo="";
+	m_pArchivos.GetArchivo()->RemoveAll();
+	m_SArchivo.SetWindowText("");
+	m_SArchivo.SetURL("");
+	m_BQuitarArchivo.EnableWindow(false);
+}
+
+void COrdenDeCompraView::OnBnClickedBexplorar()
+{
+	CFileDialog dlg(true);
+	if(dlg.DoModal()==IDOK) {
+		m_pArchivos.m_szArchivo= dlg.GetFileName();
+		m_pArchivos.SetFile(dlg.GetPathName());
+		m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
+		m_SArchivo.SetURL("");
+		m_BQuitarArchivo.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
+	}
+}
+
+void COrdenDeCompraView::OnStnClickedSarchivo()
+{
+	if(m_pArchivos.GetID() && !m_pArchivos.m_szArchivo.IsEmpty() && !m_pArchivos.HasFile() ) { // cargamos el archivo de la base de datos
+
+		AfxGetApp()->BeginWaitCursor();
+		CString temp;
+		temp.Format("SELECT archivo FROM orden_de_compra_archivo WHERE orden_de_compra='%d'", m_pArchivos.GetID());
+		m_pConector->QueryBinary(temp, query_archivo, this);
+		return;
+	}
+	if(!m_pArchivos.HasFile())
+		return;
+	CWaitCursor wait;
+	CString archivo= CImport::GetTemporalPath(m_pArchivos.m_szArchivo);
+	if(m_pArchivos.SaveFile(archivo))
+		ShellExecute(NULL, "open", archivo, NULL,NULL,SW_SHOWNORMAL);	
+}
+
+void COrdenDeCompraView::OnBnClickedCaprobado()
+{
+	m_CAprobado.SetWindowText(m_CAprobado.GetCheck() ? ("Por " + m_pUsuario3->GetNombreCompleto()) : "No");
 }

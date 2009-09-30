@@ -407,6 +407,9 @@ void CNominaView::OnPrepareToPrint() {
 	m_pHtmlPrint["$fechafinal"]=tiempo.GetFecha(true);
 
 	for(int i=0; i<m_LCNomina.GetItemCount(); i++) {
+
+		double salario=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(i, 1)));
+
 		temp.Format("$nombre[%d]", i);
 		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 0);
 		temp.Format("$quincena[%d]", i);
@@ -416,9 +419,9 @@ void CNominaView::OnPrepareToPrint() {
 		temp.Format("$transporte[%d]", i);
 		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 3);
 		temp.Format("$iss[%d]", i);
-		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 4);
+		m_pHtmlPrint[temp]= CEditFloat::GetFormatNumber(salario*4/100);
 		temp.Format("$eps[%d]", i);
-		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 5);
+		m_pHtmlPrint[temp]=CEditFloat::GetFormatNumber(salario*4/100);
 		temp.Format("$neto[%d]", i);
 		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 8);
 		temp.Format("$firma[%d]", i);

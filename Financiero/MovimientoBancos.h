@@ -11,6 +11,8 @@ class CMovimientoBancos : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CMovimientoBancos)
 	DWORD_PTR	m_dwCurrentID;
+	bool		m_bChange;
+	int			m_nOldSeleccion;
 protected:
 	CMovimientoBancos();           // protected constructor used by dynamic creation
 	virtual ~CMovimientoBancos();
@@ -64,6 +66,7 @@ public:
 	void OnFileSendMailRange(UINT id);
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
 	LRESULT OnChangeFacturas(WPARAM wParam, LPARAM lParam);
+	void OnCbnSelChangeCuentas();
 };
 
 

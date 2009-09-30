@@ -14,7 +14,9 @@ protected:
 	CPrintFormView	*m_pFormViewPrint;
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
+	CString		m_szVerificacion;
 	CStringArray	m_saCostosPrevios;
+	CStringArray	m_saCostosVarios;
 	CFactibilidadYRevisionView();           // protected constructor used by dynamic creation
 	virtual ~CFactibilidadYRevisionView();
 
@@ -30,6 +32,9 @@ public:
 		query_sharedpresupuesto,
 		query_sharedcostosprevios,
 		query_aiu,
+		query_sharedcostosvarios,
+		query_verificacion,
+		query_objetoverificacion,
 	};
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
@@ -117,6 +122,10 @@ protected:
 	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
+public:
+	CEditXP m_EVerificacion;
+	afx_msg void OnEnKillfocusEdit1();
+	CStatic m_SObjetoVerificacion;
 };
 
 

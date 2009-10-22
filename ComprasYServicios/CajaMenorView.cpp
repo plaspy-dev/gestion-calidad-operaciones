@@ -432,7 +432,7 @@ void CCajaMenorView::OnFileSave() {
 
 void CCajaMenorView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(true);
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this));
 }
 
 void CCajaMenorView::OnFileSendMail() {

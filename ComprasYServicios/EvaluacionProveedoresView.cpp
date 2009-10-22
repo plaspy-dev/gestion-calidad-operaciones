@@ -100,18 +100,13 @@ void CEvaluacionProveedoresView::OnInitialUpdate()
 	m_EServicios.InitMultiline();
 
 	m_LCEvaluacion.Init();
-	m_LCEvaluacion.AddColumn("Objeto de evaluación");
-	m_LCEvaluacion.AddColumn("Calificación", CListCtrlXP::tipocol_numero);
-	m_LCEvaluacion.AddColumn("Observaciones", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+	m_LCEvaluacion.SetEdit(m_LCEvaluacion.AddColumn("Objeto de evaluación"));
+	m_LCEvaluacion.SetEdit(m_LCEvaluacion.AddColumn("Calificación", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
+	m_LCEvaluacion.SetEdit(m_LCEvaluacion.AddColumn("Observaciones", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
 
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
 	m_LCEvaluacion.SetImageList(&m_imageList2,LVSIL_SMALL);
-
-	m_LCEvaluacion.SetEdit(0);
-	CEdit *edit= m_LCEvaluacion.SetEdit(1, CListCtrlXP::tipocol_numero);
-	edit->SetLimitText(1);
-	m_LCEvaluacion.SetEdit(2, CListCtrlXP::tipocol_textomultiline);
 
 	m_LCEvaluacion.AutoSizeColumns();
 	m_LCEvaluacion.Mensaje="No hay objetos";
@@ -257,7 +252,7 @@ void CEvaluacionProveedoresView::OnBnClickedOk()
 		CQuery objetos("objetos_evaluacion_proveedor");
 		
 		objetos["objeto"]=m_LCEvaluacion.GetItemText(i, 0);
-		objetos["calificacion"]=m_LCEvaluacion.GetItemText(i,1);
+		objetos["calificacion"]=CEditFloat::GetNormal(m_LCEvaluacion.GetItemText(i,1));
 		objetos["observaciones"]=m_LCEvaluacion.GetItemText(i,2);
 
 		if(m_LCEvaluacion.GetItemData(i)) {
@@ -341,7 +336,7 @@ LRESULT CEvaluacionProveedoresView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 			} else if(query.GetID()==query_objetos) {
 				int pos= m_LCEvaluacion.AddItem(query["objeto"]);
 				m_LCEvaluacion.SetItemData(pos, atoi(query["id"]));
-				m_LCEvaluacion.SetItemText(pos, 1, query["calificacion"]);
+				m_LCEvaluacion.SetItemText(pos, 1, CEditFloat::GetFormatNumber(query["calificacion"]));
 				m_LCEvaluacion.SetItemText(pos, 2, query["observaciones"]);
 			} else if(query.GetID()==query_proveedores) {
 				m_CBProveedor.SetItemData(m_CBProveedor.AddString(query["nombre"]), atoi(query["id"]));
@@ -359,11 +354,10 @@ LRESULT CEvaluacionProveedoresView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				temp.Format("%d", m_LCEvaluacion.GetItemCount()*5);
 				m_EDe.Text=temp;
 
-				int total=0;
+				double total=0;
 				for(int i=0; i<m_LCEvaluacion.GetItemCount(); i++) 
-					total+=atoi(m_LCEvaluacion.GetItemText(i, 1));
-				temp.Format("%d",total);
-				m_ETotal.Text=temp;
+					total+=atof(CEditFloat::GetNormal(m_LCEvaluacion.GetItemText(i, 1)));
+				m_ETotal.SetNumero(total);
 			} else if(query.GetID()==query_proveedores) {
 				m_CBProveedor.Text= m_CBProveedor.Text;
 			}
@@ -384,17 +378,16 @@ void CEvaluacionProveedoresView::OnLvnEndEditLabelLEvaluacion(NMHDR *pNMHDR, LRE
 	NMITEMACTIVATE *item= (NMITEMACTIVATE *)pNMHDR;
 	if(item->iSubItem==1) {
 
-		CString valor= m_LCEvaluacion.GetItemText(item->iItem, 1);
-		if(atoi(valor)>5) {
+		CString valor= CEditFloat::GetNormal(m_LCEvaluacion.GetItemText(item->iItem, 1));
+		if(atof(valor)>5) {
 			SetErrorEx(NULL, "Valor máximo 5", 2, "EvaluacionProveedoresNota");
 			m_LCEvaluacion.SetItemText(item->iItem, 1, "5");
 			m_LCEvaluacion.EditCampo(1, item->iItem);
 		}
-		int total=0;
+		double total=0;
 		for(int i=0; i<m_LCEvaluacion.GetItemCount(); i++) 
-			total+=atoi(m_LCEvaluacion.GetItemText(i, 1));
-		valor.Format("%d",total);
-		m_ETotal.Text=valor;
+			total+=atof(CEditFloat::GetNormal(m_LCEvaluacion.GetItemText(i, 1)));
+		m_ETotal.SetNumero(total);
 	}
 }
 
@@ -437,7 +430,7 @@ void CEvaluacionProveedoresView::OnFileSave() {
 
 void CEvaluacionProveedoresView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 void CEvaluacionProveedoresView::OnFileSendMail() {
 

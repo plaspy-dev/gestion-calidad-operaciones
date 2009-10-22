@@ -125,12 +125,19 @@ void CControlyEficaciaCapacitacionesView::OnEnKillfocusEnumero()
 
 	CQuery query("capacitacion");
 
-	query+="objetivo";
-	query+="personal";
-	query+="fecha";
-	query+="eficacia";
+	query["objetivo"]="capacitacion.objetivo";
+	query["personal"]="capacitacion.personal";
+	query["fecha"]="capacitacion.fecha";
+	query["eficacia"]="capacitacion.eficacia";
 
-	m_pConector->Query(query.GetSelect("id='" + temp + "'"),query_capacitacion, this);
+	if(m_pUsuario3->IsAdmin(this)) {
+		m_pConector->Query(query.GetSelect("capacitacion.id='" + temp + "'"),query_capacitacion, this);
+	} else {
+		CString join, condicion;
+		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=capacitacion.id)", GetRuntimeClass()->m_lpszClassName);
+		condicion.Format("capacitacion.id='%s' AND modificaciones.usuario='%d'", temp, m_pUsuario3->GetID());
+		m_pConector->Query(query.GetSelect(condicion, join),query_capacitacion, this);
+	}
 }
 
 void CControlyEficaciaCapacitacionesView::OnBnClickedAceptar()
@@ -317,7 +324,7 @@ void CControlyEficaciaCapacitacionesView::OnFileSave() {
 
 void CControlyEficaciaCapacitacionesView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 
 void CControlyEficaciaCapacitacionesView::OnFileSendMail() {

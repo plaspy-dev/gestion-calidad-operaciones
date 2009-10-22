@@ -8,6 +8,9 @@ LoadFunciones3		@1
 RevisionPorLaDireccionView	@2
 CorrespondenciaRecibidaViewG	@3
 FlujoDeCajaView				@4
+FactibilidadYRevisionView	@5
+NominaView					@6
+ContratoDeConsultoriaView	@7
 
 ; Explicit exports can go here
 DllRegisterServer   @20 PRIVATE

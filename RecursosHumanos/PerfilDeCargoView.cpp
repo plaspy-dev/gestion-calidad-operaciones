@@ -270,30 +270,38 @@ void CPerfilDeCargoView::OnEnKillfocusEnumero()
 
 	CQuery query("perfil");
 
-	query+="fecha";
-	query+="contrato";
-	query+="cargo";
-	query+="personasacargo";
-	query+="reportaa";
-	query+="tipocontrato";
-	query+="monto";
-	query+="vacantes";
-	query+="tiposalario";
-	query+="plazo";
-	query+="tejecucion";
-	query+="descripcion";
-	query+="disponibilidadcompleta";
-	query+="disponibilidadparaviajar";
-	query+="genero";
-	query+="niveleducacional";
-	query+="formacion";
-	query+="anos";
-	query+="area";
-	query+="experienciacargo";
-	query+="adicional";
-	query+="observaciones";
+	query["fecha"]="perfil.fecha";
+	query["contrato"]="perfil.contrato";
+	query["cargo"]="perfil.cargo";
+	query["personasacargo"]="perfil.personasacargo";
+	query["reportaa"]="perfil.reportaa";
+	query["tipocontrato"]="perfil.tipocontrato";
+	query["monto"]="perfil.monto";
+	query["vacantes"]="perfil.vacantes";
+	query["tiposalario"]="perfil.tiposalario";
+	query["plazo"]="perfil.plazo";
+	query["tejecucion"]="perfil.tejecucion";
+	query["descripcion"]="perfil.descripcion";
+	query["disponibilidadcompleta"]="perfil.disponibilidadcompleta";
+	query["disponibilidadparaviajar"]="perfil.disponibilidadparaviajar";
+	query["genero"]="perfil.genero";
+	query["niveleducacional"]="perfil.niveleducacional";
+	query["formacion"]="perfil.formacion";
+	query["anos"]="perfil.anos";
+	query["area"]="perfil.area";
+	query["experienciacargo"]="perfil.experienciacargo";
+	query["adicional"]="perfil.adicional";
+	query["observaciones"]="perfil.observaciones";
 
-	m_pConector->Query(query.GetSelect("id='" + temp + "'"),query_perfil, this);
+
+	if(m_pUsuario3->IsAdmin(this)) {
+		m_pConector->Query(query.GetSelect("perfil.id='" + temp + "'"),query_perfil, this);
+	} else {
+		CString join, condicion;
+		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=perfil.id)", GetRuntimeClass()->m_lpszClassName);
+		condicion.Format("perfil.id='%s' AND modificaciones.usuario='%d'", temp, m_pUsuario3->GetID());
+		m_pConector->Query(query.GetSelect(condicion, join),query_perfil, this);
+	}	
 }
 
 void CPerfilDeCargoView::OnBnClickedOk()
@@ -434,7 +442,17 @@ void CPerfilDeCargoView::OnBnClickedBfiltro()
 		titulo+="Cargo " + m_ECargo.Text;
 	}
 
-	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(temp, "LEFT JOIN contratos ON (contratos.id=perfil.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), titulo);
+	CString join;
+	join= "LEFT JOIN contratos ON (contratos.id=perfil.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) LEFT JOIN entidades ON (entidades.id=contratos.cliente) ";
+	if(m_pUsuario3->IsAdmin(this)) {
+	} else {
+		join.Format(join + "LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=perfil.id)", GetRuntimeClass()->m_lpszClassName);
+		CString condicion;
+		condicion.Format("AND modificaciones.usuario='%d'", m_pUsuario3->GetID());
+		temp+=condicion;
+	}
+
+	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(temp, join), titulo);
 	if(dlg) {
 		m_szOldNumero="";
 		m_ENumero.Text= dlg->GetSeleccion();
@@ -481,7 +499,7 @@ void CPerfilDeCargoView::OnFileSave() {
 
 void CPerfilDeCargoView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 
 void CPerfilDeCargoView::OnFileSendMail() {

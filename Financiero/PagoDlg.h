@@ -13,6 +13,7 @@ class CPagoDlg : public CDialog
 public:
 	CPagoDlg(CConector *conector, CWnd* pParent = NULL);   // standard constructor
 	virtual ~CPagoDlg();
+	CString			m_szConsecutivo;
 	CString			m_szCheque;
 	CMyTime			m_dtFecha;
 	double			m_dValor;
@@ -26,6 +27,10 @@ public:
 	CUsuario3		*m_pUsuario3;
 // Dialog Data
 	enum { IDD = IDD_PAGODLG };
+	enum {
+		query_numero=1,
+		query_cuentas,
+	};
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
@@ -44,4 +49,6 @@ public:
 	CButtonXP m_BAceptar;
 	CButtonXP m_BCancelar;
 	void OnPrepareToPrint();
+	CEditXP m_EConsecutivo;
+	afx_msg void OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResult);
 };

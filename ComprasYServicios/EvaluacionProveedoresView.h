@@ -52,7 +52,7 @@ public:
 	CDateTimeCtrl m_DTDesde;
 	CDateTimeCtrl m_DTHasta;
 	CListCtrlSize m_LCEvaluacion;
-	CEditXP m_ETotal;
+	CEditFloat m_ETotal;
 	CEditXP m_EDe;
 	CButtonXP m_BMas;
 	CButtonXP m_EMenos;

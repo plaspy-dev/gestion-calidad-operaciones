@@ -138,7 +138,7 @@ __declspec(dllexport) CMultiDocTemplateXP *FactibilidadYRevisionView(CString *st
 		RUNTIME_CLASS(CFactibilidadYRevisionView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Factibilidad";
-	*parent= "Propuestas y licitaciones";
+	*parent= "Gerencia";
 	return pDocTemplate;
 }
 
@@ -177,7 +177,7 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	new CDynLinkLibrary(PropuestasYLicitacionesDLL);
 	(*funciones).Add("RelacionDePropuestasView");
 	(*funciones).Add("VerificacionDeOpcionesDeContratacionView");
-	(*funciones).Add("FactibilidadYRevisionView");
+	// (*funciones).Add("FactibilidadYRevisionView");
 	(*funciones).Add("AuditoriaDeLaPropuestaView");
 	(*funciones).Add("CorrespondenciaRecibidaViewPYL");	
 	return 1;

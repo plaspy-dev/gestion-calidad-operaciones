@@ -143,17 +143,24 @@ void CManualDeFuncionesView::OnEnKillfocusEnumero()
 
 	CQuery query("funciones");
 
-	query+="fecha";
-	query+="contrato";
-	query+="cargo";
-	query+="unidadprincipal";
-	query+="responsableante";
-	query+="cargossubordinados";
-	query+="elaboradopor";
-	query+="propositos";
-	query+="funciones";
+	query["fecha"]="funciones.fecha";
+	query["contrato"]="funciones.contrato";
+	query["cargo"]="funciones.cargo";
+	query["unidadprincipal"]="funciones.unidadprincipal";
+	query["responsableante"]="funciones.responsableante";
+	query["cargossubordinados"]="funciones.cargossubordinados";
+	query["elaboradopor"]="funciones.elaboradopor";
+	query["propositos"]="funciones.propositos";
+	query["funciones"]="funciones.funciones";
 
-	m_pConector->Query(query.GetSelect("id='" + m_szOldNumero + "'"),query_funciones, this);
+	if(m_pUsuario3->IsAdmin(this)) {
+		m_pConector->Query(query.GetSelect("funciones.id='" + m_szOldNumero + "'"),query_funciones, this);
+	} else {
+		CString join, condicion;
+		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=funciones.id)", GetRuntimeClass()->m_lpszClassName);
+		condicion.Format("funciones.id='%s' AND modificaciones.usuario='%d'", m_szOldNumero, m_pUsuario3->GetID());
+		m_pConector->Query(query.GetSelect(condicion, join),query_funciones, this);
+	}
 }
 
 void CManualDeFuncionesView::OnBnClickedOk()
@@ -308,7 +315,7 @@ void CManualDeFuncionesView::OnBnClickedBfiltro()
 		return ;
 	}
 
-	CString temp,titulo;
+	CString temp,titulo, join;
 	CQuery query("funciones");
 
 	query["Número"]="funciones.id";
@@ -328,7 +335,18 @@ void CManualDeFuncionesView::OnBnClickedBfiltro()
 		temp+= "funciones.cargo LIKE '%"+ m_ENombre.Text + "%'";
 		titulo+="Nombre " + m_ENombre.Text;
 	}
-	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(temp, "LEFT JOIN contratos ON (contratos.id=funciones.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), titulo);
+	join="LEFT JOIN contratos ON (contratos.id=funciones.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) LEFT JOIN entidades ON (entidades.id=contratos.cliente) ";
+
+	if(m_pUsuario3->IsAdmin(this)) {
+
+	} else {
+		join.Format(join + "LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=funciones.id)", GetRuntimeClass()->m_lpszClassName);
+		CString condicion;
+		condicion.Format(" AND modificaciones.usuario='%d'", m_pUsuario3->GetID());
+		temp+=condicion;
+	}
+
+	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(temp, join), titulo);
 	if(dlg) {
 
 		m_szOldNumero= dlg->GetSeleccion();
@@ -385,7 +403,7 @@ void CManualDeFuncionesView::OnFileSave() {
 
 void CManualDeFuncionesView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 
 void CManualDeFuncionesView::OnFileSendMail() {

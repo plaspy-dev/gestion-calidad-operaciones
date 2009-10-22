@@ -15,11 +15,14 @@ CMovimientoBancos::CMovimientoBancos()
 {
 	m_dwCurrentID=0;
 	m_bChange=true;
+	m_pFormViewPrint=NULL;
 	m_nOldSeleccion=-1;
 }
 
 CMovimientoBancos::~CMovimientoBancos()
 {
+	if( m_pFormViewPrint) 
+		delete m_pFormViewPrint;
 }
 
 void CMovimientoBancos::DoDataExchange(CDataExchange* pDX)
@@ -62,6 +65,12 @@ BEGIN_MESSAGE_MAP(CMovimientoBancos, CConectorFormView)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
 	ON_MESSAGE(WM_CHANGEFACTURAS, OnChangeFacturas)
 	ON_CBN_SELCHANGE(IDC_CCUENTAS, OnCbnSelChangeCuentas)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_DIRECT, OnUpdateFileSave)
+	ON_UPDATE_COMMAND_UI(ID_FILE_PRINT_PREVIEW, OnUpdateFileSave)
+	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
+	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 
@@ -89,7 +98,7 @@ void CMovimientoBancos::OnInitialUpdate()
 	CConectorFormView::OnInitialUpdate();
 	GetDocument()->SetTitle("Movimiento de bancos");
 
-	m_LCCheques.ModifyStyleEx(0, LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
+	m_LCCheques.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
 
 	m_LCCheques.AddColumn("Fecha", CListCtrlXP::tipocol_fechahora);
 	m_LCCheques.AddColumn("Cuenta");
@@ -426,7 +435,7 @@ void CMovimientoBancos::OnFileSaveAs(UINT id) {
 	if(dlg.GetFileExt().CompareNoCase("xls")==0) 
 		SaveToExcel(this, dlg.GetPathName());
 	else 
-		SaveToPDF(this, dlg.GetPathName());
+		SaveToPDF(this, dlg.GetPathName(), true, true);
 }
 
 void CMovimientoBancos::OnFileSave() {
@@ -436,7 +445,7 @@ void CMovimientoBancos::OnFileSave() {
 
 void CMovimientoBancos::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(true);
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this));
 }
 void CMovimientoBancos::OnFileSendMail() {
 
@@ -495,4 +504,43 @@ void CMovimientoBancos::OnCbnSelChangeCuentas() {
 	m_nOldSeleccion= m_CBCuenta.SelectedIndex;
 	if(m_bChange)
 		OnChangeFacturas(0,0);
+}
+
+
+BOOL CMovimientoBancos::OnPreparePrinting(CPrintInfo* pInfo)
+{
+	if( m_pFormViewPrint)
+		delete m_pFormViewPrint;
+	m_pFormViewPrint= new CListDemoViewPrint();
+
+	m_pFormViewPrint->SetListCtrl(&m_LCCheques);
+	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
+	m_pFormViewPrint->SetDocTitle(GetDocument()->GetTitle());
+	m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
+
+	m_pFormViewPrint->OnPreparePrinting(pInfo);
+
+	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
+	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
+	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
+	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+
+	return DoPreparePrinting(pInfo);
+}
+
+void CMovimientoBancos::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
+}
+
+void CMovimientoBancos::OnPrint(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnPrint(pDC, pInfo);
+}
+
+void CMovimientoBancos::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
+{
+	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
+	delete m_pFormViewPrint;
+	m_pFormViewPrint= NULL;
 }

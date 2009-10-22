@@ -45,6 +45,7 @@ void CActaComiteView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_DPROXIMAREUNION, m_DTProxima);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
 }
 
 BEGIN_MESSAGE_MAP(CActaComiteView, CConectorFormView)
@@ -90,6 +91,7 @@ BEGIN_MESSAGE_MAP(CActaComiteView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
+	ON_BN_CLICKED(IDC_BFILTRAR, &CActaComiteView::OnBnClickedBfiltrar)
 END_MESSAGE_MAP()
 
 
@@ -622,7 +624,7 @@ void CActaComiteView::OnFileSave() {
 
 void CActaComiteView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 
 void CActaComiteView::OnFileSendMail() {
@@ -691,4 +693,30 @@ void CActaComiteView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
+}
+
+void CActaComiteView::OnBnClickedBfiltrar()
+{
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "indicadores de gestion");
+		return ;
+	}
+
+	CQuery query("acta_comite_" + m_szProceso);
+
+	query["Número"]="consecutivo";
+	query["Fecha"]="fecha";
+	query["Objeto"]="objeto";
+
+	CString temp;
+	temp.Format("%d", m_CBContrato.SelectedData);
+
+	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect("contrato='" + temp + "'"), "Contrato " + m_CBContrato.Text);
+	if(dlg) {
+
+		m_szOldNumero.Empty();
+		m_ENumero.Text= dlg->GetSeleccion();
+		OnEnKillfocusEnumero();
+		delete dlg;
+	}
 }

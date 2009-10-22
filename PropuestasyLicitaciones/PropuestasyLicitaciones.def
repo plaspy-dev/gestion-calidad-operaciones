@@ -6,8 +6,8 @@ EXPORTS
     ; Explicit exports can go here
 LoadFunciones3		@1
 RelacionDePropuestasView	@2
-VerificacionDeOpcionesDeContratacionView	@3
-FactibilidadYRevisionView	@4
+FactibilidadYRevisionView	@3
+VerificacionDeOpcionesDeContratacionView	@4
 AuditoriaDeLaPropuestaView	@5
 CorrespondenciaRecibidaViewPYL	@6
 

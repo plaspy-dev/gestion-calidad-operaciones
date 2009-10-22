@@ -16,7 +16,7 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// English (U.S.) resources
+// Inglés (Estados Unidos) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
 #ifdef _WIN32
@@ -486,12 +486,12 @@ BEGIN
 END
 #endif    // APSTUDIO_INVOKED
 
-#endif    // English (U.S.) resources
+#endif    // Inglés (Estados Unidos) resources
 /////////////////////////////////////////////////////////////////////////////
 
 
 /////////////////////////////////////////////////////////////////////////////
-// Spanish (Colombia) resources
+// Español (Colombia) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ESO)
 #ifdef _WIN32
@@ -504,11 +504,11 @@ LANGUAGE LANG_SPANISH, SUBLANG_SPANISH_COLOMBIA
 // Dialog
 //
 
-IDD_CONTRATODECONSULTORIAVIEW DIALOGEX 0, 0, 320, 334
+IDD_CONTRATODECONSULTORIAVIEW DIALOGEX 0, 0, 320, 404
 STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
 FONT 8, "MS Shell Dlg", 0, 0, 0x0
 BEGIN
-    EDITTEXT        IDC_ENUMERO,67,7,69,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_ENUMERO,67,7,69,14,ES_RIGHT | ES_AUTOHSCROLL | ES_NUMBER
     EDITTEXT        IDC_EPROYECTOS,67,22,136,14,ES_MULTILINE | ES_AUTOVSCROLL
     CONTROL         "",IDC_DFECHA,"SysDateTimePick32",DTS_RIGHTALIGN | WS_TABSTOP,67,38,69,15
     EDITTEXT        IDC_ECONTRATANTE,67,63,136,14,ES_AUTOHSCROLL
@@ -524,8 +524,8 @@ BEGIN
     PUSHBUTTON      "...",IDC_BEXPLORAR,277,291,13,14
     PUSHBUTTON      "X",IDC_BCANCELAR,292,291,13,14
     EDITTEXT        IDC_EOBSERVACIONES,15,312,191,14,ES_MULTILINE | ES_AUTOVSCROLL
-    PUSHBUTTON      "Aceptar",IDOK,211,313,50,14
-    PUSHBUTTON      "Cancelar",IDCANCEL,263,313,50,14
+    PUSHBUTTON      "Aceptar",IDOK,211,312,50,14
+    PUSHBUTTON      "Cancelar",IDCANCEL,263,312,50,14
     LTEXT           "Número",IDC_STATIC,15,10,26,8
     LTEXT           "Fecha",IDC_STATIC,15,41,20,8
     LTEXT           "Proyectos",IDC_STATIC,15,25,33,8
@@ -542,6 +542,17 @@ BEGIN
     CONTROL         "",IDC_LCLAUSULAS,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,17,192,288,74
     GROUPBOX        "Contrato",IDC_STATIC,7,284,306,25,WS_GROUP,WS_EX_TRANSPARENT
     PUSHBUTTON      "Button1",IDC_SARCHIVOLINK,15,293,260,14
+	LTEXT           " ",IDC_STATIC,16,334,294,8,NOT WS_VISIBLE | WS_BORDER
+    LTEXT           " ",IDC_STATIC,16,344,294,8,NOT WS_VISIBLE | WS_BORDER
+    LTEXT           " ",IDC_STATIC,16,354,294,8,NOT WS_VISIBLE | WS_BORDER
+    LTEXT           "_________________________________",IDC_STATIC,14,359,133,8,NOT WS_VISIBLE
+    LTEXT           "Nombre:",IDC_STATIC,17,379,28,8,NOT WS_VISIBLE
+    LTEXT           "C.C. o N.I.T:",IDC_STATIC,17,389,43,8,NOT WS_VISIBLE
+    LTEXT           "Contratante",IDC_STATIC,17,369,43,8,NOT WS_VISIBLE
+    LTEXT           "_________________________________",IDC_STATIC,169,359,133,8,NOT WS_VISIBLE
+    LTEXT           "Nombre:",IDC_STATIC,172,379,28,8,NOT WS_VISIBLE
+    LTEXT           "C.C. o N.I.T:",IDC_STATIC,172,389,43,8,NOT WS_VISIBLE
+    LTEXT           "Consultor",IDC_STATIC,172,369,34,8,NOT WS_VISIBLE
 END
 
 
@@ -558,7 +569,7 @@ BEGIN
         LEFTMARGIN, 7
         RIGHTMARGIN, 313
         TOPMARGIN, 7
-        BOTTOMMARGIN, 327
+        BOTTOMMARGIN, 397
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -602,7 +613,7 @@ END
 
 #endif    // APSTUDIO_INVOKED
 
-#endif    // Spanish (Colombia) resources
+#endif    // Español (Colombia) resources
 /////////////////////////////////////////////////////////////////////////////
 
 

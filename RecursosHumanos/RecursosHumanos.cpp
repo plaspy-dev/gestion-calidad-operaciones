@@ -99,12 +99,12 @@ STDAPI DllUnregisterServer(void)
 __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 
 	new CDynLinkLibrary(RecursosHumanosDLL);
-	(*funciones).Add("NominaView");
+	// (*funciones).Add("NominaView");
 	(*funciones).Add("EvaluacionDesempeno");
 	(*funciones).Add("BaseDeDatosRecusosHumanosView");
 	(*funciones).Add("NovedadesPersonalView");
 	(*funciones).Add("HojaDeVidaView");
-	(*funciones).Add("ContratoDeConsultoriaView");
+	// (*funciones).Add("ContratoDeConsultoriaView");
 	(*funciones).Add("ControlyEficaciaCapacitacionesView");
 	(*funciones).Add("ManualDeFuncionesView");
 	(*funciones).Add("PerfilDeCargoView");
@@ -140,7 +140,7 @@ __declspec(dllexport) CMultiDocTemplateXP *NominaView(CString *strLabel, const C
 		RUNTIME_CLASS(CNominaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Nómina";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gerencia";
 	return pDocTemplate;
 }
 
@@ -302,7 +302,7 @@ __declspec(dllexport) CMultiDocTemplateXP *ContratoDeConsultoriaView(CString *st
 		RUNTIME_CLASS(CContratoDeConsultoriaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Contrato de consultoria";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gerencia";
 	return pDocTemplate;
 }
 

@@ -102,7 +102,7 @@ void CEvaluacionDesempeno::OnInitialUpdate()
 
 	m_LCEvaluacion.AddColumn("Aspectos a evaluar");
 	m_LCEvaluacion.AddColumn("Peso", CListCtrlXP::tipocol_numero);
-	m_LCEvaluacion.SetEdit(m_LCEvaluacion.AddColumn("Valor", CListCtrlXP::tipocol_numero), CListCtrlXP::tipocol_numero);
+	m_LCEvaluacion.SetEdit(m_LCEvaluacion.AddColumn("Valor", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
 
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
@@ -141,20 +141,27 @@ void CEvaluacionDesempeno::OnEnKillfocusEnumero()
 
 	CQuery evaluacion("evaluacion_desempeno");
 
-	evaluacion+="nombre";
-	evaluacion+="cargo";
-	evaluacion+="area";
-	evaluacion+="evaluador";
-	evaluacion+="periodo";
-	evaluacion+="periododeprueba";
-	evaluacion+="proyectoasignado";
-	evaluacion+="fortalezas";
-	evaluacion+="oportunidades";
-	evaluacion+="capacitacion";
-	evaluacion+="observaciones";
-	evaluacion+="aprobado";
+	evaluacion["nombre"]="evaluacion_desempeno.nombre";
+	evaluacion["cargo"]="evaluacion_desempeno.cargo";
+	evaluacion["area"]="evaluacion_desempeno.area";
+	evaluacion["evaluador"]="evaluacion_desempeno.evaluador";
+	evaluacion["periodo"]="evaluacion_desempeno.periodo";
+	evaluacion["periododeprueba"]="evaluacion_desempeno.periododeprueba";
+	evaluacion["proyectoasignado"]="evaluacion_desempeno.proyectoasignado";
+	evaluacion["fortalezas"]="evaluacion_desempeno.fortalezas";
+	evaluacion["oportunidades"]="evaluacion_desempeno.oportunidades";
+	evaluacion["capacitacion"]="evaluacion_desempeno.capacitacion";
+	evaluacion["observaciones"]="evaluacion_desempeno.observaciones";
+	evaluacion["aprobado"]="evaluacion_desempeno.aprobado";
 
-	m_pConector->Query(evaluacion.GetSelect("id='" + temp + "'"),query_evaluacion, this);
+	if(m_pUsuario3->IsAdmin(this)) {
+		m_pConector->Query(evaluacion.GetSelect("evaluacion_desempeno.id='" + temp + "'"),query_evaluacion, this);
+	} else {
+		CString join, condicion;
+		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=evaluacion_desempeno.id)", GetRuntimeClass()->m_lpszClassName);
+		condicion.Format("evaluacion_desempeno.id='%s' AND modificaciones.usuario='%d'", temp, m_pUsuario3->GetID());
+		m_pConector->Query(evaluacion.GetSelect(condicion, join),query_evaluacion, this);
+	}
 }
 
 void CEvaluacionDesempeno::OnBnClickedOk()
@@ -203,7 +210,7 @@ void CEvaluacionDesempeno::OnBnClickedOk()
 
 		evaluaciones["aspecto"]= m_LCEvaluacion.GetItemText(i, 0);
 		evaluaciones["peso"]= m_LCEvaluacion.GetItemText(i, 1);
-		evaluaciones["valor"]= m_LCEvaluacion.GetItemText(i, 2);
+		evaluaciones["valor"]= CEditFloat::GetNormal(m_LCEvaluacion.GetItemText(i, 2));
 
 		if(m_LCEvaluacion.GetItemData(i)) {
 			temp.Format("id='%d'", m_LCEvaluacion.GetItemData(i));
@@ -296,7 +303,7 @@ LRESULT CEvaluacionDesempeno::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 					pos= m_LCEvaluacion.AddItem(aspecto);
 				m_LCEvaluacion.SetItemData(pos, atoi(query["id"]));
 				m_LCEvaluacion.SetItemText(pos, 1, query["peso"]);
-				m_LCEvaluacion.SetItemText(pos, 2, query["valor"]);
+				m_LCEvaluacion.SetItemText(pos, 2, CEditFloat::GetFormatNumber(query["valor"]));
 			} else if(query.GetID()==query_aspectosevaluacion) {
 				m_saAspectos.Add(query["nombre"]);
 				m_saPesos.Add(query["descripcion"]);
@@ -328,12 +335,22 @@ void CEvaluacionDesempeno::OnBnClickedButton1()
 
 	CQuery query("evaluacion_desempeno");
 
-	query["Número"]="id";
-	query["Nombre"]="nombre";
-	query["Cargo"]="cargo";
-	query["Periodo"]="periodo";
+	query["Número"]="evaluacion_desempeno.id";
+	query["Nombre"]="evaluacion_desempeno.nombre";
+	query["Cargo"]="evaluacion_desempeno.cargo";
+	query["Periodo"]="evaluacion_desempeno.periodo";
 
-	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect("nombre LIKE '%" + m_CBNombre.Text + "%'"), "Nombre " + m_CBNombre.Text);
+
+	CString join, condicion;
+
+	if(m_pUsuario3->IsAdmin(this)) {
+		condicion.Format("evaluacion_desempeno.nombre LIKE '%%%s%%'", m_CBNombre.Text);
+	} else {
+		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=evaluacion_desempeno.id)", GetRuntimeClass()->m_lpszClassName);
+		condicion.Format("modificaciones.usuario='%d' AND evaluacion_desempeno.nombre LIKE '%%%s%%'", m_pUsuario3->GetID(), m_CBNombre.Text);
+	}
+
+	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(condicion, join), "Nombre " + m_CBNombre.Text);
 	if(dlg) {
 		m_szOldNumero="";
 		m_ENumero.Text= dlg->GetSeleccion();
@@ -352,19 +369,18 @@ void CEvaluacionDesempeno::OnLvnEndEditLabelLEvaluacion(NMHDR *pNMHDR, LRESULT *
 		if(item->iSubItem==2) {
 			CString temp;
 			if(item->iItem!=m_LCEvaluacion.GetItemCount()-1) { // diferente al que tiene el total
-				temp= m_LCEvaluacion.GetItemText(item->iItem, item->iSubItem);
-				if(atoi(temp)>5) {
+				temp= CEditFloat::GetNormal(m_LCEvaluacion.GetItemText(item->iItem, item->iSubItem));
+				if(atof(temp)>5) {
 					SetErrorEx(NULL, "Por favor ingrese un valor menor o igual a 5", 2, "EvaluacionDesempeno");
 					m_LCEvaluacion.SetItemText(item->iItem, item->iSubItem, "5");
 					m_LCEvaluacion.EditCampo(item->iItem,item->iSubItem);
 					return;
 				}
 			}
-			int total=0;
+			double total=0;
 			for(int i=0; i<m_LCEvaluacion.GetItemCount()-1; i++) 
-				total+= atoi(m_LCEvaluacion.GetItemText(i, 2))*atoi(m_LCEvaluacion.GetItemText(i, 1));
-			temp.Format("%g", (double)total/100);
-			m_LCEvaluacion.SetItemText(m_LCEvaluacion.GetItemCount()-1, 2, temp);
+				total+= atof(CEditFloat::GetNormal(m_LCEvaluacion.GetItemText(i, 2)))*atof(m_LCEvaluacion.GetItemText(i, 1));
+			m_LCEvaluacion.SetItemText(m_LCEvaluacion.GetItemCount()-1, 2, CEditFloat::GetFormatNumber((double)total/100));
 		}
 	}
 
@@ -390,7 +406,7 @@ void CEvaluacionDesempeno::OnFileSave() {
 
 void CEvaluacionDesempeno::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 
 void CEvaluacionDesempeno::OnFileSendMail() {

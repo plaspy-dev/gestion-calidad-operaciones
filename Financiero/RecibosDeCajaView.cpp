@@ -247,6 +247,7 @@ void CRecibosDeCajaView::OnBnClickedCancel()
 	Clean();
 	m_szCurrentNumero="";
 	m_szOldTime="";
+	m_DTFecha.SetTime(CMyTime(true));
 	m_ENumero.Text="";
 	m_ENumero.SetFocus();
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
@@ -355,7 +356,6 @@ void CRecibosDeCajaView::Clean() {
 
 	m_szCurrentID="";
 	m_CBContrato.Text="";
-	m_DTFecha.SetTime(CMyTime(true));
 	m_ERecibido.Text="";
 	m_ECheque.Text="";
 	m_EBanco.Text="";
@@ -435,7 +435,7 @@ void CRecibosDeCajaView::OnFileSave() {
 
 void CRecibosDeCajaView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 void CRecibosDeCajaView::OnFileSendMail() {
 
@@ -474,6 +474,11 @@ BOOL CRecibosDeCajaView::OnPreparePrinting(CPrintInfo* pInfo)
 	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
 	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
 
+	// numero-mm-aa
+	CMyTime tiempo;
+	m_DTFecha.GetTime(tiempo);
+	m_ENumero.Text= m_ENumero.Text + tiempo.GetCustomFormat("-MM-yy");
+
 	return DoPreparePrinting(pInfo);
 }
 
@@ -492,6 +497,7 @@ void CRecibosDeCajaView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
+	m_ENumero.Text= m_szCurrentNumero;
 }
 
 void CRecibosDeCajaView::OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResult)

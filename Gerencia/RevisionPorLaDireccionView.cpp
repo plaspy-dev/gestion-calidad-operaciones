@@ -354,7 +354,7 @@ void CRevisionPorLaDireccionView::OnFileSave() {
 
 void CRevisionPorLaDireccionView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 void CRevisionPorLaDireccionView::OnFileSendMail() {
 

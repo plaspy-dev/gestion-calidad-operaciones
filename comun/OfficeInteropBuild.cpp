@@ -109,7 +109,7 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, CU
 			HPDF_Page_EndText (page);
 
 			page = HPDF_AddPage (doc);
-			HPDF_Page_SetSize (page, HPDF_PAGE_SIZE_LETTER, HPDF_PAGE_PORTRAIT);
+			HPDF_Page_SetSize (page, HPDF_PAGE_SIZE_LETTER, AfxGetApp()->GetProfileInt("pdf", "horizontal", 0) ? HPDF_PAGE_LANDSCAPE : HPDF_PAGE_PORTRAIT);
 
 			HPDF_REAL height = HPDF_Page_GetHeight (page);
 			HPDF_REAL width = HPDF_Page_GetWidth (page);
@@ -136,8 +136,11 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, CU
 	final.right= final.left+tamanos->GetAt(pos);
 	HPDF_REAL tamano= HPDF_Page_TextWidth (page, text);
 	if(tamano>final.Width()) {
-		int cantidad=(int)ceil(tamano/final.Width())+1;
-		ASSERT(cantidad>1);
+		int cantidad=0;
+		if(final.Width()>0)
+			cantidad= (int)ceil(tamano/final.Width());
+		cantidad++;
+		// ASSERT(cantidad>1);
 		final.bottom= rect.bottom= rect.top-DELTA*cantidad;
 	}
 	HPDF_Page_SetFontAndSize (page, def_font, 12);
@@ -156,7 +159,7 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, in
 			HPDF_Page_EndText (page);
 
 			page = HPDF_AddPage (doc);
-			HPDF_Page_SetSize (page, HPDF_PAGE_SIZE_LETTER, HPDF_PAGE_PORTRAIT);
+			HPDF_Page_SetSize (page, HPDF_PAGE_SIZE_LETTER, AfxGetApp()->GetProfileInt("pdf", "horizontal", 0) ? HPDF_PAGE_LANDSCAPE : HPDF_PAGE_PORTRAIT);
 
 			HPDF_REAL height = HPDF_Page_GetHeight (page);
 			HPDF_REAL width = HPDF_Page_GetWidth (page);
@@ -228,7 +231,7 @@ CUIntArray *CalculateList(HPDF_Page page, CListCtrl *lista, HPDF_Font def_font, 
 	int sobrante=0;
 	CUIntArray *tamanos= new CUIntArray();
 	for(int i=0; i<temporales.GetCount(); i++) {
-		tamanos->Add(0);
+		tamanos->Add(maximo);
 		if(temporales.GetAt(i)<maximo) {
 			if(temporales.GetAt(i))
 				sobrante+=maximo-temporales.GetAt(i);
@@ -264,7 +267,7 @@ CUIntArray *CalculateList(HPDF_Page page, CListCtrl *lista, HPDF_Font def_font, 
 	return tamanos;
 }
 
-bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/) {
+bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/, bool horizontal/*= false*/) {
 
 	CWaitCursor wait;
 
@@ -285,7 +288,8 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/) {
 	/* Add a new page object. */
 	page = HPDF_AddPage (pdf);
 	HPDF_SetPageMode (pdf, HPDF_PAGE_MODE_USE_NONE);
-	HPDF_Page_SetSize (page, HPDF_PAGE_SIZE_LETTER, HPDF_PAGE_PORTRAIT);
+	AfxGetApp()->WriteProfileInt("pdf", "horizontal", horizontal);
+	HPDF_Page_SetSize (page, HPDF_PAGE_SIZE_LETTER, horizontal ?  HPDF_PAGE_LANDSCAPE : HPDF_PAGE_PORTRAIT);
 
 	height = HPDF_Page_GetHeight (page);
 	width = HPDF_Page_GetWidth (page);

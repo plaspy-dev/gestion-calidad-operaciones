@@ -223,15 +223,22 @@ void CVerificacionDeCompetenciasView::OnEnKillfocusEnumero()
 
 	CQuery query("verificacion");
 
-	query+="contrato";
-	query+="nombre";
-	query+="cargo";
-	query+="actividades";
-	query+="observaciones";
-	query+="autorizacion";
-	query+="fecha";
+	query["contrato"]="verificacion.contrato";
+	query["nombre"]="verificacion.nombre";
+	query["cargo"]="verificacion.cargo";
+	query["actividades"]="verificacion.actividades";
+	query["observaciones"]="verificacion.observaciones";
+	query["autorizacion"]="verificacion.autorizacion";
+	query["fecha"]="verificacion.fecha";
 
-	m_pConector->Query(query.GetSelect("id='" + temp + "'"),query_verficacion, this);
+	if(m_pUsuario3->IsAdmin(this)) {
+		m_pConector->Query(query.GetSelect("verificacion.id='" + temp + "'"),query_verficacion, this);
+	} else {
+		CString join, condicion;
+		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=verificacion.id)", GetRuntimeClass()->m_lpszClassName);
+		condicion.Format("verificacion.id='%s' AND modificaciones.usuario='%d'", temp, m_pUsuario3->GetID());
+		m_pConector->Query(query.GetSelect(condicion, join),query_verficacion, this);
+	}
 }
 
 void CVerificacionDeCompetenciasView::OnBnClickedOk()
@@ -320,12 +327,21 @@ void CVerificacionDeCompetenciasView::OnBnClickedBfiltro()
 
 	CQuery query("verificacion");
 
-	query["Número"]="id";
-	query["Nombre"]="nombre";
-	query["Cargo"]="cargo";
-	query["Contrato"]="contrato";	
+	query["Número"]="verificacion.id";
+	query["Nombre"]="verificacion.nombre";
+	query["Cargo"]="verificacion.cargo";
+	query["Contrato"]="verificacion.contrato";	
 
-	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect("nombre LIKE '%" + m_ENombre.Text + "%'"), "Nombre " + m_ENombre.Text);
+	CString join, condicion;
+
+	if(m_pUsuario3->IsAdmin(this)) {
+		condicion.Format("verificacion.nombre LIKE '%%%s%%'", m_ENombre.Text);
+	} else {
+		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=verificacion.id)", GetRuntimeClass()->m_lpszClassName);
+		condicion.Format("modificaciones.usuario='%d' AND verificacion.nombre LIKE '%%%s%%'", m_pUsuario3->GetID(), m_ENombre.Text);
+	}
+
+	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(condicion, join), "Nombre " + m_ENombre.Text);
 	if(dlg) {
 		m_szOldNumero="";
 		m_ENumero.Text= dlg->GetSeleccion();
@@ -353,7 +369,7 @@ void CVerificacionDeCompetenciasView::OnFileSave() {
 
 void CVerificacionDeCompetenciasView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 
 void CVerificacionDeCompetenciasView::OnFileSendMail() {

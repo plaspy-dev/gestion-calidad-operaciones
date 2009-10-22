@@ -128,7 +128,7 @@ void CFacturaView::OnInitialUpdate()
 LRESULT CFacturaView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 
 	m_CBContrato.ResetContent(false);
-	m_CBContrato.AddString("Oficina central");
+	// m_CBContrato.AddString("Oficina central");
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
@@ -555,7 +555,7 @@ void CFacturaView::OnFileSave() {
 
 void CFacturaView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 
 void CFacturaView::OnFileSendMail() {

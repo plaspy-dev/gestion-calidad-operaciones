@@ -530,16 +530,23 @@ void CHojaDeVidaView::OnEnKillfocusEnumero()
 
 	CQuery query("hoja_de_vida");
 
-	query+="nombre";
-	query+="identificacion";
-	query+="nacimiento";
-	query+="direccion";
-	query+="telefono";
-	query+="estadocivil";
-	query+="email";
-	query+="observaciones";
+	query["nombre"]="hoja_de_vida.nombre";
+	query["identificacion"]="hoja_de_vida.identificacion";
+	query["nacimiento"]="hoja_de_vida.nacimiento";
+	query["direccion"]="hoja_de_vida.direccion";
+	query["telefono"]="hoja_de_vida.telefono";
+	query["estadocivil"]="hoja_de_vida.estadocivil";
+	query["email"]="hoja_de_vida.email";
+	query["observaciones"]="hoja_de_vida.observaciones";
 	
-	m_pConector->Query(query.GetSelect("id='" + temp + "'"),query_hojadevida, this);
+	if(m_pUsuario3->IsAdmin(this)) {
+		m_pConector->Query(query.GetSelect("hoja_de_vida.id='" + temp + "'"),query_hojadevida, this);
+	} else {
+		CString join, condicion;
+		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=hoja_de_vida.id)", GetRuntimeClass()->m_lpszClassName);
+		condicion.Format("hoja_de_vida.id='%s' AND modificaciones.usuario='%d'", temp, m_pUsuario3->GetID());
+		m_pConector->Query(query.GetSelect(condicion, join),query_hojadevida, this);
+	}	
 }
 
 void CHojaDeVidaView::OnNMDblclkLexperiencia(NMHDR *pNMHDR, LRESULT *pResult)
@@ -607,11 +614,20 @@ void CHojaDeVidaView::OnBnClickedBfiltro()
 
 	CQuery query("hoja_de_vida");
 
-	query["Número"]="id";
-	query["Nombre"]="nombre";
-	query["Identificación"]="identificacion";
+	query["Número"]="hoja_de_vida.id";
+	query["Nombre"]="hoja_de_vida.nombre";
+	query["Identificación"]="hoja_de_vida.identificacion";
 
-	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect("nombre LIKE '%" + m_ENombre.Text + "%'"), "Nombre " + m_ENombre.Text);
+	CString join, condicion;
+
+	if(m_pUsuario3->IsAdmin(this)) {
+		condicion.Format("hoja_de_vida.nombre LIKE '%%%s%%'", m_ENombre.Text);
+	} else {
+		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=hoja_de_vida.id)", GetRuntimeClass()->m_lpszClassName);
+		condicion.Format("modificaciones.usuario='%d' AND hoja_de_vida.nombre LIKE '%%%s%%'", m_pUsuario3->GetID(), m_ENombre.Text);
+	}
+
+	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(condicion, join), "Nombre " + m_ENombre.Text);
 	if(dlg) {
 		m_szOldNumero="";
 		m_ENumero.Text= dlg->GetSeleccion();
@@ -757,7 +773,7 @@ void CHojaDeVidaView::OnFileSave() {
 
 void CHojaDeVidaView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 
 void CHojaDeVidaView::OnFileSendMail() {

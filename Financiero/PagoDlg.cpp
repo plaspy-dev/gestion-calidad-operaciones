@@ -35,6 +35,7 @@ void CPagoDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIMPRIMIR, m_BImprimir);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDC_ECONSECUTIVO, m_EConsecutivo);
 }
 
 
@@ -42,6 +43,7 @@ BEGIN_MESSAGE_MAP(CPagoDlg, CDialog)
 	ON_BN_CLICKED(IDOK, &CPagoDlg::OnBnClickedOk)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_BN_CLICKED(IDC_BIMPRIMIR, &CPagoDlg::OnBnClickedBimprimir)
+	ON_NOTIFY(DTN_DATETIMECHANGE, IDC_DFECHA, &CPagoDlg::OnDtnDatetimechangeDfecha)
 END_MESSAGE_MAP()
 
 
@@ -58,6 +60,7 @@ void CPagoDlg::OnBnClickedOk()
 		return;
 	}
 
+	m_szConsecutivo = m_EConsecutivo.Text;
 	m_szCheque= m_ECheque.Text;
 	m_DTFecha.GetTime(m_dtFecha);
 	m_dValor= atof(m_EValor.GetCleanNumero());
@@ -71,6 +74,7 @@ BOOL CPagoDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
+	m_EConsecutivo.Text= m_szConsecutivo;
 	m_ECheque.Text= m_szCheque;
 	m_DTFecha.SetTime(m_dtFecha);
 	m_EValor.SetNumero(m_dValor);
@@ -78,11 +82,13 @@ BOOL CPagoDlg::OnInitDialog()
 
 	m_BImprimir.Enable= !m_szCurrentID.IsEmpty();
 
+	OnDtnDatetimechangeDfecha(NULL, NULL);
+
 	CQuery query("shared");
 	query+="id";
 	query+="nombre";
 	query+="descripcion";
-	m_pConector->Query(query.GetSelect("nReservado=7 AND (szReservado IS NULL OR szReservado!=-1)"), 1, this);
+	m_pConector->Query(query.GetSelect("nReservado=7 AND (szReservado IS NULL OR szReservado!=-1)"), query_cuentas, this);
 
 	return TRUE;
 }
@@ -93,12 +99,20 @@ LRESULT CPagoDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 	switch(wParam) {
 
 		case QUERY_RESULT:
-			m_CBCuenta.SetItemData(m_CBCuenta.AddString(query["nombre"] + " - " + query["descripcion"]), atoi(query["id"]));
+			if(query.GetID()==query_cuentas) {
+				m_CBCuenta.SetItemData(m_CBCuenta.AddString(query["nombre"] + " - " + query["descripcion"]), atoi(query["id"]));
+			} else if(query.GetID()==query_numero) {
+				CMyTime tiempo;
+				m_DTFecha.GetTime(tiempo);
+				m_EConsecutivo.Text= query[0]+tiempo.GetCustomFormat("-MM-yy");
+			}
 			break;
 		case QUERY_END:
-			m_CBCuenta.Text= m_szCuenta;
-			if(m_dwCuenta)
-				m_CBCuenta.SelectedData= m_dwCuenta;
+			if(query.GetID()==query_cuentas) {
+				m_CBCuenta.Text= m_szCuenta;
+				if(m_dwCuenta)
+					m_CBCuenta.SelectedData= m_dwCuenta;
+			}
 			break;
 	}
 	return 0;
@@ -121,7 +135,7 @@ void CPagoDlg::OnPrepareToPrint() {
 	temp.MakeUpper();
 	m_pHtmlPrint["$valorenletras"]=temp + " PESOS";
 	m_pHtmlPrint["$valor"]=m_EValor.Text;
-	m_pHtmlPrint["$numero"]=m_szCurrentID;
+	m_pHtmlPrint["$numero"]=m_EConsecutivo.Text;
 	m_pHtmlPrint["$puc"]="";
 	m_pHtmlPrint["$concepto"]=m_szConcepto;
 	m_pHtmlPrint["$banco"]=m_CBCuenta.Text;
@@ -132,4 +146,18 @@ void CPagoDlg::OnBnClickedBimprimir()
 {
 	OnPrepareToPrint();
 	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath(m_bCobrar ? "impresion\\notadebito.html" : "impresion\\cheque.html"), m_pUsuario3 ? m_pUsuario3->GetNombreCompleto() : "");
+}
+
+void CPagoDlg::OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMDATETIMECHANGE pDTChange = reinterpret_cast<LPNMDATETIMECHANGE>(pNMHDR);
+	if(m_szCurrentID.IsEmpty()) {
+		CMyTime tiempo;
+		CString temp;
+		m_DTFecha.GetTime(tiempo);
+		temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM cheque WHERE %s IS NULL AND DATE_FORMAT(fecha,'%%y%%m')='%s'",m_bCobrar ? "credito" : "debito",tiempo.Format("%y%m"));
+		m_pConector->Query(temp, query_numero, this);
+	}
+	if(pResult)
+		*pResult = 0;
 }

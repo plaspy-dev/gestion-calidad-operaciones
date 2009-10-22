@@ -1031,7 +1031,7 @@ void CFichaTecnicaView::OnFileSave() {
 
 void CFichaTecnicaView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szID.IsEmpty());
 }
 void CFichaTecnicaView::OnFileSendMail() {
 

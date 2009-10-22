@@ -626,7 +626,7 @@ void CFlujoDeCajaView::OnFileSave() {
 
 void CFlujoDeCajaView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(m_LCResultados.GetItemCount());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && m_LCResultados.GetItemCount());
 }
 
 void CFlujoDeCajaView::OnFileSendMail() {

@@ -178,18 +178,25 @@ void CNovedadesPersonalView::OnEnKillfocusEnumero()
 
 	CQuery query("novedad");
 
-	query+="fecha";
-	query+="nombre";
-	query+="cargo";
-	query+="proyecto";
-	query+="observaciones";
-	query+="tipo";
-	query+="desde";
-	query+="hasta";
-	query+="informador";
-	query+="aprobador";
+	query["fecha"]="novedad.fecha";
+	query["nombre"]="novedad.nombre";
+	query["cargo"]="novedad.cargo";
+	query["proyecto"]="novedad.proyecto";
+	query["observaciones"]="novedad.observaciones";
+	query["tipo"]="novedad.tipo";
+	query["desde"]="novedad.desde";
+	query["hasta"]="novedad.hasta";
+	query["informador"]="novedad.informador";
+	query["aprobador"]="novedad.aprobador";
 
-	m_pConector->Query(query.GetSelect("id='" + temp + "'"),query_novedades, this);
+	if(m_pUsuario3->IsAdmin(this)) {
+		m_pConector->Query(query.GetSelect("novedad.id='" + temp + "'"),query_novedades, this);
+	} else {
+		CString join, condicion;
+		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=novedad.id)", GetRuntimeClass()->m_lpszClassName);
+		condicion.Format("novedad.id='%s' AND modificaciones.usuario='%d'", temp, m_pUsuario3->GetID());
+		m_pConector->Query(query.GetSelect(condicion, join),query_novedades, this);
+	}
 }
 
 void CNovedadesPersonalView::OnBnClickedOk()
@@ -224,7 +231,7 @@ void CNovedadesPersonalView::OnBnClickedOk()
 	m_DTHasta.GetTime(tiempo);
 	query["hasta"]= tiempo.GetFormatoMysql();
 	query["informador"]= m_EInformador.Text;
-	query["aprobador"]= m_CAprobado.GetCheck() ? m_pUsuario->GetNombre() : "";
+	query["aprobador"]= m_CAprobado.GetCheck() ? m_pUsuario3->GetNombreCompleto() : "";
 
 	if(m_szCurrentID.IsEmpty()) {
 		m_pConector->Query(query.GetInsert(), query_insertar, this);
@@ -257,12 +264,21 @@ void CNovedadesPersonalView::OnBnClickedBfiltro()
 
 	CQuery query("novedad");
 
-	query["Número"]="id";
-	query["Nombre"]="nombre";
-	query["Cargo"]="cargo";
-	query["Fecha"]="DATE_FORMAT(fecha, '%Y/%m/%d')";
+	query["Número"]="novedad.id";
+	query["Nombre"]="novedad.nombre";
+	query["Cargo"]="novedad.cargo";
+	query["Fecha"]="DATE_FORMAT(novedad.fecha, '%Y/%m/%d')";
 
-	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect("nombre LIKE '%" + m_CBNombre.Text + "%'"), "Nombre " + m_CBNombre.Text);
+	CString join, condicion;
+
+	if(m_pUsuario3->IsAdmin(this)) {
+		condicion.Format("novedad.nombre LIKE '%%%s%%'", m_CBNombre.Text);
+	} else {
+		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=novedad.id)", GetRuntimeClass()->m_lpszClassName);
+		condicion.Format("modificaciones.usuario='%d' AND novedad.nombre LIKE '%%%s%%'", m_pUsuario3->GetID(), m_CBNombre.Text);
+	}
+
+	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(condicion, join), "Nombre " + m_CBNombre.Text);
 	if(dlg) {
 		m_szOldNumero="";
 		m_ENumero.Text= dlg->GetSeleccion();
@@ -288,7 +304,7 @@ void CNovedadesPersonalView::OnFileSave() {
 
 void CNovedadesPersonalView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 
 void CNovedadesPersonalView::OnFileSendMail() {

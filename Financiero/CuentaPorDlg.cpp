@@ -71,6 +71,7 @@ BOOL CCuentaPorDlg::OnInitDialog()
 	CDialog::OnInitDialog();
 
 	m_LCPagos.AddColumn("Fecha",CListCtrlXP::tipocol_fechahora);
+	m_LCPagos.AddColumn("Consecutivo");
 	m_LCPagos.AddColumn("Cuenta");
 	m_LCPagos.AddColumn("Cheque");
 	m_LCPagos.AddColumn("Valor",CListCtrlXP::tipocol_double);
@@ -119,6 +120,7 @@ BOOL CCuentaPorDlg::OnInitDialog()
 		CQuery cheques("cheque");
 
 		cheques+="id";
+		cheques+="consecutivo";
 		cheques+="fecha";
 		cheques+="cuenta";
 		cheques+="cheque";
@@ -197,21 +199,29 @@ void CCuentaPorDlg::OnBnClickedOk()
 		tiempo.ParseDateTime(m_LCPagos.GetItemText(i,0));
 		cheques["fecha"]=tiempo.GetFormatoMysql();
 		cheques["concepto"]=m_EConcepto.Text;
-		cheques["cheque"]=m_LCPagos.GetItemText(i, 2);
+		cheques["cheque"]=m_LCPagos.GetItemText(i, 3);
 		cheques["beneficiario"]=m_EBeneficiario.Text;
 
 		for(int j=0; j<m_saBancos.GetCount(); j++) {
-			if(m_LCPagos.GetItemText(i, 1)==m_saBancos[j]) {
+			if(m_LCPagos.GetItemText(i, 2)==m_saBancos[j]) {
 				cheques["cuenta"]=m_saBancosID[j];
 				break;
 			}
 		}
 
 		if(m_bCobrar)
-			cheques["debito"]= CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 3));
-		else cheques["credito"]= CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 3));
+			cheques["debito"]= CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 4));
+		else cheques["credito"]= CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 4));
 
 		if(m_LCPagos.GetItemData(i)==0) {
+
+			// asignamos el consecutivo
+			CStringArray valores;
+			temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM cheque WHERE %s IS NULL AND DATE_FORMAT(fecha,'%%y%%m')='%s'",m_bCobrar ? "credito" : "debito",tiempo.Format("%y%m"));
+			if(m_pConector->Find(temp, this, &valores)==-1) {
+				continue;
+			}
+			cheques["consecutivo"]=valores[0];
 			uaImpresiones.Add(i);
 			m_pConector->Query(cheques.GetInsert());
 		} else {
@@ -221,7 +231,7 @@ void CCuentaPorDlg::OnBnClickedOk()
 	}
 	for(int i=0; i<uaImpresiones.GetCount(); i++) {
 		
-		temp.Format("¿Desea imprimir %s con el valor de %s", m_bCobrar ? "la nota débito" : "el cheque", m_LCPagos.GetItemText(uaImpresiones[i], 3));
+		temp.Format("¿Desea imprimir %s con el valor de %s", m_bCobrar ? "la nota débito" : "el cheque", m_LCPagos.GetItemText(uaImpresiones[i], 4));
 		if(MyMessageBox(temp, MB_YESNO, m_bCobrar ?  "impresioncheque" : "impresionnotadebito")==IDYES) {
 			
 			OnPrepareToPrint(uaImpresiones[i]);
@@ -269,20 +279,25 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				CMyTime tiempo(query["fecha"]);
 				int pos= m_LCPagos.AddItem(tiempo.GetFecha());
 				m_LCPagos.SetItemData(pos, atoi(query["id"]));
+				m_LCPagos.SetItemText(pos, 1, query["consecutivo"]+tiempo.GetCustomFormat("-MM-yy"));
+
 				for(int i=0; i<m_saBancosID.GetCount(); i++) {
 					if(m_saBancosID[i]==query["cuenta"]) {
-						m_LCPagos.SetItemText(pos, 1,m_saBancos[i]);
+						m_LCPagos.SetItemText(pos, 2,m_saBancos[i]);
 						break;
 					}
 				}
-				m_LCPagos.SetItemText(pos, 2, query["cheque"]);
+				m_LCPagos.SetItemText(pos, 3, query["cheque"]);
 
 				if(query["credito"].IsEmpty())
-					m_LCPagos.SetItemText(pos, 3, CEditFloat::GetFormatNumber(query["debito"]));
-				else m_LCPagos.SetItemText(pos, 3, CEditFloat::GetFormatNumber(query["credito"]));
+					m_LCPagos.SetItemText(pos, 4, CEditFloat::GetFormatNumber(query["debito"]));
+				else m_LCPagos.SetItemText(pos, 4, CEditFloat::GetFormatNumber(query["credito"]));
 			}
 			break;
 		case QUERY_END:
+			if(query.GetID()==query_cheques) {
+				m_LCPagos.AutoSizeColumns();
+			}
 			break;
 	}
 	return 0;
@@ -315,20 +330,23 @@ void CCuentaPorDlg::OnEnChangeEretencion()
 	valor-=atof(m_ERetencion.GetNumero());
 
 	for(int i=0; i<m_LCPagos.GetItemCount(); i++) 
-		valor-= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 3)));
+		valor-= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 4)));
 	m_ESaldo.SetNumero(valor);
 }
 
 void CCuentaPorDlg::OnBnClickedBmas()
 {
 	CPagoDlg dlg(m_pConector);
+	dlg.m_bCobrar= m_bCobrar;
 	if(dlg.DoModal()==IDOK) {
 
 		int pos=m_LCPagos.InsertItem(0, dlg.m_dtFecha.GetFecha());
-		m_LCPagos.SetItemText(pos, 1, dlg.m_szCuenta);
-		m_LCPagos.SetItemText(pos, 2, dlg.m_szCheque);
+		m_LCPagos.SetItemText(pos, 1, dlg.m_szConsecutivo);
+		m_LCPagos.SetItemText(pos, 2, dlg.m_szCuenta);
+		m_LCPagos.SetItemText(pos, 3, dlg.m_szCheque);
 		m_ESaldo.SetNumero(atof(m_ESaldo.GetNumero())-dlg.m_dValor);
-		m_LCPagos.SetItemText(pos, 3, CEditFloat::GetFormatNumber(dlg.m_dValor));
+		m_LCPagos.SetItemText(pos, 4, CEditFloat::GetFormatNumber(dlg.m_dValor));
+		m_LCPagos.AutoSizeColumns();
 	}
 }
 
@@ -346,7 +364,7 @@ void CCuentaPorDlg::OnBnClickedBmenos()
 		temp.Format("DELETE FROM cheque WHERE id='%d'", id);
 		m_pConector->Query(temp);
 	}
-	m_ESaldo.SetNumero(atof(m_ESaldo.GetNumero())+atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(m_LCPagos.SelectedIndex, 3))));
+	m_ESaldo.SetNumero(atof(m_ESaldo.GetNumero())+atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(m_LCPagos.SelectedIndex, 4))));
 	m_LCPagos.DeleteItem(m_LCPagos.SelectedIndex);
 }
 
@@ -357,10 +375,12 @@ void CCuentaPorDlg::OnEditar() {
 
 	CPagoDlg dlg(m_pConector);
 	int pos= m_LCPagos.SelectedIndex;
+	dlg.m_bCobrar= m_bCobrar;
 	dlg.m_dtFecha.ParseDateTime(m_LCPagos.GetItemText(pos, 0));
-	dlg.m_szCuenta= m_LCPagos.GetItemText(pos, 1);
-	dlg.m_szCheque= m_LCPagos.GetItemText(pos, 2);
-	dlg.m_dValor= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 3)));
+	dlg.m_szConsecutivo= m_LCPagos.GetItemText(pos, 1);
+	dlg.m_szCuenta= m_LCPagos.GetItemText(pos, 2);
+	dlg.m_szCheque= m_LCPagos.GetItemText(pos, 3);
+	dlg.m_dValor= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)));
 	dlg.m_szBeneficiario=m_EBeneficiario.Text;
 	if(m_LCPagos.GetItemData(pos))
 		dlg.m_szCurrentID.Format("%d", m_LCPagos.GetItemData(pos));
@@ -371,10 +391,12 @@ void CCuentaPorDlg::OnEditar() {
 	if(dlg.DoModal()==IDOK) {
 
 		m_LCPagos.SetItemText(pos, 0, dlg.m_dtFecha.GetFecha());
-		m_LCPagos.SetItemText(pos, 1, dlg.m_szCuenta);
-		m_LCPagos.SetItemText(pos, 2, dlg.m_szCheque);
-		m_ESaldo.SetNumero(atof(m_ESaldo.GetNumero())-(dlg.m_dValor-atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 3)))));
-		m_LCPagos.SetItemText(pos, 3, CEditFloat::GetFormatNumber(dlg.m_dValor));
+		m_LCPagos.SetItemText(pos, 1, dlg.m_szConsecutivo);
+		m_LCPagos.SetItemText(pos, 2, dlg.m_szCuenta);
+		m_LCPagos.SetItemText(pos, 3, dlg.m_szCheque);
+		m_ESaldo.SetNumero(atof(m_ESaldo.GetNumero())-(dlg.m_dValor-atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))));
+		m_LCPagos.SetItemText(pos, 4, CEditFloat::GetFormatNumber(dlg.m_dValor));
+		m_LCPagos.AutoSizeColumns();
 	}
 }
 
@@ -428,16 +450,15 @@ void CCuentaPorDlg::OnPrepareToPrint(int pos) {
 	m_pHtmlPrint["$dia"]=tiempo.Format("%d");
 	m_pHtmlPrint["$fecha"]= tiempo.GetFecha();
 	m_pHtmlPrint["$beneficiario"]=m_EBeneficiario.Text;
-	temp=CNumberClass::ToLetras(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 3))));
+	temp=CNumberClass::ToLetras(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4))));
 	temp.MakeUpper();
 	m_pHtmlPrint["$valorenletras"]=temp + " PESOS";
-	m_pHtmlPrint["$valor"]=m_LCPagos.GetItemText(pos, 3);
-	temp.Format("%d", m_LCPagos.GetItemData(pos));
-	m_pHtmlPrint["$numero"]=temp;
+	m_pHtmlPrint["$valor"]=m_LCPagos.GetItemText(pos, 4);
+	m_pHtmlPrint["$numero"]=m_LCPagos.GetItemText(pos, 1);
 	m_pHtmlPrint["$puc"]="";
 	m_pHtmlPrint["$concepto"]=m_EConcepto.Text;
-	m_pHtmlPrint["$banco"]=m_LCPagos.GetItemText(pos, 1);
-	m_pHtmlPrint["$cheque"]=m_LCPagos.GetItemText(pos, 2);
+	m_pHtmlPrint["$banco"]=m_LCPagos.GetItemText(pos, 2);
+	m_pHtmlPrint["$cheque"]=m_LCPagos.GetItemText(pos, 1);
 }
 
 void CCuentaPorDlg::OnImprimir() {

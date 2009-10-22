@@ -477,7 +477,7 @@ void CFormadePagoView::OnFileSave() {
 
 void CFormadePagoView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(m_dwCurrentID);
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && m_dwCurrentID);
 }
 
 void CFormadePagoView::OnFileSendMail() {

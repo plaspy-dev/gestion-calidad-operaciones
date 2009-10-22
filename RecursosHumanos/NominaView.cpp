@@ -403,7 +403,7 @@ void CNominaView::OnPrepareToPrint() {
 
 	m_DTDesde.GetTime(tiempo);
 	m_pHtmlPrint["$fechainicial"]=tiempo.GetFecha(true);
-	m_DTDesde.GetTime(tiempo);
+	m_DTHasta.GetTime(tiempo);
 	m_pHtmlPrint["$fechafinal"]=tiempo.GetFecha(true);
 
 	for(int i=0; i<m_LCNomina.GetItemCount(); i++) {
@@ -475,7 +475,7 @@ void CNominaView::OnFileSave() {
 
 void CNominaView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(!m_szCurrentID.IsEmpty());
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && !m_szCurrentID.IsEmpty());
 }
 
 void CNominaView::OnFileSendMail() {

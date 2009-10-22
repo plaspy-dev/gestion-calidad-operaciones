@@ -3,8 +3,6 @@
 // Used by CalidadComun.rc
 //
 #define IDP_SOCKETS_INIT_FAILED         101
-#define IDD_ACCIONESCORRECTIVASPREVENTIVASVIEW 8101
-#define IDD_ACTACOMITEVIEW              8102
 #define IDC_ENUMERO                     1000
 #define IDC_CTIPO                       1001
 #define IDC_EOBJETO                     1007
@@ -55,7 +53,10 @@
 #define IDC_EPROPUESTOPOR               1275
 #define IDC_CPROCESO                    1585
 #define IDC_ECIERRE                     1587
+#define IDD_ACCIONESCORRECTIVASPREVENTIVASVIEW 8101
+#define IDD_ACTACOMITEVIEW              8102
 #define IDD_EDITARAGENDADLG             10000
+#define IDC_BUTTON1                     10000
 #define IDD_INDICADORESDEGESTIONVIEW    10001
 
 // Next default values for new objects
@@ -64,7 +65,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        10001
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         10000
+#define _APS_NEXT_CONTROL_VALUE         10001
 #define _APS_NEXT_SYMED_VALUE           10000
 #endif
 #endif

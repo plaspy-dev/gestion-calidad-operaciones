@@ -341,7 +341,7 @@ BEGIN
     LTEXT           "Servicios",IDC_STATIC,156,40,29,8
 END
 
-IDD_APROBACIONVIAJESVIEW DIALOGEX 0, 0, 320, 283
+IDD_APROBACIONVIAJESVIEW DIALOGEX 0, 0, 320, 367
 STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
 FONT 8, "MS Shell Dlg", 0, 0, 0x0
 BEGIN
@@ -377,6 +377,12 @@ BEGIN
     LTEXT           "Total viaje",IDC_STATIC,199,232,34,8
     EDITTEXT        IDC_ETOTALVIAJE,240,229,66,14,ES_RIGHT | ES_AUTOHSCROLL | ES_READONLY
     LTEXT           "Contrato",IDC_STATIC,15,45,30,8
+    LTEXT           " ",IDC_STATIC,18,281,8,8
+    LTEXT           " ",IDC_STATIC,18,297,8,8
+	LTEXT           " ",IDC_STATIC,17,313,8,8
+    LTEXT           " ",IDC_STATIC,17,329,8,8
+    LTEXT           "_____________________________________________________",IDC_STATIC,15,341,213,8,NOT WS_VISIBLE
+    LTEXT           "Vo. Bo. Supervisor contrato",IDC_STATIC,21,352,90,8,NOT WS_VISIBLE
 END
 
 
@@ -409,7 +415,7 @@ BEGIN
         LEFTMARGIN, 7
         RIGHTMARGIN, 313
         TOPMARGIN, 7
-        BOTTOMMARGIN, 276
+        BOTTOMMARGIN, 360
     END
 END
 #endif    // APSTUDIO_INVOKED

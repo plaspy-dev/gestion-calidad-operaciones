@@ -98,6 +98,7 @@ void CNominaView::OnInitialUpdate()
 	m_LCNomina.AddColumn("Neto empresa", CListCtrlXP::tipocol_double);
 	m_LCNomina.AddColumn("Reserva", CListCtrlXP::tipocol_double);
 
+	m_LCNomina.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
 	m_LCNomina.Mensaje="No hay empleados";
 	m_LCNomina.AutoSizeColumns();
 	m_LCNomina.Init();
@@ -405,6 +406,7 @@ void CNominaView::OnPrepareToPrint() {
 	m_pHtmlPrint["$fechainicial"]=tiempo.GetFecha(true);
 	m_DTHasta.GetTime(tiempo);
 	m_pHtmlPrint["$fechafinal"]=tiempo.GetFecha(true);
+	double quincena=0, retencion=0, transporte=0, pension=0, eps=0, neto=0;
 
 	for(int i=0; i<m_LCNomina.GetItemCount(); i++) {
 
@@ -414,16 +416,22 @@ void CNominaView::OnPrepareToPrint() {
 		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 0);
 		temp.Format("$quincena[%d]", i);
 		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 1);
+		quincena+= atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(i, 1)));
 		temp.Format("$retencion[%d]", i);
 		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 2);
+		retencion+= atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(i, 2)));
 		temp.Format("$transporte[%d]", i);
 		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 3);
+		transporte+= atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(i, 3)));
 		temp.Format("$iss[%d]", i);
 		m_pHtmlPrint[temp]= CEditFloat::GetFormatNumber(salario*4/100);
+		pension+=salario*4/100;
 		temp.Format("$eps[%d]", i);
 		m_pHtmlPrint[temp]=CEditFloat::GetFormatNumber(salario*4/100);
+		eps+= salario*4/100;
 		temp.Format("$neto[%d]", i);
 		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 8);
+		neto+= atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(i, 8)));
 		temp.Format("$firma[%d]", i);
 		m_pHtmlPrint[temp]="______________________";
 	}
@@ -447,6 +455,12 @@ void CNominaView::OnPrepareToPrint() {
 		temp.Format("$firma[%d]", i);
 		m_pHtmlPrint[temp]="";
 	}
+	m_pHtmlPrint["$totalquincena"]=CEditFloat::GetFormatNumber(quincena);
+	m_pHtmlPrint["$totalretencion"]=CEditFloat::GetFormatNumber(retencion);
+	m_pHtmlPrint["$totaltransporte"]=CEditFloat::GetFormatNumber(transporte);
+	m_pHtmlPrint["$totalpension"]=CEditFloat::GetFormatNumber(pension);
+	m_pHtmlPrint["$totaleps"]=CEditFloat::GetFormatNumber(eps);
+	m_pHtmlPrint["$totalneto"]=CEditFloat::GetFormatNumber(neto);
 }
 
 void CNominaView::OnLvnKeydownLnomina(NMHDR *pNMHDR, LRESULT *pResult)

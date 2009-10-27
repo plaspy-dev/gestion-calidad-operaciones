@@ -33,6 +33,8 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWndXP)
 	ON_COMMAND(ID_VER_PROPIEDADES, OnVerPropiedades)
 	ON_UPDATE_COMMAND_UI(ID_VER_PROPIEDADES, OnUpdateVerPropiedades)
 	ON_MESSAGE(WM_UPDATEMODIFICATION, OnModificaciones)
+	ON_UPDATE_COMMAND_UI(ID_CAMBIO_CONTRASENA, OnUpdateCambiarContrasena)
+	ON_COMMAND(ID_CAMBIO_CONTRASENA, OnCambiarContrasena)
 END_MESSAGE_MAP()
 
 // Construcción y destrucción de CMainFrame
@@ -410,9 +412,9 @@ void CMainFrame::InitializeRibbon()
 	pMainPanel->Add(new CMFCRibbonButton(ID_FILE_CLOSE, "Cerrar", 9, 9));
 
 	pMainPanel->AddRecentFilesList("");
+	pMainPanel->AddToBottom(new CMFCRibbonMainPanelButton(ID_CAMBIO_CONTRASENA, "Cambiar Contraseña", 100));
 	pMainPanel->AddToBottom(new CMFCRibbonMainPanelButton(ID_APP_EXIT, "Salir", 15));
 	// este es el menu principal
-
 
 	// Add "Home" category with "Clipboard" panel:
 	CMFCRibbonCategory* pCategoryHome = m_wndRibbonBar.AddCategory("Inicio", IDB_WRITESMALL, IDB_WRITELARGE);
@@ -489,4 +491,20 @@ LRESULT CMainFrame::OnModificaciones(WPARAM wParam, LPARAM lParam) {
 
 	m_PropBar.SetPropiedades(*(CPropiedades *)lParam, wParam);
 	return 0;
+}
+
+void CMainFrame::OnCambiarContrasena() {
+
+	CString id;
+	id.Format("%d", m_pUsuario->GetID());
+	if(GetDlgCambioContrasena(m_pUsuario->GetNombre(), id, AfxGetApp()->GetProfileString("conector\\servidor0", "servidor"))==IDOK) {
+
+		MessageBox("Su contraseña ha sido cambiada exitosamente.\n" + CApplicacion::GetAppName() + " se cerrara.", NULL, MB_ICONINFORMATION);
+		PostMessage(WM_CLOSE);
+	}
+}
+
+void CMainFrame::OnUpdateCambiarContrasena(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(m_pUsuario!=NULL);
 }

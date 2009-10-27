@@ -52,6 +52,7 @@
 # define ID_FILE_SAVE_AS_PDF			32782
 # define ID_FILE_SEND_MAIL_PDF			32783
 # define ID_FILE_SEND_MAIL_EXCEL		32784
+# define ID_CAMBIO_CONTRASENA			32785
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED

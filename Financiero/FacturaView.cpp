@@ -496,10 +496,11 @@ void CFacturaView::OnFilePrintPreview() {
 void CFacturaView::OnPrepareToPrint() {
 
 	CString temp;
+	CMyTime fecha;
 
 	m_pHtmlPrint["$numero"]=m_ENumero.Text;
-	m_DTFecha.GetWindowText(temp);
-	m_pHtmlPrint["$fecha"]=temp;
+	m_DTFecha.GetTime(fecha);
+	m_pHtmlPrint["$fecha"]=fecha.GetFecha(true);
 	m_pHtmlPrint["$cliente"]=m_szNombreCliente;
 	m_pHtmlPrint["$nit"]=m_szNIT;
 	

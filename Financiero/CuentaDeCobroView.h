@@ -14,6 +14,7 @@ protected:
 	virtual ~CCuentaDeCobroView();
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
+	CString		m_szOldTipo;
 	CHtmlPrint		m_pHtmlPrint;
 	CString		m_szNIT;
 	CString		m_szNombreCliente;
@@ -52,6 +53,7 @@ public:
 	CButtonXP m_BCancelar;
 	CButtonXP m_BMenos;
 	CButtonXP m_BMas;
+	CEditXP m_ETipo;
 	afx_msg void OnEnKillfocusEnumero();
 	afx_msg void OnNMRClickLconcepto(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnBnClickedBmas();
@@ -78,6 +80,7 @@ public:
 	void OnFileSendMailRange(UINT id);
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnCbnKillfocusCcontrato();
+	afx_msg void OnEnKillfocusEtipo();
 };
 
 

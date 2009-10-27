@@ -39,10 +39,9 @@ BEGIN_MESSAGE_MAP(CFiltroDlg, CResizableDialog)
 	ON_NOTIFY(NM_DBLCLK, IDC_LLISTADO, &CFiltroDlg::OnNMDblclkLlistado)
 END_MESSAGE_MAP()
 
+CString CFiltroDlg::GetSeleccion(int columna/*=0*/) const {
 
-// CFiltroDlg message handlers
-CString CFiltroDlg::GetSeleccion() const {
-	return m_szTitulo;
+	return m_saResultados[columna];
 }
 
 BOOL CFiltroDlg::OnInitDialog()
@@ -68,6 +67,8 @@ void CFiltroDlg::OnBnClickedOk()
 		return;
 	}
 	m_szTitulo= m_LCListado.GetItemText(m_LCListado.SelectedIndex, 0);
+	for(int i=0; i<m_LCListado.GetColumnCount(); i++) 
+		m_saResultados.Add(m_LCListado.GetItemText(m_LCListado.SelectedIndex, i));
 	OnOK();
 }
 

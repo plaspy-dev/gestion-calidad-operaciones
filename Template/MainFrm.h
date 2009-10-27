@@ -70,4 +70,6 @@ public:
 	afx_msg void OnVerPropiedades();
 	afx_msg void OnUpdateVerPropiedades(CCmdUI *pCmdUI);
 	LRESULT OnModificaciones(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnCambiarContrasena();
+	afx_msg void OnUpdateCambiarContrasena(CCmdUI *pCmdUI);
 };

@@ -11,6 +11,7 @@ class __declspec(dllexport) CFiltroDlg : public CResizableDialog
 	CConector	*m_pConector;
 	CString		m_szQuery;
 	CString		m_szTitulo;
+	CStringArray m_saResultados;
 
 public:
 	CFiltroDlg(CConector *conector, const CString &query, const CString &titulo, CWnd* pParent = NULL);   // standard constructor
@@ -32,6 +33,6 @@ public:
 	CListCtrlXP m_LCListado;
 	CButtonXP m_BAceptar;
 	CButtonXP m_BCancelar;
-	CString GetSeleccion() const;
+	CString GetSeleccion(int columna=0) const;
 	afx_msg void OnNMDblclkLlistado(NMHDR *pNMHDR, LRESULT *pResult);
 };

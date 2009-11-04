@@ -49,8 +49,8 @@
 #define IDC_ETOTALCONTRATO              6010
 #define IDC_BUTTON1                     6012
 #define IDC_BIMPRIMIR                   6012
+#define IDC_BIMPRESION                  6012
 #define IDC_ECONSECUTIVO                6013
-#define IDC_EDIT1                       6014
 #define IDC_ETIPO                       6014
 
 // Next default values for new objects

@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2009-10-27 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2009-11-04 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -28,6 +28,7 @@ The 2009-10-27 snapshot contains the Win32 operator workspace. The navigator ope
 - Open the finance screen for payment methods.
 - Access consulting contracts from the human resources module.
 - Open management reviews to examine the decisions and actions recorded for the quality system.
+- Review budget control records from the finance module.
 - Use the correspondence views to review incoming and outgoing items and their replies.
 - Review the records used to evaluate contracting options.
 - Open the purchase-order forms to review the order and supplier information.
@@ -134,7 +135,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2009-10-27 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2009-11-04 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -151,6 +152,7 @@ El corte del 2009-10-27 conserva el entorno Win32 del operador. El navegador abr
 - Abre la pantalla de formas de pago en el módulo financiero.
 - Consulta los contratos de consultoría desde el módulo de recursos humanos.
 - Abre revisiones por la dirección para consultar las decisiones y acciones del sistema de calidad.
+- Consulta los registros de control presupuestario desde el módulo financiero.
 - Usa las vistas de correspondencia para consultar los elementos recibidos y enviados junto a sus respuestas.
 - Consulta los registros con que se evalúan las opciones de contratación.
 - Abre los formularios de órdenes de compra para consultar la orden y los datos del proveedor.

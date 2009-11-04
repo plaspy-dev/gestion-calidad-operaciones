@@ -23,8 +23,8 @@
 
 __declspec(dllexport) CFiltroDlg *GetDlgFiltro(CConector *conector, const CString &query, const CString &titulo);
 __declspec(dllexport) CFichaTecnicaDocumentoDlg *GetDlgDocumento(CConector *conector,const CArchivosID *archivo=NULL, bool fichatecnica=true);
-__declspec(dllexport) bool SaveToExcel(CFormView *view, const CString &archivo, bool show=true);
-__declspec(dllexport) bool SaveToPDF(CFormView *view, const CString &archivo, bool show=true, bool horizontal=false);
+__declspec(dllexport) bool SaveToExcel(CFormView *view, const CString &archivo, bool show=true, CPtrArray *omitir=NULL);
+__declspec(dllexport) bool SaveToPDF(CFormView *view, const CString &archivo, bool show=true, bool horizontal=false, CPtrArray *omitir=NULL);
 __declspec(dllexport) BOOL SendEmailEx(HWND    hWnd,			// parent window, must not be NULL
 									   LPCTSTR lpszTo,			// must NOT be NULL or empty
 									   LPCTSTR lpszToName,		// may be NULL

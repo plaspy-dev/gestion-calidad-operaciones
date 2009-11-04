@@ -69,6 +69,7 @@ void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_ENUMEROCONTRATO, m_ENumeroContrato);
 	DDX_Control(pDX, IDC_EFACTIBILIDAD, m_EFactibilidad);
 	DDX_Control(pDX, IDC_BFILTRARFACTIBILIADA, m_BFiltrarFactibilidad);
+	DDX_Control(pDX, IDC_ECENTRODECOSTO, m_ECentroDeCosto);
 }
 
 BEGIN_MESSAGE_MAP(CFichaTecnicaView, CConectorFormView)
@@ -256,6 +257,7 @@ void CFichaTecnicaView::OnBnClickedOk()
 	contrato["valor"]= m_EValor.Number;
 	contrato["director"]= m_EDirectorProyecto.Text;
 	contrato["factibilidad"]= m_EFactibilidad.Text;
+	contrato["centrodecosto"]= m_ECentroDeCosto.Text;
 	
 	if(m_szID.IsEmpty()) { // nuevo
 		CStringArray valores;
@@ -454,6 +456,7 @@ void CFichaTecnicaView::Clean() {
 	m_CBCliente.Text="";
 	m_EAno.Text="";
 	m_EFactibilidad.Text="";
+	m_ECentroDeCosto.Text="";
 
 	// tiempos
 	m_DTActaInicio.SetTime(tiempo);
@@ -502,6 +505,7 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EDirectorProyecto.Text= query["director"];
 				m_ENumeroContrato.Text=query["numero"];
 				m_EFactibilidad.Text=query["factibilidad"];
+				m_ECentroDeCosto.Text=query["centrodecosto"];
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				if(m_EObjeto.Text.IsEmpty())
@@ -730,6 +734,7 @@ void CFichaTecnicaView::OnEnKillfocusEcontrato()
 	query+="director";
 	query+="numero";
 	query+="factibilidad";
+	query+="centrodecosto";
 	m_pConector->Query(query.GetSelect("id=" + m_szNumero), query_contrato, this);
 }
 
@@ -1088,10 +1093,10 @@ BOOL CFichaTecnicaView::OnPreparePrinting(CPrintInfo* pInfo)
 
 	m_pFormViewPrint->OnPreparePrinting(pInfo);
 
-	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
-	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
-	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
-	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 10));
+	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 10));
+	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 10));
+	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 10));
 
 	return DoPreparePrinting(pInfo);
 }

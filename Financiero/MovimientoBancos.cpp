@@ -15,13 +15,17 @@ CMovimientoBancos::CMovimientoBancos()
 {
 	m_dwCurrentID=0;
 	m_bChange=true;
-	m_pFormViewPrint=NULL;
+	m_pListViewPrint=NULL;
+	m_pFormViewPrint= NULL;
 	m_nOldSeleccion=-1;
+	m_bPrintFormView=false;
 }
 
 CMovimientoBancos::~CMovimientoBancos()
 {
-	if( m_pFormViewPrint) 
+	if( m_pListViewPrint) 
+		delete m_pListViewPrint;
+	if(m_pFormViewPrint)
 		delete m_pFormViewPrint;
 }
 
@@ -39,6 +43,7 @@ void CMovimientoBancos::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
+	DDX_Control(pDX, IDC_BIMPRESION, m_BImprimir);
 }
 
 BEGIN_MESSAGE_MAP(CMovimientoBancos, CConectorFormView)
@@ -71,6 +76,7 @@ BEGIN_MESSAGE_MAP(CMovimientoBancos, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
+	ON_BN_CLICKED(IDC_BIMPRESION, &CMovimientoBancos::OnBnClickedBimpresion)
 END_MESSAGE_MAP()
 
 
@@ -127,6 +133,8 @@ void CMovimientoBancos::OnInitialUpdate()
 	OnUpdateContratos(0,0);
 	OnChangeFacturas(0, 0);
 
+	m_BImprimir.EnableWindow(false);
+	m_BImprimir.ShowWindow(m_pUsuario3->CanPrint(this) ? SW_SHOW : SW_HIDE);
 	m_BAceptar.SetWindowText("&Agregar");
 }
 
@@ -270,6 +278,7 @@ void CMovimientoBancos::OnBnClickedCancel()
 	m_EValor.Text="";
 	m_CBContrato.Text="";
 
+	m_BImprimir.EnableWindow(false);
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
 	m_dwCurrentID=0;
@@ -298,6 +307,7 @@ void CMovimientoBancos::OnEditar() {
 		m_EValor.SetNumero(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos, 7)));
 	else m_EValor.SetNumero(CEditFloat::GetNormal(m_LCCheques.GetItemText(pos, 8)));
 
+	m_BImprimir.EnableWindow(true);
 	m_BAceptar.SetWindowText("&Editar");
 	m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 	CString temp;
@@ -509,38 +519,75 @@ void CMovimientoBancos::OnCbnSelChangeCuentas() {
 
 BOOL CMovimientoBancos::OnPreparePrinting(CPrintInfo* pInfo)
 {
-	if( m_pFormViewPrint)
-		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CListDemoViewPrint();
+	if(m_bPrintFormView) {
+		
+		if( m_pFormViewPrint)
+				delete m_pFormViewPrint;
+		m_pFormViewPrint= new CPrintFormView();
 
-	m_pFormViewPrint->SetListCtrl(&m_LCCheques);
-	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
-	m_pFormViewPrint->SetDocTitle(GetDocument()->GetTitle());
-	m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
+		m_pFormViewPrint->SetFormView(this);
+		m_pFormViewPrint->OmitirCWnd(&m_LCCheques);
+		m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
+		m_pFormViewPrint->SetDocTitle(m_CBTipo.Text);
+		m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
 
-	m_pFormViewPrint->OnPreparePrinting(pInfo);
+		m_pFormViewPrint->OnPreparePrinting(pInfo);
 
-	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
-	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
-	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
-	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+		m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 10));
+		m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 10));
+		m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 10));
+		m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 10));
+	} else {
+		if( m_pListViewPrint)
+			delete m_pListViewPrint;
+		m_pListViewPrint= new CListDemoViewPrint();
 
+		m_pListViewPrint->SetListCtrl(&m_LCCheques);
+		m_pListViewPrint->SetAppName(CApplicacion::GetAppName());
+		m_pListViewPrint->SetDocTitle(GetDocument()->GetTitle());
+		m_pListViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
+
+		m_pListViewPrint->OnPreparePrinting(pInfo);
+
+		m_pListViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 10));
+		m_pListViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 10));
+		m_pListViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 10));
+		m_pListViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 10));
+	}
 	return DoPreparePrinting(pInfo);
 }
 
 void CMovimientoBancos::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
 {
-	m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
+	if(m_pFormViewPrint)
+		m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
+	else m_pListViewPrint->OnBeginPrinting(pDC, pInfo);
 }
 
 void CMovimientoBancos::OnPrint(CDC* pDC, CPrintInfo* pInfo)
 {
-	m_pFormViewPrint->OnPrint(pDC, pInfo);
+	if(m_pFormViewPrint)
+		m_pFormViewPrint->OnPrint(pDC, pInfo);
+	else m_pListViewPrint->OnPrint(pDC, pInfo);
 }
 
 void CMovimientoBancos::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 {
-	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
-	delete m_pFormViewPrint;
-	m_pFormViewPrint= NULL;
+	if(m_pFormViewPrint) {
+
+		m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
+		delete m_pFormViewPrint;
+		m_pFormViewPrint=NULL;
+		m_bPrintFormView=false;
+	} else {
+		m_pListViewPrint->OnEndPrinting(pDC, pInfo);
+		delete m_pListViewPrint;
+		m_pListViewPrint= NULL;
+	}
+}
+
+void CMovimientoBancos::OnBnClickedBimpresion()
+{
+	m_bPrintFormView=true;
+	OnFilePrint();
 }

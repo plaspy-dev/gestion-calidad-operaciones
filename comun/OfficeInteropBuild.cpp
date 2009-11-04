@@ -267,7 +267,7 @@ CUIntArray *CalculateList(HPDF_Page page, CListCtrl *lista, HPDF_Font def_font, 
 	return tamanos;
 }
 
-bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/, bool horizontal/*= false*/) {
+bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/, bool horizontal/*= false*/, CPtrArray *omitir/*=NULL*/) {
 
 	CWaitCursor wait;
 
@@ -332,6 +332,17 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/, bool
 		for(int l=0; l<pWindows->GetCount(); l++) {
 
 			item= (CWnd *)pWindows->GetAt(l);
+			if(omitir) {
+				bool found=false;
+				for(int i=0; i<omitir->GetCount(); i++) {
+					if((CWnd *)omitir->GetAt(i)==(CWnd *)item) {
+						found=true;
+						break;
+					}
+				}
+				if(found)
+					continue;
+			}
 			if(item->IsKindOf(RUNTIME_CLASS(CListCtrl))) {
 
 				CListCtrl *lista= (CListCtrl *)item;
@@ -449,7 +460,7 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/, bool
 	return true;
 }
 
-bool SaveToExcel(CFormView *view, const CString &archivo, bool show/*=true*/) {
+bool SaveToExcel(CFormView *view, const CString &archivo, bool show/*=true*/, CPtrArray *omitir/*=NULL*/) {
 
 	CWaitCursor wait;
 
@@ -489,6 +500,17 @@ bool SaveToExcel(CFormView *view, const CString &archivo, bool show/*=true*/) {
 		for(int l=0; l<pWindows->GetCount(); l++) {
 
 			item= (CWnd *)pWindows->GetAt(l);
+			if(omitir) {
+				bool found=false;
+				for(int i=0; i<omitir->GetCount(); i++) {
+					if((CWnd *)omitir->GetAt(i)==(CWnd *)item) {
+						found=true;
+						break;
+					}
+				}
+				if(found)
+					continue;
+			}
 			if(item->IsKindOf(RUNTIME_CLASS(CListCtrl))) {
 
 				pos++;

@@ -132,6 +132,7 @@ public:
 	CButtonXP m_BFiltrarFactibilidad;
 	afx_msg void OnEnKillfocusEfactibilidad();
 	afx_msg void OnBnClickedBfiltrarfactibiliada();
+	CEditXP m_ECentroDeCosto;
 };
 
 

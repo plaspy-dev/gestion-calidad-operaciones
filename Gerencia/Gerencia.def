@@ -11,6 +11,8 @@ FlujoDeCajaView				@4
 FactibilidadYRevisionView	@5
 NominaView					@6
 ContratoDeConsultoriaView	@7
+NovedadesAsalariales		@8
+ControlPresupuestoView		@9
 
 ; Explicit exports can go here
 DllRegisterServer   @20 PRIVATE

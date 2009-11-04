@@ -380,7 +380,7 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 					m_LCResultados.SetItemText(pos, ncolumna+3, CEditFloat::GetFormatNumber((bruto/1.16)*0.16));
 					m_LCResultados.SetItemText(pos, ncolumna+4, CEditFloat::GetFormatNumber(0));
 					m_LCResultados.SetItemText(pos, ncolumna+5, CEditFloat::GetFormatNumber((bruto/1.16)*0.0069));
-					m_LCResultados.SetItemText(pos, ncolumna+6, CEditFloat::GetFormatNumber(query["valor_neto"]));
+					m_LCResultados.SetItemText(pos, ncolumna+6, CEditFloat::GetFormatNumber( bruto- ((bruto/1.16)*0.11)-((bruto/1.16)*0.08)-((bruto/1.16)*0.0069) ));
 				}
 			} else if(query.GetID()==query_egresos) {
 
@@ -661,10 +661,10 @@ BOOL CFlujoDeCajaView::OnPreparePrinting(CPrintInfo* pInfo)
 
 	m_pFormViewPrint->OnPreparePrinting(pInfo);
 
-	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
-	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
-	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
-	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 10));
+	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 10));
+	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 10));
+	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 10));
 
 	return DoPreparePrinting(pInfo);
 }

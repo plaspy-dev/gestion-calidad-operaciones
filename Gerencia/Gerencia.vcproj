@@ -185,6 +185,10 @@
 			UniqueIdentifier="{4FC737F1-C7A5-4376-A066-2A32D752A2FF}"
 			>
 			<File
+				RelativePath=".\ControlPresupuestoView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\FlujoDeCajaView.cpp"
 				>
 			</File>
@@ -194,6 +198,10 @@
 			</File>
 			<File
 				RelativePath=".\Gerencia.def"
+				>
+			</File>
+			<File
+				RelativePath=".\NovedadesAsalariales.cpp"
 				>
 			</File>
 			<File
@@ -227,11 +235,19 @@
 			UniqueIdentifier="{93995380-89BD-4b04-88EB-625FBE52EBFB}"
 			>
 			<File
+				RelativePath=".\ControlPresupuestoView.h"
+				>
+			</File>
+			<File
 				RelativePath=".\FlujoDeCajaView.h"
 				>
 			</File>
 			<File
 				RelativePath=".\Gerencia.h"
+				>
+			</File>
+			<File
+				RelativePath=".\NovedadesAsalariales.h"
 				>
 			</File>
 			<File

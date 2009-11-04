@@ -64,6 +64,7 @@ BEGIN_MESSAGE_MAP(CNovedadesPersonalView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
+	ON_BN_CLICKED(IDC_CAPROBADO, OnBnClickedCaprobado)
 END_MESSAGE_MAP()
 
 
@@ -92,7 +93,7 @@ void CNovedadesPersonalView::OnInitialUpdate()
 	GetDocument()->SetTitle("Novedades de personal");
 
 	m_EObservaciones.InitMultiline();
-	m_CAprobado.SetCheck(m_pUsuario3->IsAdmin(this));
+	m_CAprobado.EnableWindow(m_pUsuario3->IsAdmin(this));
 
 	CQuery query("shared");
 	query+="id";
@@ -114,6 +115,7 @@ void CNovedadesPersonalView::OnDestroy()
 void CNovedadesPersonalView::Clean() {
 
 	m_szCurrentID="";
+	m_szAprobado="";
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
 	m_CBNombre.Text="";
@@ -124,8 +126,8 @@ void CNovedadesPersonalView::Clean() {
 	m_DTHasta.SetTime(tiempo);
 	m_EObservaciones.Text="";
 	m_EInformador.Text="";
-	m_CAprobado.SetWindowText("Aprobado");
 	m_CAprobado.SetCheck(0);
+	OnBnClickedCaprobado();
 }
 
 LRESULT CNovedadesPersonalView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -150,10 +152,12 @@ LRESULT CNovedadesPersonalView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				tiempo.SetStringDateTime(query["desde"]);
 				m_DTDesde.SetTime(tiempo);
 				tiempo.SetStringDateTime(query["hasta"]);
+				m_DTHasta.SetTime(tiempo);
 				m_EInformador.Text= query["informador"];
+				m_szAprobado= query["aprobador"];
 				m_CAprobado.SetCheck(!query["aprobador"].IsEmpty());
 				if(!query["aprobador"].IsEmpty())
-					m_CAprobado.SetWindowText("Aprobado por " + query["aprobador"]);
+					m_CAprobado.SetWindowText("Aprobado por: " + query["aprobador"]);
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 				SetModificacion(m_szCurrentID);
 			} else if(query.GetID()==query_nombres) {
@@ -231,7 +235,11 @@ void CNovedadesPersonalView::OnBnClickedOk()
 	m_DTHasta.GetTime(tiempo);
 	query["hasta"]= tiempo.GetFormatoMysql();
 	query["informador"]= m_EInformador.Text;
-	query["aprobador"]= m_CAprobado.GetCheck() ? m_pUsuario3->GetNombreCompleto() : "";
+	if(m_pUsuario3->IsAdmin(this)) {
+		if(m_szAprobado.IsEmpty()==m_CAprobado.GetCheck()) {
+			query["aprobador"]= m_CAprobado.GetCheck() ? m_pUsuario3->GetNombreCompleto() : "";
+		}
+	}
 
 	if(m_szCurrentID.IsEmpty()) {
 		m_pConector->Query(query.GetInsert(), query_insertar, this);
@@ -286,6 +294,7 @@ void CNovedadesPersonalView::OnBnClickedBfiltro()
 		delete dlg;
 	}	
 }
+
 void CNovedadesPersonalView::OnFileSaveAs(UINT id) {
 
 	CFileDialog dlg(false, id==ID_FILE_SAVE_AS_EXCEL ? "xls" : "pdf", GetDocument()->GetTitle() + (id==ID_FILE_SAVE_AS_EXCEL ? ".xls" : ".pdf"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,"Archivos de Excel|*.xls|Archivos de PDF|*.pdf||", this);
@@ -339,10 +348,10 @@ BOOL CNovedadesPersonalView::OnPreparePrinting(CPrintInfo* pInfo)
 
 	m_pFormViewPrint->OnPreparePrinting(pInfo);
 
-	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 20));
-	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 20));
-	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 20));
-	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 20));
+	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 10));
+	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 10));
+	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 10));
+	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 10));
 
 	return DoPreparePrinting(pInfo);
 }
@@ -362,4 +371,9 @@ void CNovedadesPersonalView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
+}
+
+void CNovedadesPersonalView::OnBnClickedCaprobado()
+{
+	m_CAprobado.SetWindowText(m_CAprobado.GetCheck() ? ("Aprobado por: " + m_pUsuario3->GetNombreCompleto()) : "Sin aprobar");
 }

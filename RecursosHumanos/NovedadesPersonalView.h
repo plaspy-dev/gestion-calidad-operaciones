@@ -12,6 +12,7 @@ class CNovedadesPersonalView : public CConectorFormView
 	CPrintFormView	*m_pFormViewPrint;
 	CString m_szCurrentID;
 	CString m_szOldNumero;
+	CString	m_szAprobado;
 protected:
 	CNovedadesPersonalView();           // protected constructor used by dynamic creation
 	virtual ~CNovedadesPersonalView();
@@ -69,6 +70,7 @@ protected:
 	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
+	void OnBnClickedCaprobado();
 };
 
 

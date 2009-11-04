@@ -5,6 +5,8 @@
 #include "Gerencia.h"
 # include "RevisionPorLaDireccionView.h"
 #include "FlujoDeCajaView.h"
+#include "NovedadesAsalariales.h"
+#include "ControlPresupuestoView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -102,6 +104,8 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	(*funciones).Add("FactibilidadYRevisionView");
 	(*funciones).Add("NominaView");
 	(*funciones).Add("ContratoDeConsultoriaView");
+	(*funciones).Add("NovedadesAsalariales");
+	(*funciones).Add("ControlPresupuestoView");
 	return 1;
 }
 
@@ -189,6 +193,43 @@ __declspec(dllexport) CMultiDocTemplateXP *FlujoDeCajaView(CString *strLabel, co
 		RUNTIME_CLASS(CFlujoDeCajaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Flujo de caja";
+	*parent= "Gerencia";
+	return pDocTemplate;
+}
+
+
+__declspec(dllexport) CMultiDocTemplateXP *NovedadesAsalariales(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CNovedadesAsalariales")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CNovedadesAsalariales));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Novedades asaláriales";
+	*parent= "Gerencia";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *ControlPresupuestoView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CControlPresupuestoView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CControlPresupuestoView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Control presupuesto";
 	*parent= "Gerencia";
 	return pDocTemplate;
 }

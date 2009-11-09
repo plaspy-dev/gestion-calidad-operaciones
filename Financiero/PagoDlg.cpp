@@ -36,6 +36,7 @@ void CPagoDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_ECONSECUTIVO, m_EConsecutivo);
+	DDX_Control(pDX, IDC_EPUC, m_ECodigoPUC);
 }
 
 
@@ -66,6 +67,7 @@ void CPagoDlg::OnBnClickedOk()
 	m_dValor= atof(m_EValor.GetCleanNumero());
 	m_dwCuenta= m_CBCuenta.SelectedData;
 	m_szCuenta= m_CBCuenta.Text;
+	m_szCodigoPUC= m_ECodigoPUC.Text;
 
 	OnOK();
 }
@@ -79,6 +81,7 @@ BOOL CPagoDlg::OnInitDialog()
 	m_DTFecha.SetTime(m_dtFecha);
 	m_EValor.SetNumero(m_dValor);
 	m_CBCuenta.Text= m_szCuenta;
+	m_ECodigoPUC.Text= m_szCodigoPUC;
 
 	m_BImprimir.Enable= !m_szCurrentID.IsEmpty();
 
@@ -136,10 +139,15 @@ void CPagoDlg::OnPrepareToPrint() {
 	m_pHtmlPrint["$valorenletras"]=temp + " PESOS";
 	m_pHtmlPrint["$valor"]=m_EValor.Text;
 	m_pHtmlPrint["$numero"]=m_EConsecutivo.Text;
-	m_pHtmlPrint["$puc"]="";
+	m_pHtmlPrint["$puc"]=m_ECodigoPUC.Text;
 	m_pHtmlPrint["$concepto"]=m_szConcepto;
 	m_pHtmlPrint["$banco"]=m_CBCuenta.Text;
 	m_pHtmlPrint["$cheque"]=m_ECheque.Text;
+
+	// calculados por regla de 3.
+	m_pHtmlPrint["$IVA"]=atof(m_szValorTotal) ? CEditFloat::GetFormatNumber(atof(m_EValor.Number)*atof(m_szIVATotal)/atof(m_szValorTotal)) : "";
+	m_pHtmlPrint["$Retefuente"]=atof(m_szValorTotal) ? CEditFloat::GetFormatNumber(atof(m_EValor.Number)*atof(m_szRetencionTotal)/atof(m_szValorTotal)) : "";
+	m_pHtmlPrint["$ReteICA"]=atof(m_szValorTotal) ? CEditFloat::GetFormatNumber(atof(m_EValor.Number)*atof(m_szReteICATotal)/atof(m_szValorTotal)) : "";
 }
 
 void CPagoDlg::OnBnClickedBimprimir()

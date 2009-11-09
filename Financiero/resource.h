@@ -52,6 +52,8 @@
 #define IDC_BIMPRESION                  6012
 #define IDC_ECONSECUTIVO                6013
 #define IDC_ETIPO                       6014
+#define IDC_EDIT1                       6015
+#define IDC_EPUC                        6015
 
 // Next default values for new objects
 // 
@@ -59,7 +61,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        6004
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         6015
+#define _APS_NEXT_CONTROL_VALUE         6016
 #define _APS_NEXT_SYMED_VALUE           6006
 #endif
 #endif

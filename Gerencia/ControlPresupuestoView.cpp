@@ -17,6 +17,8 @@ CControlPresupuestoView::CControlPresupuestoView()
 	m_nEgresosRow=0;
 	m_nTotalContratos=0;
 	m_nEgresosRowOficinaCentral=0;
+	m_nDesviacion=0;
+	m_nFaltantes=0;
 }
 
 CControlPresupuestoView::~CControlPresupuestoView()
@@ -110,6 +112,35 @@ int CControlPresupuestoView::AddFecha(const CString &fecha) {
 	return m_LCResultados.AddColumn(szfecha, CListCtrlXP::tipocol_double);
 }
 
+void CControlPresupuestoView::Resumen() {
+
+	if(m_nFaltantes==0) {
+		for(int i=1; i<m_LCResultados.GetColumnCount(); i++) {
+
+			double total= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(m_nIngresoRow, i)));
+			total-= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(m_nEgresosRow, i)));
+			total-= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(m_nEgresosRowOficinaCentralContrato, i)));
+			m_LCResultados.SetItemText(m_nDesviacion, i, CEditFloat::GetFormatNumber(total));
+
+
+			// restablecemos el titulo de la columna
+			char texto[1024];
+			LVCOLUMN col;
+
+			col.pszText= texto;
+			col.cchTextMax= 1024;
+			col.mask= LVCF_TEXT;
+			CMyTime tiempo;
+
+			if(m_LCResultados.GetColumn(i, &col) && tiempo.ParseDateTime(col.pszText)) {
+				strcpy_s(col.pszText, 1024,tiempo.GetCustomFormat("MMMM yyyy"));
+				m_LCResultados.SetColumn(i, &col);
+			}
+		}
+		m_LCResultados.AutoSizeColumns();
+	} else m_nFaltantes--;
+}
+
 LRESULT CControlPresupuestoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 	CMySQLMessage query(lParam);
@@ -154,12 +185,17 @@ LRESULT CControlPresupuestoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 						cheques+="credito"; // lo que sale
 						// cheques+="debito"; // es lo que ingresa
 
+						m_nFaltantes++;
 						temp.Format("contrato='0' AND MONTH(fecha)='%d' AND YEAR(fecha)='%d' ORDER BY FECHA", tiempo.GetMonth(), tiempo.GetYear());
 						m_pConector->Query(cheques.GetSelect(temp), query_oficinacentral, this);
 					}
 				}
+				Resumen();
+			} else if(query.GetID()==query_oficinacentral) {
+				Resumen();
 			}
 			break;
+			
 	}
 	return 0;
 }
@@ -178,13 +214,16 @@ void CControlPresupuestoView::OnBnClickedBrealizar()
 
 	m_LCResultados.AddColumn("Concepto");
 
+	m_nFaltantes=0;
+
 	m_LCResultados.AddItem("");
 	m_LCResultados.AddItem("");
 	m_nIngresoRow= m_LCResultados.AddItem("Ingresos");
 	m_nEgresosRow= m_LCResultados.AddItem("Egresos");
 	m_nEgresosRowOficinaCentral= m_LCResultados.AddItem("Egresos Oficina central");
 	m_nEgresosRowOficinaCentralContrato= m_LCResultados.AddItem("Egresos Oficina central (Contrato)");
-
+	m_LCResultados.AddItem("");
+	m_nDesviacion= m_LCResultados.AddItem("Desviación");
 
 	CString temp;
 

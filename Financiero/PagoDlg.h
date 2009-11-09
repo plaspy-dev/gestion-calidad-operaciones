@@ -23,8 +23,16 @@ public:
 	CString			m_szBeneficiario;
 	CString			m_szCurrentID;
 	CString			m_szConcepto;
+	CString			m_szCodigoPUC;
 	bool			m_bCobrar;
 	CUsuario3		*m_pUsuario3;
+
+	// solo para calcular el iva,etc
+	CString			m_szValorTotal;
+	CString			m_szIVATotal;
+	CString			m_szRetencionTotal;
+	CString			m_szReteICATotal;
+
 // Dialog Data
 	enum { IDD = IDD_PAGODLG };
 	enum {
@@ -51,4 +59,5 @@ public:
 	void OnPrepareToPrint();
 	CEditXP m_EConsecutivo;
 	afx_msg void OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResult);
+	CEditXP m_ECodigoPUC;
 };

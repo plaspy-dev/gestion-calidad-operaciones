@@ -14,6 +14,8 @@ class CControlPresupuestoView : public CConectorFormView
 	int	m_nTotalContratos;
 	int m_nEgresosRowOficinaCentral;
 	int m_nEgresosRowOficinaCentralContrato;
+	int	m_nDesviacion;
+	int m_nFaltantes;
 protected:
 	CControlPresupuestoView();           // Constructor protegido utilizado por la creación dinámica
 	virtual ~CControlPresupuestoView();
@@ -46,6 +48,7 @@ public:
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnBnClickedBrealizar();
 	int AddFecha(const CString &fecha);
+	void Resumen();
 };
 
 

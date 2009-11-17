@@ -32,6 +32,7 @@ public:
 	CString			m_szIVATotal;
 	CString			m_szRetencionTotal;
 	CString			m_szReteICATotal;
+	CString			m_szReteIVATotal;
 
 // Dialog Data
 	enum { IDD = IDD_PAGODLG };

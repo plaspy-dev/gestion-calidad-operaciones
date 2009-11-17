@@ -148,6 +148,7 @@ void CPagoDlg::OnPrepareToPrint() {
 	m_pHtmlPrint["$IVA"]=atof(m_szValorTotal) ? CEditFloat::GetFormatNumber(atof(m_EValor.Number)*atof(m_szIVATotal)/atof(m_szValorTotal)) : "";
 	m_pHtmlPrint["$Retefuente"]=atof(m_szValorTotal) ? CEditFloat::GetFormatNumber(atof(m_EValor.Number)*atof(m_szRetencionTotal)/atof(m_szValorTotal)) : "";
 	m_pHtmlPrint["$ReteICA"]=atof(m_szValorTotal) ? CEditFloat::GetFormatNumber(atof(m_EValor.Number)*atof(m_szReteICATotal)/atof(m_szValorTotal)) : "";
+	m_pHtmlPrint["$ReteIVA"]=atof(m_szValorTotal) ? CEditFloat::GetFormatNumber(atof(m_EValor.Number)*atof(m_szReteIVATotal)/atof(m_szValorTotal)) : "";
 }
 
 void CPagoDlg::OnBnClickedBimprimir()

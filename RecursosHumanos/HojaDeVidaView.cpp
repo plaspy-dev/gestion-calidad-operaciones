@@ -144,6 +144,7 @@ void CHojaDeVidaView::OnInitialUpdate()
 	m_LCDocumentos.AddColumn("Ubicación");
 
 	m_LCDocumentos.Mensaje="No hay documentos";
+	m_LCDocumentos.Init();
 
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
@@ -544,7 +545,7 @@ void CHojaDeVidaView::OnEnKillfocusEnumero()
 	} else {
 		CString join, condicion;
 		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=hoja_de_vida.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("hoja_de_vida.id='%s' AND modificaciones.usuario='%d'", temp, m_pUsuario3->GetID());
+		condicion.Format("hoja_de_vida.id='%s' AND modificaciones.usuario='%d' GROUP BY hoja_de_vida.id", temp, m_pUsuario3->GetID());
 		m_pConector->Query(query.GetSelect(condicion, join),query_hojadevida, this);
 	}	
 }
@@ -624,7 +625,7 @@ void CHojaDeVidaView::OnBnClickedBfiltro()
 		condicion.Format("hoja_de_vida.nombre LIKE '%%%s%%'", m_ENombre.Text);
 	} else {
 		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=hoja_de_vida.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("modificaciones.usuario='%d' AND hoja_de_vida.nombre LIKE '%%%s%%'", m_pUsuario3->GetID(), m_ENombre.Text);
+		condicion.Format("modificaciones.usuario='%d' AND hoja_de_vida.nombre LIKE '%%%s%%' GROUP BY hoja_de_vida.id", m_pUsuario3->GetID(), m_ENombre.Text);
 	}
 
 	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(condicion, join), "Nombre " + m_ENombre.Text);

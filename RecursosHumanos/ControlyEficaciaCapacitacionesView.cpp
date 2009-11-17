@@ -135,7 +135,7 @@ void CControlyEficaciaCapacitacionesView::OnEnKillfocusEnumero()
 	} else {
 		CString join, condicion;
 		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=capacitacion.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("capacitacion.id='%s' AND modificaciones.usuario='%d'", temp, m_pUsuario3->GetID());
+		condicion.Format("capacitacion.id='%s' AND modificaciones.usuario='%d' GROUP BY capacitacion.id", temp, m_pUsuario3->GetID());
 		m_pConector->Query(query.GetSelect(condicion, join),query_capacitacion, this);
 	}
 }

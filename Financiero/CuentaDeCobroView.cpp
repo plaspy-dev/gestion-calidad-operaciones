@@ -108,9 +108,7 @@ void CCuentaDeCobroView::OnInitialUpdate()
 	m_LCConcepto.SetImageList(&m_imageList2, LVSIL_SMALL);
 	m_LCConcepto.Init();
 
-
-	OnUpdateContratos(0,0);
-	
+	OnUpdateContratos(0,0);	
 
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();

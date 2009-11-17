@@ -382,7 +382,7 @@ void CFacturaView::OnBnClickedOk()
 	} else {
 
 		temp.Format("idfactura='%s'", m_szCurrentID);
-		m_pConector->Query(cuenta.GetUpdate(m_szCurrentID));
+		m_pConector->Query(cuenta.GetUpdate(temp));
 	}
 
 	for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {

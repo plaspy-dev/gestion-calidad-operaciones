@@ -86,7 +86,7 @@ public:
 	void OnEliminar();
 	CButtonXP m_BFiltrar;
 	afx_msg void OnBnClickedBfiltro();
-	CListCtrlXP m_LCDocumentos;
+	CListCtrlSize m_LCDocumentos;
 	CButtonXP m_BMas;
 	CButtonXP m_BMenos;
 	afx_msg void OnBnClickedBmas();

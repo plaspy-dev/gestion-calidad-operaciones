@@ -253,7 +253,7 @@ void CCorrespondenciaRecibidaView::UpdateCorrespondencia() {
 	}
 	if(!m_CBUsuarios || m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel())!=0) {
 		CString temp;
-		temp.Format(" AND (correspondencia.responsable='%d' OR correspondencia.responsable='%s')", m_CBUsuarios ? m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetID(), m_CBUsuarios ? m_CBUsuarios->GetItem(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetNombre());
+		temp.Format(" AND (correspondencia.responsable='%d' OR correspondencia.responsable='%s')", m_CBUsuarios ? m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetID(), m_CBUsuarios ? m_CBUsuarios->GetItem(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetNombreCompleto());
 		toda+=temp;
 	}
 	if(m_dtModificacion.EsValido()) {
@@ -689,7 +689,7 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 	}
 	if(!m_CBUsuarios || m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel())!=0) {
 		CString temp;
-		temp.Format(" AND (correspondencia.responsable='%d' OR correspondencia.responsable='%s')", m_CBUsuarios ? m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetID(), m_CBUsuarios ? m_CBUsuarios->GetItem(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetNombre());
+		temp.Format(" AND (correspondencia.responsable='%d' OR correspondencia.responsable='%s')", m_CBUsuarios ? m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetID(), m_CBUsuarios ? m_CBUsuarios->GetItem(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetNombreCompleto());
 		toda+=temp;
 	}
 	query= "SELECT correspondencia.id,correspondencia.fecha,IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central') AS contrato \

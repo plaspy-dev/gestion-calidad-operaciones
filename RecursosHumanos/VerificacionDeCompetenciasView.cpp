@@ -236,7 +236,7 @@ void CVerificacionDeCompetenciasView::OnEnKillfocusEnumero()
 	} else {
 		CString join, condicion;
 		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=verificacion.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("verificacion.id='%s' AND modificaciones.usuario='%d'", temp, m_pUsuario3->GetID());
+		condicion.Format("verificacion.id='%s' AND modificaciones.usuario='%d' GROUP BY verificacion.id", temp, m_pUsuario3->GetID());
 		m_pConector->Query(query.GetSelect(condicion, join),query_verficacion, this);
 	}
 }
@@ -338,7 +338,7 @@ void CVerificacionDeCompetenciasView::OnBnClickedBfiltro()
 		condicion.Format("verificacion.nombre LIKE '%%%s%%'", m_ENombre.Text);
 	} else {
 		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=verificacion.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("modificaciones.usuario='%d' AND verificacion.nombre LIKE '%%%s%%'", m_pUsuario3->GetID(), m_ENombre.Text);
+		condicion.Format("modificaciones.usuario='%d' AND verificacion.nombre LIKE '%%%s%%' GROUP BY verificacion.id", m_pUsuario3->GetID(), m_ENombre.Text);
 	}
 
 	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(condicion, join), "Nombre " + m_ENombre.Text);

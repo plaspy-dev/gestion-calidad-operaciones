@@ -64,7 +64,6 @@ BOOL CFiltroFichaTecnicaDlg::OnInitDialog()
 	m_LCContratos.AutoSizeColumns();
 
 	
-	m_LCContratos.AddItem("Oficina central");
 	CQuery query("contratos");
 	query["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	query+="objeto";

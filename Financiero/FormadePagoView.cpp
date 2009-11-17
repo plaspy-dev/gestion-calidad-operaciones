@@ -200,7 +200,7 @@ LRESULT CFormadePagoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCPagos.SetItemText(pos, 5, CEditFloat::GetFormatNumber(query["totalbruto"]));
 				m_LCPagos.SetItemText(pos, 6, CEditFloat::GetFormatNumber(query["totalneto"]));
 				m_LCPagos.SetItemText(pos, 7, radicacion.GetFecha());
-				m_LCPagos.SetItemText(pos, 8, query["fechapago"]); // fecha de pago
+				m_LCPagos.SetItemText(pos, 8, CMyTime(query["fechapago"]).GetFecha()); // fecha de pago
 				m_LCPagos.SetItemText(pos, 10, query["factura"]);
 
 			} else if(query.GetID()==query_pagos) {
@@ -214,7 +214,7 @@ LRESULT CFormadePagoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCPagos.SetItemText(pos, 5, CEditFloat::GetFormatNumber(query["totalbruto"]));
 				m_LCPagos.SetItemText(pos, 6, CEditFloat::GetFormatNumber(query["totalneto"]));
 				m_LCPagos.SetItemText(pos, 7, radicacion.GetFecha());
-				m_LCPagos.SetItemText(pos, 8, query["fechapago"]); // fecha de pago
+				m_LCPagos.SetItemText(pos, 8, CMyTime(query["fechapago"]).GetFecha()); // fecha de pago
 				
 				if(facturacion.EsValido() && radicacion.EsValido()) {
 

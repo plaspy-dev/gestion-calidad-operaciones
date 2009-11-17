@@ -158,7 +158,7 @@ void CManualDeFuncionesView::OnEnKillfocusEnumero()
 	} else {
 		CString join, condicion;
 		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=funciones.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("funciones.id='%s' AND modificaciones.usuario='%d'", m_szOldNumero, m_pUsuario3->GetID());
+		condicion.Format("funciones.id='%s' AND modificaciones.usuario='%d' GROUP BY funciones.id", m_szOldNumero, m_pUsuario3->GetID());
 		m_pConector->Query(query.GetSelect(condicion, join),query_funciones, this);
 	}
 }

@@ -159,7 +159,7 @@ void CEvaluacionDesempeno::OnEnKillfocusEnumero()
 	} else {
 		CString join, condicion;
 		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=evaluacion_desempeno.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("evaluacion_desempeno.id='%s' AND modificaciones.usuario='%d'", temp, m_pUsuario3->GetID());
+		condicion.Format("evaluacion_desempeno.id='%s' AND modificaciones.usuario='%d' GROUP BY evaluacion_desempeno.id", temp, m_pUsuario3->GetID());
 		m_pConector->Query(evaluacion.GetSelect(condicion, join),query_evaluacion, this);
 	}
 }
@@ -347,7 +347,7 @@ void CEvaluacionDesempeno::OnBnClickedButton1()
 		condicion.Format("evaluacion_desempeno.nombre LIKE '%%%s%%'", m_CBNombre.Text);
 	} else {
 		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=evaluacion_desempeno.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("modificaciones.usuario='%d' AND evaluacion_desempeno.nombre LIKE '%%%s%%'", m_pUsuario3->GetID(), m_CBNombre.Text);
+		condicion.Format("modificaciones.usuario='%d' AND evaluacion_desempeno.nombre LIKE '%%%s%%' GROUP BY evaluacion_desempeno.id", m_pUsuario3->GetID(), m_CBNombre.Text);
 	}
 
 	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(condicion, join), "Nombre " + m_CBNombre.Text);

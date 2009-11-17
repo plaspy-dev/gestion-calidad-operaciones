@@ -299,7 +299,7 @@ void CPerfilDeCargoView::OnEnKillfocusEnumero()
 	} else {
 		CString join, condicion;
 		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=perfil.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("perfil.id='%s' AND modificaciones.usuario='%d'", temp, m_pUsuario3->GetID());
+		condicion.Format("perfil.id='%s' AND modificaciones.usuario='%d' GROUP BY perfil.id", temp, m_pUsuario3->GetID());
 		m_pConector->Query(query.GetSelect(condicion, join),query_perfil, this);
 	}	
 }

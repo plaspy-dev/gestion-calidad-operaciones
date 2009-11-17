@@ -198,7 +198,7 @@ void CNovedadesPersonalView::OnEnKillfocusEnumero()
 	} else {
 		CString join, condicion;
 		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=novedad.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("novedad.id='%s' AND modificaciones.usuario='%d'", temp, m_pUsuario3->GetID());
+		condicion.Format("novedad.id='%s' AND modificaciones.usuario='%d' GROUP BY novedad.id", temp, m_pUsuario3->GetID());
 		m_pConector->Query(query.GetSelect(condicion, join),query_novedades, this);
 	}
 }
@@ -283,7 +283,7 @@ void CNovedadesPersonalView::OnBnClickedBfiltro()
 		condicion.Format("novedad.nombre LIKE '%%%s%%'", m_CBNombre.Text);
 	} else {
 		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=novedad.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("modificaciones.usuario='%d' AND novedad.nombre LIKE '%%%s%%'", m_pUsuario3->GetID(), m_CBNombre.Text);
+		condicion.Format("modificaciones.usuario='%d' AND novedad.nombre LIKE '%%%s%%' GROUP BY novedad.id", m_pUsuario3->GetID(), m_CBNombre.Text);
 	}
 
 	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(condicion, join), "Nombre " + m_CBNombre.Text);

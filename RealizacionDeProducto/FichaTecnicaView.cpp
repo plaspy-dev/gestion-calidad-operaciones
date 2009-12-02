@@ -735,7 +735,7 @@ void CFichaTecnicaView::OnEnKillfocusEcontrato()
 	query+="numero";
 	query+="factibilidad";
 	query+="centrodecosto";
-	m_pConector->Query(query.GetSelect("id=" + m_szNumero), query_contrato, this);
+	m_pConector->Query(query.GetSelect("id='" + m_szNumero + "'"), query_contrato, this);
 }
 
 void CFichaTecnicaView::OnBnClickedBmenos()

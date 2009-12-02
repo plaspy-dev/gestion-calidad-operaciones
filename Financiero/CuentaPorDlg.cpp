@@ -478,6 +478,15 @@ void CCuentaPorDlg::OnPrepareToPrint(int pos) {
 	m_pHtmlPrint["$concepto"]=m_EConcepto.Text;
 	m_pHtmlPrint["$banco"]=m_LCPagos.GetItemText(pos, 2);
 	m_pHtmlPrint["$cheque"]=m_LCPagos.GetItemText(pos, 1);
+	double valorbruto= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)));
+	// + retefuente
+	valorbruto+= atof(m_ESaldo.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_ERetencion.Number)/atof(m_ESaldo.Number) : 0;
+	// + reteica
+	valorbruto+=atof(m_ESaldo.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteICA.Number)/atof(m_ESaldo.Number) : 0;
+	// + reteiva
+	valorbruto+=atof(m_ESaldo.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteIVA.Number)/atof(m_ESaldo.Number) : 0;
+
+	m_pHtmlPrint["$valorbruto"]= CEditFloat::GetFormatNumber(valorbruto);
 
 	m_pHtmlPrint["$IVA"]=atof(m_ESaldo.Number) ? CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EIVA.Number)/atof(m_ESaldo.Number)) : "";
 	m_pHtmlPrint["$Retefuente"]=atof(m_ESaldo.Number) ? CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_ERetencion.Number)/atof(m_ESaldo.Number)) : "";
@@ -487,7 +496,7 @@ void CCuentaPorDlg::OnPrepareToPrint(int pos) {
 
 void CCuentaPorDlg::OnImprimir() {
 
-	if(m_LCPagos.SelectedIndex==-1 || m_LCPagos.GetItemData(m_LCPagos.SelectedIndex))
+	if(m_LCPagos.SelectedIndex==-1 || !m_LCPagos.GetItemData(m_LCPagos.SelectedIndex))
 		return;
 	OnPrepareToPrint(m_LCPagos.SelectedIndex);
 	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath(m_bCobrar ? "impresion\\notadebito.html" : "impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());

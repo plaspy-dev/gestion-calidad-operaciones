@@ -65,6 +65,7 @@ public:
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
 	CEditXP m_EBeneficiario;
+	void FillLista();
 };
 
 

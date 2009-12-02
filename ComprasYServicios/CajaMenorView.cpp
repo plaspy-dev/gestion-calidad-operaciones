@@ -120,6 +120,13 @@ void CCajaMenorView::OnInitialUpdate()
 	m_CAprobado.EnableWindow(m_pUsuario3->IsAdmin(this));
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 
+	FillLista();
+}
+
+void CCajaMenorView::FillLista() {
+
+	m_LCCaja.DeleteAllItems();
+
 	CQuery query("caja_menor");
 
 	query+="id";
@@ -184,6 +191,7 @@ void CCajaMenorView::OnBnClickedOk()
 			info->SetNombre(m_CAprobado.GetCheck() ? "1" : "0");
 		else m_pIDS.Add(m_CAprobado.GetCheck() ? "1" : "0", m_dwCurrentCaja);
 	} else {
+
 		pos=m_LCCaja.InsertItem(0,tiempo.GetFecha());
 		m_pConector->Query(query.GetInsert(), query_insertar, this);
 	}
@@ -211,6 +219,7 @@ void CCajaMenorView::OnBnClickedOk()
 
 void CCajaMenorView::OnBnClickedCancel()
 {
+	FillLista();
 	m_dwCurrentCaja=0;
 	m_ECodigo.Text="";
 	m_EBeneficiario.Text="";
@@ -343,6 +352,7 @@ void CCajaMenorView::OnEliminar() {
 		m_pConector->Query(InsertModification(temp));
 	}
 	m_LCCaja.DeleteItem(m_LCCaja.SelectedIndex);
+	OnBnClickedCancel();
 }
 
 void CCajaMenorView::UpdateAutorizacion(int index) {

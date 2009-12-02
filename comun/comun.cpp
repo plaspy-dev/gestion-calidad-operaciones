@@ -8,14 +8,14 @@
 
 #include "comun.h"
 # include "include/hpdf.h"
-#import "MSO.DLL" rename_namespace("Office"), named_guids
+#import "libid:2DF8D04C-5BFA-101B-BDE5-00AA0044DE52" rename_namespace("Office"), named_guids
 // #import "C:\Archivos de programa\Microsoft Office\Office\mso9.dll" rename_namespace("Office"), named_guids
 using namespace Office;
 
-#import "VBE6EXT.OLB"
+#import "C:\\Program Files (x86)\\Common Files\\microsoft shared\\VBA\\VBA6\\VBE6EXT.OLB"
 using namespace VBIDE;
 
-#import "EXCEL.EXE" \
+#import "C:\\Program Files (x86)\\Microsoft Office\\OFFICE12\\EXCEL.EXE" \
 	rename( "DialogBox", "ExcelDialogBox" ) \
 	rename( "RGB", "ExcelRGB" ) \
 	rename( "CopyFile", "ExcelCopyFile" ) \

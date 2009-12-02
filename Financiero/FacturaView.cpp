@@ -199,7 +199,7 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ESubtotal.Number= query["subtotal"];
 				m_EIVA.Number= query["iva"];
 				double iva= atof(query["iva"])*100/atof(query["subtotal"]);
-				temp.Format("%d",(int)iva);
+				temp.Format("%d",(int)floor(iva+0.5));
 				m_CBIVA.Text=temp;
 				m_ERetencion.Number=query["retencion"];
 				m_ERenteIVA.Number=query["reteiva"];
@@ -331,6 +331,11 @@ void CFacturaView::OnBnClickedOk()
 	CString temp;
 	bool nueva= m_szCurrentID.IsEmpty();
 	
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetError("Por favor seleccione un contrato", &m_CBContrato, 2);
+		return;
+	}
+
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]= tiempo.GetFormatoMysql();
 	query["subtotal"]= m_ESubtotal.Number;

@@ -148,7 +148,10 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, CU
 }
 
 void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, int countmax, const CString &text,
-			  int count, int pos=0, HPDF_TextAlignment align= HPDF_TALIGN_LEFT) {
+			  int count, int pos=0, HPDF_TextAlignment align= HPDF_TALIGN_LEFT, CUIntArray *tamanos=NULL) {
+
+  HPDF_REAL height = HPDF_Page_GetHeight (page);
+  HPDF_REAL width = HPDF_Page_GetWidth (page);
 
 	if(!pos) { // es el primero de la lista
 		rect.top= rect.bottom;
@@ -161,8 +164,8 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, in
 			page = HPDF_AddPage (doc);
 			HPDF_Page_SetSize (page, HPDF_PAGE_SIZE_LETTER, AfxGetApp()->GetProfileInt("pdf", "horizontal", 0) ? HPDF_PAGE_LANDSCAPE : HPDF_PAGE_PORTRAIT);
 
-			HPDF_REAL height = HPDF_Page_GetHeight (page);
-			HPDF_REAL width = HPDF_Page_GetWidth (page);
+			height = HPDF_Page_GetHeight (page);
+			width = HPDF_Page_GetWidth (page);
 
 			/* Print the lines of the page. */
 			HPDF_Page_SetLineWidth (page, 1);
@@ -178,25 +181,201 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, in
 	}
 	
 	CRect final= rect;
-	if(count==countmax) {
-		int particion= rect.Width()/countmax;
-		final.left+= particion*pos;
-		final.right= final.left+particion;
+	if(tamanos) {
+		for(int i=0; i<tamanos->GetCount(); i++) {
+			if(i==pos) 
+				break;
+			final.left+= tamanos->GetAt(i);
+		}
+		final.right= final.left+tamanos->GetAt(pos);
 	} else {
-		int particion= rect.Width()/countmax;
-		final.left+= particion*pos;
-		if(count-1!=pos || align!=HPDF_TALIGN_LEFT) {
+		if(count==countmax) {
+			int particion= rect.Width()/countmax;
+			final.left+= particion*pos;
 			final.right= final.left+particion;
+		} else {
+			int particion= rect.Width()/countmax;
+			final.left+= particion*pos;
+			if(count-1!=pos || align!=HPDF_TALIGN_LEFT) {
+				final.right= final.left+particion;
+			}
 		}
 	}
+
 	HPDF_REAL tamano= HPDF_Page_TextWidth (page, text);
 	if(tamano>final.Width()) {
 		int cantidad=(int)ceil(tamano/final.Width())+1;
 		ASSERT(cantidad>1);
 		final.bottom= rect.bottom= rect.top-DELTA*cantidad;
 	}
+
+	if(rect.bottom<50 && height-TOP!=rect.top) { // nueva pagina
+
+		HPDF_Page_EndText (page);
+
+		page = HPDF_AddPage (doc);
+		HPDF_Page_SetSize (page, HPDF_PAGE_SIZE_LETTER, AfxGetApp()->GetProfileInt("pdf", "horizontal", 0) ? HPDF_PAGE_LANDSCAPE : HPDF_PAGE_PORTRAIT);
+
+		height = HPDF_Page_GetHeight (page);
+		width = HPDF_Page_GetWidth (page);
+
+		/* Print the lines of the page. */
+		HPDF_Page_SetLineWidth (page, 1);
+		HPDF_Page_Rectangle (page, 50, 50, width - 100, height - 110);
+		HPDF_Page_Stroke (page);
+
+		HPDF_Page_BeginText (page);
+		HPDF_Page_SetFontAndSize (page, def_font, 12);
+
+		rect.top= height-TOP;
+		rect.bottom= rect.top-DELTA;
+
+		DrawText(doc, def_font, page, rect, countmax, text,count, pos, align, tamanos);
+		return ;
+	}
 	HPDF_Page_SetFontAndSize (page, def_font, 12);
 	HPDF_Page_TextRect (page, final.left, final.top, final.right, final.bottom, text, align, NULL);
+}
+
+CUIntArray *CalculateTamano(HPDF_Page page, CPtrArray *lista, HPDF_Font def_font, HPDF_Font bold_font, int maximo, int horizontales, CPtrArray *omitir) {
+
+	CUIntArray temporales;
+	UINT temp;
+	CString text;
+
+	for(int i=0; i<horizontales; i++) 
+		temporales.Add(0);
+
+	for(int p=0; p<lista->GetCount(); p++) {
+
+		CPtrArray *pWindows= (CPtrArray *)lista->GetAt(p);
+
+		for(int l=0; l<pWindows->GetCount(); l++) {
+
+			CWnd *item= (CWnd *)pWindows->GetAt(l);
+
+			bool found=false;
+			if(omitir) {
+				for(int i=0; i<omitir->GetCount(); i++) {
+					if((CWnd *)omitir->GetAt(i)==(CWnd *)pWindows->GetAt(l)) {
+						found=true;
+						break;
+					}
+				}
+			}
+			if(found)
+				continue;
+			if(item->IsKindOf(RUNTIME_CLASS(CListCtrl))) {
+				continue;
+			} else {
+
+				int tipo=0;
+				if(item->IsKindOf(RUNTIME_CLASS(CEdit))) { // buscamos si es numerico
+					if(item->GetRuntimeClass()==RUNTIME_CLASS(CEditFloat)) {
+
+						HPDF_Page_SetFontAndSize (page, def_font, 12);
+						temp= ceil(HPDF_Page_TextWidth(page, ((CEditFloat *)item)->Text));
+
+						if(temp>temporales.GetAt(l)) {
+							temporales.SetAt(l, (UINT)temp);
+						}
+						tipo= 2;
+					} else if(item->GetStyle()&ES_NUMBER) { // es un entero
+						item->GetWindowText(text);
+						HPDF_Page_SetFontAndSize (page, def_font, 12);
+						temp= ceil(HPDF_Page_TextWidth(page, text));
+
+						if(temp>temporales.GetAt(l)) {
+							temporales.SetAt(l, (UINT)temp);
+						}
+						tipo= 1;
+					}
+				}
+				if(!tipo) {
+					item->GetWindowText(text);
+					if(item->IsKindOf(RUNTIME_CLASS(CDateTimeCtrl))) { // validamos el datetime a ver si tiene una fecha valida
+						CMyTime tiempo;
+						item->GetWindowText(text);
+						((CDateTimeCtrl *)item)->GetTime(tiempo);
+						if(!tiempo.EsValido()) {
+							text="";
+						} else {
+							HPDF_Page_SetFontAndSize (page, def_font, 12);
+							temp= ceil(HPDF_Page_TextWidth(page, text));
+							if(temp>temporales.GetAt(l)) {
+								temporales.SetAt(l, (UINT)temp);
+							}
+						}
+					} else {
+						TCHAR clase[MAX_PATH];
+						if(GetClassName(*item, clase, MAX_PATH)) {
+							CString szClase= clase;
+							if(szClase=="Static") {
+								HPDF_Page_SetFontAndSize (page, bold_font, 12);
+								temp= ceil(HPDF_Page_TextWidth(page, text));
+								if(temp>temporales.GetAt(l)) {
+									temporales.SetAt(l, (UINT)temp);
+								}
+							} else {
+								HPDF_Page_SetFontAndSize (page, def_font, 12);
+								temp= ceil(HPDF_Page_TextWidth(page, text));
+								if(temp>temporales.GetAt(l)) {
+									temporales.SetAt(l, (UINT)temp);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	int sobrante=0;
+	CUIntArray *tamanos= new CUIntArray();
+	for(int i=0; i<temporales.GetCount(); i++) {
+		tamanos->Add(maximo);
+		if(temporales.GetAt(i)<maximo) {
+			if(temporales.GetAt(i))
+				sobrante+=maximo-temporales.GetAt(i);
+			tamanos->SetAt(i, temporales.GetAt(i) ? temporales[i] : maximo);
+		}
+	}
+	while(sobrante) { // nos quedaron sobrantes
+		int faltantes=0;
+		for(int i=0; i<tamanos->GetCount(); i++) { // buscamos los que no tienen tamaño fijo
+			if(!tamanos->GetAt(i) && temporales[i]!=0)
+				faltantes++;
+		}
+		if(!faltantes) {
+			if(sobrante) 
+				tamanos->SetAt(tamanos->GetCount()-1, tamanos->GetAt(tamanos->GetCount()-1)+sobrante);
+			break;
+		}
+		maximo+= sobrante/faltantes;
+		sobrante=0;
+		for(int i=0; i<tamanos->GetCount(); i++) { // buscamos los que no tienen tamaño fijo
+			if(!tamanos->GetAt(i)) {
+				if(temporales.GetAt(i)<maximo) {
+					if(temporales.GetAt(i))
+						sobrante+=maximo-temporales.GetAt(i);
+					tamanos->SetAt(i, temporales.GetAt(i) ? temporales[i] : maximo);
+				}
+			}
+		}
+		if(!sobrante) {
+			for(int i=0; i<tamanos->GetCount(); i++) { // buscamos los que no tienen tamaño fijo
+				if(!tamanos->GetAt(i))
+					tamanos->SetAt(i, maximo);
+			}
+		}
+	}
+
+	for(int i=0; i<tamanos->GetCount(); i++) { // verificamos que no quede ninguno en 0
+		if(!tamanos->GetAt(i))
+			tamanos->SetAt(i, HPDF_Page_GetWidth (page)/tamanos->GetCount());
+	}
+	return tamanos;
+
 }
 
 CUIntArray *CalculateList(HPDF_Page page, CListCtrl *lista, HPDF_Font def_font, HPDF_Font bold_font, int maximo) {
@@ -323,6 +502,7 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/, bool
 
 	int horizontales;
 	CPtrArray *pHorizontales= SortComponentes(view, horizontales);
+	CUIntArray *m_pTamanos= CalculateTamano(page, pHorizontales, def_font, bold_font, rect.Width()/horizontales, horizontales, omitir);
 	HPDF_TextAlignment align= HPDF_TALIGN_LEFT;
 	CString text;
 
@@ -406,11 +586,11 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/, bool
 				int tipo=0;
 				if(item->IsKindOf(RUNTIME_CLASS(CEdit))) { // buscamos si es numerico
 					if(item->GetRuntimeClass()==RUNTIME_CLASS(CEditFloat)) {
-						DrawText(pdf,def_font, page, rect, horizontales, ((CEditFloat *)item)->Text, pWindows->GetCount(), l/*, HPDF_TALIGN_RIGHT*/);
+						DrawText(pdf,def_font, page, rect, horizontales, ((CEditFloat *)item)->Text, pWindows->GetCount(), l, HPDF_TALIGN_LEFT/*HPDF_TALIGN_RIGHT*/, m_pTamanos);
 						tipo= 2;
 					} else if(item->GetStyle()&ES_NUMBER) { // es un entero
 						item->GetWindowText(text);
-						DrawText(pdf,def_font, page, rect, horizontales, text, pWindows->GetCount(), l/*,HPDF_TALIGN_RIGHT*/);
+						DrawText(pdf,def_font, page, rect, horizontales, text, pWindows->GetCount(), l,HPDF_TALIGN_LEFT/*HPDF_TALIGN_RIGHT*/,m_pTamanos);
 						tipo= 1;
 					}
 				}
@@ -423,16 +603,16 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/, bool
 						if(!tiempo.EsValido()) {
 							text="";
 						} else {
-							DrawText(pdf,def_font, page, rect, horizontales, text, pWindows->GetCount(), l/*, HPDF_TALIGN_RIGHT*/);
+							DrawText(pdf,def_font, page, rect, horizontales, text, pWindows->GetCount(), l, HPDF_TALIGN_LEFT/*HPDF_TALIGN_RIGHT*/,m_pTamanos);
 						}
 					} else {
 						TCHAR clase[MAX_PATH];
 						if(GetClassName(*item, clase, MAX_PATH)) {
 							CString szClase= clase;
 							if(szClase=="Static") {
-								DrawText(pdf,bold_font,  page, rect, horizontales, text, pWindows->GetCount(), l);
+								DrawText(pdf,bold_font,  page, rect, horizontales, text, pWindows->GetCount(), l, HPDF_TALIGN_LEFT,m_pTamanos);
 							} else {
-								DrawText(pdf,def_font, page, rect, horizontales, text, pWindows->GetCount(), l);
+								DrawText(pdf,def_font, page, rect, horizontales, text, pWindows->GetCount(), l, HPDF_TALIGN_LEFT, m_pTamanos);
 							}
 						}
 					}
@@ -443,6 +623,7 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/, bool
 			delete pWindows;
 	}
 	delete pHorizontales;
+	delete m_pTamanos;
 
 	HPDF_Page_EndText (page);
 

@@ -95,11 +95,9 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	(*funciones).Add("EvaluacionProveedoresView");
 	(*funciones).Add("OrdenDeCompraView");
 	(*funciones).Add("CajaMenorView");
-	// (*funciones).Add("AdquisicionesDeBienesYServicios");
 	(*funciones).Add("ControlFotocopiasView");
 	(*funciones).Add("RequisicionView");
 	(*funciones).Add("AprobacionViajesView");
-	(*funciones).Add("CorrespondenciaRecibidaViewCYS");
 	return 1;
 }
 
@@ -227,17 +225,4 @@ __declspec(dllexport) CMultiDocTemplateXP *AprobacionViajesView(CString *strLabe
 	*strLabel = "Aprobación de viajes";
 	*parent= "Compras y servicios";
 	return pDocTemplate;
-}
-
-__declspec(dllexport) CMultiDocTemplateXP *CorrespondenciaRecibidaViewCYS(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent) {
-
-	// cargamos mas documentos desde dll
-	HINSTANCE hDLL;
-	// cargamos todos los nombres de las funciones
-	hDLL = LoadLibrary("RealizacionDeProducto.dll");
-	LPDLLFUNC3 lpfnDllFunc;
-	lpfnDllFunc = (LPDLLFUNC3)::GetProcAddress(hDLL,__FUNCTION__);
-	if (lpfnDllFunc) 
-		return lpfnDllFunc(strLabel, permisos, dwGrupo, parent);
-	return NULL;
 }

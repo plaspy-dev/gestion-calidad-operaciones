@@ -15,10 +15,12 @@ protected:
 		query_correspondencia=1,
 		query_updatecorrespondencia,
 		query_usuarios,
+		query_contratos,
 	};
 	DWORD		m_dwSelectedItem;
 	CMFCRibbonEdit			*m_EBuscar;
 	CMFCRibbonComboBox		*m_CBUsuarios;
+	CMFCRibbonComboBox		*m_CBContratos;
 	CMFCRibbonButton		*m_BVer;
 	CMFCRibbonButton		*m_BNuevo;
 	CMyTime					m_dtModificacion;
@@ -64,6 +66,8 @@ public:
 	afx_msg void OnUpdateVerRange(CCmdUI *pCmdUI);
 	void OnArchivoNuevo();
 	void UpdateCorrespondencia();
+	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnCbContratosKillFocus();
 };
 
 

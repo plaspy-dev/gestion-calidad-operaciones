@@ -152,15 +152,12 @@ void CManualDeFuncionesView::OnEnKillfocusEnumero()
 	query["elaboradopor"]="funciones.elaboradopor";
 	query["propositos"]="funciones.propositos";
 	query["funciones"]="funciones.funciones";
+	query["usuario"]= "modificaciones.usuario";
 
-	if(m_pUsuario3->IsAdmin(this)) {
-		m_pConector->Query(query.GetSelect("funciones.id='" + m_szOldNumero + "'"),query_funciones, this);
-	} else {
-		CString join, condicion;
-		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=funciones.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("funciones.id='%s' AND modificaciones.usuario='%d' GROUP BY funciones.id", m_szOldNumero, m_pUsuario3->GetID());
-		m_pConector->Query(query.GetSelect(condicion, join),query_funciones, this);
-	}
+	CString join;
+
+	join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=funciones.id)", GetRuntimeClass()->m_lpszClassName);
+	m_pConector->Query(query.GetSelect("funciones.id='" + m_szOldNumero + "' ORDER BY modificaciones.fecha LIMIT 1", join),query_funciones, this);
 }
 
 void CManualDeFuncionesView::OnBnClickedOk()
@@ -273,6 +270,8 @@ LRESULT CManualDeFuncionesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EFunciones.Text= query["funciones"];
 				m_CBContrato.SelectedData= atoi(query["contrato"]);
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
+				if(!m_pUsuario3->IsAdmin(this) && m_pUsuario3->CanUpdate(this)) 
+					m_BAceptar.EnableWindow(atoi(query["usuario"])==m_pUsuario3->GetID());
 
 				m_LCActividades.Mensaje="Cargando actividades";
 				CQuery funciones_actividades("funciones_actividades");
@@ -336,15 +335,6 @@ void CManualDeFuncionesView::OnBnClickedBfiltro()
 		titulo+="Nombre " + m_ENombre.Text;
 	}
 	join="LEFT JOIN contratos ON (contratos.id=funciones.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) LEFT JOIN entidades ON (entidades.id=contratos.cliente) ";
-
-	if(m_pUsuario3->IsAdmin(this)) {
-
-	} else {
-		join.Format(join + "LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=funciones.id)", GetRuntimeClass()->m_lpszClassName);
-		CString condicion;
-		condicion.Format(" AND modificaciones.usuario='%d'", m_pUsuario3->GetID());
-		temp+=condicion;
-	}
 
 	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(temp, join), titulo);
 	if(dlg) {

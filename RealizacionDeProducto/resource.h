@@ -75,8 +75,9 @@
 #define IDC_EENTIDADFACTIBILIDAD        4003
 #define IDC_BUTTON1                     4004
 #define IDC_BFILTRARFACTIBILIADA        4004
-#define IDC_EDIT1                       4005
 #define IDC_ECENTRODECOSTO              4005
+#define IDC_BUTTON2                     4005
+#define IDC_LARCHIVOS                   4006
 
 // Next default values for new objects
 // 
@@ -84,7 +85,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        4004
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         4006
+#define _APS_NEXT_CONTROL_VALUE         4007
 #define _APS_NEXT_SYMED_VALUE           4000
 #endif
 #endif

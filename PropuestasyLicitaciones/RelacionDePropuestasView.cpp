@@ -237,7 +237,7 @@ void CRelacionDePropuestasView::OnBnClickedBagregar()
 
 	if(m_dwCurrentID) {
 
-		temp.Format("%d", m_dwCurrentID);
+		temp.Format("id='%d'", m_dwCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
 		m_pConector->Query(InsertModification(temp));
 	} else {

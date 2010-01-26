@@ -100,8 +100,11 @@ void CFichaTecnicaDocumentoDlg::OnBnClickedBbuscar()
 {
 	CFileDialog dlg(true);
 	if(dlg.DoModal()==IDOK) {
+		if(!m_pArchivo.SetFile(dlg.GetPathName())) {
+			AfxMessageBox("No se puede tener acceso al archivo '" + dlg.GetPathName() + "'.\nCompruebe que el archivo no este siendo usado por otra aplicación.", MB_ICONERROR);
+			return;
+		}
 		m_pArchivo.m_szArchivo= dlg.GetFileName();
-		m_pArchivo.SetFile(dlg.GetPathName());
 		m_SArchivo.SetWindowText(m_pArchivo.m_szArchivo);
 		m_SArchivo.SetURL("");
 		m_BEliminar.EnableWindow(!m_pArchivo.m_szArchivo.IsEmpty());

@@ -22,17 +22,18 @@ void CArchivosID::SetID(DWORD id) {
 	m_dwID=id;
 }
 
-void CArchivosID::SetFile(const CString &archivo) {
+bool CArchivosID::SetFile(const CString &archivo) {
 	
 	m_baArchivo.RemoveAll();
 	CFile file;
 	if(file.Open(archivo, CFile::modeRead)) {
 		
-		BYTE byte;
-		while(file.Read(&byte, sizeof(BYTE))==1)
-			m_baArchivo.Add(byte);
+		m_baArchivo.SetSize(file.GetLength());
+		file.Read(m_baArchivo.GetData(), file.GetLength());
 		file.Close();
+		return true;
 	}
+	return false;
 }
 
 DWORD CArchivosID::GetID() const {

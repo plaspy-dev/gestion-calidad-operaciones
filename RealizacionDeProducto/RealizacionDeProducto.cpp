@@ -91,7 +91,7 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 
 	new CDynLinkLibrary(RealizacionDeProductoDLL);
 	(*funciones).Add("FichaTecnicaView");
-	(*funciones).Add("CorrespondenciaRecibidaView");
+	// (*funciones).Add("CorrespondenciaRecibidaView");
 	return 1;
 }
 
@@ -109,7 +109,7 @@ __declspec(dllexport) CMultiDocTemplateXP *CorrespondenciaRecibidaView(CString *
 		RUNTIME_CLASS(CCorrespondenciaRecibidaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Correspondencia";
-	*parent= "Realización de producto";
+	*parent= "";
 	return pDocTemplate;
 }
 

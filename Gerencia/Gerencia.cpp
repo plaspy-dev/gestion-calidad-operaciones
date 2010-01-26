@@ -99,7 +99,6 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 
 	new CDynLinkLibrary(GerenciaDLL);
 	(*funciones).Add("RevisionPorLaDireccionView");
-	(*funciones).Add("CorrespondenciaRecibidaViewG");
 	(*funciones).Add("FlujoDeCajaView");
 	(*funciones).Add("FactibilidadYRevisionView");
 	(*funciones).Add("NominaView");
@@ -141,19 +140,6 @@ __declspec(dllexport) CMultiDocTemplateXP *FactibilidadYRevisionView(CString *st
 	HINSTANCE hDLL;
 	// cargamos todos los nombres de las funciones
 	hDLL = LoadLibrary("PropuestasyLicitaciones.dll");
-	LPDLLFUNC3 lpfnDllFunc;
-	lpfnDllFunc = (LPDLLFUNC3)::GetProcAddress(hDLL,__FUNCTION__);
-	if (lpfnDllFunc) 
-		return lpfnDllFunc(strLabel, permisos, dwGrupo, parent);
-	return NULL;
-}
-
-__declspec(dllexport) CMultiDocTemplateXP *CorrespondenciaRecibidaViewG(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent) {
-
-	// cargamos mas documentos desde dll
-	HINSTANCE hDLL;
-	// cargamos todos los nombres de las funciones
-	hDLL = LoadLibrary("RealizacionDeProducto.dll");
 	LPDLLFUNC3 lpfnDllFunc;
 	lpfnDllFunc = (LPDLLFUNC3)::GetProcAddress(hDLL,__FUNCTION__);
 	if (lpfnDllFunc) 

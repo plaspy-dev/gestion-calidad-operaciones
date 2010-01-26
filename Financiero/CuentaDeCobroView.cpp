@@ -297,6 +297,8 @@ void CCuentaDeCobroView::OnBnClickedOk()
 	CQuery query("cuenta_de_cobro");
 	CMyTime tiempo;
 	CString temp;
+	bool nueva= m_szCurrentID.IsEmpty();
+
 	if(m_CBContrato.Text.IsEmpty()) {
 		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "cuentadecobro");
 		return;
@@ -328,6 +330,31 @@ void CCuentaDeCobroView::OnBnClickedOk()
 		query["consecutivo"]= m_ENumero.Text;
 		temp.Format("id='%s'", m_szCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
+	}
+
+	CQuery cuenta("cuenta");
+
+	temp.Format("%d", m_CBContrato.SelectedData);
+	cuenta["contrato"]= temp;
+	cuenta["beneficiario"]= m_CBContrato.Text;
+	cuenta["factura"]= m_szCurrentID;
+	cuenta["valor"]= m_ESubtotal.Number;
+	cuenta["saldo"]= m_ETotal.Number;
+	m_DTFecha.GetTime(tiempo);
+	cuenta["fecha"]= tiempo.GetFormatoMysql();
+	tiempo+=COleDateTimeSpan(30, 0,0,0);
+	cuenta["vencimiento"]= tiempo.GetFormatoMysql();
+
+	if(nueva) {
+
+		cuenta["concepto"]= "Cuenta de cobro " + m_ENumero.Text + " del contrato " + m_CBContrato.Text;
+		cuenta["tipo"]= "2";
+		cuenta["cuentadecobro"]= m_szCurrentID;
+		m_pConector->Query(cuenta.GetInsert());
+	} else {
+
+		temp.Format("cuentadecobro='%s'", m_szCurrentID);
+		m_pConector->Query(cuenta.GetUpdate(temp));
 	}
 
 	for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {

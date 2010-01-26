@@ -14,6 +14,7 @@
 # define ID_BCUSUARIOS	2454
 # define ID_BSELECCIONAR	2455
 # define ID_BBUSCAR			2456
+# define ID_BCCONTRATOS		2457
 
 // CCorrespondenciaRecibidaView
 
@@ -64,9 +65,12 @@ BEGIN_MESSAGE_MAP(CCorrespondenciaRecibidaView, CConectorFormView)
 	// combo box usuarios
 	ON_CBN_KILLFOCUS(ID_BCUSUARIOS, OnCbUsuarioKillFocus)
 	ON_COMMAND(ID_BCUSUARIOS, OnCbUsuarioKillFocus)
+	ON_CBN_KILLFOCUS(ID_BCCONTRATOS, OnCbContratosKillFocus)
+	ON_COMMAND(ID_BCCONTRATOS, OnCbContratosKillFocus)
 	ON_COMMAND(ID_BSELECCIONAR, OnCbUsuarioKillFocus)
 	ON_UPDATE_COMMAND_UI(ID_BSELECCIONAR, OnUpdateSeleccionar)
 	ON_COMMAND(ID_FILE_NEW, OnArchivoNuevo)
+	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
 END_MESSAGE_MAP()
 
 
@@ -177,6 +181,11 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 		pPanelAlmacen->Add(m_CBUsuarios);
 	}
 
+	pPanelAlmacen= pCategory->AddPanel("Contrato");
+	pPanelAlmacen->Add(new CMFCRibbonLabel("Contrato"));
+	m_CBContratos= new CMFCRibbonComboBox(ID_BCCONTRATOS, true);
+	pPanelAlmacen->Add(m_CBContratos);
+
 	m_TLResultados.InsertColumn("De/Para", TLF_DEFAULT_LEFT, 100);
 	m_TLResultados.InsertColumn("Asunto", TLF_DEFAULT_LEFT, 100);
 	m_TLResultados.InsertColumn("Contrato", TLF_DEFAULT_LEFT, 100);
@@ -192,7 +201,21 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 	if(m_pUsuario3->IsAdmin(this))
 		m_pConector->Query("SELECT id,nombre FROM usuario WHERE estado IS NULL OR estado!=-1 ORDER BY nombre", query_usuarios, this);
 
-	OnColumnClick( NULL, NULL);
+	OnUpdateContratos(0,0);
+
+	// OnColumnClick( NULL, NULL);
+}
+
+LRESULT CCorrespondenciaRecibidaView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
+
+	m_CBContratos->RemoveAllItems();
+
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+	return 0;
 }
 
 void CCorrespondenciaRecibidaView::UpdateCorrespondencia() {
@@ -387,7 +410,9 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 	CMySQLMessage query(lParam);
 	switch(wParam) {
 		case QUERY_RESULT:
-			if(query.GetID()==query_correspondencia || query.GetID()==query_updatecorrespondencia) {
+			if(query.GetID()==query_contratos) {
+				m_CBContratos->AddItem(query["codigo"], atoi(query["id"]));
+			} else if(query.GetID()==query_correspondencia || query.GetID()==query_updatecorrespondencia) {
 
 				CMyTime fecha(query["fecha"]);
 				CMyTime respuesta(query["repuesta"]);
@@ -476,6 +501,15 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 			if(query.GetID()==query_correspondencia) {
 				m_TLResultados.SetMessageLista("No se encontro correspondencia.");
 				m_TLResultados.AutosizeColumns();
+				if(m_TLResultados.GetColumnWidth(0)>200) {
+					m_TLResultados.SetColumnWidth(0, 200);
+				} 
+				if(m_TLResultados.GetColumnWidth(1)>300) {
+					m_TLResultados.SetColumnWidth(1, 300);
+				}
+				if(m_TLResultados.GetColumnWidth(2)>150) {
+					m_TLResultados.SetColumnWidth(2, 150);
+				}
 			} else if(query.GetID()==query_usuarios) {
 
 				m_CBUsuarios->SelectItem(m_pUsuario3->GetID());
@@ -483,6 +517,9 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 					m_CBUsuarios->AddItem("(Todos)");
 					m_CBUsuarios->SelectItem((DWORD_PTR)AfxGetApp()->GetProfileInt("correspondencia", "usuario", m_pUsuario3->GetID()));
 				}
+			} else if(query.GetID()==query_contratos) {
+				m_CBContratos->SelectItem(m_CBContratos->AddItem("(Todos)"));
+				m_CBContratos->SelectItem((DWORD_PTR)AfxGetApp()->GetProfileInt("correspondencia", "contrato", 0));
 				OnColumnClick( NULL, NULL);
 			}
 			break;
@@ -549,6 +586,7 @@ void CCorrespondenciaRecibidaView::OnVer() {
 }
 
 void CCorrespondenciaRecibidaView::OnResponder() {
+	
 	HTREELISTITEM item= m_TLResultados.GetSelectedItem();
 	if(!item)
 		return;
@@ -565,8 +603,8 @@ void CCorrespondenciaRecibidaView::OnResponder() {
 			break;
 		default:
 			{
-				CString enviada= m_TLResultados.GetItemText(item, 4);
-				enviada=="Enviada";
+				CString szEnviada= m_TLResultados.GetItemText(item, 4);
+				enviada= szEnviada=="Enviada";
 			}
 			break;
 	}
@@ -692,6 +730,12 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		temp.Format(" AND (correspondencia.responsable='%d' OR correspondencia.responsable='%s')", m_CBUsuarios ? m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetID(), m_CBUsuarios ? m_CBUsuarios->GetItem(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetNombreCompleto());
 		toda+=temp;
 	}
+	if(!m_CBContratos || m_CBContratos->GetItemData(m_CBContratos->GetCurSel())!=0) {
+
+		CString temp;
+		temp.Format(" AND correspondencia.contrato='%d'", m_CBContratos ? m_CBContratos->GetItemData(m_CBContratos->GetCurSel()) : 0);
+		toda+=temp;
+	}
 	query= "SELECT correspondencia.id,correspondencia.fecha,IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central') AS contrato \
 		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,respuesta.fecha AS repuesta,correspondencia.modificacion AS modificacion FROM correspondencia \
 		   LEFT JOIN contratos ON (contratos.id=correspondencia.contrato) \
@@ -756,6 +800,8 @@ void CCorrespondenciaRecibidaView::OnDestroy()
 {
 	if(m_CBUsuarios)
 		AfxGetApp()->WriteProfileInt("correspondencia", "usuario", m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()));
+	if(m_CBContratos)
+		AfxGetApp()->WriteProfileInt("correspondencia", "contrato", m_CBContratos->GetItemData(m_CBContratos->GetCurSel()));
 	CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
 	if(::IsWindow(main->m_wndRibbonBar)) {
 		for(int i=0; i<main->m_wndRibbonBar.GetCategoryCount(); i++) {
@@ -770,6 +816,15 @@ void CCorrespondenciaRecibidaView::OnDestroy()
 		main->m_wndRibbonBar.RedrawWindow();
 	}
 	CConectorFormView::OnDestroy();
+}
+
+void CCorrespondenciaRecibidaView::OnCbContratosKillFocus() {
+	
+	if(m_CBContratos && m_CBContratos->GetCurSel()==-1) {
+		SetErrorEx(NULL, "Por favor seleccione un contrato valido.", 2, "Correspondencia");
+	} else {
+		OnColumnClick(NULL, NULL);
+	}
 }
 
 void CCorrespondenciaRecibidaView::OnCbUsuarioKillFocus() {

@@ -225,6 +225,8 @@ LRESULT CPerfilDeCargoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EAdicional.Text=query["adicional"];
 				m_EObservaciones.Text=query["observaciones"];
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
+				if(!m_pUsuario3->IsAdmin(this) && m_pUsuario3->CanUpdate(this)) 
+					m_BAceptar.EnableWindow(atoi(query["usuario"])==m_pUsuario3->GetID());
 
 				CQuery habilidades("habilidad");
 
@@ -292,16 +294,12 @@ void CPerfilDeCargoView::OnEnKillfocusEnumero()
 	query["experienciacargo"]="perfil.experienciacargo";
 	query["adicional"]="perfil.adicional";
 	query["observaciones"]="perfil.observaciones";
+	query["usuario"]= "modificaciones.usuario";
 
+	CString join;
+	join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=perfil.id)", GetRuntimeClass()->m_lpszClassName);
 
-	if(m_pUsuario3->IsAdmin(this)) {
-		m_pConector->Query(query.GetSelect("perfil.id='" + temp + "'"),query_perfil, this);
-	} else {
-		CString join, condicion;
-		join.Format("LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=perfil.id)", GetRuntimeClass()->m_lpszClassName);
-		condicion.Format("perfil.id='%s' AND modificaciones.usuario='%d' GROUP BY perfil.id", temp, m_pUsuario3->GetID());
-		m_pConector->Query(query.GetSelect(condicion, join),query_perfil, this);
-	}	
+	m_pConector->Query(query.GetSelect("perfil.id='" + temp + "' ORDER BY modificaciones.fecha LIMIT 1", join),query_perfil, this);
 }
 
 void CPerfilDeCargoView::OnBnClickedOk()
@@ -444,14 +442,7 @@ void CPerfilDeCargoView::OnBnClickedBfiltro()
 
 	CString join;
 	join= "LEFT JOIN contratos ON (contratos.id=perfil.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) LEFT JOIN entidades ON (entidades.id=contratos.cliente) ";
-	if(m_pUsuario3->IsAdmin(this)) {
-	} else {
-		join.Format(join + "LEFT JOIN modificaciones ON (modificaciones.clase='%s' AND modificaciones.id=perfil.id)", GetRuntimeClass()->m_lpszClassName);
-		CString condicion;
-		condicion.Format("AND modificaciones.usuario='%d'", m_pUsuario3->GetID());
-		temp+=condicion;
-	}
-
+	
 	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(temp, join), titulo);
 	if(dlg) {
 		m_szOldNumero="";

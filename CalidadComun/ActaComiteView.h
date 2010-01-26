@@ -5,6 +5,7 @@
 # include <Conector/Conector.h>
 # include "resource.h"
 # include <JPrint/JPrint.h>
+# include "../comun/ArchivosID.h"
 
 // CActaComiteView form view
 
@@ -30,6 +31,8 @@ public:
 		query_participantes,
 		query_agenda,
 		query_desarrollo,
+		query_archivo,
+		query_documentacion,
 	};
 	enum { IDD = IDD_ACTACOMITEVIEW };
 #ifdef _DEBUG
@@ -101,6 +104,13 @@ protected:
 public:
 	CButton m_BFiltrar;
 	afx_msg void OnBnClickedBfiltrar();
+	CArchivosID	m_pArchivos;
+	CHyperLink m_SArchivo;
+	CButton m_BExaminar;
+	CButton m_BEliminar;
+	afx_msg void OnBnClickedSarchivo();
+	afx_msg void OnBnClickedBexaminar();
+	afx_msg void OnBnClickedBeliminar();
 };
 
 

@@ -787,12 +787,9 @@ void CFichaTecnicaView::OnBnClickedBfiltrar()
 	}
 	CFiltroFichaTecnicaDlg dlg(m_pConector, query);
 	if(dlg.DoModal()==IDOK) {
-		temp= GetRightString(dlg.m_szSeleccion, "-");
-		temp= GetRightString(temp, "-");
-		temp= GetLeftString(temp, "-");
 		OnBnClickedCancel();
 		m_pConector->KillQuery(query_maxcontrato,this);
-		m_ENumero.Text=temp;
+		m_ENumero.Text=dlg.m_szSeleccion;
 		OnEnKillfocusEcontrato();
 	}
 }

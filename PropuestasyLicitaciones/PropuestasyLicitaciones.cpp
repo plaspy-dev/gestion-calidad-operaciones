@@ -159,26 +159,12 @@ __declspec(dllexport) CMultiDocTemplateXP *AuditoriaDeLaPropuestaView(CString *s
 	*parent= "Propuestas y licitaciones";
 	return pDocTemplate;
 }
-__declspec(dllexport) CMultiDocTemplateXP *CorrespondenciaRecibidaViewPYL(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent) {
-
-	// cargamos mas documentos desde dll
-	HINSTANCE hDLL;
-	// cargamos todos los nombres de las funciones
-	hDLL = LoadLibrary("RealizacionDeProducto.dll");
-	LPDLLFUNC3 lpfnDllFunc;
-	lpfnDllFunc = (LPDLLFUNC3)::GetProcAddress(hDLL,__FUNCTION__);
-	if (lpfnDllFunc) 
-		return lpfnDllFunc(strLabel, permisos, dwGrupo, parent);
-	return NULL;
-}
 
 __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 
 	new CDynLinkLibrary(PropuestasYLicitacionesDLL);
 	(*funciones).Add("RelacionDePropuestasView");
 	(*funciones).Add("VerificacionDeOpcionesDeContratacionView");
-	// (*funciones).Add("FactibilidadYRevisionView");
 	(*funciones).Add("AuditoriaDeLaPropuestaView");
-	(*funciones).Add("CorrespondenciaRecibidaViewPYL");	
 	return 1;
 }

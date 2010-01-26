@@ -16,7 +16,6 @@ ManualDeFuncionesView	@8
 PerfilDeCargoView		@9
 VerificacionDeCompetenciasView	@10
 ContratoDeConsultoriaView	@11
-CorrespondenciaRecibidaViewGRH	@12
 
 ; Explicit exports can go here
 DllRegisterServer   @20 PRIVATE

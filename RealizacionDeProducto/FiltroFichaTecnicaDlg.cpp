@@ -58,6 +58,7 @@ BOOL CFiltroFichaTecnicaDlg::OnInitDialog()
 	CResizableDialog::OnInitDialog();
 
 	m_LCContratos.SetExtendedStyle(LVS_EX_GRIDLINES | LVS_EX_FULLROWSELECT);
+	m_LCContratos.AddColumn("Consecutivo");
 	m_LCContratos.AddColumn("Contrato");
 	m_LCContratos.AddColumn("Objeto");
 	m_LCContratos.Mensaje="Cargando contratos";
@@ -65,6 +66,7 @@ BOOL CFiltroFichaTecnicaDlg::OnInitDialog()
 
 	
 	CQuery query("contratos");
+	query["consecutivo"]="contratos.id";
 	query["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	query+="objeto";
 	m_pConector->Query(query.GetSelect(m_szCondiciones, "LEFT JOIN shared ON (shared.id=contratos.unidad) \
@@ -80,8 +82,9 @@ LRESULT CFiltroFichaTecnicaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 	switch(wParam) {
 		case QUERY_RESULT:
 			if(query.GetID()==1) {
-				int pos= m_LCContratos.AddItem(query["codigo"]);
-				m_LCContratos.SetItemText(pos, 1, query["objeto"]);
+				int pos= m_LCContratos.AddItem(query["consecutivo"]);
+				m_LCContratos.SetItemText(pos, 1, query["codigo"]);
+				m_LCContratos.SetItemText(pos, 2, query["objeto"]);
 			}
 			break;
 		case THREAD_END:

@@ -209,7 +209,46 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, in
 		final.bottom= rect.bottom= rect.top-DELTA*cantidad;
 	}
 
-	if(rect.bottom<50 && height-TOP!=rect.top) { // nueva pagina
+	if(rect.bottom<50) { // nueva pagina
+
+		int cantidad=(int)ceil((double)tamano/final.Width())+1;
+		final.bottom=rect.top;
+		int letrasporlinea= final.Width()/HPDF_Page_TextWidth (page, "A");
+		int nInitialString=0;
+
+		for(int i=0; i<cantidad; i++) {
+			final.bottom-=DELTA;
+			nInitialString+=letrasporlinea;
+			if(final.bottom<50)
+				break;
+		}
+		CRect rctemp= final;
+		for(int i=nInitialString; i<text.GetLength(); i++) {
+
+			for(int j=i; j<text.GetLength(); j++) {
+				i++;
+				if(text[j]==' ' || text[j]==10 || text[j]==13) {
+					break;
+				}
+			}
+			rctemp.bottom=rctemp.top=0;
+			tamano= HPDF_Page_TextWidth(page, text.Mid(0, i));
+			
+			cantidad=(int)ceil(tamano/final.Width())+1;
+			ASSERT(cantidad>1);
+			rctemp.bottom= rect.top-DELTA*cantidad;
+			if(rctemp.bottom<50)
+				break;
+			final.bottom= rctemp.bottom;
+			nInitialString=i;
+			// if(final.bottom+rc.Height()<m_rectBody.bottom)
+			//	i+=letrasporlinea; // aumentamos una linea
+		}
+
+		CString texto = text.Mid(0, nInitialString);
+
+		HPDF_Page_SetFontAndSize (page, def_font, 12);
+		HPDF_Page_TextRect (page, final.left, final.top, final.right, final.bottom, texto, align, NULL);
 
 		HPDF_Page_EndText (page);
 
@@ -230,7 +269,7 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, in
 		rect.top= height-TOP;
 		rect.bottom= rect.top-DELTA;
 
-		DrawText(doc, def_font, page, rect, countmax, text,count, pos, align, tamanos);
+		DrawText(doc, def_font, page, rect, countmax, text.Mid(nInitialString),count, pos, align, tamanos);
 		return ;
 	}
 	HPDF_Page_SetFontAndSize (page, def_font, 12);

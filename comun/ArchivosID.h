@@ -20,7 +20,7 @@ public:
 	CByteArray *GetArchivo();
 	bool HasFile() const;
 	CArchivosID &operator=(const CArchivosID &archivo);
-	void	SetFile(const CString &archivo);
+	bool	SetFile(const CString &archivo);
 	void	SetFile(const CByteArray *arreglo);
 	bool	SaveFile(const CString &archivo);
 	void	Clean();

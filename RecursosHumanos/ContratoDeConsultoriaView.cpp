@@ -315,8 +315,11 @@ void CContratoDeConsultoriaView::OnBnClickedBexplorar()
 {
 	CFileDialog dlg(true);
 	if(dlg.DoModal()==IDOK) {
+		if(!m_pArchivos.SetFile(dlg.GetPathName())) {
+			AfxMessageBox("No se puede tener acceso al archivo '" + dlg.GetPathName() + "'.\nCompruebe que el archivo no este siendo usado por otra aplicación.", MB_ICONERROR);
+			return;
+		}
 		m_pArchivos.m_szArchivo= dlg.GetFileName();
-		m_pArchivos.SetFile(dlg.GetPathName());
 		m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
 		m_SArchivo.SetURL("");
 		m_BQuitarArchivo.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());

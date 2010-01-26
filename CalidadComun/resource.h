@@ -10,6 +10,9 @@
 #define IDC_DFECHA                      1046
 #define IDC_CCONTRATO                   1056
 #define IDC_BFILTRAR                    1063
+#define IDC_SARCHIVO                    1067
+#define IDC_BEXAMINAR                   1073
+#define IDC_BELIMINAR                   1074
 #define IDC_ECODIGO                     1106
 #define IDC_CESTADO                     1183
 #define IDC_CCOMITE                     1197

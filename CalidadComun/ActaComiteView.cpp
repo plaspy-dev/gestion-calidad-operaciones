@@ -46,6 +46,9 @@ void CActaComiteView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
+	DDX_Control(pDX, IDC_SARCHIVO, m_SArchivo);
+	DDX_Control(pDX, IDC_BEXAMINAR, m_BExaminar);
+	DDX_Control(pDX, IDC_BELIMINAR, m_BEliminar);
 }
 
 BEGIN_MESSAGE_MAP(CActaComiteView, CConectorFormView)
@@ -92,6 +95,9 @@ BEGIN_MESSAGE_MAP(CActaComiteView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
 	ON_BN_CLICKED(IDC_BFILTRAR, &CActaComiteView::OnBnClickedBfiltrar)
+	ON_BN_CLICKED(IDC_SARCHIVO, &CActaComiteView::OnBnClickedSarchivo)
+	ON_BN_CLICKED(IDC_BEXAMINAR, &CActaComiteView::OnBnClickedBexaminar)
+	ON_BN_CLICKED(IDC_BELIMINAR, &CActaComiteView::OnBnClickedBeliminar)
 END_MESSAGE_MAP()
 
 
@@ -140,6 +146,7 @@ void CActaComiteView::OnInitialUpdate()
 	m_LCAgenda.AutoSizeColumns();
 	m_LCAgenda.Mensaje="No hay actividades";
 	m_LCAgenda.Init();
+	m_SArchivo.m_bDefaultClickProcess=true;
 
 	CImageList m_imageList3;
 	m_imageList3.Create(1,20,ILC_COLOR4,1,1);
@@ -225,6 +232,12 @@ LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				desarrollo+="responsable";
 				desarrollo+="fechacumplimiento";
 				m_pConector->Query(desarrollo.GetSelect("actacomite='" + m_szCurrentID +"'"), query_desarrollo, this);
+
+				CQuery archivo("documento_acta_comite_" + m_szProceso);
+				archivo+="id";
+				archivo+="nombre";
+				m_pConector->Query(archivo.GetSelect("acta_comite='" + m_szCurrentID + "'"), query_documentacion, this);
+
 				SetModificacion(m_szCurrentID);
 			} else if(query.GetID()==query_participantes) {
 				int pos=m_LCParticipante.AddItem(query["nombre"]);
@@ -250,7 +263,20 @@ LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCDesarrollo.SetItemText(pos, 2, query["responsable"]);
 				m_LCDesarrollo.SetItemText(pos, 3, CMyTime(query["fechacumplimiento"]).GetFecha());
 				m_LCDesarrollo.SetItemData(pos, atoi(query["id"]));
-			}
+			} else if(query.GetID()==query_archivo) {
+				m_pArchivos.SetFile(query.GetBinaryData());
+				AfxGetApp()->EndWaitCursor();
+				if(m_pArchivos.HasFile())
+					OnBnClickedSarchivo();
+			} else if(query.GetID()==query_documentacion) {
+
+				m_pArchivos.SetID(atoi(query["id"]));
+				m_pArchivos.m_szArchivo= query["nombre"];
+
+				m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
+				m_SArchivo.SetURL("");
+				m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
+			} 
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_participantes) {
@@ -462,6 +488,20 @@ void CActaComiteView::OnBnClickedOk()
 			m_pConector->Query(desarrollo.GetUpdate(temp));
 		}
 	}
+
+	CQuery archivo("documento_acta_comite_" + m_szProceso);
+	archivo["nombre"]= m_pArchivos.m_szArchivo;
+	if(m_pArchivos.HasFile())
+		archivo.SetBinario("archivo", *m_pArchivos.GetArchivo());
+
+	if(m_pArchivos.GetID()) {
+		temp.Format("id='%d'", m_pArchivos.GetID());
+		m_pConector->Query(archivo.GetUpdate(temp));
+	} else {
+		archivo["acta_comite"]=m_szCurrentID;
+		m_pConector->Query(archivo.GetInsert());
+	}
+
 	OnBnClickedCancel();
 }
 
@@ -719,4 +759,47 @@ void CActaComiteView::OnBnClickedBfiltrar()
 		OnEnKillfocusEnumero();
 		delete dlg;
 	}
+}
+
+void CActaComiteView::OnBnClickedSarchivo()
+{
+	if(m_pArchivos.GetID() && !m_pArchivos.m_szArchivo.IsEmpty() && !m_pArchivos.HasFile() ) { // cargamos el archivo de la base de datos
+
+		AfxGetApp()->BeginWaitCursor();
+		CString temp;
+		temp.Format("SELECT archivo FROM documento_acta_comite_" + m_szProceso + " WHERE id='%d'", m_pArchivos.GetID());
+		m_pConector->QueryBinary(temp, query_archivo, this);
+		return;
+	}
+	if(!m_pArchivos.HasFile())
+		return;
+
+	CWaitCursor wait;
+	CString archivo= CImport::GetTemporalPath(m_pArchivos.m_szArchivo);
+	if(m_pArchivos.SaveFile(archivo))
+		ShellExecute(NULL, "open", archivo, NULL,NULL,SW_SHOWNORMAL);
+}
+
+void CActaComiteView::OnBnClickedBexaminar()
+{
+	CFileDialog dlg(true);
+	if(dlg.DoModal()==IDOK) {
+		if(!m_pArchivos.SetFile(dlg.GetPathName())) {
+			AfxMessageBox("No se puede tener acceso al archivo '" + dlg.GetPathName() + "'.\nCompruebe que el archivo no este siendo usado por otra aplicación.", MB_ICONERROR);
+			return;
+		}
+		m_pArchivos.m_szArchivo= dlg.GetFileName();
+		m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
+		m_SArchivo.SetURL("");
+		m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
+	}
+}
+
+void CActaComiteView::OnBnClickedBeliminar()
+{
+	m_pArchivos.m_szArchivo="";
+	m_pArchivos.GetArchivo()->RemoveAll();
+	m_SArchivo.SetWindowText("");
+	m_SArchivo.SetURL("");
+	m_BEliminar.EnableWindow(false);
 }

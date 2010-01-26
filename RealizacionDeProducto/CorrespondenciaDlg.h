@@ -2,6 +2,7 @@
 #include "afxdtctl.h"
 #include "afxwin.h"
 # include "../comun/comun.h"
+#include "afxcmn.h"
 
 // CCorrespondenciaDlg dialog
 
@@ -13,14 +14,15 @@ class CCorrespondenciaDlg : public CDialog
 	CString		m_szIDRespuesta;
 	CString		m_szLinkRespuesta;
 	bool		m_bEnviada;
-	CArchivosID	m_pArchivos;
 	CUsuario3	*m_pUsuario3;
 	bool		m_bEstado;
 	CString		m_szConsecutivo;
 	CConectorFormView	*m_pParent;
+	bool		m_bFecha;
+	CRect		m_pRect;
 
 public:
-	CCorrespondenciaDlg(CConector *conector,CUsuario3 *usuario, CWnd* pParent, const CString &id="", bool enviada=true, const CString  &respuesta="");   // standard constructor
+	CCorrespondenciaDlg(CConector *conector,CUsuario3 *usuario, CWnd* pParent, const CString &id="", bool enviada=true, const CString  &respuesta="", CRect rect=CRect(0,0,0,0));   // standard constructor
 	virtual ~CCorrespondenciaDlg();
 
 // Dialog Data
@@ -34,7 +36,8 @@ public:
 		query_archivo,
 		query_destinatarios,
 		query_consecutivo,
-		query_respondido
+		query_respondido,
+		query_respuestainsertada
 	};
 
 protected:
@@ -63,16 +66,19 @@ public:
 	CStatic m_SDestinatario;
 	CStatic m_SRegistroCR;
 	CStatic m_SRegistroCE;
-	afx_msg void OnBnClickedBexaminar();
-	afx_msg void OnBnClickedBeliminar();
-	CHyperLink m_SArchivo;
-	CButtonXP m_BExaminar;
-	CButtonXP m_BEliminar;
-	CCheckBoxSeparator m_BArchivado;
-	CDateTimeCtrl m_DTFechaArchivo;
-	CEditXP m_EUbicacion;
-	afx_msg void OnStnClickedSarchivo();
 	afx_msg void OnCbnSelchangeCcontrato();
 	CHyperLink m_SRespuesta;
 	afx_msg void OnStnClickedSrespuesta();
+	afx_msg void OnNMKillfocusDfecharespuesta(NMHDR *pNMHDR, LRESULT *pResult);
+	CListCtrlXP m_LCArchivos;
+	CButton m_BMas;
+	CButton m_BMenos;
+	afx_msg void OnBnClickedBMas();
+	afx_msg void OnBnClickedBMenos();
+	afx_msg void OnLvnKeydownLarchivos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMDblclkLarchivos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLarchivos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnDestroy();
+	void OnEditarDocumento();
+	void OnVerDocumento();
 };

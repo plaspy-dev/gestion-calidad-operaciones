@@ -37,6 +37,7 @@ void CVerificacionDeCompetenciasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
 	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CVerificacionDeCompetenciasView, CConectorFormView)
@@ -88,6 +89,8 @@ void CVerificacionDeCompetenciasView::Dump(CDumpContext& dc) const
 void CVerificacionDeCompetenciasView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
+	m_BFiltro.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Verificación de competencias");
 
 	m_EActividades.InitMultiline();
@@ -123,7 +126,7 @@ LRESULT CVerificacionDeCompetenciasView::OnUpdateContratos(WPARAM wParam, LPARAM
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
-	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	return 0;

@@ -37,7 +37,9 @@ public:
 		query_destinatarios,
 		query_consecutivo,
 		query_respondido,
-		query_respuestainsertada
+		query_respuestainsertada,
+		query_grupos,
+		query_grupo
 	};
 
 protected:
@@ -71,8 +73,8 @@ public:
 	afx_msg void OnStnClickedSrespuesta();
 	afx_msg void OnNMKillfocusDfecharespuesta(NMHDR *pNMHDR, LRESULT *pResult);
 	CListCtrlXP m_LCArchivos;
-	CButton m_BMas;
-	CButton m_BMenos;
+	CButtonXP m_BMas;
+	CButtonXP m_BMenos;
 	afx_msg void OnBnClickedBMas();
 	afx_msg void OnBnClickedBMenos();
 	afx_msg void OnLvnKeydownLarchivos(NMHDR *pNMHDR, LRESULT *pResult);
@@ -81,4 +83,6 @@ public:
 	afx_msg void OnDestroy();
 	void OnEditarDocumento();
 	void OnVerDocumento();
+	CComboBoxXP m_CBGrupo;
+	afx_msg void OnCbnSelchangeCgrupo();
 };

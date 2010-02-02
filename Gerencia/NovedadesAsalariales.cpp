@@ -39,6 +39,7 @@ void CNovedadesAsalariales::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BFILTRO, m_BFiltrar);
 	DDX_Control(pDX, IDC_ESALARIO, m_ESalario);
 	DDX_Control(pDX, IDC_LNOVEDADES, m_LCNovedades);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CNovedadesAsalariales, CConectorFormView)
@@ -94,6 +95,9 @@ void CNovedadesAsalariales::Dump(CDumpContext& dc) const
 void CNovedadesAsalariales::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
+	m_BFiltrar.SetBitmap(::GetIconoFiltro());
+
 	GetDocument()->SetTitle("Novedades asaláriales");
 
 	m_EObservaciones.InitMultiline();

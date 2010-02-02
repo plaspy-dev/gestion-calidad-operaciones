@@ -52,6 +52,7 @@ void CCorrespondenciaDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_LARCHIVOS, m_LCArchivos);
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
+	DDX_Control(pDX, IDC_CGRUPO, m_CBGrupo);
 }
 
 
@@ -71,6 +72,7 @@ BEGIN_MESSAGE_MAP(CCorrespondenciaDlg, CDialog)
 	ON_COMMAND(4000, OnVerDocumento)
 	ON_COMMAND(4001, OnEditarDocumento)
 	ON_COMMAND(4002, OnBnClickedBMenos)
+	ON_CBN_SELCHANGE(IDC_CGRUPO, &CCorrespondenciaDlg::OnCbnSelchangeCgrupo)
 END_MESSAGE_MAP()
 
 
@@ -91,7 +93,15 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 	query["municipio"]= m_EMunicipio.Text;
 
 	if(m_CBContrato.SelectedIndex==-1) {
-		SetErrorEx(&m_CBContrato, "Debe seleccionar un contrato.", 2, "correspondencia");
+		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato.", 2, "correspondencia");
+		return;
+	}
+	if(m_CBGrupo.IsWindowEnabled() && m_CBGrupo.SelectedIndex==-1) {
+		SetErrorEx(&m_CBGrupo, "Por favor seleccione un grupo.", 2, "correspondencia");
+		return;
+	}
+	if(m_CBResponsable.SelectedIndex==-1) {
+		SetErrorEx(&m_CBResponsable, "Por favor seleccione un responsable", 2, "correspondencia");
 		return;
 	}
 	if(m_EAsunto.Text.IsEmpty()) {
@@ -109,6 +119,10 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 
 	temp.Format("%d", m_CBContrato.SelectedData);
 	query["contrato"]= temp;
+	if(m_CBGrupo.IsWindowEnabled())
+		temp.Format("%d", m_CBGrupo.SelectedData);
+	else temp="";
+	query["grupo"]= temp;
 	query["responsable"]= m_CBResponsable.Text;
 	query["destinatario"]= m_EDestinatario.Text;
 	query["anexos"]= m_EAnexos.Text;
@@ -211,7 +225,7 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 	m_SRespuesta.m_bDefaultClickProcess=true;
 	
 	m_CBContrato.AddString("Oficina central");
-	m_pConector->Query("SELECT contratos.id AS id,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
+	m_pConector->Query("SELECT contratos.id AS id,CONCAT(LPAD(contratos.id, 3, '0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
 					   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 					   LEFT JOIN entidades ON (entidades.id=contratos.cliente)", query_contratos, this);
 	m_pConector->Query("SELECT id,nombre FROM usuario WHERE estado IS NULL OR estado!=-1", query_responsables, this);
@@ -229,6 +243,7 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 
 		CQuery query("correspondencia");
 		query+="contrato";
+		query+="grupo";
 		query+="titulo";
 		query+="fecha";
 		query+="registrocr";
@@ -257,6 +272,7 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 		m_BAceptar.EnableWindow(false);
 		CQuery query("correspondencia");
 		query+="contrato";
+		query+="grupo";
 		query+="titulo";
 		query+="departamento";
 		query+="municipio";
@@ -314,6 +330,8 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_DTFechaRespuesta.SetTime(tiempo);
 				m_ERegistroCE.Text=query["registroce"];
 				m_szLinkRespuesta= query["respuesta"];
+				if(!query["grupo"].IsEmpty())
+					m_pConector->Query("SELECT " + query["grupo"], query_grupo, this);
 				if(!m_szLinkRespuesta.IsEmpty()) {
 					m_SRespuesta.SetWindowText("Ver correspondencia recibida");
 				} else {
@@ -331,10 +349,14 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				if(m_CBResponsable.SelectedIndex==-1)
 					m_CBResponsable.Text= query["responsable"];
 				m_szLinkRespuesta= query["respuesta"];
+				if(!query["grupo"].IsEmpty())
+					m_pConector->Query("SELECT " + query["grupo"], query_grupo, this);
 				if(!m_szLinkRespuesta.IsEmpty()) 
 					m_SRespuesta.SetWindowText("Ver correspondencia recibida");
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(m_pParent));
 				m_pParent->SetModificacion(m_szID);
+			} else if(query.GetID()==query_grupo) {
+				m_CBGrupo.SelectedData= atoi(query[0]);
 			} else if(query.GetID()==query_archivo) {
 				
 				CArchivosID *info= (CArchivosID *)m_LCArchivos.GetItemData(m_LCArchivos.SelectedIndex);
@@ -372,6 +394,8 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_szLinkRespuesta= query["id"];
 				if(!m_szLinkRespuesta.IsEmpty()) 
 					m_SRespuesta.SetWindowText("Ver respuesta");
+			} else if(query.GetID()==query_grupos) {
+				m_CBGrupo.SetItemData(m_CBGrupo.AddString(query["nombre"]), atoi(query["id"]));
 			}
 			break;
 		case THREAD_END:
@@ -384,6 +408,10 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				}
 				m_LCArchivos.Mensaje="No se encontraron archivos.";
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(m_pParent));
+			} else if(query.GetID()==query_grupos) {
+				m_CBGrupo.EnableWindow(m_CBGrupo.GetCount()>0);
+				if(m_CBGrupo.GetCount()>0)
+					m_CBGrupo.Text= m_CBGrupo.Text;
 			}
 			break;
 	}
@@ -394,14 +422,20 @@ void CCorrespondenciaDlg::OnCbnSelchangeCcontrato()
 {
 	if(m_CBContrato.SelectedIndex!=-1) {
 		
-		if(m_szID.IsEmpty()) {
-			CString temp;
-			if(m_bEnviada)
-				temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM correspondencia WHERE enviada=1 AND contrato='%d' AND YEAR(fecha)=YEAR(SYSDATE())", m_CBContrato.SelectedData);
-			else 
-				temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM correspondencia WHERE enviada IS NULL AND contrato='%d' AND YEAR(fecha)=YEAR(SYSDATE())", m_CBContrato.SelectedData);
-			m_pConector->Query(temp, query_consecutivo, this);
-		}
+		m_pConector->KillQuery(query_grupos, this);
+		m_CBGrupo.ResetContent(false);
+		m_CBGrupo.EnableWindow(false);
+
+		CQuery query("grupo_correspondencia");
+
+		query+="id";
+		query+="nombre";
+
+		CString temp;
+		temp.Format("contrato='%d' AND (estado IS NULL OR estado!=-1)", m_CBContrato.SelectedData);
+		m_pConector->Query(query.GetSelect(temp), query_grupos, this);
+
+		OnCbnSelchangeCgrupo();
 	}
 }
 
@@ -552,4 +586,25 @@ void CCorrespondenciaDlg::OnVerDocumento() {
 	CString archivo= CImport::GetTemporalPath(info->m_szArchivo);
 	if(info->SaveFile(archivo))
 		ShellExecute(NULL, "open", archivo, NULL,NULL,SW_SHOWNORMAL);
+}
+
+void CCorrespondenciaDlg::OnCbnSelchangeCgrupo()
+{
+	CString temp;
+	if(m_szID.IsEmpty()) {
+		
+		CString grupo;
+		if(m_CBGrupo.SelectedIndex==-1) {
+			grupo=" AND grupo IS NULL";
+		} else {
+			grupo.Format(" AND grupo='%d'", m_CBGrupo.SelectedData);
+		}
+
+		if(m_bEnviada)
+			temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM correspondencia WHERE enviada=1 AND contrato='%d' AND YEAR(fecha)=YEAR(SYSDATE())", m_CBContrato.SelectedData);
+		else 
+			temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM correspondencia WHERE enviada IS NULL AND contrato='%d' AND YEAR(fecha)=YEAR(SYSDATE())", m_CBContrato.SelectedData);
+		temp+=grupo;
+		m_pConector->Query(temp, query_consecutivo, this);
+	}	
 }

@@ -35,6 +35,7 @@ void CControlyEficaciaCapacitacionesView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_LASISTENTES, m_LCAsistentes);
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CControlyEficaciaCapacitacionesView, CConectorFormView)
@@ -90,6 +91,7 @@ void CControlyEficaciaCapacitacionesView::Dump(CDumpContext& dc) const
 void CControlyEficaciaCapacitacionesView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Control y eficacia de capacitación");
 	
 	m_EObjetivo.InitMultiline();

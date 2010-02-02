@@ -41,6 +41,7 @@ void CAccionesCorrectivasPreventivasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CPROCESO, m_CBProceso);
 	DDX_Control(pDX, IDC_CESTADO, m_CBEstado);
 	DDX_Control(pDX, IDC_ECIERRE, m_ECierre);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CAccionesCorrectivasPreventivasView, CConectorFormView)
@@ -95,6 +96,7 @@ void CAccionesCorrectivasPreventivasView::Dump(CDumpContext& dc) const
 void CAccionesCorrectivasPreventivasView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Acciones correctivas y preventivas");
 	
 	m_EDescripcion.InitMultiline();

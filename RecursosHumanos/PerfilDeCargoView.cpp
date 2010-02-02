@@ -105,6 +105,8 @@ void CPerfilDeCargoView::Dump(CDumpContext& dc) const
 void CPerfilDeCargoView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BFiltro.SetBitmap(::GetIconoFiltro());
+
 	GetDocument()->SetTitle("Perfil de cargo");
 	m_EDescripcion.InitMultiline();
 	m_ENivelDeEstudio.InitMultiline();
@@ -144,7 +146,7 @@ LRESULT CPerfilDeCargoView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
-	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	return 0;

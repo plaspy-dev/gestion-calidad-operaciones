@@ -15,6 +15,7 @@ class CActaComiteView : public CConectorFormView
 	CString		m_szCurrentID;
 	CString		m_szOldNumero;
 	DWORD		m_dwOldContrato;
+	DWORD		m_dwOldGrupo;
 	CPrintFormView	*m_pFormViewPrint;
 protected:
 	CString		m_szProceso;
@@ -25,7 +26,6 @@ protected:
 public:
 	enum {
 		query_contratos=1,
-		query_tipocomite,
 		query_numero,
 		query_acta,
 		query_participantes,
@@ -33,6 +33,7 @@ public:
 		query_desarrollo,
 		query_archivo,
 		query_documentacion,
+		query_grupos
 	};
 	enum { IDD = IDD_ACTACOMITEVIEW };
 #ifdef _DEBUG
@@ -51,7 +52,6 @@ public:
 	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
 	CComboBoxXP m_CBContrato;
-	CComboBoxXP m_CBComite;
 	CEditXP m_EObjeto;
 	CListCtrlSize m_LCParticipante;
 	CListCtrlSize m_LCAgenda;
@@ -111,6 +111,9 @@ public:
 	afx_msg void OnBnClickedSarchivo();
 	afx_msg void OnBnClickedBexaminar();
 	afx_msg void OnBnClickedBeliminar();
+	CComboBoxXP m_CBGrupo;
+	afx_msg void OnCbnSelchangeCgrupo();
+	CButton m_BIr;
 };
 
 

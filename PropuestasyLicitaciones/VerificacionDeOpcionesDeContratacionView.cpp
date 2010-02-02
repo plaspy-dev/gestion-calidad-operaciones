@@ -56,6 +56,7 @@ void CVerificacionDeOpcionesDeContratacionView::DoDataExchange(CDataExchange* pD
 	DDX_Control(pDX, IDC_SDATOSBASICOS, m_SDatosBasicos);
 	DDX_Control(pDX, IDC_SVERIFICACION, m_SVerificaciones);
 	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CVerificacionDeOpcionesDeContratacionView, CConectorFormView)
@@ -134,6 +135,9 @@ void CVerificacionDeOpcionesDeContratacionView::Dump(CDumpContext& dc) const
 void CVerificacionDeOpcionesDeContratacionView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
+	m_BFiltrar.SetBitmap(::GetIconoFiltro());
+
 	GetDocument()->SetTitle("Verificación de opciones de contratación");
 	m_EObjeto.InitMultiline();
 	m_EObservaciones.InitMultiline();

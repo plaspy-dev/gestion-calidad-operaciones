@@ -27,6 +27,7 @@
 #define IDC_CAPROBADO                   1558
 #define IDC_CNOMBRE                     1569
 #define IDC_BFILTRO                     1576
+#define IDC_BIR                         2001
 #define IDD_REVISIONPORLADIRECCIONVIEW  6101
 #define IDD_FLUJODECAJAVIEW             8000
 #define IDC_DDESDE                      8000

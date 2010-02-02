@@ -98,6 +98,7 @@
 #define IDC_CGENERO                     1581
 #define IDC_CDISPONIBILIDAD             1582
 #define IDC_LASISTENTES                 1583
+#define IDC_BIR                         2001
 #define IDD_NOMINAVIEW                  5101
 #define IDD_EVALUACIONDESEMPENO         5102
 #define IDD_BASEDEDATOSRECUSOSHUMANOSVIEW 5103

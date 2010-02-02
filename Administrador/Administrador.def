@@ -10,6 +10,8 @@ EntidadesView		@4
 ProveedoresView		@5
 GruposView			@6
 CorrespondenciaRecibidaView	@7
+GruposCorrespondenciaView	@8
+GruposActasView	@9
 
 ; Explicit exports can go here
 DllRegisterServer   @10 PRIVATE

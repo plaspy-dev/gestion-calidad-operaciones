@@ -59,6 +59,7 @@ void CHojaDeVidaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_LDOCUMENTOS, m_LCDocumentos);
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CHojaDeVidaView, CConectorFormView)
@@ -124,6 +125,9 @@ void CHojaDeVidaView::Dump(CDumpContext& dc) const
 void CHojaDeVidaView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
+	m_BFiltrar.SetBitmap(::GetIconoFiltro());
+
 	GetDocument()->SetTitle("Hoja de vida");
 	m_EObservaciones.InitMultiline();
 	m_EObservaciones.Mensaje="Observaciones";

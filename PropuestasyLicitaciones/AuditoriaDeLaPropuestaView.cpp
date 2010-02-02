@@ -42,6 +42,7 @@ void CAuditoriaDeLaPropuestaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EOBSERVACIONESADICIONALES, m_EObservacionesAdicionales);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CAuditoriaDeLaPropuestaView, CConectorFormView)
@@ -97,6 +98,8 @@ void CAuditoriaDeLaPropuestaView::Dump(CDumpContext& dc) const
 void CAuditoriaDeLaPropuestaView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
+
 	GetDocument()->SetTitle("Auditoría de la propuesta");
 	m_EObjeto.InitMultiline();
 	m_EObservaciones.InitMultiline();
@@ -330,6 +333,7 @@ void CAuditoriaDeLaPropuestaView::OnBnClickedOk()
 		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
 			return ;
 		m_szCurrentID=valores[0];
+		auditoria["id"]= m_szCurrentID;
 		m_pConector->Query(auditoria.GetInsert());
 	} else {
 		temp.Format("id='%s'", m_szCurrentID);
@@ -365,7 +369,7 @@ void CAuditoriaDeLaPropuestaView::OnBnClickedCancel()
 	m_ENumero.Text="";
 	m_ENumero.SetFocus();
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
-	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM auditoria_propuesta", query_numero, this);
+	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM verificacion_opciones_contratacion", query_numero, this);
 }
 
 void CAuditoriaDeLaPropuestaView::OnEditar() {

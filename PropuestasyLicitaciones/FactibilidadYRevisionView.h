@@ -126,6 +126,7 @@ public:
 	CEditXP m_EVerificacion;
 	afx_msg void OnEnKillfocusEdit1();
 	CStatic m_SObjetoVerificacion;
+	CButton m_BIr;
 };
 
 

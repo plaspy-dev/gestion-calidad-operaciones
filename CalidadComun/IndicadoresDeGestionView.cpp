@@ -106,6 +106,7 @@ void CIndicadoresDeGestionView::Dump(CDumpContext& dc) const
 void CIndicadoresDeGestionView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BFiltrar.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Indicadores de gestión");
 
 	m_ECodigo.InitMultiline();

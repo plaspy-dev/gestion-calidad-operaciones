@@ -53,6 +53,7 @@ public:
 	void OnEditar();
 	CStatic m_SNombre;
 	CStatic m_SDescripcion;
+	afx_msg void OnLvnKeydownLelementos(NMHDR *pNMHDR, LRESULT *pResult);
 };
 
 

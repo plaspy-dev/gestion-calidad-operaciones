@@ -112,6 +112,12 @@ void CGruposView::OnInitialUpdate()
 	CTreeCtrlXP *nav= &((CMDIFrameWndXP *) AfxGetMainWnd())->GetNavigateBar()->m_Tree;
 	HTREEITEM parent=nav->GetRootItem();
 	while(parent) {
+
+		if(nav->GetItemData(parent)) {
+			int pos= m_LCPermisos.AddItem(nav->GetItemText(parent));
+			m_LCPermisos.SetItemData(pos, nav->GetItemData(parent));
+		}
+
 		HTREEITEM item= nav->GetChildItem(parent);
 		while(item) {
 			int pos= m_LCPermisos.AddItem(nav->GetItemText(parent) + " - " + nav->GetItemText(item));

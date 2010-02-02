@@ -149,6 +149,14 @@ BEGIN
     PUSHBUTTON      "",IDC_SARCHIVO,50,25,109,14
 END
 
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDB_IR                  BITMAP                  "res\\ir.bmp"
+IDB_FILTRO              BITMAP                  "res\\flitro.bmp"
 #endif    // Español (Colombia) resources
 /////////////////////////////////////////////////////////////////////////////
 

@@ -37,6 +37,7 @@
 #define IDD_GRUPOSVIEW                  1016
 #define ID_EDICION                      1017
 #define IDC_BUTTONCANCEL                1018
+#define IDD_GRUPOSCORRESPONDENCIAVIEW   1019
 #define IDC_STATICDESCIPCION            1020
 #define IDC_BUTTONNUEVO                 1022
 #define ID_EDICION1022                  1022
@@ -108,6 +109,7 @@
 #define IDC_ECONTACTO                   1081
 #define IDC_SFAX                        1082
 #define IDC_SCONTACTO                   1083
+#define IDC_LCONTRATO                   1084
 #define IDD_FORMVIEW1                   5005
 #define IDD_FORMVIEWUSER                5022
 #define ID_ARCHIVO_CERRAR               0xE102
@@ -124,7 +126,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        1056
 #define _APS_NEXT_COMMAND_VALUE         32775
-#define _APS_NEXT_CONTROL_VALUE         1084
-#define _APS_NEXT_SYMED_VALUE           1017
+#define _APS_NEXT_CONTROL_VALUE         1085
+#define _APS_NEXT_SYMED_VALUE           1020
 #endif
 #endif

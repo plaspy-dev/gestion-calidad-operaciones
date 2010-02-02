@@ -78,6 +78,7 @@ public:
 	CListCtrlSize m_LCNovedades;
 	void OnEditar();
 	afx_msg void OnCbnSelchangeCnombre();
+	CButton m_BIr;
 };
 
 

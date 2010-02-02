@@ -36,8 +36,6 @@ END_MESSAGE_MAP()
 
 CcomunApp::CcomunApp()
 {
-	// TODO: add construction code here,
-	// Place all significant initialization in InitInstance
 }
 
 
@@ -1144,4 +1142,32 @@ BOOL SendEmailEx(HWND    hWnd,			// parent window, must not be NULL
 	}
 
 	return bRet;
+}
+
+HBITMAP GetFlechaIr() {
+
+	static HBITMAP hBmp=NULL;
+	if(!hBmp) {
+		AFX_MANAGE_STATE(AfxGetStaticModuleState());
+		hBmp = (HBITMAP)::LoadImage(AfxGetInstanceHandle(), 
+				MAKEINTRESOURCE(IDB_IR),
+				IMAGE_BITMAP, 
+				0,0,
+				LR_LOADMAP3DCOLORS);
+	}
+	return hBmp;
+}
+
+HBITMAP GetIconoFiltro() {
+
+	static HBITMAP hBmp=NULL;
+	if(!hBmp) {
+		AFX_MANAGE_STATE(AfxGetStaticModuleState());
+		hBmp = (HBITMAP)::LoadImage(AfxGetInstanceHandle(), 
+				MAKEINTRESOURCE(IDB_FILTRO),
+				IMAGE_BITMAP, 
+				0,0,
+				LR_LOADMAP3DCOLORS);
+	}
+	return hBmp;
 }

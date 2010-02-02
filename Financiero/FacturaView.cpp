@@ -42,6 +42,7 @@ void CFacturaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_ERETEICA, m_EReteICA);
 	DDX_Control(pDX, IDC_CIVA, m_CBIVA);
 	DDX_Control(pDX, IDC_DVENCIMIENTO, m_DTVencimiento);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
@@ -101,6 +102,8 @@ void CFacturaView::Dump(CDumpContext& dc) const
 void CFacturaView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
+	m_BFiltro.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Facturación");
 	m_EObservaciones.InitMultiline();
 	m_EObservaciones.Mensaje="Observaciones";
@@ -132,7 +135,7 @@ LRESULT CFacturaView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
-	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	return 0;
@@ -431,11 +434,16 @@ void CFacturaView::OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *pResult) {
 	int row= item->iItem;
 	if(col==1) {
 		double total=0;
-		for(int i=0; i<m_LCConcepto.GetItemCount(); i++) 
-			total+=atof(CEditFloat::GetNormal(m_LCConcepto.GetItemText(i, 1)));
+		double adelantos=0;
+		for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {
+			double numero=atof(CEditFloat::GetNormal(m_LCConcepto.GetItemText(i, 1)));
+			if(numero>0)
+				total+=numero;
+			else adelantos+=numero;
+		}
 		m_ESubtotal.Number=total;
 		m_EIVA.Number= floor((total*atof(m_CBIVA.Text)/100) + 0.5);
-		m_ETotal.Number= floor( (total+(total*atof(m_CBIVA.Text)/100)) + 0.5);
+		m_ETotal.Number= floor(((total+(total*atof(m_CBIVA.Text)/100))+adelantos) + 0.5);
 	}
 	*pResult=0;
 }
@@ -478,7 +486,14 @@ void CFacturaView::OnEnChangeEretencion()
 	subtotal-=atof(m_ERetencion.Number);
 	subtotal-=atof(m_ERenteIVA.Number);
 	subtotal-=atof(m_EReteICA.Number);
-	m_ETotal.Number= subtotal;
+
+	double adelantos=0;
+	for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {
+		double numero=atof(CEditFloat::GetNormal(m_LCConcepto.GetItemText(i, 1)));
+		if(numero<0)
+			adelantos+=numero;
+	}
+	m_ETotal.Number= subtotal+adelantos;
 }
 
 void CFacturaView::OnFilePrint() {

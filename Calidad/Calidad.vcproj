@@ -319,5 +319,9 @@
 		</File>
 	</Files>
 	<Globals>
+		<Global
+			Name="RESOURCE_FILE"
+			Value="Calidad.rc"
+		/>
 	</Globals>
 </VisualStudioProject>

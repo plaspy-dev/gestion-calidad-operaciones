@@ -40,6 +40,7 @@ void CInformeAuditoriaCalidad::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EPOSIBILIDADES, m_EPosibilidades);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CInformeAuditoriaCalidad, CConectorFormView)
@@ -102,6 +103,7 @@ void CInformeAuditoriaCalidad::OnInitialUpdate()
 	CConectorFormView::OnInitialUpdate();
 	GetDocument()->SetTitle("Informe de auditoria interna de calidad");
 
+	m_BIr.SetBitmap(::GetFlechaIr());
 	m_EObjetivo.InitMultiline();
 	m_EActividades.InitMultiline();
 	m_EHallazgos.InitMultiline();

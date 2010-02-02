@@ -89,6 +89,7 @@
 #define IDC_SRESULTADOS                 1549
 #define IDC_BUTTON1                     2001
 #define IDC_BAJUSTAR                    2001
+#define IDC_BIR                         2001
 #define IDC_EDIT1                       2002
 #define IDC_SOBJETO                     2003
 #define IDD_RELACIONDEPROPUESTASVIEW    20101

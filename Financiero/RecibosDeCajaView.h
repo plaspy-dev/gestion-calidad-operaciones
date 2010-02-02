@@ -78,6 +78,7 @@ protected:
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
 	afx_msg void OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResult);
+	CButton m_BIr;
 };
 
 

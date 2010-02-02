@@ -42,6 +42,7 @@ void CRevisionPorLaDireccionView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EFORTALEZAS, m_EFortalezas);
 	DDX_Control(pDX, IDC_BACEPTAR, m_BAceptar);
 	DDX_Control(pDX, IDC_BCANCELAR, m_BCancelar);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CRevisionPorLaDireccionView, CConectorFormView)
@@ -97,6 +98,7 @@ void CRevisionPorLaDireccionView::Dump(CDumpContext& dc) const
 void CRevisionPorLaDireccionView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Revisión por la dirección");
 	m_EResultados.InitMultiline();
 	m_EDocumentos.InitMultiline();

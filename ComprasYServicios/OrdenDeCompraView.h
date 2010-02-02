@@ -91,6 +91,7 @@ public:
 	void OnBnClickedBexplorar();
 	void OnStnClickedSarchivo();
 	afx_msg void OnBnClickedCaprobado();
+	CButton m_BIr;
 };
 
 

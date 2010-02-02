@@ -274,6 +274,14 @@
 				RelativePath=".\res\comun.rc2"
 				>
 			</File>
+			<File
+				RelativePath=".\res\flitro.bmp"
+				>
+			</File>
+			<File
+				RelativePath=".\res\ir.bmp"
+				>
+			</File>
 		</Filter>
 		<File
 			RelativePath=".\ReadMe.txt"

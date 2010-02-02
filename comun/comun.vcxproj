@@ -10,16 +10,7 @@
       <Platform>Win32</Platform>
     </ProjectConfiguration>
   </ItemGroup>
-  <PropertyGroup><OfficeSharedSdkDir Condition="'$(OfficeSharedSdkDir)'==''">$(ProgramW6432)\Microsoft Office\root\vfs\ProgramFilesCommonX86\Microsoft Shared\OFFICE16</OfficeSharedSdkDir></PropertyGroup><PropertyGroup><OfficeExcelSdkDir Condition="'$(OfficeExcelSdkDir)'==''">$(ProgramW6432)\Microsoft Office\root\Office16</OfficeExcelSdkDir></PropertyGroup><PropertyGroup><OfficeVbaSdkDir Condition="'$(OfficeVbaSdkDir)'==''">$(ProgramW6432)\Microsoft Office\root\vfs\ProgramFilesCommonX86\Microsoft Shared\VBA\VBA6</OfficeVbaSdkDir></PropertyGroup><PropertyGroup>
-    <OfficeSharedSdkDir Condition="'$(OfficeSharedSdkDir)'==''">$(ProgramW6432)\Microsoft Office\root\vfs\ProgramFilesCommonX86\Microsoft Shared\OFFICE16</OfficeSharedSdkDir>
-  </PropertyGroup>
-  <PropertyGroup>
-    <OfficeExcelSdkDir Condition="'$(OfficeExcelSdkDir)'==''">$(ProgramW6432)\Microsoft Office\root\Office16</OfficeExcelSdkDir>
-  </PropertyGroup>
-  <PropertyGroup>
-    <OfficeVbaSdkDir Condition="'$(OfficeVbaSdkDir)'==''">$(ProgramW6432)\Microsoft Office\root\vfs\ProgramFilesCommonX86\Microsoft Shared\VBA\VBA6</OfficeVbaSdkDir>
-  </PropertyGroup>
-  <PropertyGroup Label="Globals">
+  <PropertyGroup><OfficeSharedSdkDir Condition="'$(OfficeSharedSdkDir)'==''">$(ProgramW6432)\Microsoft Office\root\vfs\ProgramFilesCommonX86\Microsoft Shared\OFFICE16</OfficeSharedSdkDir></PropertyGroup><PropertyGroup><OfficeExcelSdkDir Condition="'$(OfficeExcelSdkDir)'==''">$(ProgramW6432)\Microsoft Office\root\Office16</OfficeExcelSdkDir></PropertyGroup><PropertyGroup><OfficeVbaSdkDir Condition="'$(OfficeVbaSdkDir)'==''">$(ProgramW6432)\Microsoft Office\root\vfs\ProgramFilesCommonX86\Microsoft Shared\VBA\VBA6</OfficeVbaSdkDir></PropertyGroup><PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <ProjectGuid>{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}</ProjectGuid>
     <RootNamespace>comun</RootNamespace>
@@ -134,10 +125,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="ArchivosID.cpp" />
-    <ClCompile Include="OfficeInteropBuild.cpp">
-      <MultiProcessorCompilation>false</MultiProcessorCompilation>
-      <AdditionalIncludeDirectories>$(OfficeVbaSdkDir);$(OfficeExcelSdkDir);$(OfficeSharedSdkDir);$(OfficeVbaSdkDir);$(OfficeExcelSdkDir);$(OfficeSharedSdkDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-    </ClCompile>
+    <ClCompile Include="OfficeInteropBuild.cpp"><MultiProcessorCompilation>false</MultiProcessorCompilation><AdditionalIncludeDirectories>$(OfficeVbaSdkDir);$(OfficeExcelSdkDir);$(OfficeSharedSdkDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile>
     <ClCompile Include="FichaTecnicaDocumentoDlg.cpp" />
     <ClCompile Include="FiltroDlg.cpp" />
     <ClCompile Include="stdafx.cpp">
@@ -160,6 +148,10 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="comun.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\flitro.bmp" />
+    <Image Include="res\ir.bmp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="ReadMe.txt" />

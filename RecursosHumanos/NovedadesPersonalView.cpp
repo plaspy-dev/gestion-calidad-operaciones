@@ -39,6 +39,7 @@ void CNovedadesPersonalView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CAPROBADO, m_CAprobado);
 	DDX_Control(pDX, IDC_CNOMBRE, m_CBNombre);
 	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CNovedadesPersonalView, CConectorFormView)
@@ -90,6 +91,8 @@ void CNovedadesPersonalView::Dump(CDumpContext& dc) const
 void CNovedadesPersonalView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
+	m_BFiltro.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Novedades de personal");
 
 	m_EObservaciones.InitMultiline();

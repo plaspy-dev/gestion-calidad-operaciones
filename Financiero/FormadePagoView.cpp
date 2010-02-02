@@ -37,6 +37,7 @@ void CFormadePagoView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_BMAS, m_BAgregar);
 	DDX_Control(pDX, IDC_BMENOS, m_BEliminar);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CFormadePagoView, CConectorFormView)
@@ -94,6 +95,7 @@ void CFormadePagoView::Dump(CDumpContext& dc) const
 void CFormadePagoView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Forma de pago contratos");
 	m_EObservaciones.InitMultiline();
 	m_EObservaciones.Mensaje="Observaciones";
@@ -129,7 +131,7 @@ LRESULT CFormadePagoView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
-	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	return 0;

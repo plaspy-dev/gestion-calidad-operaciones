@@ -71,6 +71,8 @@ protected:
 	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 	void OnBnClickedCaprobado();
+public:
+	CButton m_BIr;
 };
 
 

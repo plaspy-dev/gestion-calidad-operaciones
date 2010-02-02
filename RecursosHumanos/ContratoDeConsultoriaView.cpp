@@ -44,6 +44,7 @@ void CContratoDeConsultoriaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservaciones);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CContratoDeConsultoriaView, CConectorFormView)
@@ -100,6 +101,8 @@ void CContratoDeConsultoriaView::Dump(CDumpContext& dc) const
 void CContratoDeConsultoriaView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
+	m_EBuscarConsultor.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Contrato de consultoria");	
 	m_EObservaciones.Mensaje="Observaciones";
 	m_EObservaciones.InitMultiline();

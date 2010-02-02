@@ -222,6 +222,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\GruposCorrespondenciaView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\GruposView.cpp"
 				>
 			</File>
@@ -276,6 +280,10 @@
 			</File>
 			<File
 				RelativePath="FormUser.h"
+				>
+			</File>
+			<File
+				RelativePath=".\GruposCorrespondenciaView.h"
 				>
 			</File>
 			<File

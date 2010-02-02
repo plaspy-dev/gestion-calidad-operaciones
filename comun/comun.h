@@ -31,6 +31,8 @@ __declspec(dllexport) BOOL SendEmailEx(HWND    hWnd,			// parent window, must no
 									   LPCTSTR lpszSubject,		// may be NULL
 									   LPCTSTR lpszMessage,		// may be NULL
 									   LPCTSTR lpszAttachment);	// may be NULL
+__declspec(dllexport) HBITMAP GetFlechaIr();
+__declspec(dllexport) HBITMAP GetIconoFiltro();
 // CcomunApp
 // See comun.cpp for the implementation of this class
 //

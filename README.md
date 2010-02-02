@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2010-01-26 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2010-02-02 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -26,6 +26,7 @@ The 2010-01-26 snapshot contains the Win32 operator workspace. The navigator ope
 - Open the audit form for a proposal.
 - Enter and review cash receipts.
 - Open the finance screen for payment methods.
+- Configure the groups used to route correspondence.
 - Access consulting contracts from the human resources module.
 - Open management reviews to examine the decisions and actions recorded for the quality system.
 - Review budget control records from the finance module.
@@ -135,7 +136,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2010-01-26 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2010-02-02 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -150,6 +151,7 @@ El corte del 2010-01-26 conserva el entorno Win32 del operador. El navegador abr
 - Abre el formulario de auditoría de una propuesta.
 - Registra y consulta los recibos de caja.
 - Abre la pantalla de formas de pago en el módulo financiero.
+- Configura los grupos usados para organizar la correspondencia.
 - Consulta los contratos de consultoría desde el módulo de recursos humanos.
 - Abre revisiones por la dirección para consultar las decisiones y acciones del sistema de calidad.
 - Consulta los registros de control presupuestario desde el módulo financiero.

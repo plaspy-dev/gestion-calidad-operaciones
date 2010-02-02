@@ -42,6 +42,7 @@ void CEvaluacionDesempeno::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CNOMBRE, m_CBNombre);
 	DDX_Control(pDX, IDC_BUTTON1, m_BFiltro);
 	DDX_Control(pDX, IDC_CAPROBADO, m_CAprobado);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CEvaluacionDesempeno, CConectorFormView)
@@ -94,6 +95,8 @@ void CEvaluacionDesempeno::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
 	GetDocument()->SetTitle("Evaluación de desempeño");
+	m_BIr.SetBitmap(::GetFlechaIr());
+	m_BFiltro.SetBitmap(::GetIconoFiltro());
 
 	m_EFortalezas.InitMultiline();
 	m_EOportunidades.InitMultiline();

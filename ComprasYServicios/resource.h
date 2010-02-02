@@ -54,6 +54,7 @@
 #define IDC_DENTREGA                    1557
 #define IDC_CAPROBADO                   1558
 #define IDC_CSOLICITANTE                1560
+#define IDC_BIR                         2001
 #define IDD_EVALUACIONPROVEEDORESVIEW   3101
 #define IDD_ORDENDECOMPRAVIEW           3102
 #define IDD_CAJAMENORVIEW               3103

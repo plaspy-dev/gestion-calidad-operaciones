@@ -81,6 +81,7 @@ public:
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnCbnKillfocusCcontrato();
 	afx_msg void OnEnKillfocusEtipo();
+	CButton m_BIr;
 };
 
 

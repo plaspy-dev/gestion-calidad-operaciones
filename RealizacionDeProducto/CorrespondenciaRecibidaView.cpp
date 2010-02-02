@@ -15,6 +15,7 @@
 # define ID_BSELECCIONAR	2455
 # define ID_BBUSCAR			2456
 # define ID_BCCONTRATOS		2457
+# define ID_BCCONTRATOSGRUPO	2458
 
 // CCorrespondenciaRecibidaView
 
@@ -31,6 +32,8 @@ CCorrespondenciaRecibidaView::CCorrespondenciaRecibidaView() : CConectorFormView
 	m_nToolBarID= ID_CORRESPONDENCIA_TOOLBAR;
 	m_dwSelectedItem=0;
 	m_CBUsuarios=NULL;
+	m_CBContratosGrupo=NULL;
+	m_CBContratos=NULL;
 }
 
 CCorrespondenciaRecibidaView::~CCorrespondenciaRecibidaView()
@@ -69,6 +72,9 @@ BEGIN_MESSAGE_MAP(CCorrespondenciaRecibidaView, CConectorFormView)
 	ON_COMMAND(ID_BCCONTRATOS, OnCbContratosKillFocus)
 	ON_COMMAND(ID_BSELECCIONAR, OnCbUsuarioKillFocus)
 	ON_UPDATE_COMMAND_UI(ID_BSELECCIONAR, OnUpdateSeleccionar)
+	ON_UPDATE_COMMAND_UI(ID_BCCONTRATOSGRUPO, OnUpdateGrupo)
+	ON_CBN_KILLFOCUS(ID_BCCONTRATOSGRUPO, OnCbContratosGrupoKillFocus)
+	ON_COMMAND(ID_BCCONTRATOSGRUPO, OnCbContratosGrupoKillFocus)
 	ON_COMMAND(ID_FILE_NEW, OnArchivoNuevo)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
 END_MESSAGE_MAP()
@@ -185,6 +191,8 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 	pPanelAlmacen->Add(new CMFCRibbonLabel("Contrato"));
 	m_CBContratos= new CMFCRibbonComboBox(ID_BCCONTRATOS, true);
 	pPanelAlmacen->Add(m_CBContratos);
+	m_CBContratosGrupo= new CMFCRibbonComboBox(ID_BCCONTRATOSGRUPO, true);
+	pPanelAlmacen->Add(m_CBContratosGrupo);
 
 	m_TLResultados.InsertColumn("De/Para", TLF_DEFAULT_LEFT, 100);
 	m_TLResultados.InsertColumn("Asunto", TLF_DEFAULT_LEFT, 100);
@@ -209,10 +217,11 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 LRESULT CCorrespondenciaRecibidaView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 
 	m_CBContratos->RemoveAllItems();
+	m_CBContratos->AddItem("Oficina Central");
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
-	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	return 0;
@@ -277,6 +286,18 @@ void CCorrespondenciaRecibidaView::UpdateCorrespondencia() {
 	if(!m_CBUsuarios || m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel())!=0) {
 		CString temp;
 		temp.Format(" AND (correspondencia.responsable='%d' OR correspondencia.responsable='%s')", m_CBUsuarios ? m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetID(), m_CBUsuarios ? m_CBUsuarios->GetItem(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetNombreCompleto());
+		toda+=temp;
+	}
+	if(!m_CBContratos || m_CBContratos->GetItemData(m_CBContratos->GetCurSel())!=-1) {
+
+		CString temp;
+		temp.Format(" AND correspondencia.contrato='%d'", m_CBContratos ? m_CBContratos->GetItemData(m_CBContratos->GetCurSel()) : 0);
+		toda+=temp;
+	}
+	if(!m_CBContratosGrupo || m_CBContratosGrupo->GetItemData(m_CBContratosGrupo->GetCurSel())!=0) {
+
+		CString temp;
+		temp.Format(" AND correspondencia.grupo='%d'", m_CBContratosGrupo ? m_CBContratosGrupo->GetItemData(m_CBContratosGrupo->GetCurSel()): 0);
 		toda+=temp;
 	}
 	if(m_dtModificacion.EsValido()) {
@@ -495,6 +516,8 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 					m_TLResultados.SelectItem(item);
 			} else if(query.GetID()==query_usuarios) {
 				m_CBUsuarios->AddItem(query["nombre"], atoi(query["id"]));
+			} else if(query.GetID()==query_grupos) {
+				m_CBContratosGrupo->AddItem(query["nombre"], atoi(query["id"]));
 			}
 			break;
 		case THREAD_END:
@@ -518,9 +541,15 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 					m_CBUsuarios->SelectItem((DWORD_PTR)AfxGetApp()->GetProfileInt("correspondencia", "usuario", m_pUsuario3->GetID()));
 				}
 			} else if(query.GetID()==query_contratos) {
-				m_CBContratos->SelectItem(m_CBContratos->AddItem("(Todos)"));
+				m_CBContratos->SelectItem(m_CBContratos->AddItem("(Todos)", -1));
 				m_CBContratos->SelectItem((DWORD_PTR)AfxGetApp()->GetProfileInt("correspondencia", "contrato", 0));
+				UpdateGrupos();
+				m_szOldQuery="";
 				OnColumnClick( NULL, NULL);
+			} else if(query.GetID()==query_grupos) {
+				if(m_CBContratosGrupo->GetCount()) {
+					m_CBContratosGrupo->SelectItem(m_CBContratosGrupo->AddItem("(Todos)"));
+				}
 			}
 			break;
 	}
@@ -730,10 +759,16 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		temp.Format(" AND (correspondencia.responsable='%d' OR correspondencia.responsable='%s')", m_CBUsuarios ? m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetID(), m_CBUsuarios ? m_CBUsuarios->GetItem(m_CBUsuarios->GetCurSel()) : m_pUsuario3->GetNombreCompleto());
 		toda+=temp;
 	}
-	if(!m_CBContratos || m_CBContratos->GetItemData(m_CBContratos->GetCurSel())!=0) {
+	if(!m_CBContratos || m_CBContratos->GetItemData(m_CBContratos->GetCurSel())!=-1) {
 
 		CString temp;
 		temp.Format(" AND correspondencia.contrato='%d'", m_CBContratos ? m_CBContratos->GetItemData(m_CBContratos->GetCurSel()) : 0);
+		toda+=temp;
+	}
+	if(!m_CBContratosGrupo || m_CBContratosGrupo->GetItemData(m_CBContratosGrupo->GetCurSel())!=0) {
+
+		CString temp;
+		temp.Format(" AND correspondencia.grupo='%d'", m_CBContratosGrupo ? m_CBContratosGrupo->GetItemData(m_CBContratosGrupo->GetCurSel()): 0);
 		toda+=temp;
 	}
 	query= "SELECT correspondencia.id,correspondencia.fecha,IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central') AS contrato \
@@ -743,7 +778,10 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		   LEFT JOIN entidades ON (entidades.id=contratos.cliente) \
 		   LEFT JOIN correspondencia AS respuesta ON (respuesta.respuesta=correspondencia.id) \
 		   WHERE (correspondencia.estado IS NULL OR correspondencia.estado!=-1) " + toda + " ORDER BY " + columna + " " + ordenar + " LIMIT " + AfxGetApp()->GetProfileString("correspondencia", "limite", "2000");
+	// if(query!=m_szOldQuery) {
+	// m_szOldQuery= query;
 	m_pConector->Query(query, query_correspondencia, this);
+	// }
 	if(pResult)
 		*pResult=0;
 }
@@ -818,12 +856,39 @@ void CCorrespondenciaRecibidaView::OnDestroy()
 	CConectorFormView::OnDestroy();
 }
 
+void CCorrespondenciaRecibidaView::OnCbContratosGrupoKillFocus() {
+	
+	if(m_CBContratosGrupo && m_CBContratosGrupo->GetCurSel()==-1) {
+		SetErrorEx(NULL, "Por favor seleccione un grupo valido.", 2, "Correspondencia");
+	} else {
+		OnColumnClick(NULL, NULL);
+	}
+}
+
 void CCorrespondenciaRecibidaView::OnCbContratosKillFocus() {
 	
 	if(m_CBContratos && m_CBContratos->GetCurSel()==-1) {
 		SetErrorEx(NULL, "Por favor seleccione un contrato valido.", 2, "Correspondencia");
 	} else {
+		UpdateGrupos();
 		OnColumnClick(NULL, NULL);
+	}
+}
+
+void CCorrespondenciaRecibidaView::UpdateGrupos() {
+
+	if(m_CBContratosGrupo) {
+
+		m_pConector->KillQuery(query_grupos, this);
+		m_CBContratosGrupo->RemoveAllItems();
+		CQuery query("grupo_correspondencia");
+
+		query+="id";
+		query+="nombre";
+
+		CString temp;
+		temp.Format("contrato='%d' AND (estado IS NULL OR estado!=-1)", m_CBContratos->GetItemData(m_CBContratos->GetCurSel()));
+		m_pConector->Query(query.GetSelect(temp), query_grupos, this);
 	}
 }
 
@@ -839,4 +904,9 @@ void CCorrespondenciaRecibidaView::OnCbUsuarioKillFocus() {
 void CCorrespondenciaRecibidaView::OnUpdateSeleccionar(CCmdUI *pCmdUI) {
 
 	pCmdUI->Enable(m_pUsuario3->IsAdmin(this));
+}
+
+void CCorrespondenciaRecibidaView::OnUpdateGrupo(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(m_CBContratosGrupo && m_CBContratosGrupo->GetCount());
 }

@@ -37,6 +37,7 @@ void CAuditoriaInternaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CAuditoriaInternaView, CConectorFormView)
@@ -93,6 +94,10 @@ void CAuditoriaInternaView::Dump(CDumpContext& dc) const
 void CAuditoriaInternaView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	
+	m_BIr.SetBitmap(::GetFlechaIr());
+	m_BFiltro.SetBitmap(::GetIconoFiltro());
+
 	GetDocument()->SetTitle("Plan de auditoria interna de calidad");
 	m_ECriterio.InitMultiline();
 	m_EObjetivo.InitMultiline();

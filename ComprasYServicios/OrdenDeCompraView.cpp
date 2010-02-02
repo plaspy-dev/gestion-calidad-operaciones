@@ -44,6 +44,7 @@ void COrdenDeCompraView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_SARCHIVOLINK, m_SArchivo);
 	DDX_Control(pDX, IDC_BEXPLORAR, m_BExplorar);
 	DDX_Control(pDX, IDC_BCANCELAR, m_BQuitarArchivo);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(COrdenDeCompraView, CConectorFormView)
@@ -103,6 +104,7 @@ void COrdenDeCompraView::Dump(CDumpContext& dc) const
 void COrdenDeCompraView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Orden de compra");
 	m_EObservaciones.InitMultiline();
 	m_EObservaciones.Mensaje="Observaciones";

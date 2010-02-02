@@ -3,8 +3,6 @@
 // Used by Calidad.rc
 //
 #define IDP_SOCKETS_INIT_FAILED         101
-#define IDD_NOCONFORMIDADESVIEW         7101
-#define IDD_AUDITORIAINTERNAVIEW        7102
 #define IDC_ENUMERO                     1000
 #define IDC_DINICIO                     1021
 #define IDC_BMAS                        1043
@@ -41,6 +39,9 @@
 #define IDC_EPOSIBILIDADES              1340
 #define IDC_LPREGUNTAS                  1346
 #define IDC_BFILTRO                     1576
+#define IDC_BIR                         2001
+#define IDD_NOCONFORMIDADESVIEW         7101
+#define IDD_AUDITORIAINTERNAVIEW        7102
 #define IDD_ITINERARIODLG               9000
 #define IDD_PROGRAMADEAUDITORIAVIEW     9001
 #define IDD_PROGRAMAAUDITORIADLG        9002

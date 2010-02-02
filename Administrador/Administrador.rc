@@ -13,7 +13,7 @@
 #undef APSTUDIO_READONLY_SYMBOLS
 
 /////////////////////////////////////////////////////////////////////////////
-// English (U.S.) resources
+// Inglés (Estados Unidos) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
 #ifdef _WIN32
@@ -93,12 +93,12 @@ BEGIN
 END
 #endif    // APSTUDIO_INVOKED
 
-#endif    // English (U.S.) resources
+#endif    // Inglés (Estados Unidos) resources
 /////////////////////////////////////////////////////////////////////////////
 
 
 /////////////////////////////////////////////////////////////////////////////
-// Spanish (Colombia) resources
+// Español (Colombia) resources
 
 #if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ESO)
 #ifdef _WIN32
@@ -211,6 +211,20 @@ BEGIN
     GROUPBOX        "Permisos",IDC_SPERMISOS,79,40,227,122,WS_GROUP,WS_EX_TRANSPARENT
 END
 
+IDD_GRUPOSCORRESPONDENCIAVIEW DIALOGEX 0, 0, 407, 216
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_CHILD
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    CONTROL         "",IDC_LCONTRATO,"SysListView32",LVS_REPORT | LVS_SHOWSELALWAYS | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,17,9,165,200
+    CONTROL         "",IDC_LELEMENTOS,"SysListView32",LVS_REPORT | LVS_SHOWSELALWAYS | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,184,9,216,142
+    LTEXT           "Nombre",IDC_SNOMBRE,188,158,26,8
+    LTEXT           "Descripción",IDC_SDESCRIPCION,188,177,37,8
+    EDITTEXT        IDC_ENOMBRE,228,157,119,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDESCRIPCION,228,174,119,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "Aceptar",IDC_BACEPTAR,296,195,50,14
+    PUSHBUTTON      "Cancelar",IDC_BCANCELAR,350,195,50,14
+END
+
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -267,6 +281,14 @@ BEGIN
         TOPMARGIN, 7
         BOTTOMMARGIN, 178
     END
+
+    IDD_GRUPOSCORRESPONDENCIAVIEW, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 400
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 209
+    END
 END
 #endif    // APSTUDIO_INVOKED
 
@@ -306,7 +328,7 @@ END
 
 #endif    // APSTUDIO_INVOKED
 
-#endif    // Spanish (Colombia) resources
+#endif    // Español (Colombia) resources
 /////////////////////////////////////////////////////////////////////////////
 
 

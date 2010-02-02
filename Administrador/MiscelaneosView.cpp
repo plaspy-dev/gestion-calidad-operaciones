@@ -42,6 +42,7 @@ BEGIN_MESSAGE_MAP(CMiscelaneosView, CConectorFormView)
 	ON_NOTIFY(NM_RCLICK, IDC_LELEMENTOS, &CMiscelaneosView::OnNMRClickLelementos)
 	ON_NOTIFY(NM_DBLCLK, IDC_LTIPO, &CMiscelaneosView::OnNMDblclkLtipo)
 	ON_NOTIFY(NM_RCLICK, IDC_LTIPO, &CMiscelaneosView::OnNMRClickLtipo)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LELEMENTOS, &CMiscelaneosView::OnLvnKeydownLelementos)
 	ON_COMMAND(2000, OnClickTipo)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_COMMAND(3000, OnEditar)
@@ -230,7 +231,6 @@ void CMiscelaneosView::OnNMRClickLelementos(NMHDR *pNMHDR, LRESULT *pResult)
 	*pResult = 0;
 }
 
-
 LRESULT CMiscelaneosView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 	CMySQLMessage query(lParam);
@@ -329,5 +329,13 @@ void CMiscelaneosView::OnNMRClickLtipo(NMHDR *pNMHDR, LRESULT *pResult)
     GetCursorPos( &point );
 	menu.TrackPopupMenu( TPM_LEFTALIGN|TPM_RIGHTBUTTON, point.x, point.y, this);
 	
+	*pResult = 0;
+}
+
+void CMiscelaneosView::OnLvnKeydownLelementos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE)
+		OnEliminar();
 	*pResult = 0;
 }

@@ -9,6 +9,7 @@
 # include "entidadesview.h"
 # include "ProveedoresView.h"
 # include "GruposView.h"
+#include "GruposCorrespondenciaView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -56,6 +57,10 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	(*funciones).Add("EntidadesView");
 	(*funciones).Add("ProveedoresView");
 	(*funciones).Add("GruposView");
+	(*funciones).Add("GruposCorrespondenciaView");
+	(*funciones).Add("GruposActasView");
+
+	// esta tienen que ser la ultima
 	(*funciones).Add("CorrespondenciaRecibidaView");
 	return 1;
 }
@@ -197,6 +202,42 @@ __declspec(dllexport) CMultiDocTemplateXP *GruposView(CString *strLabel, const C
 		RUNTIME_CLASS(CGruposView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Grupos";
+	*parent= "Administrador";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *GruposCorrespondenciaView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CGruposCorrespondenciaView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CGruposCorrespondenciaView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Grupos Correspondencia";
+	*parent= "Administrador";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *GruposActasView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CGruposActasView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CGruposActasView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Grupos Actas";
 	*parent= "Administrador";
 	return pDocTemplate;
 }

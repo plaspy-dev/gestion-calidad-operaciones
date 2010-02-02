@@ -32,6 +32,7 @@
 #define IDC_EBANCO                      1602
 #define IDC_LDETALLE                    1603
 #define IDC_STOTAL                      1606
+#define IDC_BIR                         2001
 #define IDP_SOCKETS_INIT_FAILED         4101
 #define IDD_MOVIMIENTOBANCOS            4101
 #define IDD_CUENTASPORVIEW              4102
@@ -52,7 +53,6 @@
 #define IDC_BIMPRESION                  6012
 #define IDC_ECONSECUTIVO                6013
 #define IDC_ETIPO                       6014
-#define IDC_EDIT1                       6015
 #define IDC_EPUC                        6015
 
 // Next default values for new objects

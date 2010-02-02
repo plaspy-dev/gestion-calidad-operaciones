@@ -39,9 +39,7 @@ END_MESSAGE_MAP()
 // CCalidadComunApp construction
 
 CCalidadComunApp::CCalidadComunApp()
-{
-	// TODO: add construction code here,
-	// Place all significant initialization in InitInstance
+{	
 }
 
 

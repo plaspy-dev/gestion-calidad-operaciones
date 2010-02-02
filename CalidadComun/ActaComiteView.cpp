@@ -14,6 +14,7 @@ CActaComiteView::CActaComiteView()
 	: CConectorFormView(CActaComiteView::IDD)
 {
 	m_dwOldContrato=-1;
+	m_dwOldGrupo=-1;
 	m_pFormViewPrint=NULL;
 }
 
@@ -29,7 +30,6 @@ void CActaComiteView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
-	DDX_Control(pDX, IDC_CCOMITE, m_CBComite);
 	DDX_Control(pDX, IDC_EOBJETO, m_EObjeto);
 	DDX_Control(pDX, IDC_LPARTICIPANTES, m_LCParticipante);
 	DDX_Control(pDX, IDC_LAGENDA, m_LCAgenda);
@@ -49,6 +49,8 @@ void CActaComiteView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_SARCHIVO, m_SArchivo);
 	DDX_Control(pDX, IDC_BEXAMINAR, m_BExaminar);
 	DDX_Control(pDX, IDC_BELIMINAR, m_BEliminar);
+	DDX_Control(pDX, IDC_CGRUPO, m_CBGrupo);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CActaComiteView, CConectorFormView)
@@ -98,6 +100,7 @@ BEGIN_MESSAGE_MAP(CActaComiteView, CConectorFormView)
 	ON_BN_CLICKED(IDC_SARCHIVO, &CActaComiteView::OnBnClickedSarchivo)
 	ON_BN_CLICKED(IDC_BEXAMINAR, &CActaComiteView::OnBnClickedBexaminar)
 	ON_BN_CLICKED(IDC_BELIMINAR, &CActaComiteView::OnBnClickedBeliminar)
+	ON_CBN_SELCHANGE(IDC_CGRUPO, &CActaComiteView::OnCbnSelchangeCgrupo)
 END_MESSAGE_MAP()
 
 
@@ -123,6 +126,8 @@ void CActaComiteView::Dump(CDumpContext& dc) const
 void CActaComiteView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
+	m_BFiltrar.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Acta de comité");
 
 	m_ECorrectivas.InitMultiline();
@@ -161,11 +166,6 @@ void CActaComiteView::OnInitialUpdate()
 	
 	OnUpdateContratos(0,0);
 
-	CQuery query("shared");
-	query+="id";
-	query+="nombre";
-	m_pConector->Query(query.GetSelect("nReservado=9 AND (szReservado IS NULL OR szReservado!=-1)"), query_tipocomite, this);
-
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
@@ -177,7 +177,7 @@ LRESULT CActaComiteView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
-	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	return 0;
@@ -192,15 +192,13 @@ LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ENumero.Text=m_szOldNumero=query[0];
 			} else if(query.GetID()==query_contratos) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
-			} else if(query.GetID()==query_tipocomite) {
-				m_CBComite.SetItemData(m_CBComite.AddString(query["nombre"]), atoi(query["id"]));
 			} else if(query.GetID()==query_acta) {
 				
 				m_szCurrentID= query["id"];
 				CMyTime tiempo(query["fecha"]);
 				m_DTFecha.SetTime(tiempo);
 				m_CBContrato.SelectedData= atoi(query["contrato"]);
-				m_CBComite.Text= query["tipo"];
+				m_CBGrupo.SelectedData= atof(query["tipo"]);
 				m_EObjeto.Text =query["objeto"];
 				m_ECorrectivas.Text= query["correctivas"];
 				m_EPreventivas.Text= query["preventivas"];
@@ -276,7 +274,9 @@ LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
 				m_SArchivo.SetURL("");
 				m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
-			} 
+			} else if(query.GetID()==query_grupos) {
+				m_CBGrupo.SetItemData(m_CBGrupo.AddString(query["nombre"]), atoi(query["id"]));
+			}
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_participantes) {
@@ -288,6 +288,10 @@ LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			} else if(query.GetID()==query_desarrollo) {
 				m_LCDesarrollo.Mensaje="No se encontraron temas";
 				m_LCDesarrollo.AutoSizeColumns();
+			} else if(query.GetID()==query_grupos) {
+				m_CBGrupo.EnableWindow(m_CBGrupo.GetCount()>0);
+				if(m_CBGrupo.GetCount()>0)
+					m_CBGrupo.Text= m_CBGrupo.Text;
 			}
 			break;
 	}
@@ -367,10 +371,10 @@ void CActaComiteView::OnBnClickedBdeldesarrollo()
 
 void CActaComiteView::Clean() {
 
+	m_pConector->KillQuery(query_numero, this);
 	m_szCurrentID="";
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
-	m_CBComite.Text="";
 	m_EObjeto.Text="";
 	m_LCParticipante.DeleteAllItems();
 	m_LCAgenda.DeleteAllItems();
@@ -384,14 +388,15 @@ void CActaComiteView::Clean() {
 void CActaComiteView::OnBnClickedCancel()
 {
 	Clean();
+	m_CBGrupo.Text="";
 	m_szCurrentID="";
 	m_szOldNumero="";
 	m_dwOldContrato=-1;
+	m_dwOldGrupo=-1;
 	m_ENumero.Text="";
 	m_CBContrato.Text="";
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_CBContrato.SetFocus();
-	// m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM acta_comite_" + m_szProceso, query_numero, this);
 }
 
 void CActaComiteView::OnBnClickedOk()
@@ -405,11 +410,19 @@ void CActaComiteView::OnBnClickedOk()
 		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "actacomite");
 		return;
 	}
+	if(m_CBGrupo.IsWindowEnabled() && m_CBGrupo.SelectedIndex==-1) {
+
+		SetErrorEx(&m_CBGrupo, "Por favor seleccione un grupo", 2, "actacomite");
+		return;
+	}
 
 	query["fecha"]=tiempo.GetFormatoMysql();
 	temp.Format("%d", m_CBContrato.SelectedData);
 	query["contrato"]=temp;
-	query["tipo"]= m_CBComite.Text;
+	if(m_CBGrupo.SelectedIndex!=-1)
+		temp.Format("%d", m_CBGrupo.SelectedData);	
+	else temp="";
+	query["tipo"]=temp;
 	query["objeto"]= m_EObjeto.Text;
 	query["correctivas"]=m_ECorrectivas.Text;
 	query["preventivas"]= m_EPreventivas.Text;
@@ -508,9 +521,10 @@ void CActaComiteView::OnBnClickedOk()
 void CActaComiteView::OnEnKillfocusEnumero()
 {
 	CString temp= m_ENumero.Text;
-	if(temp.IsEmpty() || temp==m_szOldNumero || m_CBContrato.SelectedIndex==-1) 
+	if(temp.IsEmpty() || (temp==m_szOldNumero && m_dwOldContrato==m_CBContrato.SelectedData && m_dwOldGrupo==m_CBGrupo.SelectedData )|| m_CBContrato.SelectedIndex==-1) 
 		return;
 	m_szOldNumero=temp;
+	m_dwOldGrupo= m_CBGrupo.SelectedData;
 	Clean();
 	CQuery query("acta_comite_" + m_szProceso);
 
@@ -523,7 +537,16 @@ void CActaComiteView::OnEnKillfocusEnumero()
 	query+="preventivas";
 	query+="proxima";
 
+	CString grupo;
+
+	if(m_CBGrupo.SelectedIndex==-1) {
+		grupo=" AND tipo IS NULL";
+	} else {
+		grupo.Format(" AND tipo='%d'", m_CBGrupo.SelectedData);
+	}
+
 	temp.Format("consecutivo='" + temp + "' AND contrato='%d'", m_CBContrato.SelectedData); // este es el consecutivo
+	temp+=grupo;
 	m_pConector->Query(query.GetSelect(temp), query_acta, this);
 }
 
@@ -692,9 +715,21 @@ void CActaComiteView::OnCbnKillfocusCcontrato()
 		return;
 	m_dwOldContrato= m_CBContrato.SelectedData;
 	m_szOldNumero="";
+
+	m_pConector->KillQuery(query_grupos, this);
+	m_CBGrupo.ResetContent(false);
+	m_CBGrupo.EnableWindow(false);
+
+	CQuery query("grupo_actas");
+
+	query+="id";
+	query+="nombre";
+
 	CString temp;
-	temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM acta_comite_%s WHERE contrato='%d'", m_szProceso, m_dwOldContrato);
-	m_pConector->Query(temp, query_numero, this);
+	temp.Format("contrato='%d' AND (estado IS NULL OR estado!=-1)", m_CBContrato.SelectedData);
+	m_pConector->Query(query.GetSelect(temp), query_grupos, this);
+
+	OnCbnSelchangeCgrupo();
 }
 
 BOOL CActaComiteView::OnPreparePrinting(CPrintInfo* pInfo)
@@ -744,19 +779,28 @@ void CActaComiteView::OnBnClickedBfiltrar()
 
 	CQuery query("acta_comite_" + m_szProceso);
 
-	query["Número"]="consecutivo";
-	query["Fecha"]="fecha";
-	query["Objeto"]="objeto";
+	query["Número"]="acta_comite_" + m_szProceso + ".consecutivo";
+	if(m_CBGrupo.SelectedIndex==-1) 
+		query["Grupo"]="grupo_actas.nombre";
+	query["Fecha"]="acta_comite_" + m_szProceso + ".fecha";
+	query["Objeto"]="acta_comite_" + m_szProceso + ".objeto";
 
 	CString temp;
 	temp.Format("%d", m_CBContrato.SelectedData);
+	CString grupo;
+	if(m_CBGrupo.SelectedIndex!=-1) 
+		grupo.Format(" AND acta_comite_" + m_szProceso + ".tipo='%d'", m_CBGrupo.SelectedData);
 
-	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect("contrato='" + temp + "'"), "Contrato " + m_CBContrato.Text);
+	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect("acta_comite_" + m_szProceso + ".contrato='" + temp + "'" + grupo, "LEFT JOIN grupo_actas ON (grupo_actas.id=acta_comite_" + m_szProceso + ".tipo)"), "Contrato " + m_CBContrato.Text);
 	if(dlg) {
 
+		if(m_CBGrupo.SelectedIndex==-1) {
+			m_CBGrupo.Text= dlg->GetSeleccion(1);
+		}
 		m_szOldNumero.Empty();
 		m_ENumero.Text= dlg->GetSeleccion();
-		OnEnKillfocusEnumero();
+		PostMessage(WM_COMMAND, MAKEWPARAM(m_ENumero.GetDlgCtrlID(), EN_KILLFOCUS), (LPARAM)m_ENumero.GetSafeHwnd());
+		// OnEnKillfocusEnumero();
 		delete dlg;
 	}
 }
@@ -802,4 +846,20 @@ void CActaComiteView::OnBnClickedBeliminar()
 	m_SArchivo.SetWindowText("");
 	m_SArchivo.SetURL("");
 	m_BEliminar.EnableWindow(false);
+}
+
+void CActaComiteView::OnCbnSelchangeCgrupo()
+{
+	if(m_szCurrentID.IsEmpty() && m_CBContrato.SelectedIndex!=-1) {
+		CString grupo;
+		if(m_CBGrupo.SelectedIndex==-1) {
+			grupo=" AND tipo IS NULL";
+		} else {
+			grupo.Format(" AND tipo='%d'", m_CBGrupo.SelectedData);
+		}
+		CString temp;
+		temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM acta_comite_%s WHERE contrato='%d'", m_szProceso, m_dwOldContrato);
+		temp+=grupo;
+		m_pConector->Query(temp, query_numero, this);
+	}
 }

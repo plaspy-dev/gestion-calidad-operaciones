@@ -86,6 +86,7 @@ public:
 	CButton m_BFiltrar;
 	afx_msg void OnBnClickedBfiltrar();
 	afx_msg void OnBnClickedCaprobado();
+	CButton m_BIr;
 };
 
 

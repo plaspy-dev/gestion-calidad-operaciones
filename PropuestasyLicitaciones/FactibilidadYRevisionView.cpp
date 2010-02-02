@@ -58,6 +58,7 @@ void CFactibilidadYRevisionView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_SRESULTADOS, m_SResultados);
 	DDX_Control(pDX, IDC_EDIT1, m_EVerificacion);
 	DDX_Control(pDX, IDC_SOBJETO, m_SObjetoVerificacion);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CFactibilidadYRevisionView, CConectorFormView)
@@ -134,6 +135,7 @@ void CFactibilidadYRevisionView::Dump(CDumpContext& dc) const
 void CFactibilidadYRevisionView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Factibilidad");
 	
 	m_EObjeto.InitMultiline();

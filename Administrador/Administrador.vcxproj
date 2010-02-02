@@ -140,6 +140,7 @@
     <ClCompile Include="DlgPasswd.cpp" />
     <ClCompile Include="EntidadesView.cpp" />
     <ClCompile Include="FormUser.cpp" />
+    <ClCompile Include="GruposCorrespondenciaView.cpp" />
     <ClCompile Include="GruposView.cpp" />
     <ClCompile Include="MiscelaneosView.cpp" />
     <ClCompile Include="ProveedoresView.cpp" />
@@ -158,6 +159,7 @@
     <ClInclude Include="DlgPasswd.h" />
     <ClInclude Include="EntidadesView.h" />
     <ClInclude Include="FormUser.h" />
+    <ClInclude Include="GruposCorrespondenciaView.h" />
     <ClInclude Include="GruposView.h" />
     <ClInclude Include="MiscelaneosView.h" />
     <ClInclude Include="ProveedoresView.h" />
@@ -183,6 +185,9 @@
     <ProjectReference Include="..\vendor\include\IOFile\IOFile.vcxproj">
       <Project>{DF67D1C5-251E-428C-BF56-6CA742FCA08D}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\comun\comun.vcxproj">
+      <Project>{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}</Project>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\vendor\include\LAppc\LAppc.vcxproj">
@@ -196,6 +201,9 @@
     </ProjectReference>
     <ProjectReference Include="..\vendor\include\IOFile\IOFile.vcxproj">
       <Project>{DF67D1C5-251E-428C-BF56-6CA742FCA08D}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\comun\comun.vcxproj">
+      <Project>{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

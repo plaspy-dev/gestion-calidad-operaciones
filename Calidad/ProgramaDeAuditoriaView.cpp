@@ -32,6 +32,7 @@ void CProgramaDeAuditoriaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BDEL, m_BMenos);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CProgramaDeAuditoriaView, CConectorFormView)
@@ -94,6 +95,7 @@ void CProgramaDeAuditoriaView::OnDestroy()
 void CProgramaDeAuditoriaView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Programa de auditorías internas de calidad");
 	
 	m_LCProgramas.Init();

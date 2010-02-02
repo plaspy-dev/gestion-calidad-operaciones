@@ -16,6 +16,7 @@
 #define IDC_ECODIGO                     1106
 #define IDC_CESTADO                     1183
 #define IDC_CCOMITE                     1197
+#define IDC_CGRUPO                      1197
 #define IDC_LPARTICIPANTES              1198
 #define IDC_BADDPARTICIPANTE            1199
 #define IDC_BDELPARTICIPANTE            1200
@@ -56,6 +57,7 @@
 #define IDC_EPROPUESTOPOR               1275
 #define IDC_CPROCESO                    1585
 #define IDC_ECIERRE                     1587
+#define IDC_BIR                         2001
 #define IDD_ACCIONESCORRECTIVASPREVENTIVASVIEW 8101
 #define IDD_ACTACOMITEVIEW              8102
 #define IDD_EDITARAGENDADLG             10000

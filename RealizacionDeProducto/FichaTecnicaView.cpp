@@ -145,6 +145,7 @@ void CFichaTecnicaView::OnInitialUpdate() {
 
 	CConectorFormView::OnInitialUpdate();
 	GetDocument()->SetTitle("Ficha técnica contratos");
+	m_BFiltrarFactibilidad.SetBitmap(::GetIconoFiltro());
 
 	m_EObjeto.InitMultiline();
 	m_EObservacionesGeneral.InitMultiline();

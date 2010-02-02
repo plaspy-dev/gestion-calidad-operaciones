@@ -7,6 +7,7 @@ class CCorrespondenciaRecibidaView : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CCorrespondenciaRecibidaView)
 	UINT		m_nToolBarID;
+	CString		m_szOldQuery;
 
 protected:
 	CCorrespondenciaRecibidaView();           // protected constructor used by dynamic creation
@@ -16,11 +17,13 @@ protected:
 		query_updatecorrespondencia,
 		query_usuarios,
 		query_contratos,
+		query_grupos,
 	};
 	DWORD		m_dwSelectedItem;
 	CMFCRibbonEdit			*m_EBuscar;
 	CMFCRibbonComboBox		*m_CBUsuarios;
 	CMFCRibbonComboBox		*m_CBContratos;
+	CMFCRibbonComboBox		*m_CBContratosGrupo;
 	CMFCRibbonButton		*m_BVer;
 	CMFCRibbonButton		*m_BNuevo;
 	CMyTime					m_dtModificacion;
@@ -52,6 +55,7 @@ public:
 	void OnVerChange(UINT id);
 	void OnEnChangeBuscar();
 	afx_msg void OnUpdateCancelar(CCmdUI *pCmdUI);
+	afx_msg void OnUpdateGrupo(CCmdUI *pCmdUI);
 	afx_msg void OnCancelar();
 	void OnNuevaCorrespondencia(UINT id);
 	void OnResponder();
@@ -68,6 +72,8 @@ public:
 	void UpdateCorrespondencia();
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnCbContratosKillFocus();
+	afx_msg void OnCbContratosGrupoKillFocus();
+	void UpdateGrupos();
 };
 
 

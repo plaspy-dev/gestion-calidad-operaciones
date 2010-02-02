@@ -35,6 +35,7 @@ void CEncuentaSatisfaccionAuditadoView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EFORTALEZAS, m_EFortalezas);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
+	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
 BEGIN_MESSAGE_MAP(CEncuentaSatisfaccionAuditadoView, CConectorFormView)
@@ -96,6 +97,7 @@ void CEncuentaSatisfaccionAuditadoView::OnDestroy()
 void CEncuentaSatisfaccionAuditadoView::OnInitialUpdate()
 {
 	CConectorFormView::OnInitialUpdate();
+	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Encuesta de satisfacción del auditado");
 	m_EFortalezas.InitMultiline();
 	m_EDebilidades.InitMultiline();

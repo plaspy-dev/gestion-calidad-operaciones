@@ -87,6 +87,7 @@ public:
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
 	CDateTimeCtrl m_DTVencimiento;
 	LRESULT OnChangeFacturas(WPARAM wParam, LPARAM lParam);
+	CButton m_BIr;
 };
 
 

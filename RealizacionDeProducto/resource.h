@@ -79,6 +79,8 @@
 #define IDC_LARCHIVOS                   4006
 #define IDC_COMBO1                      4007
 #define IDC_CGRUPO                      4007
+#define IDC_EDIT1                       4008
+#define IDC_EREFERENCIA                 4008
 
 // Next default values for new objects
 // 
@@ -86,7 +88,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        4004
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         4008
+#define _APS_NEXT_CONTROL_VALUE         4009
 #define _APS_NEXT_SYMED_VALUE           4000
 #endif
 #endif

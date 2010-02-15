@@ -126,7 +126,7 @@ void CPagoDlg::OnPrepareToPrint() {
 	CString temp;
 	CMyTime tiempo;
 	m_DTFecha.GetTime(tiempo);
-
+	
 	m_pHtmlPrint["$direccion"]="";
 	m_pHtmlPrint["$nit"]= "";
 	m_pHtmlPrint["$ano"]=tiempo.Format("%Y");
@@ -143,12 +143,30 @@ void CPagoDlg::OnPrepareToPrint() {
 	m_pHtmlPrint["$concepto"]=m_szConcepto;
 	m_pHtmlPrint["$banco"]=m_CBCuenta.Text;
 	m_pHtmlPrint["$cheque"]=m_ECheque.Text;
+	
+	double factoriva= atof(m_szValorTotal) ? atof(m_szIVATotal)/atof(m_szValorTotal) : 0;
+	double factorretencion=atof(m_szValorTotal) ? atof(m_szRetencionTotal)/atof(m_szValorTotal) : 0;
+	double factorica=atof(m_szValorTotal) ? atof(m_szReteICATotal)/atof(m_szValorTotal) : 0;
+	double factorreteiva=atof(m_szValorTotal) ? atof(m_szReteIVATotal)/atof(m_szValorTotal) : 0;
+	double factortotal=1+factoriva-factorretencion-factorica-factorreteiva; // 1.algo
 
-	// calculados por regla de 3.
-	m_pHtmlPrint["$IVA"]=atof(m_szValorTotal) ? CEditFloat::GetFormatNumber(atof(m_EValor.Number)*atof(m_szIVATotal)/atof(m_szValorTotal)) : "";
-	m_pHtmlPrint["$Retefuente"]=atof(m_szValorTotal) ? CEditFloat::GetFormatNumber(atof(m_EValor.Number)*atof(m_szRetencionTotal)/atof(m_szValorTotal)) : "";
-	m_pHtmlPrint["$ReteICA"]=atof(m_szValorTotal) ? CEditFloat::GetFormatNumber(atof(m_EValor.Number)*atof(m_szReteICATotal)/atof(m_szValorTotal)) : "";
-	m_pHtmlPrint["$ReteIVA"]=atof(m_szValorTotal) ? CEditFloat::GetFormatNumber(atof(m_EValor.Number)*atof(m_szReteIVATotal)/atof(m_szValorTotal)) : "";
+	double valorbruto= atof(m_EValor.Number);
+	double subtotal= valorbruto/factortotal;
+	m_pHtmlPrint["$subtotal"]= CEditFloat::GetFormatNumber(subtotal);
+
+	// + retefuente
+	valorbruto+= atof(m_szValorTotal) ? atof(CEditFloat::GetNormal(m_EValor.Number))*atof(m_szRetencionTotal)/atof(m_szValorTotal) : 0;
+	// + reteica
+	valorbruto+=atof(m_szValorTotal) ? atof(CEditFloat::GetNormal(m_EValor.Number))*atof(m_szReteICATotal)/atof(m_szValorTotal) : 0;
+	// + reteiva
+	valorbruto+=atof(m_szValorTotal) ? atof(CEditFloat::GetNormal(m_EValor.Number))*atof(m_szReteIVATotal)/atof(m_szValorTotal) : 0;
+
+	m_pHtmlPrint["$valorbruto"]= CEditFloat::GetFormatNumber(valorbruto);
+
+	m_pHtmlPrint["$IVA"]=CEditFloat::GetFormatNumber(atof(m_EValor.Number)*factoriva/factortotal);
+	m_pHtmlPrint["$Retefuente"]= CEditFloat::GetFormatNumber(atof(m_EValor.Number)*factorretencion/factortotal);
+	m_pHtmlPrint["$ReteICA"]=CEditFloat::GetFormatNumber(atof(m_EValor.Number)*factorreteiva/factortotal);
+	m_pHtmlPrint["$ReteIVA"]=CEditFloat::GetFormatNumber(atof(m_EValor.Number)*factorreteiva/factortotal);
 }
 
 void CPagoDlg::OnBnClickedBimprimir()

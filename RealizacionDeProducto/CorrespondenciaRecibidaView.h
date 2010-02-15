@@ -74,6 +74,7 @@ public:
 	afx_msg void OnCbContratosKillFocus();
 	afx_msg void OnCbContratosGrupoKillFocus();
 	void UpdateGrupos();
+	afx_msg void OnTimer(UINT_PTR nIDEvent);
 };
 
 

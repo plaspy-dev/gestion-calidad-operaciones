@@ -53,6 +53,7 @@ void CCorrespondenciaDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 	DDX_Control(pDX, IDC_CGRUPO, m_CBGrupo);
+	DDX_Control(pDX, IDC_EREFERENCIA, m_EReferencia);
 }
 
 
@@ -119,8 +120,10 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 
 	temp.Format("%d", m_CBContrato.SelectedData);
 	query["contrato"]= temp;
-	if(m_CBGrupo.IsWindowEnabled())
-		temp.Format("%d", m_CBGrupo.SelectedData);
+	if(m_CBGrupo.IsWindowEnabled()) {
+		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBGrupo.SelectedData;
+		temp.Format("%d", info->GetData());
+	}
 	else temp="";
 	query["grupo"]= temp;
 	query["responsable"]= m_CBResponsable.Text;
@@ -128,6 +131,7 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 	query["anexos"]= m_EAnexos.Text;
 	query["titulo"]= m_EAsunto.Text;
 	query["asunto"]= m_ETexto.Text;
+	query["referencia"]= m_EReferencia.Text;
 	m_DTFechaRespuesta.GetTime(tiempo);
 	query["fechar"]= tiempo.GetFormatoMysql();
 	query["registroce"]= m_ERegistroCE.Text;
@@ -197,7 +201,7 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 	m_LCArchivos.AddColumn("Fecha");
 	m_LCArchivos.AddColumn("Ubicación");
 
-	m_LCArchivos.Mensaje="Cargando archivos...";
+	m_LCArchivos.Mensaje="No hay archivos";
 
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
@@ -254,9 +258,12 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 		query+="asunto";
 		query+="responsable";
 		query+="fechar";
+		query+="referencia";
 		query+="registroce";
 		query+="respuesta";
 		m_pConector->Query(query.GetSelect("id='" + m_szID +"'"), query_correspondencia, this);
+
+		m_LCArchivos.Mensaje="Cargando archivos...";
 
 		CQuery archivo("documento_correspondencia");
 		archivo+="id";
@@ -277,6 +284,7 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 		query+="departamento";
 		query+="municipio";
 		query+="destinatario";
+		query+="referencia";
 		query+="responsable";
 		query+="respuesta";
 		m_pConector->Query(query.GetSelect("id='" + m_szIDRespuesta +"'"), query_respuesta, this);
@@ -317,6 +325,7 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ERegistroCR.Text=query["registrocr"];
 				m_EDepartamento.Text=query["departamento"];
 				m_EMunicipio.Text=query["municipio"];
+				m_EReferencia.Text=query["referencia"];
 				m_CBContrato.SelectedData=atoi(query["contrato"]);
 				m_CBResponsable.SelectedData=atoi(query["responsable"]); // solo por compatibilidad con versiones anteriores donde se guardaba el ID
 				if(m_CBResponsable.SelectedIndex==-1)
@@ -343,6 +352,7 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_CBContrato.SelectedData=atoi(query["contrato"]);
 				m_EAsunto.Text="RE: " + query["titulo"];
 				m_EDepartamento.Text=query["departamento"];
+				m_EReferencia.Text=query["referencia"];
 				m_EMunicipio.Text=query["municipio"];
 				m_EDestinatario.Text=query["destinatario"];
 				m_CBResponsable.SelectedData=atoi(query["responsable"]);
@@ -356,7 +366,13 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(m_pParent));
 				m_pParent->SetModificacion(m_szID);
 			} else if(query.GetID()==query_grupo) {
-				m_CBGrupo.SelectedData= atoi(query[0]);
+				for(int i=0; i<m_CBGrupo.GetCount(); i++) {
+					CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBGrupo.GetItemData(i);
+					if(info->GetData()==atoi(query[0])) {
+						m_CBGrupo.SelectedIndex=i;
+						break;
+					}
+				}
 			} else if(query.GetID()==query_archivo) {
 				
 				CArchivosID *info= (CArchivosID *)m_LCArchivos.GetItemData(m_LCArchivos.SelectedIndex);
@@ -383,7 +399,22 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCArchivos.SetItemText(pos, 2, CMyTime(query["fecha"]).GetFecha());
 				m_LCArchivos.SetItemText(pos, 3, query["ubicacion"]);
 			} else if(query.GetID()==query_consecutivo) { // este es el consecutivo
-				m_ERegistroCR.Text= m_szConsecutivo= query[0];
+				m_ERegistroCR.Text="";
+				m_szConsecutivo= query[0];
+				if(m_CBGrupo.SelectedIndex!=-1) {
+					CMiscelaneosEx *info=(CMiscelaneosEx *)m_CBGrupo.SelectedData;
+					if(info) {
+						CString temp= info->GetExtra();
+						if(!temp.IsEmpty()) {
+							if(temp.Replace("$1", m_szConsecutivo)==0)
+								m_ERegistroCR.Text= temp + m_szConsecutivo;
+							else m_ERegistroCR.Text= temp;
+						}
+					}
+				}
+				if(m_ERegistroCR.Text.IsEmpty()) {
+					m_ERegistroCR.Text= m_szConsecutivo;
+				}
 			} else if(query.GetID()==query_respondido) {
 				m_szLinkRespuesta= query[0];
 				if(!m_szLinkRespuesta.IsEmpty()) 
@@ -395,7 +426,8 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				if(!m_szLinkRespuesta.IsEmpty()) 
 					m_SRespuesta.SetWindowText("Ver respuesta");
 			} else if(query.GetID()==query_grupos) {
-				m_CBGrupo.SetItemData(m_CBGrupo.AddString(query["nombre"]), atoi(query["id"]));
+				CMiscelaneosEx *info= m_pGruposCorrespondencia.Add(query["nombre"], atoi(query["id"]), query["descripcion"]);
+				m_CBGrupo.SetItemData(m_CBGrupo.AddString(info->GetNombre()), (DWORD_PTR)info);
 			}
 			break;
 		case THREAD_END:
@@ -425,11 +457,13 @@ void CCorrespondenciaDlg::OnCbnSelchangeCcontrato()
 		m_pConector->KillQuery(query_grupos, this);
 		m_CBGrupo.ResetContent(false);
 		m_CBGrupo.EnableWindow(false);
+		m_pGruposCorrespondencia.DeleteAll();
 
 		CQuery query("grupo_correspondencia");
 
 		query+="id";
 		query+="nombre";
+		query+="descripcion";
 
 		CString temp;
 		temp.Format("contrato='%d' AND (estado IS NULL OR estado!=-1)", m_CBContrato.SelectedData);
@@ -597,7 +631,8 @@ void CCorrespondenciaDlg::OnCbnSelchangeCgrupo()
 		if(m_CBGrupo.SelectedIndex==-1) {
 			grupo=" AND grupo IS NULL";
 		} else {
-			grupo.Format(" AND grupo='%d'", m_CBGrupo.SelectedData);
+			CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBGrupo.SelectedData;
+			grupo.Format(" AND grupo='%d'", info->GetData());
 		}
 
 		if(m_bEnviada)

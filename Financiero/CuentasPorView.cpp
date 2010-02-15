@@ -13,6 +13,7 @@
 # define ID_BCANCELAR				3002
 # define ID_BESPACIO				3003
 # define ID_BVER					3004
+# define ID_BCCONTRATOS				3005
 // CCuentasPorView
 
 IMPLEMENT_DYNCREATE(CCuentasPorView, CConectorFormView)
@@ -21,6 +22,7 @@ CCuentasPorView::CCuentasPorView()
 	: CConectorFormView(CCuentasPorView::IDD)
 {
 	m_dwSelectedItem=0;
+	m_CBContratos=NULL;
 }
 
 CCuentasPorView::~CCuentasPorView()
@@ -53,6 +55,10 @@ BEGIN_MESSAGE_MAP(CCuentasPorView, CConectorFormView)
 	ON_COMMAND(2000, OnVer)
 	ON_WM_SIZE()
 	ON_MESSAGE(WM_CHANGEFACTURAS, OnChangeFacturas)
+	ON_WM_TIMER()
+	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
+	ON_CBN_KILLFOCUS(ID_BCCONTRATOS, OnCbContratosKillFocus)
+	ON_COMMAND(ID_BCCONTRATOS, OnCbContratosKillFocus)
 END_MESSAGE_MAP()
 
 
@@ -156,6 +162,11 @@ void CCuentasPorView::OnInitialUpdate()
 	pPanelAlmacen->Add(new CMFCRibbonButton(ID_BBUSCAR, "Buscar", 8));
 	pPanelAlmacen->Add(new CMFCRibbonButton(ID_BCANCELAR, "Cancelar", 15));
 
+	pPanelAlmacen= pCategory->AddPanel("Contrato");
+	pPanelAlmacen->Add(new CMFCRibbonLabel("Contrato"));
+	m_CBContratos= new CMFCRibbonComboBox(ID_BCCONTRATOS, true);
+	pPanelAlmacen->Add(m_CBContratos);
+
 	m_TLResultados.InsertColumn("Tipo", TLF_DEFAULT_LEFT, 100);
 	m_TLResultados.InsertColumn("Contrato", TLF_DEFAULT_LEFT, 100);
 	m_TLResultados.InsertColumn("Concepto", TLF_DEFAULT_LEFT, 100);
@@ -172,11 +183,28 @@ void CCuentasPorView::OnInitialUpdate()
 	m_TLResultados.SetCustomSort();
 	m_TLResultados.SetSortColumn(6, true);
 
-	OnColumnClick( NULL, NULL);
+	OnUpdateContratos(0,0);
+	// OnColumnClick( NULL, NULL);
+}
+
+LRESULT CCuentasPorView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
+
+	m_CBContratos->RemoveAllItems();
+	m_CBContratos->AddItem("Oficina Central");
+
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+	return 0;
 }
 
 void CCuentasPorView::OnDestroy()
 {
+	KillTimer(1);
+	if(m_CBContratos)
+		AfxGetApp()->WriteProfileInt("cuentaspor", "contrato", m_CBContratos->GetItemData(m_CBContratos->GetCurSel()));
 	CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
 	if(::IsWindow(main->m_wndRibbonBar)) {
 		for(int i=0; i<main->m_wndRibbonBar.GetCategoryCount(); i++) {
@@ -199,7 +227,9 @@ LRESULT CCuentasPorView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 	CMySQLMessage query(lParam);
 	switch(wParam) {
 		case QUERY_RESULT:
-			if(query.GetID()==query_cuentas) {
+			if(query.GetID()==query_contratos) {
+				m_CBContratos->AddItem(query["codigo"], atoi(query["id"]));
+			} else if(query.GetID()==query_cuentas) {
 
 				CMyTime fecha(query["vencimiento"]);
 				HTREELISTITEM item= NULL;
@@ -246,6 +276,16 @@ LRESULT CCuentasPorView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			if(query.GetID()==query_cuentas) {
 				m_TLResultados.SetMessageLista("No se encontraron cuentas.");
 				m_TLResultados.AutosizeColumns();
+				if(m_TLResultados.GetColumnWidth(1)>200)
+					m_TLResultados.SetColumnWidth(1, 200);
+				if(m_TLResultados.GetColumnWidth(2)>200)
+					m_TLResultados.SetColumnWidth(2, 200);
+				if(m_TLResultados.GetColumnWidth(3)>200)
+					m_TLResultados.SetColumnWidth(3, 200);
+			} else if(query.GetID()==query_contratos) {
+				m_CBContratos->AddItem("(Todos)", -1);
+				m_CBContratos->SelectItem((DWORD_PTR)AfxGetApp()->GetProfileInt("cuentaspor", "contrato", -1));
+				OnColumnClick( NULL, NULL);
 			}
 			break;
 	}
@@ -346,6 +386,12 @@ void CCuentasPorView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResult) {
 			m_TLResultados.SetColumnText(3, "Recibido/Enviado");
 			m_TLResultados.InsertColumn("Tipo",TLF_DEFAULT_LEFT, 100);*/
 			break;
+	}
+	if(!m_CBContratos || m_CBContratos->GetItemData(m_CBContratos->GetCurSel())!=-1) {
+
+		CString temp;
+		temp.Format(" AND cuenta.contrato='%d'", m_CBContratos ? m_CBContratos->GetItemData(m_CBContratos->GetCurSel()) : 0);
+		toda+=temp;
 	}
 	if(!m_EBuscar->GetEditText().IsEmpty()) {
 		toda+=" AND (cuenta.concepto LIKE '%" + m_EBuscar->GetEditText() + "%' ";
@@ -566,33 +612,7 @@ void CCuentasPorView::OnSize(UINT nType, int cx, int cy)
 
 void CCuentasPorView::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView)
 {
-	CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
-
-	bool recal= main->m_wndRibbonBar.HideAllContextCategories();
-	CWnd *mdi;
-	for(mdi= AfxGetMainWnd()->GetTopWindow() ; mdi; mdi= mdi->GetNextWindow()) {
-		char wndClass[32];
-		::GetClassName(*mdi, wndClass, 32);
-		if (strncmp(wndClass, "MDIClient", 32) == 0) 
-			break;
-	}
-	if(mdi) {
-		mdi= mdi->GetTopWindow();
-		if( mdi&& mdi->IsKindOf(RUNTIME_CLASS(CMDIChildWnd))) {
-
-			CView *view= ((CMDIChildWnd *) mdi)->GetActiveView();
-			if(view==this) {
-				main->m_wndRibbonBar.ShowContextCategories(ID_CUENTASPORPAGAR_TOOLBAR);
-				if(main->m_wndRibbonBar.GetHideFlags()==0)
-					main->m_wndRibbonBar.ActivateContextCategory(ID_CUENTASPORPAGAR_TOOLBAR);
-				recal=true;
-			}
-		}
-	}
-	if(recal) {
-		main->m_wndRibbonBar.RecalcLayout();
-		main->m_wndRibbonBar.RedrawWindow();
-	}
+	SetTimer(1, 100, NULL);
 	CConectorFormView::OnActivateView(bActivate, pActivateView, pDeactiveView);
 }
 
@@ -602,4 +622,49 @@ LRESULT CCuentasPorView::OnChangeFacturas(WPARAM wParam, LPARAM lParam) {
 		OnColumnClick( NULL, NULL);
 	}
 	return 0;
+}
+
+void CCuentasPorView::OnTimer(UINT_PTR nIDEvent)
+{
+	if(nIDEvent==1) {
+		
+		KillTimer(nIDEvent);
+		CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
+
+		bool recal= main->m_wndRibbonBar.HideAllContextCategories();
+		CWnd *mdi;
+		for(mdi= AfxGetMainWnd()->GetTopWindow() ; mdi; mdi= mdi->GetNextWindow()) {
+			char wndClass[32];
+			::GetClassName(*mdi, wndClass, 32);
+			if (strncmp(wndClass, "MDIClient", 32) == 0) 
+				break;
+		}
+		if(mdi) {
+			mdi= mdi->GetTopWindow();
+			if( mdi&& mdi->IsKindOf(RUNTIME_CLASS(CMDIChildWnd))) {
+
+				CView *view= ((CMDIChildWnd *) mdi)->GetActiveView();
+				if(view==this) {
+					main->m_wndRibbonBar.ShowContextCategories(ID_CUENTASPORPAGAR_TOOLBAR);
+					if(main->m_wndRibbonBar.GetHideFlags()==0)
+						main->m_wndRibbonBar.ActivateContextCategory(ID_CUENTASPORPAGAR_TOOLBAR);
+					recal=true;
+				}
+			}
+		}
+		if(recal) {
+			main->m_wndRibbonBar.RecalcLayout();
+			main->m_wndRibbonBar.RedrawWindow();
+		}
+	}
+	CConectorFormView::OnTimer(nIDEvent);
+}
+
+void CCuentasPorView::OnCbContratosKillFocus() {
+
+	if(m_CBContratos && m_CBContratos->GetCurSel()==-1) {
+		SetError("Por favor seleccione un contrato valido.", NULL, 2);
+	} else {
+		OnColumnClick(NULL, NULL);
+	}
 }

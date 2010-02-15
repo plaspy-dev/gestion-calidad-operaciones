@@ -210,7 +210,7 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ETotal.Number= query["total"];
 				m_EObservaciones.Text= query["observaciones"];
 				m_DTVencimiento.SetTime(CMyTime(query["vencimiento"]));
-				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));			
 
 				m_LCConcepto.Mensaje="Cargando conceptos";
 
@@ -235,6 +235,7 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				int pos= m_LCConcepto.AddItem(query["concepto"]);
 				m_LCConcepto.SetItemText(pos, 1, CEditFloat::GetFormatNumber(query["valor"]));
 				m_LCConcepto.SetItemData(pos, atoi(query["id"]));
+
 			} else if(query.GetID()==query_contratos) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
 			} else if(query.GetID()==query_cliente) {
@@ -247,6 +248,7 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			if(query.GetID()==query_conceptos) {
 				m_LCConcepto.AutoSizeColumns();
 				m_LCConcepto.Mensaje="No hay conceptos";
+				OnEnChangeEretencion();
 			}
 			break;
 	}
@@ -539,8 +541,21 @@ void CFacturaView::OnPrepareToPrint() {
 	}
 	
 	m_pHtmlPrint["$iva"]=m_EIVA.Text;
-	m_pHtmlPrint["$total"]=m_ETotal.Text;
-	temp= CNumberClass::ToLetras(atof(m_ETotal.Number));
+	double total= atof(m_ESubtotal.Number);
+	total+=atof(m_EIVA.Number);
+	// quitamos las amortizaciones
+	for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {
+		double numero=atof(CEditFloat::GetNormal(m_LCConcepto.GetItemText(i, 1)));
+		if(numero<0)
+			total+=numero;
+	}
+	m_pHtmlPrint["$subtotal"]=CEditFloat::GetFormatNumber(total);
+	total-=atof(m_ERetencion.Number);
+
+	m_pHtmlPrint["$total"]=CEditFloat::GetFormatNumber(total);
+	m_pHtmlPrint["$retencion"]=m_ERetencion.Text;
+	m_pHtmlPrint["$porcentajeretencion"]=atof(m_ESubtotal.Text) ? CEditFloat::GetFormatNumber(atof(m_ERetencion.Text)*100/atof(m_ESubtotal.Text)) : "0";
+	temp= CNumberClass::ToLetras(total);
 	temp.MakeUpper();
 	m_pHtmlPrint["$valorletras"]= temp;
 

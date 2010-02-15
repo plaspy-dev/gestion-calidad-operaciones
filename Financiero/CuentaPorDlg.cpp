@@ -478,20 +478,31 @@ void CCuentaPorDlg::OnPrepareToPrint(int pos) {
 	m_pHtmlPrint["$concepto"]=m_EConcepto.Text;
 	m_pHtmlPrint["$banco"]=m_LCPagos.GetItemText(pos, 2);
 	m_pHtmlPrint["$cheque"]=m_LCPagos.GetItemText(pos, 1);
+
+	double factoriva= atof(m_EValor.Number) ? atof(m_EIVA.Number)/atof(m_EValor.Number) : 0;
+	double factorretencion=atof(m_EValor.Number) ? atof(m_ERetencion.Number)/atof(m_EValor.Number) : 0;
+	double factorica=atof(m_EValor.Number) ? atof(m_EReteICA.Number)/atof(m_EValor.Number) : 0;
+	double factorreteiva=atof(m_EValor.Number) ? atof(m_EReteIVA.Number)/atof(m_EValor.Number) : 0;
+	double factortotal=1+factoriva-factorretencion-factorica-factorreteiva; // 1.algo
+
 	double valorbruto= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)));
+	double subtotal= valorbruto/factortotal;
+	m_pHtmlPrint["$subtotal"]= CEditFloat::GetFormatNumber(subtotal);
+
 	// + retefuente
-	valorbruto+= atof(m_ESaldo.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_ERetencion.Number)/atof(m_ESaldo.Number) : 0;
+	valorbruto+= atof(m_EValor.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_ERetencion.Number)/atof(m_EValor.Number) : 0;
 	// + reteica
-	valorbruto+=atof(m_ESaldo.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteICA.Number)/atof(m_ESaldo.Number) : 0;
+	valorbruto+=atof(m_EValor.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteICA.Number)/atof(m_EValor.Number) : 0;
 	// + reteiva
-	valorbruto+=atof(m_ESaldo.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteIVA.Number)/atof(m_ESaldo.Number) : 0;
+	valorbruto+=atof(m_EValor.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteIVA.Number)/atof(m_EValor.Number) : 0;
 
 	m_pHtmlPrint["$valorbruto"]= CEditFloat::GetFormatNumber(valorbruto);
+	
 
-	m_pHtmlPrint["$IVA"]=atof(m_ESaldo.Number) ? CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EIVA.Number)/atof(m_ESaldo.Number)) : "";
-	m_pHtmlPrint["$Retefuente"]=atof(m_ESaldo.Number) ? CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_ERetencion.Number)/atof(m_ESaldo.Number)) : "";
-	m_pHtmlPrint["$ReteICA"]=atof(m_ESaldo.Number) ? CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteICA.Number)/atof(m_ESaldo.Number)) : "";
-	m_pHtmlPrint["$ReteIVA"]=atof(m_ESaldo.Number) ? CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteIVA.Number)/atof(m_ESaldo.Number)) : "";
+	m_pHtmlPrint["$IVA"]=CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*factoriva/factortotal);
+	m_pHtmlPrint["$Retefuente"]= CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*factorretencion/factortotal);
+	m_pHtmlPrint["$ReteICA"]=CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*factorreteiva/factortotal);
+	m_pHtmlPrint["$ReteIVA"]=CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*factorreteiva/factortotal);
 }
 
 void CCuentaPorDlg::OnImprimir() {

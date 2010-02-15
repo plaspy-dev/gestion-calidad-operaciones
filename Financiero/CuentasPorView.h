@@ -11,11 +11,13 @@ protected:
 	virtual ~CCuentasPorView();
 	enum {
 		query_cuentas=1,
+		query_contratos,
 	};
 
 	CMFCRibbonEdit			*m_EBuscar;
 	CMFCRibbonButton		*m_BVer;
 	CMFCRibbonButton		*m_BNuevo;
+	CMFCRibbonComboBox		*m_CBContratos;
 
 public:
 	enum { IDD = IDD_CUENTASPORVIEW };
@@ -56,6 +58,10 @@ public:
 protected:
 	virtual void OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView);
 	LRESULT OnChangeFacturas(WPARAM wParam, LPARAM lParam);
+public:
+	afx_msg void OnTimer(UINT_PTR nIDEvent);
+	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
+	afx_msg void OnCbContratosKillFocus();
 };
 
 

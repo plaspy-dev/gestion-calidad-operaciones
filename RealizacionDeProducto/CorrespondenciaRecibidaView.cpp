@@ -77,6 +77,7 @@ BEGIN_MESSAGE_MAP(CCorrespondenciaRecibidaView, CConectorFormView)
 	ON_COMMAND(ID_BCCONTRATOSGRUPO, OnCbContratosGrupoKillFocus)
 	ON_COMMAND(ID_FILE_NEW, OnArchivoNuevo)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
+	ON_WM_TIMER()
 END_MESSAGE_MAP()
 
 
@@ -541,8 +542,8 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 					m_CBUsuarios->SelectItem((DWORD_PTR)AfxGetApp()->GetProfileInt("correspondencia", "usuario", m_pUsuario3->GetID()));
 				}
 			} else if(query.GetID()==query_contratos) {
-				m_CBContratos->SelectItem(m_CBContratos->AddItem("(Todos)", -1));
-				m_CBContratos->SelectItem((DWORD_PTR)AfxGetApp()->GetProfileInt("correspondencia", "contrato", 0));
+				m_CBContratos->AddItem("(Todos)", -1);
+				m_CBContratos->SelectItem((DWORD_PTR)AfxGetApp()->GetProfileInt("correspondencia", "contrato", -1));
 				UpdateGrupos();
 				m_szOldQuery="";
 				OnColumnClick( NULL, NULL);
@@ -804,38 +805,13 @@ void CCorrespondenciaRecibidaView::OnSize(UINT nType, int cx, int cy)
 
 void CCorrespondenciaRecibidaView::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView)
 {
-	CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
-
-	bool recal= main->m_wndRibbonBar.HideAllContextCategories();
-	CWnd *mdi;
-	for(mdi= AfxGetMainWnd()->GetTopWindow() ; mdi; mdi= mdi->GetNextWindow()) {
-		char wndClass[32];
-		::GetClassName(*mdi, wndClass, 32);
-		if (strncmp(wndClass, "MDIClient", 32) == 0) 
-			break;
-	}
-	if(mdi) {
-		mdi= mdi->GetTopWindow();
-		if( mdi&& mdi->IsKindOf(RUNTIME_CLASS(CMDIChildWnd))) {
-
-			CView *view= ((CMDIChildWnd *) mdi)->GetActiveView();
-			if(view==this) {
-				main->m_wndRibbonBar.ShowContextCategories(m_nToolBarID);
-				if(main->m_wndRibbonBar.GetHideFlags()==0)
-					main->m_wndRibbonBar.ActivateContextCategory(m_nToolBarID);
-				recal=true;
-			}
-		}
-	}
-	if(recal) {
-		main->m_wndRibbonBar.RecalcLayout();
-		main->m_wndRibbonBar.RedrawWindow();
-	}
+	SetTimer(1, 100, NULL);
 	CConectorFormView::OnActivateView(bActivate, pActivateView, pDeactiveView);
 }
 
 void CCorrespondenciaRecibidaView::OnDestroy()
 {
+	KillTimer(1);
 	if(m_CBUsuarios)
 		AfxGetApp()->WriteProfileInt("correspondencia", "usuario", m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel()));
 	if(m_CBContratos)
@@ -909,4 +885,40 @@ void CCorrespondenciaRecibidaView::OnUpdateSeleccionar(CCmdUI *pCmdUI) {
 void CCorrespondenciaRecibidaView::OnUpdateGrupo(CCmdUI *pCmdUI) {
 
 	pCmdUI->Enable(m_CBContratosGrupo && m_CBContratosGrupo->GetCount());
+}
+
+void CCorrespondenciaRecibidaView::OnTimer(UINT_PTR nIDEvent)
+{
+	if(nIDEvent==1) {
+
+		KillTimer(nIDEvent);
+		CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
+
+		bool recal= main->m_wndRibbonBar.HideAllContextCategories();
+		CWnd *mdi;
+		for(mdi= AfxGetMainWnd()->GetTopWindow() ; mdi; mdi= mdi->GetNextWindow()) {
+			char wndClass[32];
+			::GetClassName(*mdi, wndClass, 32);
+			if (strncmp(wndClass, "MDIClient", 32) == 0) 
+				break;
+		}
+		if(mdi) {
+			mdi= mdi->GetTopWindow();
+			if( mdi&& mdi->IsKindOf(RUNTIME_CLASS(CMDIChildWnd))) {
+
+				CView *view= ((CMDIChildWnd *) mdi)->GetActiveView();
+				if(view==this) {
+					main->m_wndRibbonBar.ShowContextCategories(m_nToolBarID);
+					if(main->m_wndRibbonBar.GetHideFlags()==0)
+						main->m_wndRibbonBar.ActivateContextCategory(m_nToolBarID);
+					recal=true;
+				}
+			}
+		}
+		if(recal) {
+			main->m_wndRibbonBar.RecalcLayout();
+			main->m_wndRibbonBar.RedrawWindow();
+		}
+	}
+	CConectorFormView::OnTimer(nIDEvent);
 }

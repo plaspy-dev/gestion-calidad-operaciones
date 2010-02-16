@@ -1,0 +1,29 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "PropuestasyLicitaciones", "PropuestasyLicitaciones.vcproj", "{9EB3873D-5F63-4F97-B0D6-FEAB73618B16}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2B80BD03-2A58-4900-A6DD-1DB4BC33252E} = {2B80BD03-2A58-4900-A6DD-1DB4BC33252E}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "comun", "..\comun\comun.vcproj", "{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9EB3873D-5F63-4F97-B0D6-FEAB73618B16}.Debug|Win32.ActiveCfg = Debug|Win32
+		{9EB3873D-5F63-4F97-B0D6-FEAB73618B16}.Debug|Win32.Build.0 = Debug|Win32
+		{9EB3873D-5F63-4F97-B0D6-FEAB73618B16}.Release|Win32.ActiveCfg = Release|Win32
+		{9EB3873D-5F63-4F97-B0D6-FEAB73618B16}.Release|Win32.Build.0 = Release|Win32
+		{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}.Debug|Win32.ActiveCfg = Debug|Win32
+		{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}.Debug|Win32.Build.0 = Debug|Win32
+		{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}.Release|Win32.ActiveCfg = Release|Win32
+		{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

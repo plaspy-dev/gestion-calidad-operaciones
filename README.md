@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2010-02-15 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2010-02-16 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -56,11 +56,11 @@ The 2010-02-15 snapshot contains the Win32 operator workspace. The navigator ope
 
 Download the [official MySQL 5.0.16 Win32 ZIP](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) and check its SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` with `Get-FileHash`. From `mysql-5.0.16-win32/`, copy `include/` into a new client SDK directory, then copy `lib/opt/libmysql.lib` and `lib/opt/libmysql.dll` alongside `include/`. Set `MySqlSdkDir` to that directory. Copy `libmysql.dll` alongside the program before running it.
 
-The exact Visual C++, MFC and database client versions are unknown for this snapshot.
+The exact Visual C++, MFC and database client versions are unknown for this snapshot. The `.vcproj` files declare format `9,00`. The `.sln` files declare format `10.00`.
 
 ### Getting started
 
-The cut retains project descriptors such as `Administrador/Administrador.sln`, `Template/Template.sln`, `appt/appt.sln`, `comun/comun.sln`. Open them with the Visual C++ toolset of the edition. A complete build requires the matching shared projects, MFC headers and data-access libraries.
+The cut retains project descriptors such as `Administrador/Administrador.sln`, `Administrador/Administrador.vcproj`, `Calidad/Calidad.sln`, `Calidad/Calidad.vcproj`, `CalidadComun/CalidadComun.sln`, `CalidadComun/CalidadComun.vcproj`. Open them with the Visual C++ toolset of the edition. A complete build requires the matching shared projects, MFC headers and data-access libraries.
 
 For any runtime check, configure an isolated database with fictional records and the database structure required by this edition.
 
@@ -136,7 +136,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2010-02-15 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2010-02-16 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -181,11 +181,11 @@ El corte del 2010-02-15 conserva el entorno Win32 del operador. El navegador abr
 
 Descarga el [ZIP oficial de MySQL 5.0.16 para Win32](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) y comprueba su SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` con `Get-FileHash`. Desde `mysql-5.0.16-win32/`, copia `include/` a una carpeta nueva para el SDK cliente. Copia `lib/opt/libmysql.lib` y `lib/opt/libmysql.dll` junto a `include/`. Indica esa carpeta en `MySqlSdkDir` y copia `libmysql.dll` junto al ejecutable antes de abrirlo.
 
-Las versiones exactas de Visual C++, MFC y el cliente de base de datos son desconocidas para este corte.
+Las versiones exactas de Visual C++, MFC y el cliente de base de datos son desconocidas para este corte. Los archivos `.vcproj` declaran el formato `9,00`. Las soluciones `.sln` declaran el formato `10.00`.
 
 ### Cómo empezar
 
-El corte conserva los descriptores `Administrador/Administrador.sln`, `Template/Template.sln`, `appt/appt.sln`, `comun/comun.sln`. Ábrelos con las herramientas de Visual C++ de la edición. La compilación completa requiere sus proyectos compartidos, las cabeceras MFC y las bibliotecas de acceso a datos.
+El corte conserva los descriptores `Administrador/Administrador.sln`, `Administrador/Administrador.vcproj`, `Calidad/Calidad.sln`, `Calidad/Calidad.vcproj`, `CalidadComun/CalidadComun.sln`, `CalidadComun/CalidadComun.vcproj`. Ábrelos con las herramientas de Visual C++ de la edición. La compilación completa requiere sus proyectos compartidos, las cabeceras MFC y las bibliotecas de acceso a datos.
 
 Para comprobar la ejecución, configura una base aislada con registros ficticios y la estructura que requiere esta edición.
 

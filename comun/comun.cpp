@@ -12,10 +12,10 @@
 // #import "C:\Archivos de programa\Microsoft Office\Office\mso9.dll" rename_namespace("Office"), named_guids
 using namespace Office;
 
-#import "C:\\Program Files (x86)\\Common Files\\microsoft shared\\VBA\\VBA6\\VBE6EXT.OLB"
+#import "C:\\Program Files\\Common Files\\microsoft shared\\VBA\\VBA6\\VBE6EXT.OLB"
 using namespace VBIDE;
 
-#import "C:\\Program Files (x86)\\Microsoft Office\\OFFICE12\\EXCEL.EXE" \
+#import "C:\\Program Files\\Microsoft Office\\OFFICE12\\EXCEL.EXE" \
 	rename( "DialogBox", "ExcelDialogBox" ) \
 	rename( "RGB", "ExcelRGB" ) \
 	rename( "CopyFile", "ExcelCopyFile" ) \

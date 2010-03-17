@@ -397,6 +397,8 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 
 				m_pConector->Query(presupuesto.GetSelect(temp), query_presupuesto , this);
 
+				m_LCCostosPrevios.DeleteAllItems();
+
 				CQuery costosprevios("costosprevios_factibilidad");
 
 				costosprevios+="id";
@@ -427,6 +429,7 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 
 				m_pConector->Query(recursos_humanos_factibilidad.GetSelect(temp), query_recursoshumanos , this);
 
+				m_LCVarios.DeleteAllItems();
 
 				CQuery varios("costos_varios_factibilidad");
 
@@ -657,6 +660,7 @@ void CFactibilidadYRevisionView::OnBnClickedBmenoscostosprevios()
 	}
 	OnEditLista(MAKEWPARAM(0, 0),m_LCPresupuesto.GetDlgCtrlID());
 	m_LCCostosPrevios.UpdateSize();
+	OnBnClickedBmenoscostosprevios();
 }
 
 void CFactibilidadYRevisionView::OnBnClickedBmascostosprevios()
@@ -728,6 +732,7 @@ void CFactibilidadYRevisionView::OnBnClickedBmenosvarios()
 	}
 	OnEditLista(MAKEWPARAM(0, 0),m_LCPresupuesto.GetDlgCtrlID());
 	m_LCVarios.UpdateSize();
+	OnBnClickedBmenosvarios();
 }
 
 void CFactibilidadYRevisionView::OnBnClickedBmasvarios()
@@ -985,7 +990,7 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLvarios(NMHDR *pNMHDR, LRESULT
 void CFactibilidadYRevisionView::OnLvnEndEditLabelLPresupuesto(NMHDR *pNMHDR, LRESULT *pResult) {
 
 	NMITEMACTIVATE *item= (NMITEMACTIVATE *)pNMHDR;
-	CString temp;
+	/*CString temp;
 	int col= item->iSubItem;
 	int row= item->iItem;
 	double valor;
@@ -1064,7 +1069,7 @@ void CFactibilidadYRevisionView::OnLvnEndEditLabelLPresupuesto(NMHDR *pNMHDR, LR
 	m_LCPresupuesto.SetItemText(20, 3, CEditFloat::GetFormatNumber(temp));
 
 	temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(3, 4)))-atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(13, 4)))-atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(18, 4))));
-	m_LCPresupuesto.SetItemText(21, 4, CEditFloat::GetFormatNumber(temp));
+	m_LCPresupuesto.SetItemText(21, 4, CEditFloat::GetFormatNumber(temp));*/
 
 	for(int i=0; i<m_LCCostosPrevios.GetItemCount(); i++) 
 		OnEditLista(MAKEWPARAM(0, i),m_LCCostosPrevios.GetDlgCtrlID());

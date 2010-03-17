@@ -1,12 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 10.00
 # Visual Studio 2008
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Gerencia", "Gerencia.vcproj", "{BBAA32F8-62B6-44BE-BEBA-F6035C587BFF}"
-	ProjectSection(ProjectDependencies) = postProject
-		{2B80BD03-2A58-4900-A6DD-1DB4BC33252E} = {2B80BD03-2A58-4900-A6DD-1DB4BC33252E}
-	EndProjectSection
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "comun", "..\comun\comun.vcproj", "{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "comun", "comun.vcproj", "{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -14,10 +9,6 @@ Global
 		Release|Win32 = Release|Win32
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{BBAA32F8-62B6-44BE-BEBA-F6035C587BFF}.Debug|Win32.ActiveCfg = Debug|Win32
-		{BBAA32F8-62B6-44BE-BEBA-F6035C587BFF}.Debug|Win32.Build.0 = Debug|Win32
-		{BBAA32F8-62B6-44BE-BEBA-F6035C587BFF}.Release|Win32.ActiveCfg = Release|Win32
-		{BBAA32F8-62B6-44BE-BEBA-F6035C587BFF}.Release|Win32.Build.0 = Release|Win32
 		{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}.Debug|Win32.ActiveCfg = Debug|Win32
 		{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}.Debug|Win32.Build.0 = Debug|Win32
 		{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}.Release|Win32.ActiveCfg = Release|Win32

@@ -165,7 +165,7 @@ void CPagoDlg::OnPrepareToPrint() {
 
 	m_pHtmlPrint["$IVA"]=CEditFloat::GetFormatNumber(atof(m_EValor.Number)*factoriva/factortotal);
 	m_pHtmlPrint["$Retefuente"]= CEditFloat::GetFormatNumber(atof(m_EValor.Number)*factorretencion/factortotal);
-	m_pHtmlPrint["$ReteICA"]=CEditFloat::GetFormatNumber(atof(m_EValor.Number)*factorreteiva/factortotal);
+	m_pHtmlPrint["$ReteICA"]=CEditFloat::GetFormatNumber(atof(m_EValor.Number)*factorica/factortotal);
 	m_pHtmlPrint["$ReteIVA"]=CEditFloat::GetFormatNumber(atof(m_EValor.Number)*factorreteiva/factortotal);
 }
 

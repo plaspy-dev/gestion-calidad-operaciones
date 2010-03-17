@@ -81,6 +81,7 @@ BEGIN_MESSAGE_MAP(CIndicadoresDeGestionView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
+	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
 END_MESSAGE_MAP()
 
 
@@ -147,16 +148,23 @@ void CIndicadoresDeGestionView::OnInitialUpdate()
 
 	m_LCDefiniciones.AutoSizeColumns();
 	m_LCDefiniciones.Mensaje="No hay objetivos";
-
-	m_CBContrato.AddString("Oficina central");
-	CQuery contratos("contratos");
-	contratos["id"]="contratos.id";
-	contratos["codigo"]="CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
-	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
-											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+	OnUpdateContratos(0,0);
 
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
+}
+
+LRESULT CIndicadoresDeGestionView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
+
+	m_CBContrato.ResetContent(false);
+	m_CBContrato.AddString("Oficina central");
+
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+	return 0;
 }
 
 void CIndicadoresDeGestionView::OnCbnKillfocusCcontrato()

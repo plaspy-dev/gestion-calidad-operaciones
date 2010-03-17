@@ -21,6 +21,9 @@
 # include "AccionesPreventivasGerenciaView.h"
 # include "ActaComiteGerenciaView.h"
 # include "IndicadoresDeGestionGerenciaView.h"
+# include "AccionesPreventivasCalidadView.h"
+# include "ActaComiteCalidadView.h"
+# include "IndicadoresDeGestionCalidadView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -127,6 +130,9 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	(*funciones).Add("AccionesPreventivasGerenciaView");
 	(*funciones).Add("ActaComiteGerenciaView");
 	(*funciones).Add("IndicadoresDeGestionGerenciaView");
+	(*funciones).Add("AccionesPreventivasCalidadView");
+	(*funciones).Add("ActaComiteCalidadView");
+	(*funciones).Add("IndicadoresDeGestionCalidadView");
 	return 1;
 }
 
@@ -452,6 +458,60 @@ __declspec(dllexport) CMultiDocTemplateXP *IndicadoresDeGestionGerenciaView(CStr
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Indicadores de gestión";
 	*parent= "Gerencia";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *AccionesPreventivasCalidadView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CAccionesPreventivasCalidadView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CAccionesPreventivasCalidadView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Acciones preventivas y correctivas";
+	*parent= "Calidad";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *ActaComiteCalidadView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CActaComiteCalidadView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CActaComiteCalidadView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Acta de comité";
+	*parent= "Calidad";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *IndicadoresDeGestionCalidadView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CIndicadoresDeGestionCalidadView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CIndicadoresDeGestionCalidadView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Indicadores de gestión";
+	*parent= "Calidad";
 	return pDocTemplate;
 }
 

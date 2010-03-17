@@ -201,6 +201,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\EncuestaDeSatisfaccionDelClienteView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\InformeAuditoriaCalidad.cpp"
 				>
 			</File>
@@ -260,6 +264,10 @@
 			</File>
 			<File
 				RelativePath=".\EncuentaSatisfaccionAuditadoView.h"
+				>
+			</File>
+			<File
+				RelativePath=".\EncuestaDeSatisfaccionDelClienteView.h"
 				>
 			</File>
 			<File

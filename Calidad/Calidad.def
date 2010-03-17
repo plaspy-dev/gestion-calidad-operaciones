@@ -11,6 +11,7 @@ ProgramaDeAuditoriaView	@4
 ListaVerificacionAuditoriaView	@5
 InformeAuditoriaCalidad		@6
 EncuentaSatisfaccionAuditadoView	@7
+EncuestaDeSatisfaccionDelClienteView	@8
 
 
 ; Explicit exports can go here

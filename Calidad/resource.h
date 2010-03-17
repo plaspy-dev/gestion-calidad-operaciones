@@ -44,10 +44,19 @@
 #define IDD_AUDITORIAINTERNAVIEW        7102
 #define IDD_ITINERARIODLG               9000
 #define IDD_PROGRAMADEAUDITORIAVIEW     9001
+#define IDC_EENCUESTADOR                9001
 #define IDD_PROGRAMAAUDITORIADLG        9002
+#define IDC_EENTIDAD                    9002
 #define IDD_LISTAVERIFICACIONAUDITORIAVIEW 9003
+#define IDC_EFUNCIONARIO                9003
 #define IDD_INFORMEAUDITORIACALIDAD     9004
 #define IDD_ENCUENTASATISFACCIONAUDITADOVIEW 9005
+#define IDD_ENCUESTADESATISFACCIONDELCLIENTEVIEW 9006
+#define IDC_EDEBIILDADES                9007
+#define IDC_ESUGERENCIAS                9008
+#define IDC_LASPECTOS                   9009
+#define IDC_BFILTRAR                    9014
+#define IDC_BUTTON6                     9015
 
 // Next default values for new objects
 // 
@@ -55,7 +64,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        9003
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         9000
-#define _APS_NEXT_SYMED_VALUE           9000
+#define _APS_NEXT_CONTROL_VALUE         9016
+#define _APS_NEXT_SYMED_VALUE           9007
 #endif
 #endif

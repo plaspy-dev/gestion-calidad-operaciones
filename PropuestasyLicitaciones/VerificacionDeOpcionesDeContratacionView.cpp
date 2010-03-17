@@ -57,6 +57,9 @@ void CVerificacionDeOpcionesDeContratacionView::DoDataExchange(CDataExchange* pD
 	DDX_Control(pDX, IDC_SVERIFICACION, m_SVerificaciones);
 	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
 	DDX_Control(pDX, IDC_BIR, m_BIr);
+	DDX_Control(pDX, IDC_SARCHIVO, m_SArchivo);
+	DDX_Control(pDX, IDC_BEXAMINAR, m_BExaminar);
+	DDX_Control(pDX, IDC_BELIMINAR, m_BEliminar);
 }
 
 BEGIN_MESSAGE_MAP(CVerificacionDeOpcionesDeContratacionView, CConectorFormView)
@@ -112,6 +115,9 @@ BEGIN_MESSAGE_MAP(CVerificacionDeOpcionesDeContratacionView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
+	ON_BN_CLICKED(IDC_SARCHIVO, &CVerificacionDeOpcionesDeContratacionView::OnBnClickedSarchivo)
+	ON_BN_CLICKED(IDC_BEXAMINAR, &CVerificacionDeOpcionesDeContratacionView::OnBnClickedBexaminar)
+	ON_BN_CLICKED(IDC_BELIMINAR, &CVerificacionDeOpcionesDeContratacionView::OnBnClickedBeliminar)
 END_MESSAGE_MAP()
 
 // CVerificacionDeOpcionesDeContratacionView diagnostics
@@ -184,6 +190,8 @@ void CVerificacionDeOpcionesDeContratacionView::OnInitialUpdate()
 	m_LCExperiencia.Init();
 	m_LCPersonal.Init();
 
+	m_SArchivo.m_bDefaultClickProcess=true;
+
 	CQuery query("shared");
 	query+="id";
 	query+="nombre";
@@ -219,6 +227,11 @@ void CVerificacionDeOpcionesDeContratacionView::Clean() {
 	m_EKResidual.Text="";
 	m_EKResidualARQ.Text="";
 	m_EObservaciones.Text="";
+
+	m_pArchivos.Clean();
+	m_SArchivo.SetWindowText("");
+	m_SArchivo.SetURL("");
+	m_BEliminar.EnableWindow(false);
 }
 
 LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -254,7 +267,7 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 				fechas+="etapa";
 				fechas+="fecha";
 				m_LCFechas.Mensaje="Cargando fechas";
-				m_pConector->Query(fechas.GetSelect(temp), query_fechas, this);
+				m_pConector->Query(fechas.GetSelect("verificacion=" + temp), query_fechas, this);
 
 				CQuery rup("rup_verifiacion_opciones_contratacion");
 				rup+="id";
@@ -262,7 +275,7 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 				rup+="especialidad";
 				rup+="cumple";
 				m_LCRUP.Mensaje="Cargando incripciones";
-				m_pConector->Query(rup.GetSelect(temp), query_rup, this);
+				m_pConector->Query(rup.GetSelect("verificacion=" + temp), query_rup, this);
 
 				CQuery indices("indices_verifiacion_opciones_contratacion");
 				indices+="id";
@@ -270,7 +283,7 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 				indices+="valor";
 				indices+="estados";
 				m_LCIndices.Mensaje="Cargando indices";
-				m_pConector->Query(indices.GetSelect(temp), query_indices, this);
+				m_pConector->Query(indices.GetSelect("verificacion=" + temp), query_indices, this);
 
 				CQuery experiencia("experiencia_verifiacion_opciones_contratacion");
 				experiencia+="id";
@@ -278,7 +291,7 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 				experiencia+="cumple";
 				experiencia+="observaciones";
 				m_LCExperiencia.Mensaje="Cargando experiencia";
-				m_pConector->Query(experiencia.GetSelect(temp), query_experiencia, this);
+				m_pConector->Query(experiencia.GetSelect("verificacion=" + temp), query_experiencia, this);
 
 				CQuery personal("personal_verifiacion_opciones_contratacion");
 				personal+="id";
@@ -287,7 +300,12 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 				personal+="nombre";
 				personal+="observaciones";
 				m_LCPersonal.Mensaje="Cargando personal";
-				m_pConector->Query(personal.GetSelect(temp), query_personal, this);
+				m_pConector->Query(personal.GetSelect("verificacion=" + temp), query_personal, this);
+
+				CQuery archivo("documento_verificacion_opciones_contratacion");
+				archivo+="id";
+				archivo+="nombre";
+				m_pConector->Query(archivo.GetSelect("verificacion='" + m_szCurrentID + "'"), query_documentacion, this);
 
 				SetModificacion(m_szCurrentID);
 			} else if(query.GetID()==query_fechas) {
@@ -320,7 +338,20 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 				m_LCPersonal.SetItemText(pos, 2, query["nombre"]);
 				m_LCPersonal.SetItemText(pos, 3, query["observaciones"]);
 				m_LCPersonal.SetItemData(pos, atoi(query["id"]));
-			}
+			} else if(query.GetID()==query_archivo) {
+				m_pArchivos.SetFile(query.GetBinaryData());
+				AfxGetApp()->EndWaitCursor();
+				if(m_pArchivos.HasFile())
+					OnBnClickedSarchivo();
+			} else if(query.GetID()==query_documentacion) {
+
+				m_pArchivos.SetID(atoi(query["id"]));
+				m_pArchivos.m_szArchivo= query["nombre"];
+
+				m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
+				m_SArchivo.SetURL("");
+				m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
+			} 
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_fechas) {
@@ -742,6 +773,19 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedOk()
 		}
 	}
 
+	CQuery archivo("documento_verificacion_opciones_contratacion");
+	archivo["nombre"]= m_pArchivos.m_szArchivo;
+	if(m_pArchivos.HasFile())
+		archivo.SetBinario("archivo", *m_pArchivos.GetArchivo());
+
+	if(m_pArchivos.GetID()) {
+		temp.Format("id='%d'", m_pArchivos.GetID());
+		m_pConector->Query(archivo.GetUpdate(temp));
+	} else {
+		archivo["verificacion"]=m_szCurrentID;
+		m_pConector->Query(archivo.GetInsert());
+	}
+
 	OnBnClickedCancel();
 }
 
@@ -883,4 +927,47 @@ void CVerificacionDeOpcionesDeContratacionView::OnEndPrinting(CDC* pDC, CPrintIn
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
+}
+
+void CVerificacionDeOpcionesDeContratacionView::OnBnClickedSarchivo()
+{
+	if(m_pArchivos.GetID() && !m_pArchivos.m_szArchivo.IsEmpty() && !m_pArchivos.HasFile() ) { // cargamos el archivo de la base de datos
+
+		AfxGetApp()->BeginWaitCursor();
+		CString temp;
+		temp.Format("SELECT archivo FROM documento_verificacion_opciones_contratacion WHERE id='%d'", m_pArchivos.GetID());
+		m_pConector->QueryBinary(temp, query_archivo, this);
+		return;
+	}
+	if(!m_pArchivos.HasFile())
+		return;
+
+	CWaitCursor wait;
+	CString archivo= CImport::GetTemporalPath(m_pArchivos.m_szArchivo);
+	if(m_pArchivos.SaveFile(archivo))
+		ShellExecute(NULL, "open", archivo, NULL,NULL,SW_SHOWNORMAL);
+}
+
+void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBexaminar()
+{
+	CFileDialog dlg(true);
+	if(dlg.DoModal()==IDOK) {
+		if(!m_pArchivos.SetFile(dlg.GetPathName())) {
+			AfxMessageBox("No se puede tener acceso al archivo '" + dlg.GetPathName() + "'.\nCompruebe que el archivo no este siendo usado por otra aplicación.", MB_ICONERROR);
+			return;
+		}
+		m_pArchivos.m_szArchivo= dlg.GetFileName();
+		m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
+		m_SArchivo.SetURL("");
+		m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
+	}
+}
+
+void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBeliminar()
+{
+	m_pArchivos.m_szArchivo="";
+	m_pArchivos.GetArchivo()->RemoveAll();
+	m_SArchivo.SetWindowText("");
+	m_SArchivo.SetURL("");
+	m_BEliminar.EnableWindow(false);
 }

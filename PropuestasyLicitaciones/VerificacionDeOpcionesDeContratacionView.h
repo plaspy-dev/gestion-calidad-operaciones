@@ -2,7 +2,7 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 
 // CVerificacionDeOpcionesDeContratacionView form view
 
@@ -22,6 +22,8 @@ class CVerificacionDeOpcionesDeContratacionView : public CConectorFormView
 		query_indices,
 		query_experiencia,
 		query_personal,
+		query_archivo,
+		query_documentacion,
 	};
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
@@ -118,6 +120,13 @@ protected:
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
 	CButton m_BIr;
+	CArchivosID	m_pArchivos;
+	CHyperLink m_SArchivo;
+	CButton m_BExaminar;
+	CButton m_BEliminar;
+	afx_msg void OnBnClickedSarchivo();
+	afx_msg void OnBnClickedBexaminar();
+	afx_msg void OnBnClickedBeliminar();
 };
 
 

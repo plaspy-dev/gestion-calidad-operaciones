@@ -23,8 +23,10 @@ IndicadoresDeGestionRecursosHumanosView	@16
 AccionesPreventivasGerenciaView	@17
 ActaComiteGerenciaView	@18
 IndicadoresDeGestionGerenciaView	@19
-
+AccionesPreventivasCalidadView		@20
+ActaComiteCalidadView				@21
+IndicadoresDeGestionCalidadView		@22
 
 ; Explicit exports can go here
-DllRegisterServer   @20 PRIVATE
-DllUnregisterServer	@21 PRIVATE
+DllRegisterServer   @30 PRIVATE
+DllUnregisterServer	@31 PRIVATE

@@ -383,6 +383,11 @@ void CActaComiteView::Clean() {
 	m_EPreventivas.Text="";
 	tiempo.m_status=COleDateTime::error;
 	m_DTProxima.SetTime(tiempo);
+
+	m_pArchivos.Clean();
+	m_SArchivo.SetWindowText("");
+	m_SArchivo.SetURL("");
+	m_BEliminar.EnableWindow(false);
 }
 
 void CActaComiteView::OnBnClickedCancel()
@@ -432,7 +437,14 @@ void CActaComiteView::OnBnClickedOk()
 	if(m_szCurrentID.IsEmpty()) {
 		
 		CStringArray valores;
+		CString grupo;
+		if(m_CBGrupo.SelectedIndex==-1) {
+			grupo=" AND tipo IS NULL";
+		} else {
+			grupo.Format(" AND tipo='%d'", m_CBGrupo.SelectedData);
+		}		
 		temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM acta_comite_%s WHERE contrato='%d'", m_szProceso, m_CBContrato.SelectedData);
+		temp+=grupo;
 		if(m_pConector->Find(temp, this, &valores)<1) {
 			SetErrorEx(NULL, "Error obteniendo el consecutivo", 3, "actacomite");
 			return;
@@ -524,7 +536,7 @@ void CActaComiteView::OnEnKillfocusEnumero()
 	if(temp.IsEmpty() || (temp==m_szOldNumero && m_dwOldContrato==m_CBContrato.SelectedData && m_dwOldGrupo==m_CBGrupo.SelectedData )|| m_CBContrato.SelectedIndex==-1) 
 		return;
 	m_szOldNumero=temp;
-	m_dwOldGrupo= m_CBGrupo.SelectedData;
+	m_dwOldGrupo= m_CBGrupo.SelectedIndex==-1 ? 0 : m_CBGrupo.SelectedData;
 	Clean();
 	CQuery query("acta_comite_" + m_szProceso);
 
@@ -548,6 +560,7 @@ void CActaComiteView::OnEnKillfocusEnumero()
 	temp.Format("consecutivo='" + temp + "' AND contrato='%d'", m_CBContrato.SelectedData); // este es el consecutivo
 	temp+=grupo;
 	m_pConector->Query(query.GetSelect(temp), query_acta, this);
+	TRACE(query.GetSelect(temp) + "\n");
 }
 
 void CActaComiteView::OnNMRClickLparticipantes(NMHDR *pNMHDR, LRESULT *pResult)

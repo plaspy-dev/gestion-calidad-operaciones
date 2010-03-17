@@ -16,6 +16,8 @@
 #define IDC_DFECHA                      1046
 #define IDC_LDOCUMENTOS                 1048
 #define IDC_CCONTRATO                   1056
+#define IDC_BEXAMINAR                   1073
+#define IDC_BELIMINAR                   1074
 #define IDC_DDESDE                      1077
 #define IDC_DHASTA                      1078
 #define IDC_LEVALUACION                 1083

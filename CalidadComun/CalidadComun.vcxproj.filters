@@ -1,0 +1,223 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Source Files\Acciones preventivas">
+      <UniqueIdentifier>{a63e63f9-a927-4cfd-bb56-ce4def9d14f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Acta de comite">
+      <UniqueIdentifier>{c6611031-5ccb-40d6-be18-8f9b33d7ab6d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\indicadores de gestion">
+      <UniqueIdentifier>{141361fa-f9fa-4134-b33e-d94998df51e1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Header Files\Acciones preventivas">
+      <UniqueIdentifier>{ae7526b7-83ec-4795-af20-85a8cb05adf4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Acta de comite">
+      <UniqueIdentifier>{bd508a87-4cd5-49cc-bc64-7356fba1c4b6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\indicadores de gestion">
+      <UniqueIdentifier>{a2227a26-1eab-4f06-afe9-2159da4dd39f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav</Extensions>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="CalidadComun.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="EditarAgendaDlg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesCorrectivasPreventivasView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasCalidadView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasComprasYServiciosView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasFinanciero.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasGerenciaView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasPropuestasYLicitacionesView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasRealizacionDeProductoView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="AccionesPreventivasRecursosHumanosView.cpp">
+      <Filter>Source Files\Acciones preventivas</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComiteCalidadView.cpp">
+      <Filter>Source Files\Acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComiteComprasView.cpp">
+      <Filter>Source Files\Acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComiteFinancieroView.cpp">
+      <Filter>Source Files\Acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComiteGerenciaView.cpp">
+      <Filter>Source Files\Acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComitePropuestasView.cpp">
+      <Filter>Source Files\Acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComiteRealizacionView.cpp">
+      <Filter>Source Files\Acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComiteRecursosHumanosView.cpp">
+      <Filter>Source Files\Acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="ActaComiteView.cpp">
+      <Filter>Source Files\Acta de comite</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionCalidadView.cpp">
+      <Filter>Source Files\indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionComprasView.cpp">
+      <Filter>Source Files\indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionFinancieroView.cpp">
+      <Filter>Source Files\indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionGerenciaView.cpp">
+      <Filter>Source Files\indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionPropuestasView.cpp">
+      <Filter>Source Files\indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionRealizacionView.cpp">
+      <Filter>Source Files\indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionRecursosHumanosView.cpp">
+      <Filter>Source Files\indicadores de gestion</Filter>
+    </ClCompile>
+    <ClCompile Include="IndicadoresDeGestionView.cpp">
+      <Filter>Source Files\indicadores de gestion</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="CalidadComun.def">
+      <Filter>Source Files</Filter>
+    </None>
+    <None Include="res\CalidadComun.rc2">
+      <Filter>Resource Files</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="CalidadComun.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EditarAgendaDlg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesCorrectivasPreventivasView.h">
+      <Filter>Header Files\Acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasCalidadView.h">
+      <Filter>Header Files\Acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasComprasYServiciosView.h">
+      <Filter>Header Files\Acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasFinanciero.h">
+      <Filter>Header Files\Acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasGerenciaView.h">
+      <Filter>Header Files\Acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasPropuestasYLicitacionesView.h">
+      <Filter>Header Files\Acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasRealizacionDeProductoView.h">
+      <Filter>Header Files\Acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="AccionesPreventivasRecursosHumanosView.h">
+      <Filter>Header Files\Acciones preventivas</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComiteCalidadView.h">
+      <Filter>Header Files\Acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComiteComprasView.h">
+      <Filter>Header Files\Acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComiteFinancieroView.h">
+      <Filter>Header Files\Acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComiteGerenciaView.h">
+      <Filter>Header Files\Acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComitePropuestasView.h">
+      <Filter>Header Files\Acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComiteRealizacionView.h">
+      <Filter>Header Files\Acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComiteRecursosHumanosView.h">
+      <Filter>Header Files\Acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="ActaComiteView.h">
+      <Filter>Header Files\Acta de comite</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionCalidadView.h">
+      <Filter>Header Files\indicadores de gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionComprasView.h">
+      <Filter>Header Files\indicadores de gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionFinancieroView.h">
+      <Filter>Header Files\indicadores de gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionGerenciaView.h">
+      <Filter>Header Files\indicadores de gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionPropuestasView.h">
+      <Filter>Header Files\indicadores de gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionRealizacionView.h">
+      <Filter>Header Files\indicadores de gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionRecursosHumanosView.h">
+      <Filter>Header Files\indicadores de gestion</Filter>
+    </ClInclude>
+    <ClInclude Include="IndicadoresDeGestionView.h">
+      <Filter>Header Files\indicadores de gestion</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="CalidadComun.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="ReadMe.txt" />
+  </ItemGroup>
+</Project>

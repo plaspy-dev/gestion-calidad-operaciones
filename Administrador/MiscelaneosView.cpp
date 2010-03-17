@@ -113,6 +113,7 @@ void CMiscelaneosView::OnInitialUpdate()
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Tipo estudios"), 26);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Clausulas contrato consultoria"), 27);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Costos varios"), 28);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Aspectos evaluación clientes"), 29);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");

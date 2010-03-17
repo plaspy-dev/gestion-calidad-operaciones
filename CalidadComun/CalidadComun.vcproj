@@ -224,6 +224,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\AccionesPreventivasCalidadView.cpp"
+					>
+				</File>
+				<File
 					RelativePath=".\AccionesPreventivasComprasYServiciosView.cpp"
 					>
 				</File>
@@ -251,6 +255,10 @@
 			<Filter
 				Name="Acta de comite"
 				>
+				<File
+					RelativePath=".\ActaComiteCalidadView.cpp"
+					>
+				</File>
 				<File
 					RelativePath=".\ActaComiteComprasView.cpp"
 					>
@@ -283,6 +291,10 @@
 			<Filter
 				Name="indicadores de gestion"
 				>
+				<File
+					RelativePath=".\IndicadoresDeGestionCalidadView.cpp"
+					>
+				</File>
 				<File
 					RelativePath=".\IndicadoresDeGestionComprasView.cpp"
 					>
@@ -346,6 +358,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\AccionesPreventivasCalidadView.h"
+					>
+				</File>
+				<File
 					RelativePath=".\AccionesPreventivasComprasYServiciosView.h"
 					>
 				</File>
@@ -373,6 +389,10 @@
 			<Filter
 				Name="Acta de comite"
 				>
+				<File
+					RelativePath=".\ActaComiteCalidadView.h"
+					>
+				</File>
 				<File
 					RelativePath=".\ActaComiteComprasView.h"
 					>
@@ -405,6 +425,10 @@
 			<Filter
 				Name="indicadores de gestion"
 				>
+				<File
+					RelativePath=".\IndicadoresDeGestionCalidadView.h"
+					>
+				</File>
 				<File
 					RelativePath=".\IndicadoresDeGestionComprasView.h"
 					>

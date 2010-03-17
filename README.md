@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2010-02-16 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2010-03-17 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -60,7 +60,7 @@ The exact Visual C++, MFC and database client versions are unknown for this snap
 
 ### Getting started
 
-The cut retains project descriptors such as `Administrador/Administrador.sln`, `Administrador/Administrador.vcproj`, `Calidad/Calidad.sln`, `Calidad/Calidad.vcproj`, `CalidadComun/CalidadComun.sln`, `CalidadComun/CalidadComun.vcproj`. Open them with the Visual C++ toolset of the edition. A complete build requires the matching shared projects, MFC headers and data-access libraries.
+The cut retains project descriptors such as `Administrador/Administrador.sln`, `CalidadComun/CalidadComun.vcproj`, `Template/Template.sln`, `appt/appt.sln`, `comun/comun.sln`. Open them with the Visual C++ toolset of the edition. A complete build requires the matching shared projects, MFC headers and data-access libraries.
 
 For any runtime check, configure an isolated database with fictional records and the database structure required by this edition.
 
@@ -119,13 +119,13 @@ docker compose -f demo/compose.yaml up -d --wait
 
 Stop the test at the end with `docker compose -f demo/compose.yaml down --volumes`.
 
-### Windows build inputs
+### Verified local build
 
-The reconstructed build reads the VBA, Microsoft Office and Excel type libraries
-from a compatible 32-bit Office installation. The converted project points to
-the local Office installation. Separate Office interop translation units adjust
-the archived include paths. The corresponding original sources keep their bytes.
-The fictional test covers sign-in and the main window.
+This edition restores the Win32 solution and its archived libraries. The
+converted application metadata project uses explicit export aliases for MSVC.
+The original project definition and source files remain alongside the conversion.
+The Release trial confirms the fictional MySQL sign-in and the main window.
+The add-in installer and its workflows require a separate Windows trial.
 
 ## Español
 
@@ -136,7 +136,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2010-02-16 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2010-03-17 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -185,7 +185,7 @@ Las versiones exactas de Visual C++, MFC y el cliente de base de datos son desco
 
 ### Cómo empezar
 
-El corte conserva los descriptores `Administrador/Administrador.sln`, `Administrador/Administrador.vcproj`, `Calidad/Calidad.sln`, `Calidad/Calidad.vcproj`, `CalidadComun/CalidadComun.sln`, `CalidadComun/CalidadComun.vcproj`. Ábrelos con las herramientas de Visual C++ de la edición. La compilación completa requiere sus proyectos compartidos, las cabeceras MFC y las bibliotecas de acceso a datos.
+El corte conserva los descriptores `Administrador/Administrador.sln`, `CalidadComun/CalidadComun.vcproj`, `Template/Template.sln`, `appt/appt.sln`, `comun/comun.sln`. Ábrelos con las herramientas de Visual C++ de la edición. La compilación completa requiere sus proyectos compartidos, las cabeceras MFC y las bibliotecas de acceso a datos.
 
 Para comprobar la ejecución, configura una base aislada con registros ficticios y la estructura que requiere esta edición.
 
@@ -242,12 +242,10 @@ docker compose -f demo/compose.yaml up -d --wait
 
 Al terminar, retira la base ficticia con `docker compose -f demo/compose.yaml down --volumes`.
 
-La compilación reconstruida usa las bibliotecas de tipos de VBA, Microsoft
-Office y Excel de una instalación compatible de Office de 32 bits. El proyecto
-convertido apunta a la instalación local. Su unidad de interoperabilidad
-ajusta las rutas archivadas. Los fuentes correspondientes conservan sus bytes originales.
-La prueba con datos ficticios cubre el ingreso y la ventana principal.
+### Compilación local verificada
 
-### Insumos de compilación en Windows
-
-La compilación reconstruida lee las bibliotecas de tipos de VBA, Microsoft Office y Excel de una instalación de Office de 32 bits compatible. El proyecto convertido apunta a la instalación local de Office. Las unidades separadas de interoperabilidad ajustan las rutas de inclusión archivadas. Las fuentes originales correspondientes conservan sus bytes. La prueba ficticia comprueba el ingreso y la ventana principal.
+Esta edición recupera la solución Win32 y sus bibliotecas archivadas. El proyecto
+convertido de metadatos usa alias explícitos de exportación para MSVC. El proyecto
+original y sus fuentes acompañan a la conversión. La prueba de Release confirma
+el ingreso en MySQL ficticio y la ventana principal. La instalación y el recorrido
+de los complementos requieren una prueba aparte en Windows.

@@ -125,6 +125,7 @@
     <ClCompile Include="AuditoriaInternaView.cpp" />
     <ClCompile Include="Calidad.cpp" />
     <ClCompile Include="EncuentaSatisfaccionAuditadoView.cpp" />
+    <ClCompile Include="EncuestaDeSatisfaccionDelClienteView.cpp" />
     <ClCompile Include="InformeAuditoriaCalidad.cpp" />
     <ClCompile Include="ItinerarioDlg.cpp" />
     <ClCompile Include="ListaVerificacionAuditoriaView.cpp" />
@@ -144,6 +145,7 @@
     <ClInclude Include="AuditoriaInternaView.h" />
     <ClInclude Include="Calidad.h" />
     <ClInclude Include="EncuentaSatisfaccionAuditadoView.h" />
+    <ClInclude Include="EncuestaDeSatisfaccionDelClienteView.h" />
     <ClInclude Include="InformeAuditoriaCalidad.h" />
     <ClInclude Include="ItinerarioDlg.h" />
     <ClInclude Include="ListaVerificacionAuditoriaView.h" />

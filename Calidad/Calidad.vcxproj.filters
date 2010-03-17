@@ -24,6 +24,9 @@
     <ClCompile Include="EncuentaSatisfaccionAuditadoView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="EncuestaDeSatisfaccionDelClienteView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="InformeAuditoriaCalidad.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -62,6 +65,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="EncuentaSatisfaccionAuditadoView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EncuestaDeSatisfaccionDelClienteView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="InformeAuditoriaCalidad.h">

@@ -36,6 +36,9 @@ void CControlyEficaciaCapacitacionesView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 	DDX_Control(pDX, IDC_BIR, m_BIr);
+	DDX_Control(pDX, IDC_SARCHIVOLINK, m_SArchivo);
+	DDX_Control(pDX, IDC_BEXAMINAR, m_BExaminar);
+	DDX_Control(pDX, IDC_BELIMINAR, m_BEliminar);
 }
 
 BEGIN_MESSAGE_MAP(CControlyEficaciaCapacitacionesView, CConectorFormView)
@@ -66,6 +69,9 @@ BEGIN_MESSAGE_MAP(CControlyEficaciaCapacitacionesView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
+	ON_BN_CLICKED(IDC_SARCHIVOLINK, &CControlyEficaciaCapacitacionesView::OnBnClickedSarchivo)
+	ON_BN_CLICKED(IDC_BEXAMINAR, &CControlyEficaciaCapacitacionesView::OnBnClickedBexaminar)
+	ON_BN_CLICKED(IDC_BELIMINAR, &CControlyEficaciaCapacitacionesView::OnBnClickedBeliminar)
 END_MESSAGE_MAP()
 
 
@@ -106,6 +112,7 @@ void CControlyEficaciaCapacitacionesView::OnInitialUpdate()
 	m_LCAsistentes.SetImageList(&m_imageList2, LVSIL_SMALL);
 	m_LCAsistentes.AutoSizeColumns();
 	m_LCAsistentes.Init();
+	m_SArchivo.m_bDefaultClickProcess=true;
 
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancelar();
@@ -184,6 +191,21 @@ void CControlyEficaciaCapacitacionesView::OnBnClickedAceptar()
 			m_pConector->Query(asistentes.GetInsert());
 		}
 	}
+
+	CQuery archivo("documento_capacitacion");
+	archivo["nombre"]= m_pArchivos.m_szArchivo;
+	if(m_pArchivos.HasFile())
+		archivo.SetBinario("archivo", *m_pArchivos.GetArchivo());
+
+	CString temp;
+	if(m_pArchivos.GetID()) {
+		temp.Format("id='%d'", m_pArchivos.GetID());
+		m_pConector->Query(archivo.GetUpdate(temp));
+	} else {
+		archivo["capacitacion"]=m_szCurrentID;
+		m_pConector->Query(archivo.GetInsert());
+	}
+
 	OnBnClickedCancelar();
 }
 
@@ -206,6 +228,11 @@ void CControlyEficaciaCapacitacionesView::Clean() {
 	m_EPersonal.Text="";
 	m_EEficacia.Text="";
 	m_LCAsistentes.DeleteAllItems();
+
+	m_pArchivos.Clean();
+	m_SArchivo.SetWindowText("");
+	m_SArchivo.SetURL("");
+	m_BEliminar.EnableWindow(false);
 }
 
 LRESULT CControlyEficaciaCapacitacionesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -234,12 +261,31 @@ LRESULT CControlyEficaciaCapacitacionesView::OnMySQLMessage(WPARAM wParam, LPARA
 				asistentes+="cargo";
 
 				m_pConector->Query(asistentes.GetSelect("capacitacion='" + m_szCurrentID + "'"), query_asistentes, this);
+
+				CQuery archivo("documento_capacitacion");
+				archivo+="id";
+				archivo+="nombre";
+				m_pConector->Query(archivo.GetSelect("capacitacion='" + m_szCurrentID + "'"), query_documentacion, this);
+
 				SetModificacion(m_szCurrentID);
 			} else if(query.GetID()==query_asistentes) {
 
 				int pos= m_LCAsistentes.AddItem(query["asistente"]);
 				m_LCAsistentes.SetItemText(pos, 1, query["cargo"]);
 				m_LCAsistentes.SetItemData(pos, atoi(query["id"]));
+			} else if(query.GetID()==query_archivo) {
+				m_pArchivos.SetFile(query.GetBinaryData());
+				AfxGetApp()->EndWaitCursor();
+				if(m_pArchivos.HasFile())
+					OnBnClickedSarchivo();
+			} else if(query.GetID()==query_documentacion) {
+
+				m_pArchivos.SetID(atoi(query["id"]));
+				m_pArchivos.m_szArchivo= query["nombre"];
+
+				m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
+				m_SArchivo.SetURL("");
+				m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
 			}
 			break;
 		case QUERY_END:
@@ -384,4 +430,47 @@ void CControlyEficaciaCapacitacionesView::OnEndPrinting(CDC* pDC, CPrintInfo* pI
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
+}
+
+void CControlyEficaciaCapacitacionesView::OnBnClickedSarchivo()
+{
+	if(m_pArchivos.GetID() && !m_pArchivos.m_szArchivo.IsEmpty() && !m_pArchivos.HasFile() ) { // cargamos el archivo de la base de datos
+
+		AfxGetApp()->BeginWaitCursor();
+		CString temp;
+		temp.Format("SELECT archivo FROM documento_capacitacion WHERE id='%d'", m_pArchivos.GetID());
+		m_pConector->QueryBinary(temp, query_archivo, this);
+		return;
+	}
+	if(!m_pArchivos.HasFile())
+		return;
+
+	CWaitCursor wait;
+	CString archivo= CImport::GetTemporalPath(m_pArchivos.m_szArchivo);
+	if(m_pArchivos.SaveFile(archivo))
+		ShellExecute(NULL, "open", archivo, NULL,NULL,SW_SHOWNORMAL);
+}
+
+void CControlyEficaciaCapacitacionesView::OnBnClickedBexaminar()
+{
+	CFileDialog dlg(true);
+	if(dlg.DoModal()==IDOK) {
+		if(!m_pArchivos.SetFile(dlg.GetPathName())) {
+			AfxMessageBox("No se puede tener acceso al archivo '" + dlg.GetPathName() + "'.\nCompruebe que el archivo no este siendo usado por otra aplicación.", MB_ICONERROR);
+			return;
+		}
+		m_pArchivos.m_szArchivo= dlg.GetFileName();
+		m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
+		m_SArchivo.SetURL("");
+		m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
+	}
+}
+
+void CControlyEficaciaCapacitacionesView::OnBnClickedBeliminar()
+{
+	m_pArchivos.m_szArchivo="";
+	m_pArchivos.GetArchivo()->RemoveAll();
+	m_SArchivo.SetWindowText("");
+	m_SArchivo.SetURL("");
+	m_BEliminar.EnableWindow(false);
 }

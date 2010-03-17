@@ -8,14 +8,14 @@
 
 #include "comun.h"
 # include "include/hpdf.h"
-#import "libid:2DF8D04C-5BFA-101B-BDE5-00AA0044DE52" rename_namespace("Office"), named_guids
+
+using namespace YExcel;
+// #import "libid:2DF8D04C-5BFA-101B-BDE5-00AA0044DE52" rename_namespace("Office"), named_guids
 // #import "C:\Archivos de programa\Microsoft Office\Office\mso9.dll" rename_namespace("Office"), named_guids
-using namespace Office;
-
-#import "C:\\Program Files\\Common Files\\microsoft shared\\VBA\\VBA6\\VBE6EXT.OLB"
-using namespace VBIDE;
-
-#import "C:\\Program Files\\Microsoft Office\\OFFICE12\\EXCEL.EXE" \
+// using namespace Office;
+// #import "C:\\Program Files\\Common Files\\microsoft shared\\VBA\\VBA6\\VBE6EXT.OLB"
+// using namespace VBIDE;
+// #import "C:\\Program Files\\Microsoft Office\\OFFICE12\\EXCEL.EXE" \
 	rename( "DialogBox", "ExcelDialogBox" ) \
 	rename( "RGB", "ExcelRGB" ) \
 	rename( "CopyFile", "ExcelCopyFile" ) \
@@ -93,8 +93,31 @@ void error_handler  (HPDF_STATUS   error_no,
 	TRACE("ERROR: error_no=%04X, detail_no=%u\n", (HPDF_UINT)error_no,(HPDF_UINT)detail_no);
 }
 
-# define DELTA	14
+# define DELTA	14.3
 # define TOP	100
+
+int CalcularLineas(HPDF_Page &page, CString &text, int &ancho) {
+
+	CString final= text;
+	const char *ptr= final;
+	int lineas =0;
+	int num_realizado= 0;
+	for(;;) {
+		HPDF_REAL rw=0;
+		int tmp_len = HPDF_Page_MeasureText(page, ptr, ancho, HPDF_TRUE, &rw);
+		if (tmp_len == 0) {
+			tmp_len= HPDF_Page_MeasureText(page, ptr, ancho, HPDF_FALSE, &rw);
+			text.Insert(num_realizado+tmp_len," ");
+			num_realizado++;
+		}
+		lineas++;
+		num_realizado+= tmp_len;
+		if (num_realizado>=text.GetLength())
+			break;
+		ptr+= tmp_len;
+	}
+	return lineas;
+}
 
 void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, CUIntArray *tamanos, const CString &text,int pos=0, HPDF_TextAlignment align= HPDF_TALIGN_LEFT) {
 	
@@ -133,16 +156,18 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, CU
 	}
 	final.right= final.left+tamanos->GetAt(pos);
 	HPDF_REAL tamano= HPDF_Page_TextWidth (page, text);
+	CString textofinal= text;
 	if(tamano>final.Width()) {
-		int cantidad=0;
-		if(final.Width()>0)
-			cantidad= (int)ceil(tamano/final.Width());
-		cantidad++;
-		// ASSERT(cantidad>1);
-		final.bottom= rect.bottom= rect.top-DELTA*cantidad;
+
+		int ancho=final.Width();
+		int cantidad= CalcularLineas(page, textofinal, ancho);
+		final.bottom= rect.top-DELTA*cantidad;
+		final.right= final.left+ancho;
+		if(rect.bottom>final.bottom)
+			rect.bottom=final.bottom;
 	}
 	HPDF_Page_SetFontAndSize (page, def_font, 12);
-	HPDF_Page_TextRect (page, final.left, final.top, final.right, final.bottom, text, align, NULL);
+	HPDF_Page_TextRect (page, final.left, final.top, final.right, final.bottom, textofinal, align, NULL); // ==HPDF_PAGE_INSUFFICIENT_SPACE
 }
 
 void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, int countmax, const CString &text,
@@ -186,6 +211,10 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, in
 			final.left+= tamanos->GetAt(i);
 		}
 		final.right= final.left+tamanos->GetAt(pos);
+		if(count==pos+1) {
+			for(int i=pos+1; i<tamanos->GetCount(); i++) 
+				final.right+=tamanos->GetAt(i);
+		}
 	} else {
 		if(count==countmax) {
 			int particion= rect.Width()/countmax;
@@ -201,10 +230,14 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, in
 	}
 
 	HPDF_REAL tamano= HPDF_Page_TextWidth (page, text);
+	CString textofinal= text;
 	if(tamano>final.Width()) {
-		int cantidad=(int)ceil(tamano/final.Width())+1;
-		ASSERT(cantidad>1);
-		final.bottom= rect.bottom= rect.top-DELTA*cantidad;
+		int ancho=final.Width();
+		int cantidad= CalcularLineas(page, textofinal, ancho);
+		final.bottom= rect.top-DELTA*cantidad;
+		final.right= final.left+ancho;
+		if(rect.bottom>final.bottom)
+			rect.bottom=final.bottom;
 	}
 
 	if(rect.bottom<50) { // nueva pagina
@@ -239,8 +272,6 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, in
 				break;
 			final.bottom= rctemp.bottom;
 			nInitialString=i;
-			// if(final.bottom+rc.Height()<m_rectBody.bottom)
-			//	i+=letrasporlinea; // aumentamos una linea
 		}
 
 		CString texto = text.Mid(0, nInitialString);
@@ -271,7 +302,7 @@ void DrawText(HPDF_Doc doc, HPDF_Font def_font, HPDF_Page &page, CRect &rect, in
 		return ;
 	}
 	HPDF_Page_SetFontAndSize (page, def_font, 12);
-	HPDF_Page_TextRect (page, final.left, final.top, final.right, final.bottom, text, align, NULL);
+	HPDF_Page_TextRect (page, final.left, final.top, final.right, final.bottom, textofinal, align, NULL);
 }
 
 CUIntArray *CalculateTamano(HPDF_Page page, CPtrArray *lista, HPDF_Font def_font, HPDF_Font bold_font, int maximo, int horizontales, CPtrArray *omitir) {
@@ -494,7 +525,6 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/, bool
 	HPDF_REAL tw;
 	HPDF_REAL height;
 	HPDF_REAL width;
-	HPDF_UINT i;
 	
 	pdf = HPDF_New (error_handler, NULL);
 	if (!pdf) {
@@ -681,30 +711,12 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/, bool
 bool SaveToExcel(CFormView *view, const CString &archivo, bool show/*=true*/, CPtrArray *omitir/*=NULL*/) {
 
 	CWaitCursor wait;
-
-	COleVariant
-		covTrue((short)TRUE),
-		covFalse((short)FALSE),
-		covOptional((long)DISP_E_PARAMNOTFOUND, VT_ERROR);
-
-	Excel::_ApplicationPtr pApplication;
-	Excel::WorkbooksPtr pWorkBooks=NULL;
-	Excel::_WorkbookPtr pBook=NULL;
-	Excel::_WorksheetPtr	pSheet=NULL;
-
-	if ( FAILED( pApplication.CreateInstance( _T("Excel.Application") ) ) )
-	{
-		AfxMessageBox( "No se puede iniciar Microsoft Excel.", MB_ICONERROR);
-		return false;
-	}
-
 	DeleteFile(archivo);
+	BasicExcel *pBasicExcel= new BasicExcel();
+	pBasicExcel->New(1);
+	pBasicExcel->RenameWorksheet("Sheet1", "Hoja1");
+	BasicExcelWorksheet* sheet = pBasicExcel->GetWorksheet("Hoja1");
 
-	pWorkBooks= pApplication->GetWorkbooks();
-	pBook= pWorkBooks->Add(); // uno nuevo
-
-	pSheet= pBook->Worksheets->Item[1]; // primera hoja
-	
 	CWnd *item;
 	CRect rect;
 	int horizontales;
@@ -742,8 +754,7 @@ bool SaveToExcel(CFormView *view, const CString &archivo, bool show/*=true*/, CP
 					itemheader.mask= HDI_TEXT;
 					itemheader.pszText= cadena;
 					header->GetItem(i, &itemheader);
-					pSheet->Range[(const char *)GetRange(pos, i)]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault]= itemheader.pszText;
-					pSheet->Range[(const char *)GetRange(pos, i)]->Font->Bold = VARIANT_TRUE;
+					sheet->Cell(pos, i)->Set(itemheader.pszText);
 				}
 				pos++;
 				for(int i=0; i<lista->GetItemCount() ;i++) {
@@ -753,23 +764,22 @@ bool SaveToExcel(CFormView *view, const CString &archivo, bool show/*=true*/, CP
 
 							CListCtrlXP *listxp= (CListCtrlXP*)lista;
 							if(listxp->GetColumnType(j)==CListCtrlXP::tipocol_double) {
-								pSheet->Range[(const char *)GetRange(pos, j)]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault]= atof(CEditFloat::GetNormal(lista->GetItemText(i, j)));
+								sheet->Cell(pos, j)->Set(atof(CEditFloat::GetNormal(lista->GetItemText(i, j))));
 								continue;
 							} else if(listxp->GetColumnType(j)==CListCtrlXP::tipocol_numero) {
-								pSheet->Range[(const char *)GetRange(pos, j)]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault]= atoi(lista->GetItemText(i, j));
+								sheet->Cell(pos, j)->Set(atof(lista->GetItemText(i, j)));
 								continue;
 							} else if(listxp->GetColumnType(j)==CListCtrlXP::tipocol_fechahora) {
 
 								CMyTime tiempo;
 								if(tiempo.ParseDateTime(lista->GetItemText(i, j)) && tiempo.EsValido()) {
 
-									pSheet->Range[(const char *)GetRange(pos, j)]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault]= tiempo.m_dt;
-									pSheet->Range[(const char *)GetRange(pos, j)]->NumberFormat ="dd/mm/yyyy";
+									sheet->Cell(pos, j)->Set(tiempo.GetFecha());
 									continue;
 								}
 							}
 						}
-						pSheet->Range[(const char *)GetRange(pos, j)]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault]= lista->GetItemText(i, j).GetString();
+						sheet->Cell(pos, j)->Set(lista->GetItemText(i, j).GetString());
 					}
 					pos++;
 				}
@@ -778,11 +788,11 @@ bool SaveToExcel(CFormView *view, const CString &archivo, bool show/*=true*/, CP
 				if(item->IsKindOf(RUNTIME_CLASS(CEdit))) { // buscamos si es numerico
 					if(item->GetRuntimeClass()==RUNTIME_CLASS(CEditFloat)) {
 						text= ((CEditFloat *)item)->Number;
-						pSheet->Range[(const char *)GetRange(pos, l)]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault] = atof(text);
+						sheet->Cell(pos, l)->Set(atof(text));
 						tipo= 2;
 					} else if(item->GetStyle()&ES_NUMBER) { // es un entero
 						item->GetWindowText(text);
-						pSheet->Range[(const char *)GetRange(pos, l)]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault] = (const char *)text;
+						sheet->Cell(pos, l)->Set((const char *)text);
 						tipo= 1;
 					}
 				}
@@ -794,18 +804,11 @@ bool SaveToExcel(CFormView *view, const CString &archivo, bool show/*=true*/, CP
 						if(!tiempo.EsValido()) {
 							text="";
 						} else {
-							pSheet->Range[(const char *)GetRange(pos, l)]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault] = tiempo.m_dt;
-							pSheet->Range[(const char *)GetRange(pos, l)]->NumberFormat = "dd/mm/yyyy";
+							sheet->Cell(pos, l)->Set(tiempo.GetFecha());
 						}
 					} else {
-						pSheet->Range[(const char *)GetRange(pos, l)]->Value[Excel::XlRangeValueDataType::xlRangeValueDefault] = (const char *)text;
+						sheet->Cell(pos, l)->Set((const char *)text);
 					}
-				}
-				TCHAR clase[MAX_PATH];
-				if(GetClassName(*item, clase, MAX_PATH)) {
-					CString szClase= clase;
-					if(szClase=="Static") 
-						pSheet->Range[(const char *)GetRange(pos, l)]->Font->Bold = VARIANT_TRUE;
 				}
 			}
 		}
@@ -815,17 +818,13 @@ bool SaveToExcel(CFormView *view, const CString &archivo, bool show/*=true*/, CP
 	}
 	delete pHorizontales;
 
-	COleVariant varchivo(archivo);
-	if(FAILED(pBook->SaveAs(varchivo, Excel::XlFileFormat::xlExcel8, covOptional, covOptional, covOptional, covOptional, Excel::XlSaveAsAccessMode::xlNoChange))) {
+	if(!pBasicExcel->SaveAs(archivo)) {
 
-		pBook->Close( VARIANT_FALSE );
-		pApplication->Quit( );
+		delete pBasicExcel;
 		AfxMessageBox("No se puede crear el archivo '" + archivo + "'.", MB_ICONERROR);
 		return false;
 	}
-	pBook->Close( VARIANT_FALSE );
-	pApplication->Quit();
-
+	delete pBasicExcel;
 	if(show && MyMessageBox("¿Desea ver el archivo '" + archivo + "'", MB_YESNOCANCEL | MB_ICONQUESTION, "verarchivo")==IDYES) {
 
 		ShellExecute(NULL, "open", archivo, NULL, NULL, SW_NORMAL);

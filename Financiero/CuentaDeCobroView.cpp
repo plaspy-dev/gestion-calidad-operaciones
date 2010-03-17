@@ -341,7 +341,6 @@ void CCuentaDeCobroView::OnBnClickedOk()
 	temp.Format("%d", m_CBContrato.SelectedData);
 	cuenta["contrato"]= temp;
 	cuenta["beneficiario"]= m_CBContrato.Text;
-	cuenta["factura"]= m_szCurrentID;
 	cuenta["valor"]= m_ESubtotal.Number;
 	cuenta["saldo"]= m_ETotal.Number;
 	m_DTFecha.GetTime(tiempo);
@@ -352,7 +351,7 @@ void CCuentaDeCobroView::OnBnClickedOk()
 	if(nueva) {
 
 		cuenta["concepto"]= "Cuenta de cobro " + m_ENumero.Text + " del contrato " + m_CBContrato.Text;
-		cuenta["tipo"]= "2";
+		cuenta["tipo"]= "1";
 		cuenta["cuentadecobro"]= m_szCurrentID;
 		m_pConector->Query(cuenta.GetInsert());
 	} else {

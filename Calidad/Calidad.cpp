@@ -9,6 +9,7 @@
 # include "ListaVerificacionAuditoriaView.h"
 # include "InformeAuditoriaCalidad.h"
 # include "EncuentaSatisfaccionAuditadoView.h"
+#include "EncuestaDeSatisfaccionDelClienteView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -103,6 +104,7 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	(*funciones).Add("ListaVerificacionAuditoriaView");
 	(*funciones).Add("InformeAuditoriaCalidad");
 	(*funciones).Add("EncuentaSatisfaccionAuditadoView");
+	(*funciones).Add("EncuestaDeSatisfaccionDelClienteView");
 	return 1;
 }
 
@@ -211,6 +213,24 @@ __declspec(dllexport) CMultiDocTemplateXP *EncuentaSatisfaccionAuditadoView(CStr
 		RUNTIME_CLASS(CEncuentaSatisfaccionAuditadoView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Encuesta de satisfacción del auditado";
+	*parent= "Calidad";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *EncuestaDeSatisfaccionDelClienteView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CEncuestaDeSatisfaccionDelClienteView"))
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CEncuestaDeSatisfaccionDelClienteView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Encuesta de satisfacción del cliente";
 	*parent= "Calidad";
 	return pDocTemplate;
 }

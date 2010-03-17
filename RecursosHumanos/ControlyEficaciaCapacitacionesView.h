@@ -2,8 +2,7 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
-
+# include "../comun/comun.h"
 
 // CControlyEficaciaCapacitacionesView form view
 
@@ -23,6 +22,8 @@ public:
 		query_capacitacion=1,
 		query_numero,
 		query_asistentes,
+		query_archivo,
+		query_documentacion,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -70,6 +71,14 @@ protected:
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
 	CButton m_BIr;
+
+	CArchivosID	m_pArchivos;
+	CHyperLink m_SArchivo;
+	CButton m_BExaminar;
+	CButton m_BEliminar;
+	afx_msg void OnBnClickedSarchivo();
+	afx_msg void OnBnClickedBexaminar();
+	afx_msg void OnBnClickedBeliminar();
 };
 
 

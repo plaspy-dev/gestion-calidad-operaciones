@@ -80,6 +80,7 @@ public:
 	afx_msg void OnCbnKillfocusCcontrato();
 	afx_msg void OnCbnKillfocusCproceso();
 	afx_msg void OnLvnKeydownLdefiniciones(NMHDR *pNMHDR, LRESULT *pResult);
+	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
 	void OnFileSave();
 	void OnUpdateFileSave(CCmdUI *pCmdUI);
 	void OnFileSaveAs(UINT id);

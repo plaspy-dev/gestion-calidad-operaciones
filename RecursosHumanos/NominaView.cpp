@@ -91,9 +91,9 @@ void CNominaView::OnInitialUpdate()
 	m_LCNomina.SetEdit(m_LCNomina.AddColumn("Retención en la fuente", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
 	m_LCNomina.SetEdit(m_LCNomina.AddColumn("Subsidio de transporte", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
 	m_LCNomina.SetEdit(m_LCNomina.AddColumn("Pensión", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
-	m_LCNomina.AddColumn("EPS", CListCtrlXP::tipocol_double);
-	m_LCNomina.AddColumn("Parafiscales", CListCtrlXP::tipocol_double);
-	m_LCNomina.AddColumn("ARP", CListCtrlXP::tipocol_double);
+	m_LCNomina.SetEdit(m_LCNomina.AddColumn("EPS", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
+	m_LCNomina.SetEdit(m_LCNomina.AddColumn("Parafiscales", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
+	m_LCNomina.SetEdit(m_LCNomina.AddColumn("ARP", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
 	m_LCNomina.SetEdit(m_LCNomina.AddColumn("Neto empleado", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
 	m_LCNomina.AddColumn("Neto empresa", CListCtrlXP::tipocol_double);
 	m_LCNomina.AddColumn("Reserva", CListCtrlXP::tipocol_double);
@@ -260,7 +260,7 @@ LRESULT CNominaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				NMITEMACTIVATE item;
 				item.iItem= i;
-				item.iSubItem= 0;
+				item.iSubItem= 1;
 				LRESULT result;
 				OnLvnEndEditLabelLNomina((NMHDR *)&item, &result);
 			}
@@ -303,40 +303,67 @@ void CNominaView::OnLvnEndEditLabelLNomina(NMHDR *pNMHDR, LRESULT *pResult) {
 	CString temp;
 
 	if(item->iItem!=-1) {
-		totalempresa= total= salario=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 1)));
-		total-=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 2)));
-		totalempresa+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 3)));
-		total+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 3)));
+		if(item->iSubItem==1) {
+			totalempresa= total= salario=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 1)));
+			total-=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 2)));
+			totalempresa+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 3)));
+			total+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 3)));
 
-		// pension
-		if(item->iSubItem!=4) {
+			// pension
 			total-=salario*4/100;
 			totalempresa+=salario*12/100;
 			m_LCNomina.SetItemText(item->iItem, 4, CEditFloat::GetFormatNumber(salario*16/100));
-		} else {
-			total-=atof( CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 4)));
-			totalempresa+= 3*atof( CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 4)));
+
+			// eps
+			total-=salario*4/100;
+			totalempresa+=salario*8.5/100;
+			m_LCNomina.SetItemText(item->iItem, 5, CEditFloat::GetFormatNumber(salario*12.5/100));
+
+			// Parafiscales
+			totalempresa+=salario*9/100;
+			m_LCNomina.SetItemText(item->iItem, 6, CEditFloat::GetFormatNumber(salario*9/100));
+
+			// ARP
+			totalempresa+=salario*0.522/100;
+			m_LCNomina.SetItemText(item->iItem, 7, CEditFloat::GetFormatNumber(salario*0.522/100));
+
+			// neto empleado
+			m_LCNomina.SetItemText(item->iItem, 8, CEditFloat::GetFormatNumber(total));
+			// neto empresa
+			totalempresa+=salario*21.83/100;
+			m_LCNomina.SetItemText(item->iItem, 9, CEditFloat::GetFormatNumber(totalempresa));
+			m_LCNomina.SetItemText(item->iItem, 10, CEditFloat::GetFormatNumber(salario*21.83/100));
+		} else if(item->iSubItem>1 && item->iSubItem<8) {
+
+			totalempresa= total= salario=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 1)));
+			total-=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 2)));
+			totalempresa+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 3)));
+			total+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 3)));
+
+			// pension
+			double porcentaje= atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 4)))/16;
+			total-=porcentaje*4;
+			totalempresa+=porcentaje*12;
+
+			// eps
+			porcentaje= atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 5)))/12.5;
+			total-=porcentaje*4;
+			totalempresa+=porcentaje*8.5;
+
+			// Parafiscales
+			totalempresa+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 6)));
+
+			// ARP
+			totalempresa+=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(item->iItem, 7)));
+
+			// neto empleado
+			m_LCNomina.SetItemText(item->iItem, 8, CEditFloat::GetFormatNumber(total));
+			// neto empresa
+			totalempresa+=salario*21.83/100;
+			m_LCNomina.SetItemText(item->iItem, 9, CEditFloat::GetFormatNumber(totalempresa));
+			m_LCNomina.SetItemText(item->iItem, 10, CEditFloat::GetFormatNumber(salario*21.83/100));
 		}
-
-		// eps
-		total-=salario*4/100;
-		totalempresa+=salario*8.5/100;
-		m_LCNomina.SetItemText(item->iItem, 5, CEditFloat::GetFormatNumber(salario*12.5/100));
-
-		// Parafiscales
-		totalempresa+=salario*9/100;
-		m_LCNomina.SetItemText(item->iItem, 6, CEditFloat::GetFormatNumber(salario*9/100));
-
-		// ARP
-		totalempresa+=salario*0.522/100;
-		m_LCNomina.SetItemText(item->iItem, 7, CEditFloat::GetFormatNumber(salario*0.522/100));
-
-		// neto empleado
-		m_LCNomina.SetItemText(item->iItem, 8, CEditFloat::GetFormatNumber(total));
-		// neto empresa
-		totalempresa+=salario*21.83/100;
-		m_LCNomina.SetItemText(item->iItem, 9, CEditFloat::GetFormatNumber(totalempresa));
-		m_LCNomina.SetItemText(item->iItem, 10, CEditFloat::GetFormatNumber(salario*21.83/100));
+				
 	}
 	*pResult=0;
 }
@@ -415,8 +442,6 @@ void CNominaView::OnPrepareToPrint() {
 
 	for(int i=0; i<m_LCNomina.GetItemCount(); i++) {
 
-		double salario=atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(i, 1)));
-
 		temp.Format("$nombre[%d]", i);
 		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 0);
 		temp.Format("$quincena[%d]", i);
@@ -428,12 +453,19 @@ void CNominaView::OnPrepareToPrint() {
 		temp.Format("$transporte[%d]", i);
 		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 3);
 		transporte+= atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(i, 3)));
+
+		// pension
 		temp.Format("$iss[%d]", i);
-		m_pHtmlPrint[temp]= CEditFloat::GetFormatNumber(salario*4/100);
-		pension+=salario*4/100;
-		temp.Format("$eps[%d]", i);
-		m_pHtmlPrint[temp]=CEditFloat::GetFormatNumber(salario*4/100);
-		eps+= salario*4/100;
+		double porcentaje= atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(i, 4)))/16;
+		pension+=porcentaje*4;
+		m_pHtmlPrint[temp]= CEditFloat::GetFormatNumber(porcentaje*4);
+		
+		// eps
+		temp.Format("$eps[%d]", i);		
+		porcentaje= atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(i, 5)))/12.5;
+		eps+=porcentaje*4;
+		m_pHtmlPrint[temp]=CEditFloat::GetFormatNumber(porcentaje*4);
+		
 		temp.Format("$neto[%d]", i);
 		m_pHtmlPrint[temp]=m_LCNomina.GetItemText(i, 8);
 		neto+= atof(CEditFloat::GetNormal(m_LCNomina.GetItemText(i, 8)));

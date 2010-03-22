@@ -136,6 +136,12 @@ The archived headers and binary pair retain their original bytes. Los encabezado
 | `vendor/src/JPrint/TextFile/TextFile.cpp` | TextFile.cpp | Johan Rosengren, Abstrakt Mekanik AB | Archived shared-library ZIP / Respaldo ZIP de las bibliotecas compartidas | Original credit in the source / Crédito original en el archivo | `b5bb84c12787b7d29ba1b6474c13344ab4f674cb534e31b3713458f514a60c45` |
 | `vendor/src/JPrint/UnitConversion.cpp` | UnitConversion.cpp | Johan Rosengren, Abstrakt Mekanik AB | Archived shared-library ZIP / Respaldo ZIP de las bibliotecas compartidas | Original credit in the source / Crédito original en el archivo | `8ffe3c6a43f5ee0fe6771964e313137514b0beb16f8b66993349db0ca13f07c0` |
 
+## Archived source credits / Créditos de fuentes archivadas
+
+| Path / Ruta | Component / Componente | Author / Autor | Source / Origen | Notice / Aviso | SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| `comun/MultilineList.cpp` | Multi-line list control / Control de lista de varias líneas | The authors credited in MultilineList.cpp / Autores acreditados en MultilineList.cpp | Archived Win32 source / Fuente Win32 de época, 2010-03-22 | Original source credits and terms / Créditos y condiciones originales del fuente | `d6f484623036058a8f58ab8b3de2ba30c36ada7e4156debec74ba9a088ccca57` |
+
 ## Additional source files / Archivos fuente adicionales
 
 | Component / Componente | Author / Autor | Origin / Origen | Notice / Aviso | Path / Ruta | SHA-256 |

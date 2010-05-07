@@ -188,8 +188,11 @@ LRESULT CFormadePagoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				int pos=-1;
 				CString factura= query["factura"];
+				TRACE("%s\n",query["factura"]);
 				for(int i=0; i<m_LCPagos.GetItemCount(); i++) {
-					if(m_LCPagos.GetItemText(pos, 8).IsEmpty() || m_LCPagos.GetItemText(pos, 8)==factura) {
+					TRACE("'- %d -> %s'\n",i, m_LCPagos.GetItemText(i, 10));
+					if(m_LCPagos.GetItemText(i, 10).IsEmpty() || m_LCPagos.GetItemText(i, 10)==factura) {
+						TRACE("'- %d -> %s -> %s'\n",i, m_LCPagos.GetItemText(i, 10), factura);
 						pos=i;
 						break;
 					}
@@ -204,7 +207,6 @@ LRESULT CFormadePagoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCPagos.SetItemText(pos, 7, radicacion.GetFecha());
 				m_LCPagos.SetItemText(pos, 8, CMyTime(query["fechapago"]).GetFecha()); // fecha de pago
 				m_LCPagos.SetItemText(pos, 10, query["factura"]);
-
 			} else if(query.GetID()==query_pagos) {
 
 				CMyTime facturacion(query["fecha_radicacion"]), radicacion(query["fecha"]);
@@ -307,7 +309,7 @@ void CFormadePagoView::OnBnClickedOk()
 		pagos["fecha_radicacion"]= tiempo.GetFormatoMysql();
 		pagos["desviacion_radicacion"]= m_LCPagos.GetItemText(i, 2);
 		pagos["valor_bruto"]= CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 3));
-		pagos["valor_neto"]= CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 4));		
+		pagos["valor_neto"]= CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 4));
 
 		if(m_LCPagos.GetItemData(i)) {
 

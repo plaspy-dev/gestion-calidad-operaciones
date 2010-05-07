@@ -130,6 +130,7 @@ void CIndicadoresDeGestionView::OnInitialUpdate()
 	m_CBProceso.AddString("Financiero");
 	m_CBProceso.AddString("Gestión de recursos humanos");
 	m_CBProceso.AddString("Gerencia");
+	m_CBProceso.AddString("Calidad");
 
 	m_LCDefiniciones.Init();
 	m_LCDefiniciones.AddColumn("Código", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
@@ -293,7 +294,7 @@ void CIndicadoresDeGestionView::OnBnClickedOk()
 		objetivos["responsables"]=m_LCDefiniciones.GetItemText(i, 12);
 
 		if(m_LCDefiniciones.GetItemData(i)) {
-			temp.Format("%d", m_LCDefiniciones.GetItemData(i));
+			temp.Format("id='%d'", m_LCDefiniciones.GetItemData(i));
 			m_pConector->Query(objetivos.GetUpdate(temp));
 		} else {
 			objetivos["indicador_gestion"]= m_szCurrentID;

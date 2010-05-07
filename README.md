@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2010-03-22 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2010-05-07 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -105,7 +105,7 @@ Use the commit history to compare this snapshot and the recovery notes with late
 
 ### Recovered Win32 build
 
-The reconstruction builds the original project descriptors with the matching Win32 conversions from the 2010-03-17 edition. Run the Release build in Visual Studio MSVC v145 with the Win32 MySQL 5.0.16 client SDK. The local test signed in with synthetic data and observed 3 application queries.
+The reconstruction builds the original project descriptors with the matching Win32 conversions from the 2010-03-17 edition. Run the Release build in Visual Studio MSVC v145 with the Win32 MySQL 5.0.16 client SDK. The local test signed in with synthetic data and observed 3 application queries. Restore the finance dialog header from the matching archive.
 
 ~~~~powershell
 MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Release /p:Platform=Win32 /p:MySqlSdkDir=C:\sdk\mysql-win32
@@ -120,7 +120,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2010-03-22 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2010-05-07 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -212,4 +212,4 @@ Consulta el historial de commits para comparar esta copia y sus notas de reconst
 
 ### Compilación Win32 recuperada
 
-La reconstrucción compila los descriptores originales con las conversiones Win32 correspondientes de la edición del 2010-03-17. Compila Release con Visual Studio MSVC v145 y el SDK cliente MySQL 5.0.16 Win32. La prueba inició sesión con datos ficticios y registró 3 consultas de la aplicación.
+La reconstrucción compila los descriptores originales con las conversiones Win32 correspondientes de la edición del 2010-03-17. Compila Release con Visual Studio MSVC v145 y el SDK cliente MySQL 5.0.16 Win32. La prueba inició sesión con datos ficticios y registró 3 consultas de la aplicación. Recupera del respaldo correspondiente la cabecera del diálogo de Finanzas.

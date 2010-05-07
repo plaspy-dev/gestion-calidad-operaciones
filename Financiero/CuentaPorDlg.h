@@ -16,6 +16,7 @@ class CCuentaPorDlg : public CDialog
 	CStringArray	m_saBancosID;
 	CConectorFormView	*m_pParent;
 	CHtmlPrint		m_pHtmlPrint;
+	double			m_dAmortizacion;
 
 	enum {
 		query_cuenta=1,

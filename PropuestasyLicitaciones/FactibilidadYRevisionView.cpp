@@ -216,7 +216,7 @@ void CFactibilidadYRevisionView::OnInitialUpdate()
 	m_LCAIU.AddColumn("No.");
 	m_LCAIU.AddColumn("Item");
 	m_LCAIU.AddColumn("Incidencia", CListCtrlXP::tipocol_double);
-	m_LCAIU.SetEdit(m_LCAIU.AddColumn("Cantidad", CListCtrlXP::tipocol_numero), CListCtrlXP::tipocol_numero);
+	m_LCAIU.AddColumn("Cantidad", CListCtrlXP::tipocol_numero);
 	m_LCAIU.SetEdit(m_LCAIU.AddColumn("Porcentaje", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
 	m_LCAIU.AddColumn("Total", CListCtrlXP::tipocol_double);
 	m_LCAIU.SetImageList(&m_imageList2,LVSIL_SMALL);
@@ -1265,10 +1265,19 @@ void CFactibilidadYRevisionView::UpdateTotal() {
 	
 	// utliidad
 	bool change=false;
+	TRACE("utilidad= %s\n", m_LCAIU.GetItemText(2, 6));
 	double utilidad= atof(CEditFloat::GetNormal(m_LCAIU.GetItemText(2, 6)))+chequeo;
 	double porcentaje= 0;
 	valor=atof(CEditFloat::GetNormal(m_LCPresupuesto.GetItemText(21, 4)));
-	if(valor)
+
+
+
+
+
+
+
+
+	/*if(valor)
 		porcentaje=utilidad*100/valor;
 	temp.Format("%lf", porcentaje);
 	if(m_LCAIU.GetItemText(2, 5)!= CEditFloat::GetFormatNumber(porcentaje)) {
@@ -1285,8 +1294,10 @@ void CFactibilidadYRevisionView::UpdateTotal() {
 	temp.Format("%lf", atof(CEditFloat::GetNormal(m_LCCostosPrevios.GetItemText(0, 7)))+ atof(CEditFloat::GetNormal(m_LCCostosPrevios.GetItemText(1, 7)))+atof(CEditFloat::GetNormal(m_LCCostosPrevios.GetItemText(5, 7)))+atof(CEditFloat::GetNormal(m_LCCostosPrevios.GetItemText(6, 7))));
 	m_LCResultados.SetItemText(7,2, CEditFloat::GetFormatNumber(temp));
 
+	TRACE("utilidad final= %s\n", m_LCAIU.GetItemText(2, 6));
+
 	if(change || (abs(chequeo)*100/utilidad)>0.02) 
-		OnEditLista(MAKEWPARAM(0, 2),m_LCAIU.GetDlgCtrlID());
+		OnEditLista(MAKEWPARAM(0, 2),m_LCAIU.GetDlgCtrlID());*/
 	referencia--;
 }
 

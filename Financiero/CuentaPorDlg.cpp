@@ -18,6 +18,7 @@ CCuentaPorDlg::CCuentaPorDlg(CConector *conector, CUsuario3 *usuario, CWnd* pPar
 	m_szID= id;
 	m_bCobrar=cobrar;
 	m_pUsuario3= usuario;
+	m_dAmortizacion=0;
 }
 
 CCuentaPorDlg::~CCuentaPorDlg()
@@ -114,6 +115,7 @@ BOOL CCuentaPorDlg::OnInitDialog()
 		query+="reteica";
 		query+="retefuente";
 		query+="fecha";
+		query+="amortizacion";
 		query+="vencimiento";
 
 		m_pConector->Query(query.GetSelect("id='" + m_szID + "'" ), query_cuenta, this);
@@ -267,6 +269,7 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EReteIVA.SetNumero(query["reteiva"]);
 				m_EReteICA.SetNumero(query["reteica"]);
 				m_ERetencion.SetNumero(query["retefuente"]);
+				m_dAmortizacion= atof(query["amortizacion"]);
 				CMyTime tiempo(query["fecha"]);
 				m_DTFecha.SetTime(tiempo);
 				tiempo.SetStringDateTime(query["vencimiento"]);
@@ -332,6 +335,7 @@ void CCuentaPorDlg::OnEnChangeEretencion()
 	valor-=atof(m_EReteICA.GetNumero());
 	valor-=atof(m_EReteIVA.GetNumero());
 	valor-=atof(m_ERetencion.GetNumero());
+	valor-=m_dAmortizacion;
 
 	for(int i=0; i<m_LCPagos.GetItemCount(); i++) 
 		valor-= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 4)));
@@ -509,6 +513,21 @@ void CCuentaPorDlg::OnImprimir() {
 
 	if(m_LCPagos.SelectedIndex==-1 || !m_LCPagos.GetItemData(m_LCPagos.SelectedIndex))
 		return;
+	m_pHtmlPrint.SetFooter(" ");
 	OnPrepareToPrint(m_LCPagos.SelectedIndex);
-	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath(m_bCobrar ? "impresion\\notadebito.html" : "impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());
+	if(m_bCobrar) {
+		m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\notadebito.html"));
+	} else {
+		// 1 copia del cheque
+		if(MessageBox("Por favor inserte el cheque en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
+			return;
+		m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\cheque.html"));
+		// 2 copias del mismo
+		if(MessageBox("Por favor inserte el comprobante de egreso en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
+			return;
+		m_pHtmlPrint.OnPrintDirect(this, CApplicacion::GetAppPath("impresion\\egreso.html"));
+		if(MessageBox("Por favor inserte la copia del comprobante de egreso en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
+			return;
+		m_pHtmlPrint.OnPrintDirect(this, CApplicacion::GetAppPath("impresion\\egreso.html"));
+	}
 }

@@ -647,7 +647,7 @@ bool SaveToPDF(CFormView *view, const CString &archivo, bool show/*=true*/, bool
 					HPDF_Page_BeginText (page);
 				}
 
-				DrawText(pdf,page, def_font, rect, 1, "", 1, 0);
+				DrawText(pdf,def_font,page, rect, 1, "", 1, 0);
 				delete tamanos;
 			} else {
 				int tipo=0;
@@ -857,8 +857,6 @@ BOOL SendEmailEx(HWND    hWnd,			// parent window, must not be NULL
 				 LPCTSTR lpszMessage,		// may be NULL
 				 LPCTSTR lpszAttachment)	// may be NULL
 {
-	TRACE(_T("in SendEmail\n"));
-
 	/*_ASSERTE(lpszTo && lpszTo[0] != _T('\0'));
 	if (lpszTo == NULL || lpszTo[0] == _T('\0'))
 		return FALSE;*/

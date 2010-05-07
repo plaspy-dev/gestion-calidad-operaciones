@@ -378,6 +378,8 @@ void CFacturaView::OnBnClickedOk()
 	cuenta["reteiva"]=m_ERenteIVA.Number;
 	cuenta["reteica"]=m_EReteICA.Number;
 	cuenta["retefuente"]=m_ERetencion.Number;
+	temp.Format("%lf", (atof(m_ESubtotal.Number)+atof(m_EIVA.Number)-atof(m_ERenteIVA.Number)-atof(m_EReteICA.Number)-atof(m_ERetencion.Number))-atof(m_ETotal.Number));
+	cuenta["amortizacion"]=temp;
 	m_DTFecha.GetTime(tiempo);
 	cuenta["fecha"]= tiempo.GetFormatoMysql();
 	m_DTVencimiento.GetTime(tiempo);

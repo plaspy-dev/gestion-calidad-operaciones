@@ -5,21 +5,11 @@
 # include <iofile/IOFile.h>
 #include <mapi.h>
 # include <math.h>
-
+# include "DlgUploadFile.h"
 #include "comun.h"
 # include "include/hpdf.h"
 
 using namespace YExcel;
-// #import "libid:2DF8D04C-5BFA-101B-BDE5-00AA0044DE52" rename_namespace("Office"), named_guids
-// #import "C:\Archivos de programa\Microsoft Office\Office\mso9.dll" rename_namespace("Office"), named_guids
-// using namespace Office;
-// #import "C:\\Program Files\\Common Files\\microsoft shared\\VBA\\VBA6\\VBE6EXT.OLB"
-// using namespace VBIDE;
-// #import "C:\\Program Files\\Microsoft Office\\OFFICE12\\EXCEL.EXE" \
-	rename( "DialogBox", "ExcelDialogBox" ) \
-	rename( "RGB", "ExcelRGB" ) \
-	rename( "CopyFile", "ExcelCopyFile" ) \
-	rename( "ReplaceText", "ExcelReplaceText" )
 
 
 #ifdef _DEBUG
@@ -1167,4 +1157,25 @@ HBITMAP GetIconoFiltro() {
 				LR_LOADMAP3DCOLORS);
 	}
 	return hBmp;
+}
+
+DWORD GetUploadDlg(CQuery *query,CArchivosID *archivo, const CString titulo,bool silent/*=false*/) {
+
+	CWnd *main= AfxGetMainWnd();
+	CConector *conector=NULL;
+	if(silent) {
+		conector= (CConector *)main->SendMessage(WM_QUERYCONECTOR);
+		ASSERT(conector);
+		conector->SetMainFrame(NULL);
+	}
+	AFX_MANAGE_STATE(AfxGetStaticModuleState());
+	CDlgUploadFile dlg;
+	dlg.m_pConector= (CConector *)main->SendMessage(WM_QUERYCONECTOR);
+	dlg.m_pArchivo= archivo;
+	dlg.m_pQuery= query;
+	dlg.m_szTitulo= titulo;
+	DWORD resultado= dlg.DoModal();
+	if(conector && silent) 
+		conector->SetMainFrame(main);
+	return resultado;
 }

@@ -9,6 +9,7 @@
 # include "CuentaDeCobroView.h"
 # include "RecibosDeCajaView.h"
 # include "FormadePagoView.h"
+# include "PrestacionDeServiciosView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -104,6 +105,7 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	(*funciones).Add("CuentaDeCobroView");
 	(*funciones).Add("RecibosDeCajaView");
 	(*funciones).Add("FormadePagoView");
+	(*funciones).Add("PrestacionDeServiciosView");
 	return 1;
 }
 
@@ -211,6 +213,24 @@ __declspec(dllexport) CMultiDocTemplateXP *FormadePagoView(CString *strLabel, co
 		RUNTIME_CLASS(CFormadePagoView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Forma de pago contratos";
+	*parent= "Financiero";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *PrestacionDeServiciosView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CPrestacionDeServiciosView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CPrestacionDeServiciosView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Prestación de servicios";
 	*parent= "Financiero";
 	return pDocTemplate;
 }

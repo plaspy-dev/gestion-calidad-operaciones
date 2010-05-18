@@ -21,10 +21,16 @@
     <ClCompile Include="comun.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="DlgUploadFile.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="FichaTecnicaDocumentoDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="FiltroDlg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="MultilineList.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="stdafx.cpp">
@@ -46,10 +52,16 @@
     <ClInclude Include="comun.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="DlgUploadFile.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="FichaTecnicaDocumentoDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="FiltroDlg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MultilineList.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Resource.h">

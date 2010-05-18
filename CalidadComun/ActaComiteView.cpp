@@ -516,15 +516,18 @@ void CActaComiteView::OnBnClickedOk()
 
 	CQuery archivo("documento_acta_comite_" + m_szProceso);
 	archivo["nombre"]= m_pArchivos.m_szArchivo;
-	if(m_pArchivos.HasFile())
-		archivo.SetBinario("archivo", *m_pArchivos.GetArchivo());
-
-	if(m_pArchivos.GetID()) {
-		temp.Format("id='%d'", m_pArchivos.GetID());
-		m_pConector->Query(archivo.GetUpdate(temp));
+	if(m_pArchivos.HasFile()) {
+		if(!m_pArchivos.GetID()) 
+			archivo["acta_comite"]=m_szCurrentID;
+		GetUploadDlg(&archivo, &m_pArchivos, "Subiendo " + m_pArchivos.m_szArchivo);
 	} else {
-		archivo["acta_comite"]=m_szCurrentID;
-		m_pConector->Query(archivo.GetInsert());
+		if(m_pArchivos.GetID()) {
+			temp.Format("id='%d'", m_pArchivos.GetID());
+			m_pConector->Query(archivo.GetUpdate(temp));
+		} else {
+			archivo["acta_comite"]=m_szCurrentID;
+			m_pConector->Query(archivo.GetInsert());
+		}
 	}
 
 	OnBnClickedCancel();

@@ -363,19 +363,19 @@ void COrdenDeCompraView::OnBnClickedOk()
 	CQuery archivo("orden_de_compra_archivo");
 
 	archivo["nombre"]= m_pArchivos.m_szArchivo;
-	if(m_pArchivos.HasFile()) {
-		archivo.SetBinario("archivo", *m_pArchivos.GetArchivo());
-	} else if(m_pArchivos.GetID() && m_pArchivos.m_szArchivo.IsEmpty()) {
-		archivo["archivo"]="";
+	if(m_pArchivos.HasFile()) 
+	{
+		if(!m_pArchivos.GetID())
+			archivo["orden_de_compra"]= m_szCurrentID;
+		GetUploadDlg(&archivo, &m_pArchivos, "Subiendo " + m_pArchivos.m_szArchivo);
+	} else {
+		if(m_pArchivos.GetID())
+			m_pConector->Query(archivo.GetUpdate("orden_de_compra='" + m_szCurrentID + "'"));
+		else {
+			archivo["orden_de_compra"]= m_szCurrentID;
+			m_pConector->Query(archivo.GetInsert());
+		}
 	}
-
-	if(m_pArchivos.GetID())
-		m_pConector->Query(archivo.GetUpdate("orden_de_compra='" + m_szCurrentID + "'"));
-	else {
-		archivo["orden_de_compra"]= m_szCurrentID;
-		m_pConector->Query(archivo.GetInsert());
-	}
-
 	OnBnClickedCancel();
 }
 

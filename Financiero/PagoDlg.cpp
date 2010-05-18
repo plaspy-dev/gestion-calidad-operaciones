@@ -172,7 +172,22 @@ void CPagoDlg::OnPrepareToPrint() {
 void CPagoDlg::OnBnClickedBimprimir()
 {
 	OnPrepareToPrint();
-	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath(m_bCobrar ? "impresion\\notadebito.html" : "impresion\\cheque.html"), m_pUsuario3 ? m_pUsuario3->GetNombreCompleto() : "");
+	m_pHtmlPrint.SetFooter(" ");
+	if(m_bCobrar) {
+		m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\notadebito.html"));
+	} else {
+		// 1 copia del cheque
+		if(MessageBox("Por favor inserte el cheque en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
+			return;
+		m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\cheque.html"));
+		// 2 copias del mismo
+		if(MessageBox("Por favor inserte el comprobante de egreso en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
+			return;
+		m_pHtmlPrint.OnPrintDirect(this, CApplicacion::GetAppPath("impresion\\egreso.html"));
+		if(MessageBox("Por favor inserte la copia del comprobante de egreso en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
+			return;
+		m_pHtmlPrint.OnPrintDirect(this, CApplicacion::GetAppPath("impresion\\egreso.html"));
+	}
 }
 
 void CPagoDlg::OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResult)

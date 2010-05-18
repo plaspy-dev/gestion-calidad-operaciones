@@ -28,6 +28,8 @@ public:
 		query_fuente,
 		query_accion,
 		query_acciones,
+		query_documentos,
+		query_file
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -50,7 +52,7 @@ public:
 	CEditXP m_EDescripcion;
 	CEditXP m_EAnalisis;
 	CEditXP m_ERealizadoPor;
-	CListCtrlXP m_LCPlanes;
+	CListCtrlSize m_LCPlanes;
 	CEditXP m_EPropuestoPor;
 	CButtonXP m_BMas;
 	CButtonXP m_BMenos;
@@ -81,6 +83,16 @@ protected:
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
 	CButton m_BIr;
+	CListCtrlXP m_LCDocumentos;
+	CButtonXP m_BMasDocumentos;
+	CButtonXP m_BMenosDocumentos;
+	afx_msg void OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnBnClickedBmasdocumentos();
+	afx_msg void OnBnClickedBmenosdocumentos();
+	void OnVerDocumento();
+	void OnEditarDocumento();
+	LRESULT OnAccionCorrectiva(WPARAM wParam, LPARAM lParam);
 };
 
 

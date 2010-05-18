@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="9,00"
+	Version="9.00"
 	Name="Financiero"
 	ProjectGUID="{FE93F5C5-7186-44A5-9614-4066D0419FFF}"
 	RootNamespace="Financiero"
@@ -221,6 +221,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\PrestacionDeServiciosView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\RecibosDeCajaView.cpp"
 				>
 			</File>
@@ -280,6 +284,10 @@
 			</File>
 			<File
 				RelativePath=".\PagoDlg.h"
+				>
+			</File>
+			<File
+				RelativePath=".\PrestacionDeServiciosView.h"
 				>
 			</File>
 			<File

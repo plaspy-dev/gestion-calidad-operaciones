@@ -39,6 +39,9 @@
     <ClCompile Include="PagoDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="PrestacionDeServiciosView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="RecibosDeCajaView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -77,6 +80,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PagoDlg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PrestacionDeServiciosView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="RecibosDeCajaView.h">

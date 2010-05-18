@@ -8,6 +8,9 @@
 #define IDC_EOBJETO                     1007
 #define IDC_BCANCELAR                   1017
 #define IDC_DFECHA                      1046
+#define IDC_LDOCUMENTOS                 1048
+#define IDC_BMASDOCUMENTOS              1049
+#define IDC_BMENOSDOCUMENTOS            1050
 #define IDC_CCONTRATO                   1056
 #define IDC_BFILTRAR                    1063
 #define IDC_SARCHIVO                    1067

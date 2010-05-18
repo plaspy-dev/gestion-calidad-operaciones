@@ -15,6 +15,7 @@
 
 # define WM_CHANGECONTRATOS				WM_USER+1500
 # define WM_CHANGEFACTURAS				WM_USER+1501
+# define WM_ACCIONESCORRECTIVAS			WM_USER+1502
 
 # define ID_FILE_SAVE_AS_EXCEL			32781
 # define ID_FILE_SAVE_AS_PDF			32782
@@ -33,6 +34,7 @@ __declspec(dllexport) BOOL SendEmailEx(HWND    hWnd,			// parent window, must no
 									   LPCTSTR lpszAttachment);	// may be NULL
 __declspec(dllexport) HBITMAP GetFlechaIr();
 __declspec(dllexport) HBITMAP GetIconoFiltro();
+__declspec(dllexport) DWORD GetUploadDlg(CQuery *query,CArchivosID *archivo, const CString titulo,bool silent=false);
 // CcomunApp
 // See comun.cpp for the implementation of this class
 //

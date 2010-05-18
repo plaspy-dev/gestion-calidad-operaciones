@@ -8,7 +8,7 @@
 class CNoConformidadesView : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CNoConformidadesView)
-
+	CTreeListCtrl	m_TLResultados;
 protected:
 	CNoConformidadesView();           // protected constructor used by dynamic creation
 	virtual ~CNoConformidadesView();
@@ -21,6 +21,7 @@ public:
 		query_noconformidades,
 		query_noconformidad,
 		query_insertar,
+		query_acciones
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -35,7 +36,6 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	virtual void OnInitialUpdate();
-	CListCtrlXP m_LCListado;
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnSize(UINT nType, int cx, int cy);
 	void OnFileSave();
@@ -43,6 +43,8 @@ public:
 	void OnFileSaveAs(UINT id);
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
+	void OnRClickArbol( NMHDR* pNMHDR, LRESULT* pResult);
+	void OnAbrir();
 };
 
 

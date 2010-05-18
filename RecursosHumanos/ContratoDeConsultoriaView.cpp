@@ -377,18 +377,18 @@ void CContratoDeConsultoriaView::OnBnClickedOk()
 	CQuery archivo("contrato_consultoria_archivo");
 
 	archivo["nombre"]= m_pArchivos.m_szArchivo;
-	if(m_pArchivos.HasFile()) {
-		archivo.SetBinario("archivo", *m_pArchivos.GetArchivo());
-	} else if(m_pArchivos.GetID() && m_pArchivos.m_szArchivo.IsEmpty()) {
-		archivo["archivo"]="";
-	}
-
-	if(m_pArchivos.GetID())
-		m_pConector->Query(archivo.GetUpdate("contrato='" + m_szCurrentID + "'"));
-	else {
-		archivo["contrato"]= m_szCurrentID;
-		m_pConector->Query(archivo.GetInsert());
-	}
+	if(m_pArchivos.HasFile())  {
+		if(!m_pArchivos.GetID()) 
+			archivo["contrato"]= m_szCurrentID;
+		GetUploadDlg(&archivo, &m_pArchivos, "Subiendo " + m_pArchivos.m_szArchivo);
+	} else {
+		if(m_pArchivos.GetID())
+			m_pConector->Query(archivo.GetUpdate("contrato='" + m_szCurrentID + "'"));
+		else {
+			archivo["contrato"]= m_szCurrentID;
+			m_pConector->Query(archivo.GetInsert());
+		}
+	}	
 
 	OnBnClickedCancel();
 }

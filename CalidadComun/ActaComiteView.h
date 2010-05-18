@@ -6,6 +6,7 @@
 # include "resource.h"
 # include <JPrint/JPrint.h>
 # include "../comun/ArchivosID.h"
+# include "../comun/multilinelist.h"
 
 // CActaComiteView form view
 
@@ -56,6 +57,7 @@ public:
 	CListCtrlSize m_LCParticipante;
 	CListCtrlSize m_LCAgenda;
 	CListCtrlSize m_LCDesarrollo;
+	// CMultilineList m_LCDesarrollo;
 	CButtonXP m_BAddParticipante;
 	CButtonXP m_BDelParticipante;
 	CButtonXP m_BAddAgenda;

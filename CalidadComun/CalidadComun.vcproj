@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="9,00"
+	Version="9.00"
 	Name="CalidadComun"
 	ProjectGUID="{C56B2D1F-6C7A-4951-9E43-BBD1D79E76E9}"
 	RootNamespace="CalidadComun"
@@ -340,6 +340,10 @@
 			</File>
 			<File
 				RelativePath=".\Resource.h"
+				>
+			</File>
+			<File
+				RelativePath=".\resource.hm"
 				>
 			</File>
 			<File

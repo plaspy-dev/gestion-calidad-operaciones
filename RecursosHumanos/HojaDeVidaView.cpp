@@ -504,12 +504,16 @@ void CHojaDeVidaView::OnBnClickedOk()
 		documentos["fecha"]= info->m_dtFecha.GetFormatoMysql();
 		documentos["ubicacion"]= info->m_szUbicacion;
 		if(info->HasFile())
-			documentos.SetBinario("archivo", *info->GetArchivo());
-
-		if(temp.IsEmpty()) {
-			documentos["hoja_de_vida"]= m_szCurrentID;
-			m_pConector->Query(documentos.GetInsert());
-		} else m_pConector->Query(documentos.GetUpdate(temp));
+		{
+			if(temp.IsEmpty()) 
+				documentos["hoja_de_vida"]= m_szCurrentID;
+			GetUploadDlg(&documentos, info, "Subiendo " + info->m_szArchivo);
+		} else {
+			if(temp.IsEmpty()) {
+				documentos["hoja_de_vida"]= m_szCurrentID;
+				m_pConector->Query(documentos.GetInsert());
+			} else m_pConector->Query(documentos.GetUpdate(temp));
+		}
 	}
 
 	OnBnClickedCancel();

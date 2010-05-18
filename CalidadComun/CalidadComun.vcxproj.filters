@@ -6,26 +6,26 @@
       <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
     <Filter Include="Source Files\Acciones preventivas">
-      <UniqueIdentifier>{a63e63f9-a927-4cfd-bb56-ce4def9d14f3}</UniqueIdentifier>
+      <UniqueIdentifier>{90c817aa-3fec-43da-9d00-e2e5e1bb541d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Acta de comite">
-      <UniqueIdentifier>{c6611031-5ccb-40d6-be18-8f9b33d7ab6d}</UniqueIdentifier>
+      <UniqueIdentifier>{7bff68fc-699c-4e0f-8a6d-09cdd5583c81}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\indicadores de gestion">
-      <UniqueIdentifier>{141361fa-f9fa-4134-b33e-d94998df51e1}</UniqueIdentifier>
+      <UniqueIdentifier>{5d8a6f76-9e88-4f0b-a481-132efdce5f4c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
     <Filter Include="Header Files\Acciones preventivas">
-      <UniqueIdentifier>{ae7526b7-83ec-4795-af20-85a8cb05adf4}</UniqueIdentifier>
+      <UniqueIdentifier>{bccb1b13-00a0-4f92-948b-94a3b6a4c93e}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\Acta de comite">
-      <UniqueIdentifier>{bd508a87-4cd5-49cc-bc64-7356fba1c4b6}</UniqueIdentifier>
+      <UniqueIdentifier>{fe5cc530-6216-46a2-8ae3-bfe5ae6e2faf}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files\indicadores de gestion">
-      <UniqueIdentifier>{a2227a26-1eab-4f06-afe9-2159da4dd39f}</UniqueIdentifier>
+      <UniqueIdentifier>{d020edd7-655d-4c64-877e-88e3be080f4d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
@@ -118,6 +118,9 @@
   <ItemGroup>
     <None Include="CalidadComun.def">
       <Filter>Source Files</Filter>
+    </None>
+    <None Include="resource.hm">
+      <Filter>Header Files</Filter>
     </None>
     <None Include="res\CalidadComun.rc2">
       <Filter>Resource Files</Filter>

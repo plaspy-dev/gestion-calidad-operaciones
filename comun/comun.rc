@@ -149,6 +149,15 @@ BEGIN
     PUSHBUTTON      "",IDC_SARCHIVO,50,25,109,14
 END
 
+IDD_DLGUPLOADFILE DIALOGEX 0, 0, 186, 54
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION
+FONT 8, "MS Shell Dlg", 0, 0, 0x0
+BEGIN
+    LTEXT           "Progreso",IDC_SPROGRESO,7,7,172,8
+    LTEXT           "Mensaje",IDC_SMENSAJE,7,20,172,8
+    CONTROL         "",IDC_PPROGRESO,"msctls_progress32",WS_BORDER,7,33,172,14
+END
+
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -157,6 +166,25 @@ END
 
 IDB_IR                  BITMAP                  "res\\ir.bmp"
 IDB_FILTRO              BITMAP                  "res\\flitro.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_DLGUPLOADFILE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 179
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 47
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
 #endif    // Español (Colombia) resources
 /////////////////////////////////////////////////////////////////////////////
 

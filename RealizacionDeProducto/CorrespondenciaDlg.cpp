@@ -171,15 +171,18 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 		archivo["fecha"]= info->m_dtFecha.GetFormatoMysql();
 		archivo["nombre"]= info->m_szArchivo;
 
-		if(info->HasFile())
-			archivo.SetBinario("archivo", *info->GetArchivo());
-
-		if(info->GetID()) {
-			temp.Format("id='%d'", info->GetID());
-			m_pConector->Query(archivo.GetUpdate(temp));
+		if(info->HasFile()) {
+			if(!info->GetID()) 
+				archivo["correspondencia"]=m_szID;
+			GetUploadDlg(&archivo, info, "Subiendo " + info->m_szArchivo);
 		} else {
-			archivo["correspondencia"]=m_szID;
-			m_pConector->Query(archivo.GetInsert());
+			if(info->GetID()) {
+				temp.Format("id='%d'", info->GetID());
+				m_pConector->Query(archivo.GetUpdate(temp));
+			} else {
+				archivo["correspondencia"]=m_szID;
+				m_pConector->Query(archivo.GetInsert());
+			}
 		}
 	}
 	

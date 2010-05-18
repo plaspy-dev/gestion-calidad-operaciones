@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="9,00"
+	Version="9.00"
 	Name="comun"
 	ProjectGUID="{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}"
 	RootNamespace="comun"
@@ -199,11 +199,19 @@
 				>
 			</File>
 			<File
+				RelativePath=".\DlgUploadFile.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\FichaTecnicaDocumentoDlg.cpp"
 				>
 			</File>
 			<File
 				RelativePath=".\FiltroDlg.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\MultilineList.cpp"
 				>
 			</File>
 			<File
@@ -241,11 +249,19 @@
 				>
 			</File>
 			<File
+				RelativePath=".\DlgUploadFile.h"
+				>
+			</File>
+			<File
 				RelativePath=".\FichaTecnicaDocumentoDlg.h"
 				>
 			</File>
 			<File
 				RelativePath=".\FiltroDlg.h"
+				>
+			</File>
+			<File
+				RelativePath=".\MultilineList.h"
 				>
 			</File>
 			<File
@@ -289,5 +305,9 @@
 		</File>
 	</Files>
 	<Globals>
+		<Global
+			Name="RESOURCE_FILE"
+			Value="comun.rc"
+		/>
 	</Globals>
 </VisualStudioProject>

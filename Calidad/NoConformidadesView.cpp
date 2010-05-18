@@ -5,7 +5,7 @@
 #include "calidad.h"
 #include "NoConformidadesView.h"
 # include "../comun/comun.h"
-
+# define IDC_TLISTADO 1542
 // CNoConformidadesView
 
 IMPLEMENT_DYNCREATE(CNoConformidadesView, CConectorFormView)
@@ -23,7 +23,6 @@ CNoConformidadesView::~CNoConformidadesView()
 void CNoConformidadesView::DoDataExchange(CDataExchange* pDX)
 {
 	CConectorFormView::DoDataExchange(pDX);
-	DDX_Control(pDX, IDC_LISTADO, m_LCListado);
 }
 
 BEGIN_MESSAGE_MAP(CNoConformidadesView, CConectorFormView)	
@@ -39,6 +38,8 @@ BEGIN_MESSAGE_MAP(CNoConformidadesView, CConectorFormView)
 	ON_UPDATE_COMMAND_UI(ID_FILE_SEND_MAIL_PDF, OnUpdateFileSave)
 	ON_COMMAND(ID_FILE_SEND_MAIL, OnFileSendMail)
 	ON_COMMAND_RANGE(ID_FILE_SEND_MAIL_PDF, ID_FILE_SEND_MAIL_EXCEL, OnFileSendMailRange)
+	ON_NOTIFY(NM_RCLICK, IDC_TLISTADO, OnRClickArbol)
+	ON_COMMAND(2000, OnAbrir)
 END_MESSAGE_MAP()
 
 
@@ -63,36 +64,68 @@ void CNoConformidadesView::Dump(CDumpContext& dc) const
 
 void CNoConformidadesView::OnInitialUpdate()
 {
+	DWORD style= 0x50810000 | WS_VISIBLE;
+	style&=~WS_BORDER;
+	CRect rect;
+	GetClientRect(rect);
+	m_TLResultados.Create(style, rect, this,IDC_TLISTADO);
+
+	m_TLResultados.SetStyle
+		( 0
+		| TLC_TREELIST								// TreeList or List
+		| TLC_MULTIPLESELECT						// single or multiple select
+		| TLC_SHOWSELACTIVE							// show active column of selected item
+		| TLC_SHOWSELALWAYS							// show selected item always
+		| TLC_SHOWSELFULLROWS						// show selected item in fullrow mode
+
+		| TLC_HEADER								// show header
+		| TLC_HGRID									// show horizonal grid lines
+		| TLC_VGRID									// show vertical grid lines
+		| TLC_TGRID									// show tree horizonal grid lines ( when HGRID & VGRID )
+		| TLC_HGRID_EXT								// show extention horizonal grid lines
+		| TLC_VGRID_EXT								// show extention vertical grid lines
+		| TLC_HGRID_FULL							// show full horizonal grid lines
+
+		| TLC_TREELINE								// show tree line
+		| TLC_ROOTLINE								// show root line
+		| TLC_BUTTON								// show expand/collapse button [+]
+		);
+
 	CConectorFormView::OnInitialUpdate();
-
 	GetDocument()->SetTitle("Consolidado de no conformidades");
-	
-	m_LCListado.AddColumn("Consecutivo");
-	m_LCListado.AddColumn("Fuente");
-	m_LCListado.AddColumn("Fecha cumplimiento");
-	m_LCListado.AddColumn("Fecha final de ejecución");
-	m_LCListado.AddColumn("Estado");
-	m_LCListado.AddColumn("Responsable");
-	m_LCListado.AddColumn("Observaciones");
-	m_LCListado.AddColumn("Seguimiento");
-	m_LCListado.AddColumn("Fecha");
 
-	m_LCListado.AutoSizeColumns();
+	m_TLResultados.InsertColumn("Consecutivo/Acción", TLF_DEFAULT_LEFT, 100);
+	m_TLResultados.InsertColumn("Fuente/Responsable", TLF_DEFAULT_LEFT, 100);
+	m_TLResultados.InsertColumn("Proceso/Plazo", TLF_DEFAULT_LEFT, 100);
+	m_TLResultados.InsertColumn("Fecha/Cumplimiento", TLF_DEFAULT_LEFT, 100);
+	m_TLResultados.InsertColumn("Estado/Verificado por", TLF_DEFAULT_LEFT, 100);
+	m_TLResultados.InsertColumn("Cierre", TLF_DEFAULT_LEFT, 100);
 
-	m_LCListado.Mensaje="Cargando 'no conformidades'";
+	m_TLResultados.AutosizeColumns();
+	m_TLResultados.SetMessageLista("Cargando no conformidades");
 
-	CQuery noconformidades("no_conformidades");
-	noconformidades+="id";
-	noconformidades+="fuente";
-	noconformidades+="fechaplanificada";
-	noconformidades+="fechafinal";
-	noconformidades+="estado";
-	noconformidades+="responsablecierre";
-	noconformidades+="observaciones";
-	noconformidades+="seguimiento";
-	noconformidades+="fecha";
+	/*
+		1.	Consecutivo                              1. Número
+		2.	Fuente                                   2. Fuente
+		3.	Fecha de cumplimiento                    3. Cumplimiento
+		4.	Fecha final de ejecución                 4. Cierre a la No conformidad
+		5.	Estado                                   5. Estado
+		6.	Responsable                              6. Responsable 
+		7.	Observaciones                            7. Manual 
+		8.	Seguimiento                              8. Manual 
+		9.	Fecha                                    9. Fecha
+	*/
 
-	m_pConector->Query(noconformidades.GetSelect(),query_noconformidades, this);
+	CQuery noconformidades("accion");
+
+	noconformidades["id"]="accion.id";
+	noconformidades["fuente"]="shared.nombre";
+	noconformidades["proceso"]="accion.proceso";
+	noconformidades["fecha"]="accion.fecha";
+	noconformidades["estado"]="IF(accion.estado=1, 'Abierta', 'Cerrada')";
+	noconformidades["cierre"]="accion.cierre";
+
+	m_pConector->Query(noconformidades.GetSelect("", "LEFT JOIN shared ON (shared.id=accion.fuente)"),query_noconformidades, this);
 }
 
 
@@ -103,24 +136,47 @@ LRESULT CNoConformidadesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 		case QUERY_RESULT:
 			if(query.GetID()==query_noconformidades) {
 
-				int pos= m_LCListado.AddItem(query["id"]);
-				m_LCListado.SetItemText(pos, 1, query["fuente"]);
-				CMyTime tiempo(query["fechaplanificada"]);
-				m_LCListado.SetItemText(pos, 2, tiempo.GetFecha());
-				tiempo.SetStringDateTime(query["fechafinal"]);
-				m_LCListado.SetItemText(pos, 3, tiempo.GetFecha());
-				m_LCListado.SetItemText(pos, 4, query["estado"]);
-				m_LCListado.SetItemText(pos, 5, query["responsablecierre"]);
-				m_LCListado.SetItemText(pos, 6, query["observaciones"]);
-				m_LCListado.SetItemText(pos, 7, query["seguimiento"]);
-				tiempo.SetStringDateTime(query["fecha"]);
-				m_LCListado.SetItemText(pos, 8, tiempo.GetFecha());
+				HTREELISTITEM item= m_TLResultados.InsertItem(query["id"]);
+				m_TLResultados.SetItemText(item, query["fuente"], 1);
+				m_TLResultados.SetItemText(item, query["proceso"], 2);
+				CMyTime fecha(query["fecha"]);
+				m_TLResultados.SetItemText(item, fecha.GetFecha(), 3);
+				m_TLResultados.SetItemText(item, query["estado"], 4);
+				m_TLResultados.SetItemText(item, query["cierre"], 5);
+
+				m_TLResultados.SetItemData(item, atoi(query["id"]));
+
+				CQuery acciones("acciones");
+
+				acciones+="accion";
+				acciones+="szaccion";
+				acciones+="responsable";
+				acciones+="plazo";
+				acciones+="cumplimiento";
+				acciones+="verificadopor";
+
+				m_pConector->Query(acciones.GetSelect("accion='" + query["id"] + "'"), query_acciones,this);
+			} else if(query.GetID()==query_acciones) {
+
+				HTREELISTITEM parent= m_TLResultados.GetRootItem();
+				while(parent) {
+					if(m_TLResultados.GetItemText(parent, 0)==query["accion"])
+						break;
+					parent= m_TLResultados.GetNextSiblingItem(parent);
+				}
+				if(parent) {
+					HTREELISTITEM item= m_TLResultados.InsertItem(query["szaccion"], parent);
+					m_TLResultados.SetItemText(item, query["responsable"], 1);
+					m_TLResultados.SetItemText(item, query["plazo"], 2);
+					m_TLResultados.SetItemText(item, query["cumplimiento"], 3);
+					m_TLResultados.SetItemText(item, query["verificadopor"], 4);
+				}
 			}
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_noconformidades) {
-				m_LCListado.Mensaje="No se encontraron 'no conformidades'";
-				m_LCListado.AutoSizeColumns();
+				m_TLResultados.SetMessageLista("No se encontraron 'no conformidades'");
+				m_TLResultados.AutosizeColumns();
 			}
 			break;
 	}
@@ -130,15 +186,8 @@ LRESULT CNoConformidadesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 void CNoConformidadesView::OnSize(UINT nType, int cx, int cy)
 {
 	CConectorFormView::OnSize(nType, cx, cy);
-	if(::IsWindow(m_LCListado)) {
-		
-		CRect rect;
-		m_LCListado.GetWindowRect(rect);
-		ScreenToClient(rect);
-		rect.bottom=cy-5;
-		rect.right=cx-5;
-		m_LCListado.MoveWindow(rect);
-	}
+	if(::IsWindow(m_TLResultados)) 
+		m_TLResultados.MoveWindow(5,5,cx-10,cy-10);
 }
 
 
@@ -180,3 +229,34 @@ void CNoConformidadesView::OnFileSendMailRange(UINT id) {
 	}
 }
 
+void CNoConformidadesView::OnRClickArbol( NMHDR* pNMHDR, LRESULT* pResult) {
+
+	LPNMTREELIST lpnmtl = ( LPNMTREELIST )pNMHDR;
+	HTREELISTITEM  item = 	lpnmtl->pItem;
+
+	CNewMenu menu;
+	menu.CreatePopupMenu();
+
+	menu.AppendMenu(MF_STRING, 2000, "&Ver");
+	menu.AppendMenu(MF_SEPARATOR);
+
+	m_TLResultados.GetMenuContextual(&menu);
+	POINT point;
+	GetCursorPos( &point );
+	menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	*pResult=0;
+}
+
+void CNoConformidadesView::OnAbrir() {
+
+	HTREELISTITEM item= m_TLResultados.GetSelectedItem();
+	if(item) {
+		if(!m_TLResultados.GetItemData(item))
+			item= m_TLResultados.GetParentItem(item);
+		CString temp;
+		temp.Format("%d", m_TLResultados.GetItemData(item));
+		
+		((CMDIFrameWndXP *)AfxGetMainWnd())->SendMessage(WM_TREENAVEGADOR, 100, (LPARAM)(const char *)"CAccionesPreventivasCalidadView");
+		((CMDIFrameWndXP *)AfxGetMainWnd())->SendMessageBroadCast(WM_ACCIONESCORRECTIVAS, NULL, (LPARAM)(const char *)temp);
+	}
+}

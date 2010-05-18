@@ -154,8 +154,25 @@ void CControlyEficaciaCapacitacionesView::OnBnClickedAceptar()
 	CMyTime tiempo;
 	CQuery query("capacitacion");
 
+	if(m_EObjetivo.Text.IsEmpty()) {
+
+		SetError("Por favor ingrese un objetivo", &m_EObjetivo, 2);
+		return;
+	}
+	if(m_EPersonal.Text.IsEmpty()) {
+
+		SetError("Por favor ingrese un objetivo", &m_EPersonal, 2);
+		return;
+	}
+	if(m_LCAsistentes.GetItemCount()==0) {
+
+		SetError("Por favor ingrese un asistente", &m_BMas, 2);
+		return;
+	}
+
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]= tiempo.GetFormatoMysql();
+
 	query["objetivo"]=m_EObjetivo.Text;
 	query["personal"]=m_EPersonal.Text;
 	query["eficacia"]=m_EEficacia.Text;
@@ -194,16 +211,19 @@ void CControlyEficaciaCapacitacionesView::OnBnClickedAceptar()
 
 	CQuery archivo("documento_capacitacion");
 	archivo["nombre"]= m_pArchivos.m_szArchivo;
-	if(m_pArchivos.HasFile())
-		archivo.SetBinario("archivo", *m_pArchivos.GetArchivo());
-
-	CString temp;
-	if(m_pArchivos.GetID()) {
-		temp.Format("id='%d'", m_pArchivos.GetID());
-		m_pConector->Query(archivo.GetUpdate(temp));
+	if(m_pArchivos.HasFile()) {
+		if(!m_pArchivos.GetID()) 
+			archivo["capacitacion"]=m_szCurrentID;
+		GetUploadDlg(&archivo, &m_pArchivos, "Subiendo " + m_pArchivos.m_szArchivo);
 	} else {
-		archivo["capacitacion"]=m_szCurrentID;
-		m_pConector->Query(archivo.GetInsert());
+		CString temp;
+		if(m_pArchivos.GetID()) {
+			temp.Format("id='%d'", m_pArchivos.GetID());
+			m_pConector->Query(archivo.GetUpdate(temp));
+		} else {
+			archivo["capacitacion"]=m_szCurrentID;
+			m_pConector->Query(archivo.GetInsert());
+		}
 	}
 
 	OnBnClickedCancelar();

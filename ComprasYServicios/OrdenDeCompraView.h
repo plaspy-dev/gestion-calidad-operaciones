@@ -2,6 +2,7 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 # include "../comun/ArchivosID.h"
+# include "../comun/MultilineList.h"
 // COrdenDeCompraView form view
 
 class COrdenDeCompraView : public CConectorFormView
@@ -46,7 +47,7 @@ public:
 	CComboBoxXP m_CBProveedor;
 	CEditXP m_EDireccion;
 	CEditXP m_ENoCotizacion;
-	CListCtrlSize m_LCCompra;
+	CMultilineList m_LCCompra;
 	CEditXP m_EObservaciones;
 	CEditFloat m_ESubTotal;
 	CEditFloat m_EDescuento;

@@ -2,7 +2,7 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/MultilineList.h"
 
 
 // CFacturaView form view
@@ -45,7 +45,7 @@ protected:
 public:
 	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
-	CListCtrlSize m_LCConcepto;
+	CMultilineList m_LCConcepto;
 	CEditXP m_EObservaciones;
 	CEditFloat m_ESubtotal;
 	CEditFloat m_EIVA;

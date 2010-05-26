@@ -3,6 +3,7 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 # include "../comun/comun.h"
+# include "../comun/MultilineList.h"
 // CContratoDeConsultoriaView form view
 
 class CContratoDeConsultoriaView : public CConectorFormView
@@ -51,7 +52,7 @@ public:
 	CButtonXP m_EBuscarConsultor;
 	CEditXP m_ECCConsultor;
 	CEditXP m_ECalidadConsultor;
-	CListCtrlSize m_LCClausulas;
+	CMultilineList m_LCClausulas;
 	CButtonXP m_BAddClausula;
 	CButtonXP m_BMenosClausula;
 	CHyperLink m_SArchivo;

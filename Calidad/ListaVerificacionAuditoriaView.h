@@ -2,7 +2,7 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/MultilineList.h"
 
 
 // CListaVerificacionAuditoriaView form view
@@ -47,7 +47,7 @@ public:
 	CEditXP m_EAuditado;
 	CDateTimeCtrl m_DTInicio;
 	CDateTimeCtrl m_DTFin;
-	CListCtrlSize m_LCLista;
+	CMultilineList m_LCLista;
 	CButtonXP m_BMas;
 	CButtonXP m_BMenos;
 	CButtonXP m_BCancelar;

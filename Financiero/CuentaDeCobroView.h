@@ -1,6 +1,6 @@
 #pragma once
 #include "afxwin.h"
-
+# include "../comun/MultilineList.h"
 
 
 // CCuentaDeCobroView form view
@@ -45,7 +45,7 @@ protected:
 public:
 	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
-	CListCtrlSize m_LCConcepto;
+	CMultilineList m_LCConcepto;
 	CEditXP m_EObservaciones;
 	CEditFloat m_ESubtotal;
 	CEditFloat m_ETotal;

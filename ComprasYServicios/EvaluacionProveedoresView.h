@@ -2,7 +2,7 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/MultilineList.h"
 
 
 // CEvaluacionProveedoresView form view
@@ -51,7 +51,7 @@ public:
 	CEditXP m_EServicios;
 	CDateTimeCtrl m_DTDesde;
 	CDateTimeCtrl m_DTHasta;
-	CListCtrlSize m_LCEvaluacion;
+	CMultilineList m_LCEvaluacion;
 	CEditFloat m_ETotal;
 	CEditXP m_EDe;
 	CButtonXP m_BMas;

@@ -28,6 +28,8 @@ public:
 		query_contratos=1,
 		query_indicadores,
 		query_objetivos,
+		query_documentos,
+		query_file
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -91,6 +93,16 @@ protected:
 	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
+
+	CListCtrlXP m_LCDocumentos;
+	CButtonXP m_BMasDocumentos;
+	CButtonXP m_BMenosDocumentos;
+	afx_msg void OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnBnClickedBmasdocumentos();
+	afx_msg void OnBnClickedBmenosdocumentos();
+	void OnVerDocumento();
+	void OnEditarDocumento();
 };
 
 

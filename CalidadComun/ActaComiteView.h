@@ -56,7 +56,7 @@ public:
 	CEditXP m_EObjeto;
 	CListCtrlSize m_LCParticipante;
 	CListCtrlSize m_LCAgenda;
-	CListCtrlSize m_LCDesarrollo;
+	CMultilineList m_LCDesarrollo;
 	// CMultilineList m_LCDesarrollo;
 	CButtonXP m_BAddParticipante;
 	CButtonXP m_BDelParticipante;

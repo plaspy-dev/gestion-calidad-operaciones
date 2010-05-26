@@ -24,8 +24,6 @@
 #include "stdafx.h"
 #include "MultilineList.h"
 
-using namespace std;
-
 // width of the internal borders used between cells/cols/rows
 #define GRID_WIDTH              1
 
@@ -48,6 +46,7 @@ BEGIN_MESSAGE_MAP(CMultilineList, CListCtrlSize)
    ON_NOTIFY(HDN_ENDTRACKW, 0, &CMultilineList::OnHdnEndtrack)
    ON_NOTIFY(HDN_TRACKA, 0, &CMultilineList::OnHdnTrack)
    ON_NOTIFY(HDN_TRACKW, 0, &CMultilineList::OnHdnTrack)
+   ON_WM_LBUTTONUP()
 END_MESSAGE_MAP()
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -64,43 +63,36 @@ CMultilineList::~CMultilineList()
 {
 }
 
-int CMultilineList::GetRowFromPoint(CPoint pt)
-{
-   int result = -1;
+int CMultilineList::HitTest(_In_ CPoint pt, _In_opt_ UINT* pFlags /*= NULL*/) const {
 
-   CalculateRowHeights();
+	int result = -1;
 
-   // ensure point is inside content area
-   CRect cr;
-   GetContentRect(cr);
-   if (cr.PtInRect(pt))
-   {
-      // convert to list coords
-      int listYPos = m_viewYPos + (pt.y - cr.top);
+	// ensure point is inside content area
+	CRect cr;
+	GetContentRect(cr);
+	if (cr.PtInRect(pt))
+	{
+		// convert to list coords
+		int listYPos = m_viewYPos + (pt.y - cr.top);
 
-      // walk through the rows until we find one at the specified vertical location
-      int row = 0;
-      for (int yPos = 0; row < GetItemCount(); row++)
-      {
-         int thisRowHeight = m_rowHeights[row];
+		// walk through the rows until we find one at the specified vertical location
+		int row = 0;
+		for (int yPos = 0; row < GetItemCount(); row++)
+		{
+			yPos+=m_rowHeights[row];
+			if (yPos > listYPos)
+			{
+				break;
+			}
+		}
 
-         if ((yPos + thisRowHeight) > listYPos)
-         {
-            break;
-         }
-         else
-         {
-            yPos += thisRowHeight;
-         }
-      }
-
-      // did we find a row?
-      if (row < GetItemCount())
-      {
-         result = row;
-      }
-   }
-   return result;
+		// did we find a row?
+		if (row < GetItemCount())
+		{
+			result = row;
+		}
+	}
+	return result;
 }
 
 void CMultilineList::EnsureRowIsVisible(int row)
@@ -188,6 +180,7 @@ void CMultilineList::OnSize(UINT nType, int cx, int cy)
 
 void CMultilineList::UpdateChildControls()
 {
+	CalculateRowHeights();
    // get content rect
    CRect contentRect;
    GetContentRect(contentRect);
@@ -279,10 +272,80 @@ void CMultilineList::UpdateChildControls()
    }
 }
 
+void CMultilineList::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct) {
+
+	GetItemRect(lpDrawItemStruct->itemID, &lpDrawItemStruct->rcItem, LVIR_BOUNDS);
+	CListCtrlSize::DrawItem(lpDrawItemStruct);
+}
+
+BOOL CMultilineList::GetItemRect(_In_ int nItem, _Out_ LPRECT lpRect, _In_ UINT nCode) const {
+
+	CListCtrlSize::GetItemRect(nItem, lpRect, nCode);
+	if(nItem>=GetItemCount())
+		return TRUE;
+
+	// find top coord of specified row
+	CRect rect;
+	m_wndHeader.GetWindowRect(rect);
+	int rowYPos = rect.Height();
+	for (int _row = 0; _row < GetItemCount(); _row++)
+	{
+		if (_row == nItem)
+		{
+			break;
+		}
+		else
+		{
+			rowYPos += m_rowHeights[_row];
+		}
+	}
+
+	// height of specified row
+	lpRect->top= rowYPos;
+	lpRect->bottom= lpRect->top + m_rowHeights[nItem];
+	return TRUE;
+}
+
+BOOL CMultilineList::GetSubItemRect(_In_ int iItem, _In_ int iSubItem, _In_ int nArea, _Out_ CRect& ref) const {
+
+	CListCtrlSize::GetSubItemRect(iItem, iSubItem, nArea, ref);
+
+	if(iItem>=GetItemCount())
+		return TRUE;
+
+	ASSERT(iItem >= 0);
+	// find top coord of specified row
+	CRect rect;
+	m_wndHeader.GetWindowRect(rect);
+	int rowYPos = rect.Height();
+	for (int _row = 0; _row < GetItemCount(); _row++)
+	{
+		if (_row == iItem)
+		{
+			break;
+		}
+		else
+		{
+			rowYPos += m_rowHeights[_row];
+		}
+	}
+
+	// height of specified row
+	ref.top= rowYPos;
+	ref.bottom= ref.top + m_rowHeights[iItem];
+	return TRUE;
+}
+
 void CMultilineList::CalculateRowHeights()
 {
    CFont * origFont = m_offscreenDC.SelectObject(&m_defaultFont);
    CBitmap * origBitmap = m_offscreenDC.SelectObject(&m_offscreenBitmap);
+
+   while(m_rowHeights.GetCount()>GetItemCount())
+	   m_rowHeights.RemoveAt(m_rowHeights.GetCount()-1);
+
+   for(int i=m_rowHeights.GetCount(); i<GetItemCount(); i++)
+	   m_rowHeights.Add(0);
 
    // for all rows
    for (int row = 0; row < GetItemCount(); row++)
@@ -294,12 +357,18 @@ void CMultilineList::CalculateRowHeights()
      // compute heights of each cell, finding the tallest one
      for (int col = 0; col < GetColumnCount(); col++)
      {
-        CRect textRect(0,0,GetColumnWidth(col),0);
+		 CString texto= GetItemText(row, col);
+		 if(texto.IsEmpty())
+			 texto=" ";
+		 CRect textRect; // (0,0,GetColumnWidth(col),0);
+
+		GetSubItemRect(row, col, LVIR_LABEL, textRect);
+		textRect= CRect(0,0,textRect.Width(),0);
         textRect.DeflateRect(INNER_PADDING,INNER_PADDING);
         int origRight = textRect.right;
 
         // compute cell height
-        m_offscreenDC.DrawTextEx(GetItemText(row, col),textRect,
+        m_offscreenDC.DrawTextEx(texto,textRect,
            DT_CALCRECT|DT_LEFT|DT_NOPREFIX|DT_TOP|DT_WORDBREAK,
            NULL);
 
@@ -321,11 +390,11 @@ void CMultilineList::CalculateRowHeights()
 }
 
 
-void CMultilineList::GetContentRect(CRect & r)
+void CMultilineList::GetContentRect(CRect & r) const
 {
 	GetClientRect(r);
 	CRect rect;
-	GetHeaderCtrl().GetWindowRect(rect);
+	m_wndHeader.GetWindowRect(rect);
 	r.top+=rect.Height();
 }
 
@@ -361,10 +430,10 @@ void CMultilineList::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
    {  
       // compute height of the entire list
       int totalHeight = 0;
-      map<int,int>::iterator iRowHeights;
-      for (iRowHeights = m_rowHeights.begin(); iRowHeights != m_rowHeights.end(); ++iRowHeights)
+      int iRowHeights;
+      for (iRowHeights = 0; iRowHeights<m_rowHeights.GetCount(); ++iRowHeights)
       {
-         totalHeight += iRowHeights->second;
+         totalHeight += m_rowHeights[iRowHeights];
       }
 
       // move down by 1 page or to end if there's less
@@ -415,7 +484,7 @@ void CMultilineList::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
       }
 
       // move by the height of the top row
-      int deltaY = m_rowHeights[row];
+	  int deltaY = m_rowHeights.IsEmpty() ? 0 : m_rowHeights[row];
       if (nSBCode == SB_LINEUP)
       {
          deltaY *= -1;
@@ -535,8 +604,14 @@ BOOL CMultilineList::OnMouseWheel(UINT nFlags, short zDelta, CPoint pt)
 
 void CMultilineList::OnLButtonDown(UINT nFlags, CPoint point)
 {
+	// CListCtrlSize::OnLButtonDown(nFlags, point);
    // on click, select the row which was clicked on
-   SelectedIndex= GetRowFromPoint(point);
+	CalculateRowHeights();
+
+	SetFocus();
+   int old=SelectedIndex;
+   SetItemState(old, NULL, LVIS_SELECTED);
+   SelectedIndex= HitTest(point);
 
    Invalidate(FALSE);
    UpdateChildControls();
@@ -546,18 +621,17 @@ void CMultilineList::OnLButtonDown(UINT nFlags, CPoint point)
    {
       EnsureRowIsVisible(SelectedIndex);
    }
-
    // sent notification message to parent window
    GetParent()->PostMessage(WM_COMMAND,MAKEWPARAM(GetDlgCtrlID(),LBN_SELCHANGE),(LPARAM)GetSafeHwnd());
 }
 
 void CMultilineList::OnPaint()
 {
-   CPaintDC dc(this);
+	CPaintDC dc(this);
 
-   // ensure offscreen rendering surface is ready
-   if (!PrepareOffscreenSurface())
-      return;
+	// ensure offscreen rendering surface is ready
+	if (!PrepareOffscreenSurface())
+		return;
 
    // ensure GDI objects are ready and match current system preferences
 
@@ -637,6 +711,31 @@ void CMultilineList::RenderContent(CDC & dc, CRect & r)
 {
    dc.FillRect(r,CBrush::FromHandle(GetSysColorBrush(COLOR_WINDOW)));
 
+   if (GetItemCount() <= 0)
+   {
+	   COLORREF clrText = ::GetSysColor(COLOR_HIGHLIGHT);
+	   COLORREF clrTextBk = ::GetSysColor(COLOR_WINDOW);
+
+	   // Save dc state
+	   int nSavedDC = dc.SaveDC();
+
+	   CRect rc;
+	   GetWindowRect(&rc);
+	   ScreenToClient(&rc);
+	   dc.FillRect(rc, &CBrush(clrTextBk));
+
+	   CRect rcH;
+	   m_wndHeader.GetClientRect(rcH);
+	   rc.top += rcH.bottom+5;
+
+	   dc.SetTextColor(clrText);
+	   dc.SetBkColor(clrTextBk);
+	   dc.SelectStockObject(ANSI_VAR_FONT);
+	   dc.DrawText(m_szVacia, rc, DT_CENTER| DT_WORDBREAK | DT_NOPREFIX | DT_NOCLIP);
+	   dc.RestoreDC(nSavedDC);
+	   return;
+   }
+
    dc.SetBkMode(TRANSPARENT);
    dc.SetTextColor(GetSysColor(COLOR_WINDOWTEXT));
 
@@ -665,9 +764,30 @@ void CMultilineList::RenderContent(CDC & dc, CRect & r)
    DRAWITEMSTRUCT lpDrawItemStruct;
    lpDrawItemStruct.CtlID= GetDlgCtrlID();
    lpDrawItemStruct.hDC= dc;
+   CRect rect;
 	// for each row
    for (; (row < GetItemCount()) && (y1 <= r.bottom); row++)
    {
+	   CRect rcHighlight;
+	   GetItemRect(row, rcHighlight, LVIR_BOUNDS);
+
+	   if (row == SelectedIndex && ((GetFocus() == this) || (GetStyle() & LVS_SHOWSELALWAYS)))
+	   {
+		   CRect bgRect(rcHighlight);
+		   bgRect.InflateRect(INNER_PADDING,INNER_PADDING);
+		   bgRect.bottom = bgRect.top + m_rowHeights[row] + GRID_WIDTH;
+		   bgRect.top += GRID_WIDTH;
+		   dc.SetBkColor(::GetSysColor(COLOR_HIGHLIGHT));
+		   dc.FillSolidRect(bgRect, HLS_TRANSFORM( ::GetSysColor(COLOR_HIGHLIGHT),  +80, -66));
+		   // dc.SetTextColor(GetSysColor(COLOR_HIGHLIGHTTEXT));
+		   dc.SetTextColor(GetSysColor(COLOR_WINDOWTEXT));
+	   }
+	   else
+	   {
+		   // else, ensure text color is set to the non-selected color
+		   dc.SetTextColor(GetSysColor(COLOR_WINDOWTEXT));
+	   }
+
 		// start with zero height
 	   int oldy= y1;
       int y2 = y1;
@@ -677,6 +797,12 @@ void CMultilineList::RenderContent(CDC & dc, CRect & r)
       for (int col = 0; (col < GetColumnCount()); col++)
       {
 		  int x2 = x1 + GetColumnWidth(col);
+
+		  GetSubItemRect(row, col, LVIR_LABEL, rect);
+		  x1= rect.left;
+		  x2= rect.right;
+		  y1= rect.top;
+		  y2= rect.bottom;
 
 		  CRect textRect(x1,y1,x2,y1);
 
@@ -691,22 +817,6 @@ void CMultilineList::RenderContent(CDC & dc, CRect & r)
 
 			// if this row is selected, fill in the background with the selection color and
 			// set the text color
-         if (row == GetSelectionMark())
-         {
-            CRect bgRect(textRect);
-            bgRect.InflateRect(INNER_PADDING,INNER_PADDING);
-            bgRect.bottom = bgRect.top + m_rowHeights[row] + GRID_WIDTH;
-            bgRect.top += GRID_WIDTH;
-			dc.SetBkColor(::GetSysColor(COLOR_HIGHLIGHT));
-			dc.FillSolidRect(bgRect, HLS_TRANSFORM( ::GetSysColor(COLOR_HIGHLIGHT),  +80, -66));
-			// dc.SetTextColor(GetSysColor(COLOR_HIGHLIGHTTEXT));
-			dc.SetTextColor(GetSysColor(COLOR_WINDOWTEXT));
-         }
-         else
-         {
-			// else, ensure text color is set to the non-selected color
-            dc.SetTextColor(GetSysColor(COLOR_WINDOWTEXT));
-         }
 
          textRect.bottom += INNER_PADDING;
          textRect.bottom += GRID_WIDTH;
@@ -724,16 +834,16 @@ void CMultilineList::RenderContent(CDC & dc, CRect & r)
 
          x1 = x2;
       }
-	  /*if ((GetFocus() == this)) {
+	  if ( GetItemState(row, LVIS_FOCUSED) & LVIS_FOCUSED && (GetFocus() == this)) {
 
-	  CPen pen, *oldpen;
-	  pen.CreatePen(PS_SOLID, 1, ::GetSysColor(COLOR_HIGHLIGHT));
-	  oldpen= dc.SelectObject(&pen);
-	  dc.SelectObject(::GetStockObject (NULL_BRUSH));
-	  CRect bgRect(0,oldy,x1, y1);
-	  dc.Rectangle(bgRect);
-	  dc.SelectObject(oldpen);
-	  }*/
+		  CPen pen, *oldpen;
+		  pen.CreatePen(PS_SOLID, 1, ::GetSysColor(COLOR_HIGHLIGHT));
+		  oldpen= dc.SelectObject(&pen);
+		  dc.SelectObject(::GetStockObject (NULL_BRUSH));
+		  rcHighlight.DeflateRect(0,0,0,1);
+		  dc.Rectangle(rcHighlight);
+		  dc.SelectObject(oldpen);
+	  }
       y1 = y2;
    }
 
@@ -755,6 +865,7 @@ void CMultilineList::RealUpdateSize() {
 
 	if( GetItemCount()) {
 		
+		CalculateRowHeights();
 		GetItemRect(0, &rect, LVIR_BOUNDS);
 
 		int alto=0;
@@ -810,7 +921,6 @@ void CMultilineList::RealUpdateSize() {
 void CMultilineList::OnHdnEndtrack(NMHDR *pNMHDR, LRESULT *pResult)
 {
 	LPNMHEADER phdr = reinterpret_cast<LPNMHEADER>(pNMHDR);
-	CalculateRowHeights();
 	UpdateChildControls();
 
 	/*SCROLLINFO si;
@@ -833,4 +943,54 @@ void CMultilineList::OnHdnTrack(NMHDR *pNMHDR, LRESULT *pResult)
 	Invalidate(TRUE);
 	UpdateChildControls();
 	*pResult = 0;
+}
+
+void CMultilineList::OnLButtonUp(UINT nFlags, CPoint point)
+{
+	// TODO: Agregue aquí su código de controlador de mensajes o llame al valor predeterminado
+	CListCtrlSize::OnLButtonUp(nFlags, point);
+}
+
+
+BOOL CMultilineList::DeleteItem(int nItem) {
+
+	CWaitCursor wait;
+	BOOL retorno= CListCtrlSize::DeleteItem(nItem);
+	UpdateChildControls();
+	return retorno;
+}
+
+BOOL CMultilineList::DeleteAllItems() {
+
+	BOOL retorno= CListCtrlSize::DeleteAllItems();
+	UpdateChildControls();
+	return retorno;
+}
+
+BOOL CMultilineList::SetItemText(int nItem,int nSubItem,LPCTSTR lpszText) {
+
+	BOOL retorno= CListCtrlSize::SetItemText(nItem,nSubItem,lpszText);
+	UpdateChildControls();
+	return retorno;
+}
+
+int CMultilineList::InsertItem(int nItem,LPCTSTR lpszItem) {
+
+	int retorno= CListCtrlSize::InsertItem(nItem,lpszItem);
+	UpdateChildControls();
+	return retorno;
+}
+
+int CMultilineList::InsertItem(int nItem,LPCTSTR lpszItem,int nImage) {
+
+	int retorno= CListCtrlSize::InsertItem(nItem,lpszItem,nImage);
+	UpdateChildControls();
+	return retorno;
+}
+
+int	CMultilineList::AddItem(LPCTSTR lpszItem) {
+
+	int retorno= CListCtrlSize::AddItem(lpszItem);
+	UpdateChildControls();
+	return retorno;
 }

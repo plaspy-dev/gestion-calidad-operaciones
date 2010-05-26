@@ -151,6 +151,7 @@ void CVerificacionDeOpcionesDeContratacionView::OnInitialUpdate()
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
 
+	m_LCFechas.Init();
 	m_LCFechas.SetEdit(m_LCFechas.AddColumn("Etapa del proceso"));
 	m_LCFechas.SetDateTimePicker(m_LCFechas.AddColumn("Fecha", CListCtrlXP::tipocol_fechahora));
 	m_LCFechas.SetImageList(&m_imageList2,LVSIL_SMALL);
@@ -171,7 +172,7 @@ void CVerificacionDeOpcionesDeContratacionView::OnInitialUpdate()
 	m_LCIndices.AutoSizeColumns();
 	m_LCIndices.Mensaje="No hay indices";
 
-	m_LCExperiencia.SetEdit(m_LCExperiencia.AddColumn("Requisito", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
+	m_LCExperiencia.SetEdit(m_LCExperiencia.AddColumn("Requisito", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200)) , CListCtrlXP::tipocol_textomultiline);
 	m_LCExperiencia.SetEdit(m_LCExperiencia.AddColumn("Cumple"));
 	m_LCExperiencia.SetEdit(m_LCExperiencia.AddColumn("Observaciones", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
 	m_LCExperiencia.SetImageList(&m_imageList2,LVSIL_SMALL);

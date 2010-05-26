@@ -2,7 +2,7 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/MultilineList.h"
 
 
 // CRevisionPorLaDireccionView form view
@@ -50,7 +50,7 @@ public:
 	CEditXP m_EIndicadores;
 	CEditXP m_ECorrectivas;
 	CEditXP m_EPreventivas;
-	CListCtrlSize m_LCAcciones;
+	CMultilineList m_LCAcciones;
 	CButtonXP m_BMas;
 	CButtonXP m_BMenos;
 	CEditXP m_EFortalezas;

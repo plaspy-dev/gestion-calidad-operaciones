@@ -3,6 +3,7 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 # include "../comun/comun.h"
+# include "../comun/MultilineList.h"
 
 // CVerificacionDeOpcionesDeContratacionView form view
 
@@ -53,11 +54,11 @@ public:
 	CEditXP m_EMedio;
 	CComboBoxXP m_CBClase;
 	CEditXP m_EObjeto;
-	CListCtrlXP m_LCFechas;
+	CListCtrlSize m_LCFechas;
 	CListCtrlXP m_LCRUP;
 	CListCtrlXP m_LCIndices;
-	CListCtrlSize m_LCExperiencia;
-	CListCtrlSize m_LCPersonal;
+	CMultilineList m_LCExperiencia;
+	CMultilineList m_LCPersonal;
 	CEditFloat m_EKContratacion;
 	CEditFloat m_EKARQ;
 	CEditFloat m_EKResidual;

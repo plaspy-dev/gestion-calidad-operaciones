@@ -98,6 +98,7 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	(*funciones).Add("ControlFotocopiasView");
 	(*funciones).Add("RequisicionView");
 	(*funciones).Add("AprobacionViajesView");
+	(*funciones).Add("AdquisicionesDeBienesYServicios");
 	return 1;
 }
 

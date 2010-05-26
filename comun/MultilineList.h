@@ -68,13 +68,6 @@ public:
 	virtual ~CMultilineList();
 
    /**
-    * Gets the row which is displayed at the specified client co-ords in the window
-    * @param pt the point in client coords
-    * @return the row number [0...N-1] which the specified point is over (or -1 if there is no row at that point)
-    */
-   int GetRowFromPoint(CPoint pt);
-
-   /**
     * Ensure the specified row is visible
     * @param row the row number [0...N-1]
     */
@@ -113,7 +106,7 @@ protected:
    int m_viewXPos;
 
    /// maps row# to row height in pixels; values are invalidated by removing them; all values in here are valid
-   std::map<int,int> m_rowHeights;
+   CUIntArray m_rowHeights;
 
    // the below provide an offscreen rendering surface, allowing us to render
    // to that surface and then blt the resultant image into the window's DC
@@ -136,7 +129,7 @@ protected:
    void CalculateRowHeights();
 
    /// calcuates the content area rect in window client coords
-   void GetContentRect(CRect & r);
+   void GetContentRect(CRect & r) const;
 
    /// renders the content area (client area minus the border, header control, and scroll bar)
    void RenderContent(CDC & dc, CRect & r);
@@ -147,6 +140,18 @@ protected:
 public:
 	afx_msg void OnHdnEndtrack(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnHdnTrack(NMHDR *pNMHDR, LRESULT *pResult);
+	virtual BOOL GetSubItemRect(_In_ int iItem, _In_ int iSubItem, _In_ int nArea, _Out_ CRect& ref) const;
+	virtual BOOL GetItemRect(_In_ int nItem, _Out_ LPRECT lpRect, _In_ UINT nCode) const;
+	virtual void DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct);
+	afx_msg void OnLButtonUp(UINT nFlags, CPoint point);
+	virtual int HitTest(_In_ CPoint pt, _In_opt_ UINT* pFlags = NULL) const;
+
+	BOOL DeleteItem(int nItem);
+	BOOL DeleteAllItems();
+	virtual BOOL SetItemText(int nItem,int nSubItem,LPCTSTR lpszText);
+	virtual int InsertItem(int nItem,LPCTSTR lpszItem);
+	virtual int InsertItem(int nItem,LPCTSTR lpszItem,int nImage);
+	int	AddItem(LPCTSTR lpszItem);
 };
 
 

@@ -13,6 +13,7 @@ IMPLEMENT_DYNAMIC(CDlgUploadFile, CDialog)
 CDlgUploadFile::CDlgUploadFile(CWnd* pParent /*=NULL*/)
 	: CDialog(CDlgUploadFile::IDD, pParent)
 {
+	m_szIndice="id";
 	m_nMaximo=0;
 	m_pConector=NULL;
 }
@@ -53,7 +54,7 @@ void CDlgUploadFile::OnBnClickedCancel()
 void CDlgUploadFile::CreateUpdates() {
 
 	CString temp,consulta;
-	temp.Format("id='%d'", m_pArchivo->GetID());
+	temp.Format("%s='%d'", m_szIndice, m_pArchivo->GetID());
 	int tamano= MAX_BYTES;
 
 	for(int i=1; i<m_nMaximo; i++) {
@@ -70,7 +71,7 @@ void CDlgUploadFile::CreateUpdates() {
 		query.SetBinario("archivo", arreglo);
 		consulta= query.GetUpdate(temp);
 		consulta.Replace("archivo=", "archivo=CONCAT(archivo,");
-		consulta.Replace(" WHERE id=", ") WHERE id=");
+		consulta.Replace(" WHERE " + m_szIndice + "=", ") WHERE " + m_szIndice + "=");
 		m_pConector->Query(consulta, query_actualizar, this);
 	}
 }
@@ -124,7 +125,7 @@ BOOL CDlgUploadFile::OnInitDialog()
 		memcpy(arreglo.GetData(),m_pArchivo->GetArchivo()->GetData(),MAX_BYTES);
 		m_pQuery->SetBinario("archivo", arreglo);
 
-		temp.Format("id='%d'", m_pArchivo->GetID());
+		temp.Format("%s='%d'", m_szIndice, m_pArchivo->GetID());
 
 		m_pConector->Query(m_pQuery->GetUpdate(temp), query_insertar, this);
 		CreateUpdates();
@@ -189,11 +190,15 @@ LRESULT CDlgUploadFile::OnMySQLMensaje(WPARAM wParam, LPARAM lParam) {
 	CMySQLMessage query(lParam);
 	if(wParam==QUERY_RESULT) {
 		if(query.GetID()==query_insertar) {
-			m_pArchivo->SetID(atoi(query[0]));
-			CreateUpdates();
+			m_szID=query[0];
 		} 
 	} else if(wParam==THREAD_END) {
 		if(query.GetID()!=query_set) {
+
+			if(query.GetID()==query_insertar) {
+				m_pArchivo->SetID(atoi(m_szID));
+				CreateUpdates();
+			}
 
 			int pos= m_PCProgreso.StepIt()+1;
 			if(pos==m_nMaximo) {

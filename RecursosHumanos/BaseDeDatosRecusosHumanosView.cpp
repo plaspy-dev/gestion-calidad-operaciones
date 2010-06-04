@@ -439,13 +439,15 @@ void CBaseDeDatosRecusosHumanosView::OnLvnKeydownLlistado(NMHDR *pNMHDR, LRESULT
 
 void CBaseDeDatosRecusosHumanosView::OnFileSaveAs(UINT id) {
 
+	CPtrArray omitir;
+	omitir.Add((CWnd *)&m_LCListado);
 	CFileDialog dlg(false, id==ID_FILE_SAVE_AS_EXCEL ? "xls" : "pdf", GetDocument()->GetTitle() + (id==ID_FILE_SAVE_AS_EXCEL ? ".xls" : ".pdf"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,"Archivos de Excel|*.xls|Archivos de PDF|*.pdf||", this);
 	if(dlg.DoModal()!=IDOK)
 		return;
 	if(dlg.GetFileExt().CompareNoCase("xls")==0) 
-		SaveToExcel(this, dlg.GetPathName());
+		SaveToExcel(this, dlg.GetPathName(), true, &omitir);
 	else 
-		SaveToPDF(this, dlg.GetPathName());
+		SaveToPDF(this, dlg.GetPathName(), true, false, &omitir);
 }
 
 void CBaseDeDatosRecusosHumanosView::OnFileSave() {
@@ -455,7 +457,7 @@ void CBaseDeDatosRecusosHumanosView::OnFileSave() {
 
 void CBaseDeDatosRecusosHumanosView::OnUpdateFileSave(CCmdUI *pCmdUI) {
 
-	pCmdUI->Enable(true);
+	pCmdUI->Enable(m_pUsuario3->CanPrint(this) && m_dwCurrentID!=0);
 }
 void CBaseDeDatosRecusosHumanosView::OnFileSendMail() {
 
@@ -464,12 +466,14 @@ void CBaseDeDatosRecusosHumanosView::OnFileSendMail() {
 
 void CBaseDeDatosRecusosHumanosView::OnFileSendMailRange(UINT id) {
 
+	CPtrArray omitir;
+	omitir.Add(&m_LCListado);
 	if(id==ID_FILE_SEND_MAIL_EXCEL) {
-		if(SaveToExcel(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"), false)) {
+		if(SaveToExcel(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"), false, &omitir)) {
 			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"));
 		}
 	} else {
-		if(SaveToPDF(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"), false)) {
+		if(SaveToPDF(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"), false, false, &omitir)) {
 			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"));
 		}
 	}

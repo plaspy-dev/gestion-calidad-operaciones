@@ -97,6 +97,8 @@ void CAdquisicionesDeBienesYServicios::OnInitialUpdate()
 	CConectorFormView::OnInitialUpdate();
 	GetDocument()->SetTitle("Adquisición de bienes");
 
+	m_LCElementos.Init();
+
 	m_LCElementos.AddColumn("Bien o servicio");
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);

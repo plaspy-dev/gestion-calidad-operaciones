@@ -103,7 +103,7 @@ void CCuentaDeCobroView::OnInitialUpdate()
 	m_EObservaciones.Mensaje="Observaciones";
 
 	CImageList m_imageList2;
-	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
+	m_imageList2.Create(1,24,ILC_COLOR4,1,1);
 	m_LCConcepto.SetEdit(m_LCConcepto.AddColumn("Concepto", CListCtrlXP::tipocol_texto, 2*AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
 	((CEditFloat *)m_LCConcepto.SetEdit(m_LCConcepto.AddColumn("Valor", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double))->EnableMinus();
 
@@ -462,6 +462,7 @@ void CCuentaDeCobroView::OnPrepareToPrint() {
 	m_pHtmlPrint["$cliente"]=m_szNombreCliente;
 	m_pHtmlPrint["$nit"]=m_szNIT;
 	m_pHtmlPrint["$tipo"]= m_ETipo.Text;
+	m_pHtmlPrint["$observaciones"]= m_EObservaciones.Text;
 
 	for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {
 		temp.Format("$concepto[%d]", i);

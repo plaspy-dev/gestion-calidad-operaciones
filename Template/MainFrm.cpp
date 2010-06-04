@@ -314,7 +314,7 @@ LRESULT CMainFrame::OnMySQL(WPARAM wParam, LPARAM lParam) {
 			OnQueryEmpty(mensaje->GetID());
 		break;
 	case QUERY_ERROR:
-		SetErrorEx(NULL, mensaje->GetAt(0)+ " \r\nMientras se realizaba la consulta\r\n" + mensaje->GetAt(1), 3, "mysql");
+		SetErrorEx(NULL, mensaje->GetAt(0)+ " \r\nMientras se realizaba la consulta\r\n" + mensaje->GetAt(1), 3);
 		break;
 	}
 	return 0;

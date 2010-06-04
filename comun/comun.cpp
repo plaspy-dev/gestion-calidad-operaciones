@@ -1159,7 +1159,7 @@ HBITMAP GetIconoFiltro() {
 	return hBmp;
 }
 
-DWORD GetUploadDlg(CQuery *query,CArchivosID *archivo, const CString titulo,bool silent/*=false*/) {
+DWORD GetUploadDlg(CQuery *query,CArchivosID *archivo, const CString titulo,const CString szIndice/*="id"*/,const CString szId/*=""*/,bool silent/*=false*/) {
 
 	CWnd *main= AfxGetMainWnd();
 	CConector *conector=NULL;
@@ -1173,6 +1173,8 @@ DWORD GetUploadDlg(CQuery *query,CArchivosID *archivo, const CString titulo,bool
 	dlg.m_pConector= (CConector *)main->SendMessage(WM_QUERYCONECTOR);
 	dlg.m_pArchivo= archivo;
 	dlg.m_pQuery= query;
+	dlg.m_szIndice= szIndice;
+	dlg.m_szID= szId;
 	dlg.m_szTitulo= titulo;
 	DWORD resultado= dlg.DoModal();
 	if(conector && silent) 

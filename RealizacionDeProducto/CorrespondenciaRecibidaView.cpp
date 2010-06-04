@@ -201,6 +201,7 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 	m_TLResultados.InsertColumn("Recibido/Enviado", TLF_DEFAULT_LEFT, 100);
 	m_TLResultados.InsertColumn("Repuesta", TLF_DEFAULT_LEFT, 100);
 	m_TLResultados.InsertColumn("Recibida", TLF_DEFAULT_LEFT, 100);
+	m_TLResultados.InsertColumn("Consecutivo", TLF_DEFAULT_LEFT, 100);
 
 	m_TLResultados.AutosizeColumns();
 	m_TLResultados.SetMessageLista("Cargando correspondencia");
@@ -263,6 +264,9 @@ void CCorrespondenciaRecibidaView::UpdateCorrespondencia() {
 			columna="correspondencia.enviada";
 			break;
 		case 6:
+			columna="correspondencia.registrocr";
+			break;
+		case 7:
 			columna="correspondencia.estado";
 			break;
 	}
@@ -282,6 +286,7 @@ void CCorrespondenciaRecibidaView::UpdateCorrespondencia() {
 		toda+=" AND (correspondencia.titulo LIKE '%" + buscar + "%' ";
 		toda+=" OR correspondencia.asunto LIKE '%" + buscar + "%'";
 		toda+=" OR correspondencia.destinatario LIKE '%" + buscar + "%'";
+		toda+=" OR correspondencia.registrocr LIKE '%" + buscar + "%'";
 		toda+=") ";
 	}
 	if(!m_CBUsuarios || m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel())!=0) {
@@ -307,7 +312,7 @@ void CCorrespondenciaRecibidaView::UpdateCorrespondencia() {
 		toda+=temp;
 	}
 	query= "SELECT correspondencia.id,correspondencia.fecha,IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central') AS contrato \
-		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,respuesta.fecha AS repuesta,correspondencia.modificacion AS modificacion FROM correspondencia \
+		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,respuesta.fecha AS repuesta,correspondencia.modificacion AS modificacion,correspondencia.registrocr AS consecutivo FROM correspondencia \
 		   LEFT JOIN contratos ON (contratos.id=correspondencia.contrato) \
 		   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 		   LEFT JOIN entidades ON (entidades.id=contratos.cliente) \
@@ -448,7 +453,7 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 						}
 						break;
 					case 1:
-						item= GetGrupo("Asunto: " + query["titulo"]);
+						item= TLI_ROOT;
 						break;
 					case 2:
 						item= GetGrupo("Contrato: " + query["contrato"]);
@@ -466,6 +471,9 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 						}
 						break;
 					case 6:
+						item= TLI_ROOT;
+						break;
+					case 7:
 						{
 							CString temp= query["enviada"].IsEmpty() ? "Recibida" : "Enviada";
 							item= GetGrupo(temp);
@@ -502,7 +510,8 @@ LRESULT CCorrespondenciaRecibidaView::OnMySQLMessage(WPARAM wParam, LPARAM lPara
 				m_TLResultados.SetItemText(item, fecha.GetFecha(true), 3);
 				m_TLResultados.SetItemText(item, respuesta.GetFecha(), 4);
 				m_TLResultados.SetItemText(item, query["estado"]=="1" ? "Si" : "No", 5);
-				m_TLResultados.SetItemText(item, query["enviada"].IsEmpty() ? "Recibida" : "Enviada", 6);
+				m_TLResultados.SetItemText(item, query["consecutivo"], 6);
+				m_TLResultados.SetItemText(item, query["enviada"].IsEmpty() ? "Recibida" : "Enviada", 7);
 				m_TLResultados.SetItemBold(item, query["estado"].IsEmpty());
 
 				if(m_dtModificacion.EsValido()) { // actualizamos la fecha de la ultima modificacion
@@ -702,7 +711,7 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		return;
 
 	m_TLResultados.DeleteAllItems();
-	m_TLResultados.DeleteColumn(6);
+	m_TLResultados.DeleteColumn(7);
 	// columna que se ordeno
 	CString query,columna,ordenar;
 	switch(m_TLResultados.GetSortedColumn()) {
@@ -725,6 +734,9 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 			columna="correspondencia.enviada";
 			break;
 		case 6:
+			columna="correspondencia.registrocr";
+			break;
+		case 7:
 			columna="correspondencia.estado";
 			break;
 	}
@@ -753,6 +765,7 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		toda+=" AND (correspondencia.titulo LIKE '%" + buscar + "%' ";
 		toda+=" OR correspondencia.asunto LIKE '%" + buscar + "%'";
 		toda+=" OR correspondencia.destinatario LIKE '%" + buscar + "%'";
+		toda+=" OR correspondencia.registrocr LIKE '%" + buscar + "%'";
 		toda+=") ";
 	}
 	if(!m_CBUsuarios || m_CBUsuarios->GetItemData(m_CBUsuarios->GetCurSel())!=0) {
@@ -773,7 +786,7 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		toda+=temp;
 	}
 	query= "SELECT correspondencia.id,correspondencia.fecha,IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central') AS contrato \
-		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,respuesta.fecha AS repuesta,correspondencia.modificacion AS modificacion FROM correspondencia \
+		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,respuesta.fecha AS repuesta,correspondencia.modificacion AS modificacion,correspondencia.registrocr AS consecutivo FROM correspondencia \
 		   LEFT JOIN contratos ON (contratos.id=correspondencia.contrato) \
 		   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 		   LEFT JOIN entidades ON (entidades.id=contratos.cliente) \

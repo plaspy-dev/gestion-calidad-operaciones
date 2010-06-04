@@ -38,7 +38,7 @@
 # include <afxcontrolbars.h>
 
 
-# define TEMPLATE_VERSION	"1.741"
+# define TEMPLATE_VERSION	"1.751"
 
 
 #if defined _M_IX86

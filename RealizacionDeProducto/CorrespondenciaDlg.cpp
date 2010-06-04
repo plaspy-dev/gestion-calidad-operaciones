@@ -22,6 +22,7 @@ CCorrespondenciaDlg::CCorrespondenciaDlg(CConector *conector,CUsuario3 *usuario,
 	m_pParent= (CConectorFormView *)pParent;
 	m_bFecha=false;
 	m_pRect=rect;
+	m_dwContrato=-1;
 }
 
 CCorrespondenciaDlg::~CCorrespondenciaDlg()
@@ -88,8 +89,6 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 
 	query["fecha"]= tiempo.GetFormatoMysql();
 	query["registrocr"]= m_ERegistroCR.Text;
-	if(!m_szConsecutivo.IsEmpty())
-		query["consecutivo"]= m_szConsecutivo;
 	query["departamento"]= m_EDepartamento.Text;
 	query["municipio"]= m_EMunicipio.Text;
 
@@ -119,6 +118,10 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 	}
 
 	temp.Format("%d", m_CBContrato.SelectedData);
+	if(m_dwContrato!=-1 && m_dwContrato!=m_CBContrato.SelectedData) {
+		// se cambio el contrato entonces se cambia el consecutivo para que no altere nada.
+		query["consecutivo"]="0";
+	}
 	query["contrato"]= temp;
 	if(m_CBGrupo.IsWindowEnabled()) {
 		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBGrupo.SelectedData;
@@ -137,6 +140,14 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 	query["registroce"]= m_ERegistroCE.Text;
 	query["modificacion"]="SYSDATE()";
 	
+	if(!m_szConsecutivo.IsEmpty()) {
+		CStringArray valores;
+		if(m_pConector->Find(GetQueryConsecutivo(), this, &valores)==-1) {
+			return;
+		}
+		query["consecutivo"]= valores[0];
+	}
+
 	if(m_szID.IsEmpty()) {
 		if(m_bEnviada)
 			query["enviada"]= "1";
@@ -329,7 +340,7 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EDepartamento.Text=query["departamento"];
 				m_EMunicipio.Text=query["municipio"];
 				m_EReferencia.Text=query["referencia"];
-				m_CBContrato.SelectedData=atoi(query["contrato"]);
+				m_CBContrato.SelectedData=m_dwContrato=atoi(query["contrato"]);
 				m_CBResponsable.SelectedData=atoi(query["responsable"]); // solo por compatibilidad con versiones anteriores donde se guardaba el ID
 				if(m_CBResponsable.SelectedIndex==-1)
 					m_CBResponsable.Text= query["responsable"];
@@ -352,7 +363,7 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_pParent->SetModificacion(m_szID);
 			} else if(query.GetID()==query_respuesta) {
 
-				m_CBContrato.SelectedData=atoi(query["contrato"]);
+				m_CBContrato.SelectedData=m_dwContrato= atoi(query["contrato"]);
 				m_EAsunto.Text="RE: " + query["titulo"];
 				m_EDepartamento.Text=query["departamento"];
 				m_EReferencia.Text=query["referencia"];
@@ -625,24 +636,27 @@ void CCorrespondenciaDlg::OnVerDocumento() {
 		ShellExecute(NULL, "open", archivo, NULL,NULL,SW_SHOWNORMAL);
 }
 
+CString CCorrespondenciaDlg::GetQueryConsecutivo() {
+
+	CString temp,grupo;
+	if(m_CBGrupo.SelectedIndex==-1) {
+		grupo=" AND grupo IS NULL";
+	} else {
+		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBGrupo.SelectedData;
+		grupo.Format(" AND grupo='%d'", info->GetData());
+	}
+
+	if(m_bEnviada)
+		temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM correspondencia WHERE enviada=1 AND contrato='%d' AND YEAR(fecha)=YEAR(SYSDATE())", m_CBContrato.SelectedData);
+	else 
+		temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM correspondencia WHERE enviada IS NULL AND contrato='%d' AND YEAR(fecha)=YEAR(SYSDATE())", m_CBContrato.SelectedData);
+	temp+=grupo;
+	return temp;
+}
+
 void CCorrespondenciaDlg::OnCbnSelchangeCgrupo()
 {
-	CString temp;
 	if(m_szID.IsEmpty()) {
-		
-		CString grupo;
-		if(m_CBGrupo.SelectedIndex==-1) {
-			grupo=" AND grupo IS NULL";
-		} else {
-			CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBGrupo.SelectedData;
-			grupo.Format(" AND grupo='%d'", info->GetData());
-		}
-
-		if(m_bEnviada)
-			temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM correspondencia WHERE enviada=1 AND contrato='%d' AND YEAR(fecha)=YEAR(SYSDATE())", m_CBContrato.SelectedData);
-		else 
-			temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM correspondencia WHERE enviada IS NULL AND contrato='%d' AND YEAR(fecha)=YEAR(SYSDATE())", m_CBContrato.SelectedData);
-		temp+=grupo;
-		m_pConector->Query(temp, query_consecutivo, this);
-	}	
+		m_pConector->Query(GetQueryConsecutivo(), query_consecutivo, this);
+	}
 }

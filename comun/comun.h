@@ -34,7 +34,7 @@ __declspec(dllexport) BOOL SendEmailEx(HWND    hWnd,			// parent window, must no
 									   LPCTSTR lpszAttachment);	// may be NULL
 __declspec(dllexport) HBITMAP GetFlechaIr();
 __declspec(dllexport) HBITMAP GetIconoFiltro();
-__declspec(dllexport) DWORD GetUploadDlg(CQuery *query,CArchivosID *archivo, const CString titulo,bool silent=false);
+__declspec(dllexport) DWORD GetUploadDlg(CQuery *query,CArchivosID *archivo, const CString titulo,const CString szIndice="id",const CString szId="", bool silent=false);
 // CcomunApp
 // See comun.cpp for the implementation of this class
 //

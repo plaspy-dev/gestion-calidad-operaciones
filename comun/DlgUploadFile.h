@@ -33,11 +33,12 @@ public:
 	virtual BOOL	OnInitDialog();
 	CArchivosID		*m_pArchivo;
 	CQuery			*m_pQuery;
-
 	CString			m_szTitulo;
+	CString			m_szID;
 public:
 	CStatic m_SProgreso;
 	CConector *m_pConector;
+	CString	m_szIndice;
 public:
 	CStatic m_SMensaje;
 public:

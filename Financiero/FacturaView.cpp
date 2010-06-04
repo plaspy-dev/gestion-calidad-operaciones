@@ -527,6 +527,7 @@ void CFacturaView::OnPrepareToPrint() {
 	m_pHtmlPrint["$fecha"]=fecha.GetFecha(true);
 	m_pHtmlPrint["$cliente"]=m_szNombreCliente;
 	m_pHtmlPrint["$nit"]=m_szNIT;
+	m_pHtmlPrint["$observaciones"]=m_EObservaciones.Text;
 	
 	for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {
 		temp.Format("$concepto[%d]", i);

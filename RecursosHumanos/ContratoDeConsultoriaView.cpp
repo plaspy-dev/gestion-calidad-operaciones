@@ -380,7 +380,7 @@ void CContratoDeConsultoriaView::OnBnClickedOk()
 	if(m_pArchivos.HasFile())  {
 		if(!m_pArchivos.GetID()) 
 			archivo["contrato"]= m_szCurrentID;
-		GetUploadDlg(&archivo, &m_pArchivos, "Subiendo " + m_pArchivos.m_szArchivo);
+		GetUploadDlg(&archivo, &m_pArchivos, "Subiendo " + m_pArchivos.m_szArchivo, "contrato", m_szCurrentID);
 	} else {
 		if(m_pArchivos.GetID())
 			m_pConector->Query(archivo.GetUpdate("contrato='" + m_szCurrentID + "'"));

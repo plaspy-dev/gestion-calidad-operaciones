@@ -373,9 +373,7 @@ void CIndicadoresDeGestionView::OnBnClickedOk()
 void CIndicadoresDeGestionView::Clean() {
 
 	m_szCurrentID="";
-	m_CBContrato.Text="";
 	m_EResponsable.Text="";
-	m_CBProceso.Text=m_szProceso;
 	OnBnClickedBcancelar();
 	m_LCDefiniciones.DeleteAllItems();
 
@@ -395,6 +393,8 @@ void CIndicadoresDeGestionView::Clean() {
 
 void CIndicadoresDeGestionView::OnBnClickedCancel()
 {
+	m_CBContrato.Text="";
+	m_CBProceso.Text=m_szProceso;
 	m_szCurrentID="";
 	m_szOldContrato="";
 	m_szOldProceso="";

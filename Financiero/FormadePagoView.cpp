@@ -471,7 +471,7 @@ void CFormadePagoView::OnFileSaveAs(UINT id) {
 	if(dlg.GetFileExt().CompareNoCase("xls")==0) 
 		SaveToExcel(this, dlg.GetPathName());
 	else 
-		SaveToPDF(this, dlg.GetPathName());
+		SaveToPDF(this, dlg.GetPathName(), true, true);
 }
 
 void CFormadePagoView::OnFileSave() {
@@ -496,7 +496,7 @@ void CFormadePagoView::OnFileSendMailRange(UINT id) {
 			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".xls"));
 		}
 	} else {
-		if(SaveToPDF(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"), false)) {
+		if(SaveToPDF(this, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"), false, true)) {
 			SendEmailEx(*this, NULL, NULL, GetDocument()->GetTitle(), NULL, CImport::GetTemporalPath(GetDocument()->GetTitle() + ".pdf"));
 		}
 	}

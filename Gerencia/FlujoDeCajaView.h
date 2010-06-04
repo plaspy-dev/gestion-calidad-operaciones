@@ -60,9 +60,9 @@ public:
 	int FindColumna(CMyTime fecha);
 	void OnFileSave();
 	void OnUpdateFileSave(CCmdUI *pCmdUI);
-	void OnFileSaveAs(UINT id);
+	void OnFileSaveAs();
 	void OnFileSendMail();
-	void OnFileSendMailRange(UINT id);
+	void OnFileSendMailRange();
 protected:
 	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
 	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);

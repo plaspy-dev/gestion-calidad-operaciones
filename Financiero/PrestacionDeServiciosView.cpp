@@ -380,13 +380,16 @@ void CPrestacionDeServiciosView::OnLvnKeydownLprestacion(NMHDR *pNMHDR, LRESULT 
 
 void CPrestacionDeServiciosView::OnBnClickedBnueva()
 {
-	CQuery query("prestacion_de_servicios_prestadores");
+	if(MessageBox("¿Desea agregar los prestadores del último periodo?", NULL, MB_YESNOCANCEL)==IDYES) {
 
-	query+="nombre";
-	query+="valor";
-	query+="contrato";
-	
-	m_pConector->Query(query.GetSelect("prestacion=(SELECT MAX(fecha) FROM prestacion_de_servicios)"), query_antigua, this);
+		CQuery query("prestacion_de_servicios_prestadores");
+
+		query+="nombre";
+		query+="valor";
+		query+="contrato";
+		
+		m_pConector->Query(query.GetSelect("prestacion=(SELECT MAX(fecha) FROM prestacion_de_servicios)"), query_antigua, this);
+	}
 }
 
 void CPrestacionDeServiciosView::OnFileSaveAs(UINT id) {

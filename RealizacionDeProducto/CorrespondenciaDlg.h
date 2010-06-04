@@ -21,6 +21,7 @@ class CCorrespondenciaDlg : public CDialog
 	bool		m_bFecha;
 	CRect		m_pRect;
 	CMiscelaneosEx	m_pGruposCorrespondencia;
+	DWORD		m_dwContrato;
 
 public:
 	CCorrespondenciaDlg(CConector *conector,CUsuario3 *usuario, CWnd* pParent, const CString &id="", bool enviada=true, const CString  &respuesta="", CRect rect=CRect(0,0,0,0));   // standard constructor
@@ -87,4 +88,5 @@ public:
 	CComboBoxXP m_CBGrupo;
 	afx_msg void OnCbnSelchangeCgrupo();
 	CEditXP m_EReferencia;
+	CString GetQueryConsecutivo();
 };

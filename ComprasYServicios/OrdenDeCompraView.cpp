@@ -365,9 +365,10 @@ void COrdenDeCompraView::OnBnClickedOk()
 	archivo["nombre"]= m_pArchivos.m_szArchivo;
 	if(m_pArchivos.HasFile()) 
 	{
-		if(!m_pArchivos.GetID())
+		if(!m_pArchivos.GetID()) {
 			archivo["orden_de_compra"]= m_szCurrentID;
-		GetUploadDlg(&archivo, &m_pArchivos, "Subiendo " + m_pArchivos.m_szArchivo);
+		}
+		GetUploadDlg(&archivo, &m_pArchivos, "Subiendo " + m_pArchivos.m_szArchivo, "orden_de_compra", m_szCurrentID);
 	} else {
 		if(m_pArchivos.GetID())
 			m_pConector->Query(archivo.GetUpdate("orden_de_compra='" + m_szCurrentID + "'"));

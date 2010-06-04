@@ -53,7 +53,7 @@ public:
 	CButtonXP m_BAgregarProveedor;
 	CEditXP m_EBien;
 	CButtonXP m_BAgregarBien;
-	CListCtrlXP m_LCElementos;
+	CListCtrlSize m_LCElementos;
 	CEditXP m_EObservaciones;
 	CButtonXP m_BAceptar;
 	CButtonXP m_BCancelar;

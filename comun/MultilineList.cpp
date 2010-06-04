@@ -827,9 +827,26 @@ void CMultilineList::RenderContent(CDC & dc, CRect & r)
             y2 = textRect.bottom;
          }
 
+		 LV_COLUMN lvc;
+		 lvc.mask = LVCF_FMT | LVCF_WIDTH;
+		 GetColumn(col, &lvc);
+
+		 UINT nJustify = DT_LEFT;
+		 switch(lvc.fmt & LVCFMT_JUSTIFYMASK)
+		 {
+			 case LVCFMT_RIGHT:
+				 nJustify = DT_RIGHT;
+				 break;
+			 case LVCFMT_CENTER:
+				 nJustify = DT_CENTER;
+				 break;
+			 default:
+				 break;
+		 }
+
 			// render the cell text
          dc.DrawTextEx(GetItemText(row, col),textRect,
-            DT_LEFT|DT_NOPREFIX|DT_TOP|DT_WORDBREAK,
+            nJustify |DT_NOPREFIX|DT_TOP|DT_WORDBREAK,
             NULL);
 
          x1 = x2;

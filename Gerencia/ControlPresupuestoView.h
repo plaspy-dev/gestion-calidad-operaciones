@@ -9,13 +9,17 @@
 class CControlPresupuestoView : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CControlPresupuestoView)
-	int m_nIngresoRow;
-	int m_nEgresosRow;
-	int	m_nTotalContratos;
-	int m_nEgresosRowOficinaCentral;
-	int m_nEgresosRowOficinaCentralContrato;
-	int	m_nDesviacion;
+	HTREELISTITEM m_hIngresoRow;
+	HTREELISTITEM m_hEgresosRow;
+	int m_nTotalContratos;
+	HTREELISTITEM m_hPrestacionDeServicios;
+	HTREELISTITEM m_hEgresosRowOficinaCentral;
+	HTREELISTITEM m_hEgresosRowOficinaCentralContrato;
+	HTREELISTITEM m_hDesviacion;
 	int m_nFaltantes;
+	int m_nCurrentCol;
+	double m_dTotalPrestadores;
+	double m_dTotalContratoPrestadores;
 protected:
 	CControlPresupuestoView();           // Constructor protegido utilizado por la creación dinámica
 	virtual ~CControlPresupuestoView();
@@ -27,6 +31,11 @@ public:
 		query_movimientos,
 		query_contratoscount,
 		query_oficinacentral,
+		query_prestadores,
+		query_ingresos,
+		query_factibilidad,
+		query_recursoshumanos,
+		query_costosvarios,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -41,7 +50,6 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	CComboBoxXP m_CBContrato;
-	CListCtrlXP m_LCResultados;
 	CButtonXP m_BRealizar;
 	virtual void OnInitialUpdate();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
@@ -49,6 +57,8 @@ public:
 	afx_msg void OnBnClickedBrealizar();
 	int AddFecha(const CString &fecha);
 	void Resumen();
+	CTreeListCtrl	m_TLResultados;
+	afx_msg void OnSize(UINT nType, int cx, int cy);
 };
 
 

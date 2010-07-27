@@ -304,6 +304,8 @@ void CPrestacionDeServiciosView::OnBnClickedCancel()
 	Clean();
 	m_szOldTime="";
 	m_szCurrentID="";
+	CMyTime tiempo(true);
+	m_DTFecha.SetTime(tiempo);
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_DTFecha.SetFocus();
 }
@@ -364,8 +366,6 @@ void CPrestacionDeServiciosView::Clean() {
 	
 	m_szCurrentID="";
 	m_EObservaciones.Text="";
-	CMyTime tiempo(true);
-	m_DTFecha.SetTime(tiempo);
 	m_LCPrestadores.DeleteAllItems();
 }
 

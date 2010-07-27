@@ -13,8 +13,6 @@ class CFacturaView : public CConectorFormView
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
 	CHtmlPrint		m_pHtmlPrint;
-	CString		m_szNIT;
-	CString		m_szNombreCliente;
 	bool		m_bEliminado;
 
 	void Clean();
@@ -88,6 +86,9 @@ public:
 	CDateTimeCtrl m_DTVencimiento;
 	LRESULT OnChangeFacturas(WPARAM wParam, LPARAM lParam);
 	CButton m_BIr;
+	CEditXP m_ENIT;
+	CEditXP m_ECliente;
+	afx_msg void OnCbnSelchangeCcontrato();
 };
 
 

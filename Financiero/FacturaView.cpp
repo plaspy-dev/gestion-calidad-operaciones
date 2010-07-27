@@ -43,6 +43,8 @@ void CFacturaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CIVA, m_CBIVA);
 	DDX_Control(pDX, IDC_DVENCIMIENTO, m_DTVencimiento);
 	DDX_Control(pDX, IDC_BIR, m_BIr);
+	DDX_Control(pDX, IDC_ENIT, m_ENIT);
+	DDX_Control(pDX, IDC_ECLIENTE, m_ECliente);
 }
 
 BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
@@ -79,6 +81,7 @@ BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
 	ON_CBN_SELCHANGE(IDC_CIVA, &CFacturaView::OnCbnSelchangeCiva)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
 	ON_MESSAGE(WM_CHANGEFACTURAS, OnChangeFacturas)
+	ON_CBN_SELCHANGE(IDC_CCONTRATO, &CFacturaView::OnCbnSelchangeCcontrato)
 END_MESSAGE_MAP()
 
 
@@ -160,6 +163,8 @@ void CFacturaView::OnEnKillfocusEnumero()
 	query["total"]="factura.total";
 	query["observaciones"]="factura.observaciones";
 	query["vencimiento"]= "cuenta.vencimiento";
+	query["cliente"]="factura.cliente";
+	query["nit"]="factura.nit";
 
 	m_pConector->Query(query.GetSelect("factura.id='" + temp + "'", "LEFT JOIN cuenta ON (cuenta.idfactura=factura.id)"), query_factura, this);
 }
@@ -181,6 +186,8 @@ void CFacturaView::Clean() {
 	m_ESubtotal.Number="";
 	m_EIVA.Number="";
 	m_ETotal.Number="";
+	m_ENIT.Text="";
+	m_ECliente.Text="";
 	m_bEliminado=false;
 }
 
@@ -198,7 +205,13 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				CString temp;
 				m_szCurrentID=m_szCurrentNumero;
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
+				m_ENIT.Text= query["nit"];
+				m_ECliente.Text= query["cliente"];
 				m_CBContrato.SelectedData= atoi(query["contrato"]);
+
+				if(!m_ENIT.Text.IsEmpty() && !m_ECliente.Text.IsEmpty())
+					m_pConector->KillQuery(query_cliente, this);
+
 				m_ESubtotal.Number= query["subtotal"];
 				m_EIVA.Number= query["iva"];
 				double iva= atof(query["iva"])*100/atof(query["subtotal"]);
@@ -210,6 +223,7 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ETotal.Number= query["total"];
 				m_EObservaciones.Text= query["observaciones"];
 				m_DTVencimiento.SetTime(CMyTime(query["vencimiento"]));
+
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));			
 
 				m_LCConcepto.Mensaje="Cargando conceptos";
@@ -221,14 +235,6 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				items+="valor";
 
 				m_pConector->Query(items.GetSelect("factura='" + m_szCurrentID + "'"), query_conceptos, this);
-
-				m_szNIT= m_szNombreCliente="";
-				CQuery cliente("contratos"); 
-
-				cliente["nit"]="entidades.nit";
-				cliente["nombre"]="entidades.nombre";
-				
-				m_pConector->Query(cliente.GetSelect("contratos.id='" + query["contrato"] + "'", "LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_cliente, this);
 				SetModificacion(m_szCurrentID);
 			} else if(query.GetID()==query_conceptos) {
 
@@ -240,8 +246,8 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
 			} else if(query.GetID()==query_cliente) {
 
-				m_szNIT= query["nit"];
-				m_szNombreCliente= query["nombre"];
+				m_ECliente.Text= query["nombre"];
+				m_ENIT.Text=query["nit"];
 			}
 			break;
 		case QUERY_END:
@@ -340,6 +346,16 @@ void CFacturaView::OnBnClickedOk()
 		SetError("Por favor seleccione un contrato", &m_CBContrato, 2);
 		return;
 	}
+	if(m_ENIT.Text.IsEmpty()) {
+
+		SetError("Por favor ingrese un NIT", &m_ENIT, 2);
+		return;
+	}
+	if(m_ECliente.Text.IsEmpty()) {
+
+		SetError("Por favor ingrese un cliente", &m_ECliente, 2);
+		return;
+	}
 
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]= tiempo.GetFormatoMysql();
@@ -352,6 +368,8 @@ void CFacturaView::OnBnClickedOk()
 	query["observaciones"]= m_EObservaciones.Text;
 	temp.Format("%d", m_CBContrato.SelectedData);
 	query["contrato"]= temp;
+	query["nit"]=m_ENIT.Text;
+	query["cliente"]=m_ECliente.Text;
 
 	if(m_szCurrentID.IsEmpty()) {
 		
@@ -370,7 +388,7 @@ void CFacturaView::OnBnClickedOk()
 
 	temp.Format("%d", m_CBContrato.SelectedData);
 	cuenta["contrato"]= temp;
-	cuenta["beneficiario"]= m_CBContrato.Text;
+	cuenta["beneficiario"]= m_ECliente.Text;
 	cuenta["factura"]= m_szCurrentID;
 	cuenta["valor"]= m_ESubtotal.Number;
 	cuenta["saldo"]= m_ETotal.Number;
@@ -447,7 +465,12 @@ void CFacturaView::OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *pResult) {
 		}
 		m_ESubtotal.Number=total;
 		m_EIVA.Number= floor((total*atof(m_CBIVA.Text)/100) + 0.5);
-		m_ETotal.Number= floor(((total+(total*atof(m_CBIVA.Text)/100))+adelantos) + 0.5);
+		
+		total= floor(((total+(total*atof(m_CBIVA.Text)/100))+adelantos) + 0.5);
+		total-=atof(m_ERetencion.Number);
+		total-=atof(m_ERenteIVA.Number);
+		total-=atof(m_EReteICA.Number);
+		m_ETotal.Number= total;
 	}
 	*pResult=0;
 }
@@ -525,8 +548,8 @@ void CFacturaView::OnPrepareToPrint() {
 	m_pHtmlPrint["$numero"]=m_ENumero.Text;
 	m_DTFecha.GetTime(fecha);
 	m_pHtmlPrint["$fecha"]=fecha.GetFecha(true);
-	m_pHtmlPrint["$cliente"]=m_szNombreCliente;
-	m_pHtmlPrint["$nit"]=m_szNIT;
+	m_pHtmlPrint["$cliente"]=m_ECliente.Text;
+	m_pHtmlPrint["$nit"]=m_ENIT.Text;
 	m_pHtmlPrint["$observaciones"]=m_EObservaciones.Text;
 	
 	for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {
@@ -553,14 +576,15 @@ void CFacturaView::OnPrepareToPrint() {
 			total+=numero;
 	}
 	m_pHtmlPrint["$subtotal"]=CEditFloat::GetFormatNumber(total);
+	temp= CNumberClass::ToLetras(total);
+	temp.MakeUpper();
+	m_pHtmlPrint["$valorletras"]= temp;
+
 	total-=atof(m_ERetencion.Number);
 
 	m_pHtmlPrint["$total"]=CEditFloat::GetFormatNumber(total);
 	m_pHtmlPrint["$retencion"]=m_ERetencion.Text;
 	m_pHtmlPrint["$porcentajeretencion"]=atof(m_ESubtotal.Text) ? CEditFloat::GetFormatNumber(atof(m_ERetencion.Text)*100/atof(m_ESubtotal.Text)) : "0";
-	temp= CNumberClass::ToLetras(total);
-	temp.MakeUpper();
-	m_pHtmlPrint["$valorletras"]= temp;
 
 	m_pHtmlPrint.SetFooter(" ");
 	m_pHtmlPrint.SetHeader(" ");
@@ -619,4 +643,19 @@ void CFacturaView::OnFileSendMailRange(UINT id) {
 void CFacturaView::OnCbnSelchangeCiva()
 {
 	OnEnChangeEretencion();
+}
+
+void CFacturaView::OnCbnSelchangeCcontrato()
+{
+	if(m_CBContrato.SelectedIndex==-1)
+		return;
+
+	CString temp;
+	CQuery cliente("contratos"); 
+
+	cliente["nit"]="entidades.nit";
+	cliente["nombre"]="entidades.nombre";
+
+	temp.Format("contratos.id='%d'",m_CBContrato.SelectedData);
+	m_pConector->Query(cliente.GetSelect(temp, "LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_cliente, this);	
 }

@@ -12,7 +12,7 @@ class CFacturaView : public CConectorFormView
 	DECLARE_DYNCREATE(CFacturaView)
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
-	CHtmlPrint		m_pHtmlPrint;
+	CHtmlPrint	m_pHtmlPrint;
 	bool		m_bEliminado;
 
 	void Clean();

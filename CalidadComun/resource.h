@@ -66,6 +66,12 @@
 #define IDD_EDITARAGENDADLG             10000
 #define IDC_BUTTON1                     10000
 #define IDD_INDICADORESDEGESTIONVIEW    10001
+#define IDC_CACCIONEFICAZ               10001
+#define IDC_ENUEVACCION                 10002
+#define IDC_EPLAZO                      10003
+#define IDC_DCUMPLIMIENTO               10005
+#define IDC_EVERIFICADOPOR              10006
+#define IDC_SFIN                        10007
 
 // Next default values for new objects
 // 
@@ -73,7 +79,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        10001
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         10001
+#define _APS_NEXT_CONTROL_VALUE         10008
 #define _APS_NEXT_SYMED_VALUE           10000
 #endif
 #endif

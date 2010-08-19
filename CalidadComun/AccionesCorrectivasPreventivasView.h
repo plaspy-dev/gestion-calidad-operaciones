@@ -93,6 +93,12 @@ public:
 	void OnVerDocumento();
 	void OnEditarDocumento();
 	LRESULT OnAccionCorrectiva(WPARAM wParam, LPARAM lParam);
+	CCheckBoxSeparator m_CBAccionEficaz;
+	CEditXP m_ENuevaAccion;
+	CEditXP m_EPlazo;
+	CDateTimeCtrl m_DTCumplimiento;
+	CEditXP m_EVerificadoPor;
+	afx_msg void OnBnClickedCaccioneficaz();
 };
 
 

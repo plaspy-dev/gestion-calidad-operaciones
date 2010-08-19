@@ -47,6 +47,11 @@ void CAccionesCorrectivasPreventivasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_LDOCUMENTOS, m_LCDocumentos);
 	DDX_Control(pDX, IDC_BMASDOCUMENTOS, m_BMasDocumentos);
 	DDX_Control(pDX, IDC_BMENOSDOCUMENTOS, m_BMenosDocumentos);
+	DDX_Control(pDX, IDC_CACCIONEFICAZ, m_CBAccionEficaz);
+	DDX_Control(pDX, IDC_ENUEVACCION, m_ENuevaAccion);
+	DDX_Control(pDX, IDC_EPLAZO, m_EPlazo);
+	DDX_Control(pDX, IDC_DCUMPLIMIENTO, m_DTCumplimiento);
+	DDX_Control(pDX, IDC_EVERIFICADOPOR, m_EVerificadoPor);
 }
 
 BEGIN_MESSAGE_MAP(CAccionesCorrectivasPreventivasView, CConectorFormView)
@@ -85,6 +90,7 @@ BEGIN_MESSAGE_MAP(CAccionesCorrectivasPreventivasView, CConectorFormView)
 	ON_COMMAND(4001, OnEditarDocumento)
 	ON_COMMAND(4002, OnBnClickedBmenosdocumentos)
 	ON_MESSAGE(WM_ACCIONESCORRECTIVAS, OnAccionCorrectiva)
+	ON_BN_CLICKED(IDC_CACCIONEFICAZ, &CAccionesCorrectivasPreventivasView::OnBnClickedCaccioneficaz)
 END_MESSAGE_MAP()
 
 
@@ -158,6 +164,12 @@ void CAccionesCorrectivasPreventivasView::OnInitialUpdate()
 	m_CBEstado.SetItemData(m_CBEstado.AddString("Abierta"), 1);
 	m_CBEstado.SetItemData(m_CBEstado.AddString("Cerrada"), 2);
 
+	m_CBAccionEficaz.SetNextSectionCtrl(m_BAceptar);
+	m_CBAccionEficaz.SetEnable(false);
+	m_CBAccionEficaz.AddControlledDlgItem(m_EVerificadoPor.GetDlgCtrlID());
+	OnBnClickedCaccioneficaz();
+	m_CBAccionEficaz.UpdateControlledDlgItems();
+
 	CQuery query("shared");
 	query+="id";
 	query+="nombre";
@@ -181,10 +193,11 @@ void CAccionesCorrectivasPreventivasView::OnDestroy()
 
 void CAccionesCorrectivasPreventivasView::Clean()
 {
+	CMyTime tiempo= CMyTime(true);
 	m_szCurrentID="";
 	m_CBProceso.Text=m_szProceso;
 	m_ECierre.Text="";
-	m_DTFecha.SetTime(CMyTime(true));
+	m_DTFecha.SetTime(tiempo);
 	m_CBTipo.Text="";
 	m_CBFuente.Text="";
 	m_EDescripcion.Text="";
@@ -193,6 +206,15 @@ void CAccionesCorrectivasPreventivasView::Clean()
 	m_CBEstado.Text="";
 	m_LCPlanes.DeleteAllItems();
 	m_EPropuestoPor.Text="";
+
+	m_CBAccionEficaz.SetCheck(0);
+	OnBnClickedCaccioneficaz();
+	m_CBAccionEficaz.UpdateControlledDlgItems();
+	m_ENuevaAccion.Text="";
+	m_EPlazo.Text="";
+	tiempo.m_status= tiempo.error;
+	m_DTCumplimiento.SetTime(tiempo);
+	m_EVerificadoPor.Text="";
 
 	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
 		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
@@ -228,6 +250,11 @@ void CAccionesCorrectivasPreventivasView::OnEnKillfocusEnumero()
 	accion+="proceso";
 	accion+="estado";
 	accion+="cierre";
+	accion+="fueeficaz";
+	accion+="nuevaccion";
+	accion+="plazo";
+	accion+="cumplimiento";
+	accion+="verificadopor";
 
 	m_pConector->Query(accion.GetSelect("id='" + temp + "'"),query_accion, this);
 }
@@ -288,6 +315,14 @@ void CAccionesCorrectivasPreventivasView::OnBnClickedOk()
 	temp.Format("%d", m_CBEstado.SelectedData);
 	accion["estado"]=temp;
 	accion["cierre"]=m_ECierre.Text;
+
+	temp.Format("%d", m_CBAccionEficaz.GetCheck());
+	accion["fueeficaz"]= temp;
+	accion["nuevaccion"]= m_ENuevaAccion.Text;
+	accion["plazo"]= m_EPlazo.Text;
+	m_DTCumplimiento.GetTime(tiempo);
+	accion["cumplimiento"]= tiempo.GetFormatoMysql();
+	accion["verificadopor"]= m_EVerificadoPor.Text;
 
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
@@ -419,6 +454,14 @@ LRESULT CAccionesCorrectivasPreventivasView::OnMySQLMessage(WPARAM wParam, LPARA
 				m_CBProceso.Text=query["proceso"];
 				m_CBEstado.SelectedData=atoi(query["estado"]);
 				m_ECierre.Text= query["cierre"];
+
+				m_CBAccionEficaz.SetCheck(atoi(query["fueeficaz"]));
+				OnBnClickedCaccioneficaz();
+				m_CBAccionEficaz.UpdateControlledDlgItems();
+				m_ENuevaAccion.Text= query["nuevaccion"];
+				m_EPlazo.Text= query["plazo"];
+				m_DTCumplimiento.SetTime(CMyTime(query["cumplimiento"]));
+				m_EVerificadoPor.Text= query["verificadopor"];
 
 				m_LCPlanes.Mensaje="Cargando acciones";
 
@@ -699,4 +742,9 @@ LRESULT CAccionesCorrectivasPreventivasView::OnAccionCorrectiva(WPARAM wParam, L
 	m_szOldNumero="";
 	OnEnKillfocusEnumero();
 	return 0;
+}
+
+void CAccionesCorrectivasPreventivasView::OnBnClickedCaccioneficaz()
+{
+	m_CBAccionEficaz.SetWindowText(m_CBAccionEficaz.GetCheck() ? "La acción fué eficaz" : "La acción no fué eficaz");
 }

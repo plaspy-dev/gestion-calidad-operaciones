@@ -98,7 +98,7 @@ void CNovedadesAsalariales::OnInitialUpdate()
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltrar.SetBitmap(::GetIconoFiltro());
 
-	GetDocument()->SetTitle("Novedades asaláriales");
+	GetDocument()->SetTitle("Novedades saláriales");
 
 	m_EObservaciones.InitMultiline();
 	m_BAprobado.EnableWindow(m_pUsuario3->IsAdmin(this));

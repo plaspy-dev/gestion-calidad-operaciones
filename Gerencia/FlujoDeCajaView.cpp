@@ -401,7 +401,7 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 					recursoshumanos["duracion"]="factibilidad.duracion";
 					recursoshumanos["contrato"]="'" + query["id"] + "'";
 
-					m_pConector->Query(recursoshumanos.GetSelect("factibilidad.id='"+  query["factibilidad"]+ "'",
+					m_pConector->Query(recursoshumanos.GetSelect("factibilidad.id='"+  query["factibilidad"]+ "' GROUP BY factibilidad.id",
 						"LEFT JOIN recursos_humanos_factibilidad ON (recursos_humanos_factibilidad.factibilidad=factibilidad.id)"), query_recursoshumanos, this);
 
 					CQuery varios("costos_varios_factibilidad");

@@ -197,7 +197,7 @@ __declspec(dllexport) CMultiDocTemplateXP *NovedadesAsalariales(CString *strLabe
 		RUNTIME_CLASS(CMDIChildWndXP),
 		RUNTIME_CLASS(CNovedadesAsalariales));
 	pApp->AddDocTemplate(pDocTemplate);
-	*strLabel = "Novedades asaláriales";
+	*strLabel = "Novedades saláriales";
 	*parent= "Gerencia";
 	return pDocTemplate;
 }

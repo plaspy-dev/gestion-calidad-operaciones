@@ -232,7 +232,7 @@ LRESULT CFormadePagoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			}
 			break;
 		case QUERY_END:
-			if(query.GetID()==query_pagos) {
+			if(query.GetID()==query_pagos || query.GetID()==query_facturas) {
 				m_LCPagos.AutoSizeColumns();
 				m_LCPagos.Mensaje="No hay pagos";
 				double total=0;

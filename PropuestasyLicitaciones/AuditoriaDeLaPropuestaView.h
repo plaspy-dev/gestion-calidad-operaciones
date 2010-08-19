@@ -10,6 +10,7 @@ class CAuditoriaDeLaPropuestaView : public CConectorFormView
 	DECLARE_DYNCREATE(CAuditoriaDeLaPropuestaView)
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
+	CString		m_szCurrentIDAutitoria;
 	CStringArray	m_saRequisitos;
 	CPrintFormView	*m_pFormViewPrint;
 

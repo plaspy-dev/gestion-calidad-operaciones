@@ -166,6 +166,7 @@ void CAuditoriaDeLaPropuestaView::Clean() {
 
 	CMyTime tiempo(true);
 	m_szCurrentID="";
+	m_szCurrentIDAutitoria="";
 	m_DTFecha.SetTime(tiempo);
 	m_EAuditores.Text="";
 	m_EEntidad.Text="";
@@ -205,6 +206,7 @@ LRESULT CAuditoriaDeLaPropuestaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam
 
 			} else if(query.GetID()==query_auditoria) {
 
+				m_szCurrentIDAutitoria=m_szCurrentID;
 				m_EAuditores.Text=query["auditores"];
 				m_DTEAuditoria.SetTime(CMyTime(query["entregaauditoria"]));
 				m_DTEPropuesta.SetTime(CMyTime(query["entregapropuesta"]));
@@ -338,7 +340,11 @@ void CAuditoriaDeLaPropuestaView::OnBnClickedOk()
 	} else {
 		temp.Format("id='%s'", m_szCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
-		m_pConector->Query(auditoria.GetUpdate(temp));
+		
+		if(m_szCurrentIDAutitoria.IsEmpty()) {
+			auditoria["id"]= m_szCurrentID;
+			m_pConector->Query(auditoria.GetInsert());
+		}
 	}
 
 	m_pConector->Query(InsertModification(m_szCurrentID));

@@ -10,9 +10,8 @@
 class CMovimientoBancos : public CConectorFormView
 {
 	DECLARE_DYNCREATE(CMovimientoBancos)
-	bool				m_bPrintFormView;
 	CListDemoViewPrint	*m_pListViewPrint;
-	CPrintFormView		*m_pFormViewPrint;
+	CHtmlPrint	m_pHtmlPrint;
 	DWORD_PTR	m_dwCurrentID;
 	bool		m_bChange;
 	int			m_nOldSeleccion;
@@ -78,4 +77,5 @@ protected:
 public:
 	CButtonXP m_BImprimir;
 	afx_msg void OnBnClickedBimpresion();
+	void OnPrepareToPrint();
 };

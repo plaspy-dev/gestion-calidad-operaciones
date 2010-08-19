@@ -23,6 +23,7 @@ CCorrespondenciaDlg::CCorrespondenciaDlg(CConector *conector,CUsuario3 *usuario,
 	m_bFecha=false;
 	m_pRect=rect;
 	m_dwContrato=-1;
+	m_dwGrupo=-1;
 }
 
 CCorrespondenciaDlg::~CCorrespondenciaDlg()
@@ -119,6 +120,9 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 
 	temp.Format("%d", m_CBContrato.SelectedData);
 	if(m_dwContrato!=-1 && m_dwContrato!=m_CBContrato.SelectedData) {
+		// se cambio el contrato entonces se cambia el consecutivo para que no altere nada.
+		query["consecutivo"]="0";
+	} else if(m_dwGrupo!=-1 && m_dwGrupo!=m_CBGrupo.SelectedData) {
 		// se cambio el contrato entonces se cambia el consecutivo para que no altere nada.
 		query["consecutivo"]="0";
 	}
@@ -353,8 +357,10 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_DTFechaRespuesta.SetTime(tiempo);
 				m_ERegistroCE.Text=query["registroce"];
 				m_szLinkRespuesta= query["respuesta"];
-				if(!query["grupo"].IsEmpty())
+				m_dwGrupo= atof(query["grupo"]);
+				if(!query["grupo"].IsEmpty()) {	
 					m_pConector->Query("SELECT " + query["grupo"], query_grupo, this);
+				}
 				if(!m_szLinkRespuesta.IsEmpty()) {
 					m_SRespuesta.SetWindowText("Ver correspondencia recibida");
 				} else {
@@ -373,6 +379,7 @@ LRESULT CCorrespondenciaDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				if(m_CBResponsable.SelectedIndex==-1)
 					m_CBResponsable.Text= query["responsable"];
 				m_szLinkRespuesta= query["respuesta"];
+				m_dwGrupo= atof(query["grupo"]);
 				if(!query["grupo"].IsEmpty())
 					m_pConector->Query("SELECT " + query["grupo"], query_grupo, this);
 				if(!m_szLinkRespuesta.IsEmpty()) 

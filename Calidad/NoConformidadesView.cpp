@@ -119,13 +119,14 @@ void CNoConformidadesView::OnInitialUpdate()
 	CQuery noconformidades("accion");
 
 	noconformidades["id"]="accion.id";
+	noconformidades["tipo"]="tipo.nombre";
 	noconformidades["fuente"]="shared.nombre";
 	noconformidades["proceso"]="accion.proceso";
 	noconformidades["fecha"]="accion.fecha";
 	noconformidades["estado"]="IF(accion.estado=1, 'Abierta', 'Cerrada')";
 	noconformidades["cierre"]="accion.cierre";
 
-	m_pConector->Query(noconformidades.GetSelect("", "LEFT JOIN shared ON (shared.id=accion.fuente)"),query_noconformidades, this);
+	m_pConector->Query(noconformidades.GetSelect("", "LEFT JOIN shared ON (shared.id=accion.fuente) LEFT JOIN shared AS tipo ON (tipo.id=accion.tipo)"),query_noconformidades, this);
 }
 
 
@@ -136,7 +137,7 @@ LRESULT CNoConformidadesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 		case QUERY_RESULT:
 			if(query.GetID()==query_noconformidades) {
 
-				HTREELISTITEM item= m_TLResultados.InsertItem(query["id"]);
+				HTREELISTITEM item= m_TLResultados.InsertItem(query["id"] + " (" + query["tipo"] + ")");
 				m_TLResultados.SetItemText(item, query["fuente"], 1);
 				m_TLResultados.SetItemText(item, query["proceso"], 2);
 				CMyTime fecha(query["fecha"]);
@@ -160,7 +161,7 @@ LRESULT CNoConformidadesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				HTREELISTITEM parent= m_TLResultados.GetRootItem();
 				while(parent) {
-					if(m_TLResultados.GetItemText(parent, 0)==query["accion"])
+					if(GetLeftString(m_TLResultados.GetItemText(parent, 0), " ")==query["accion"])
 						break;
 					parent= m_TLResultados.GetNextSiblingItem(parent);
 				}

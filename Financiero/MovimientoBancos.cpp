@@ -16,17 +16,13 @@ CMovimientoBancos::CMovimientoBancos()
 	m_dwCurrentID=0;
 	m_bChange=true;
 	m_pListViewPrint=NULL;
-	m_pFormViewPrint= NULL;
 	m_nOldSeleccion=-1;
-	m_bPrintFormView=false;
 }
 
 CMovimientoBancos::~CMovimientoBancos()
 {
 	if( m_pListViewPrint) 
 		delete m_pListViewPrint;
-	if(m_pFormViewPrint)
-		delete m_pFormViewPrint;
 }
 
 void CMovimientoBancos::DoDataExchange(CDataExchange* pDX)
@@ -369,6 +365,10 @@ LRESULT CMovimientoBancos::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				int pos= m_LCCheques.InsertItem(0, tiempo.GetFecha());
 				m_LCCheques.SetItemData(pos, atoi(query["id"]));
 
+				m_CBCuenta.SetRedraw(false);
+				m_CBContrato.SetRedraw(false);
+				m_LCCheques.SetRedraw(false);
+
 				m_bChange=false;
 
 				int sel= m_CBCuenta.SelectedIndex;
@@ -384,6 +384,9 @@ LRESULT CMovimientoBancos::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				if(m_CBContrato.SelectedIndex!=-1)
 					m_LCCheques.SetItemText(pos, 2, m_CBContrato.Text);
 				m_CBContrato.SelectedIndex=sel;
+
+				m_CBCuenta.SetRedraw(true);
+				m_CBContrato.SetRedraw(true);
 
 				m_LCCheques.SetItemText(pos, 3, query["cheque"]);
 				m_LCCheques.SetItemText(pos, 4, query["concepto"]);
@@ -421,6 +424,7 @@ LRESULT CMovimientoBancos::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 		case QUERY_END:
 			if(query.GetID()==query_cheques) {
 
+				m_LCCheques.SetRedraw(true);
 				m_LCCheques.AutoSizeColumns();
 				m_LCCheques.Mensaje="No se encontraron movimientos";
 			}
@@ -519,75 +523,70 @@ void CMovimientoBancos::OnCbnSelChangeCuentas() {
 
 BOOL CMovimientoBancos::OnPreparePrinting(CPrintInfo* pInfo)
 {
-	if(m_bPrintFormView) {
-		
-		if( m_pFormViewPrint)
-				delete m_pFormViewPrint;
-		m_pFormViewPrint= new CPrintFormView();
+	
+	if( m_pListViewPrint)
+		delete m_pListViewPrint;
+	m_pListViewPrint= new CListDemoViewPrint();
 
-		m_pFormViewPrint->SetFormView(this);
-		m_pFormViewPrint->OmitirCWnd(&m_LCCheques);
-		m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
-		m_pFormViewPrint->SetDocTitle(m_CBTipo.Text);
-		m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
+	m_pListViewPrint->SetListCtrl(&m_LCCheques);
+	m_pListViewPrint->SetAppName(CApplicacion::GetAppName());
+	m_pListViewPrint->SetDocTitle(GetDocument()->GetTitle());
+	m_pListViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
 
-		m_pFormViewPrint->OnPreparePrinting(pInfo);
+	m_pListViewPrint->OnPreparePrinting(pInfo);
 
-		m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 10));
-		m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 10));
-		m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 10));
-		m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 10));
-	} else {
-		if( m_pListViewPrint)
-			delete m_pListViewPrint;
-		m_pListViewPrint= new CListDemoViewPrint();
-
-		m_pListViewPrint->SetListCtrl(&m_LCCheques);
-		m_pListViewPrint->SetAppName(CApplicacion::GetAppName());
-		m_pListViewPrint->SetDocTitle(GetDocument()->GetTitle());
-		m_pListViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
-
-		m_pListViewPrint->OnPreparePrinting(pInfo);
-
-		m_pListViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 10));
-		m_pListViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 10));
-		m_pListViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 10));
-		m_pListViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 10));
-	}
+	m_pListViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 10));
+	m_pListViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 10));
+	m_pListViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 10));
+	m_pListViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 10));
 	return DoPreparePrinting(pInfo);
 }
 
 void CMovimientoBancos::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
 {
-	if(m_pFormViewPrint)
-		m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
-	else m_pListViewPrint->OnBeginPrinting(pDC, pInfo);
+	m_pListViewPrint->OnBeginPrinting(pDC, pInfo);
 }
 
 void CMovimientoBancos::OnPrint(CDC* pDC, CPrintInfo* pInfo)
 {
-	if(m_pFormViewPrint)
-		m_pFormViewPrint->OnPrint(pDC, pInfo);
-	else m_pListViewPrint->OnPrint(pDC, pInfo);
+	m_pListViewPrint->OnPrint(pDC, pInfo);
 }
 
 void CMovimientoBancos::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 {
-	if(m_pFormViewPrint) {
+	m_pListViewPrint->OnEndPrinting(pDC, pInfo);
+	delete m_pListViewPrint;
+	m_pListViewPrint= NULL;
+}
 
-		m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
-		delete m_pFormViewPrint;
-		m_pFormViewPrint=NULL;
-		m_bPrintFormView=false;
-	} else {
-		m_pListViewPrint->OnEndPrinting(pDC, pInfo);
-		delete m_pListViewPrint;
-		m_pListViewPrint= NULL;
-	}
+void CMovimientoBancos::OnPrepareToPrint() {
+
+	CString temp;
+	CMyTime fecha;
+
+	m_pHtmlPrint["$titulo"]=m_CBTipo.SelectedData==1 ? "débito" : "crédito";
+	temp.Format("%d", m_dwCurrentID);
+	m_pHtmlPrint["$numero"]=temp;
+	m_pHtmlPrint["$beneficiario"]=m_EBeneficiario.Text;
+	m_pHtmlPrint["$nit"]="";
+	m_DTFecha.GetTime(fecha);
+	m_pHtmlPrint["$fecha"]=fecha.GetFecha();
+	m_pHtmlPrint["$direccion"]="";
+	m_pHtmlPrint["$concepto"]=m_EConcepto.Text;
+
+	temp= CNumberClass::ToLetras(atof(m_EValor.GetNumero()), true);
+	temp.MakeUpper();
+	m_pHtmlPrint["$valorenletras"]=temp;
+	m_pHtmlPrint["$valor"]=m_EValor.Text;
+	
+
+	m_pHtmlPrint.SetFooter(" ");
+	m_pHtmlPrint.SetHeader(" ");
+	m_pHtmlPrint.SetMargins(20,20,20,20);
 }
 
 void CMovimientoBancos::OnBnClickedBimpresion()
 {
-	m_bPrintFormView=true;
-	OnFilePrint();
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\notadebitoycredito.html"), m_pUsuario3->GetNombreCompleto());
 }

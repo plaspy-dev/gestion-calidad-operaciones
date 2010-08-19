@@ -22,6 +22,7 @@ class CCorrespondenciaDlg : public CDialog
 	CRect		m_pRect;
 	CMiscelaneosEx	m_pGruposCorrespondencia;
 	DWORD		m_dwContrato;
+	DWORD		m_dwGrupo;
 
 public:
 	CCorrespondenciaDlg(CConector *conector,CUsuario3 *usuario, CWnd* pParent, const CString &id="", bool enviada=true, const CString  &respuesta="", CRect rect=CRect(0,0,0,0));   // standard constructor

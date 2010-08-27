@@ -7,6 +7,7 @@ EXPORTS
 LoadFunciones3		@1
 CorrespondenciaRecibidaView	@2
 FichaTecnicaView			@3
+PlanDeProyectoView			@9
 CorrespondenciaRecibidaViewPYL	@4
 CorrespondenciaRecibidaViewCYS	@5
 CorrespondenciaRecibidaViewF	@6

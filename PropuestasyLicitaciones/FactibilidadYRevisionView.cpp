@@ -265,6 +265,7 @@ void CFactibilidadYRevisionView::Clean() {
 	m_szCurrentID="";
 	m_szVerificacion="";
 	m_EMeses.Text="";
+	m_szOldMeses="";
 	m_EObjeto.Text="";
 	m_EConsorciados.Text="";
 	m_EDatosConsorciados.Text="";
@@ -369,6 +370,7 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				m_szCurrentID=m_szCurrentNumero;
 				
 				m_EMeses.Number = query["duracion"];
+				m_szOldMeses= m_EMeses.Text;
 				m_EObjeto.Text=query["objeto"];
 				m_CUnionTemporal.SetCheck(atoi(query["uniont"]));
 				m_CUnionTemporal.UpdateControlledDlgItems();
@@ -458,20 +460,17 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				int pos=-1;
 				for(int i=0; i<m_LCPresupuesto.GetItemCount(); i++) {
 					if(m_LCPresupuesto.GetItemText(i, 0)==query["concepto"]) {
+						CString temp= query["concepto"];
 						pos=i;
 						break;
 					}
 				}
 				if(pos==-1) 
 					pos= m_LCPresupuesto.AddItem(query["concepto"]);
-				if(atof(query["porcentaje"]))
-					m_LCPresupuesto.SetItemText(pos, 1, CEditFloat::GetFormatNumber(query["porcentaje"]));
-				if(atof(query["totalporcentaje"]))
-					m_LCPresupuesto.SetItemText(pos, 2, CEditFloat::GetFormatNumber(query["totalporcentaje"]));
-				if(atof(query["valor"]))
-					m_LCPresupuesto.SetItemText(pos, 3, CEditFloat::GetFormatNumber(query["valor"]));
-				if(atof(query["totalvalor"]))
-					m_LCPresupuesto.SetItemText(pos, 4, CEditFloat::GetFormatNumber(query["totalvalor"]));
+				m_LCPresupuesto.SetItemText(pos, 1, atof(query["porcentaje"]) ? CEditFloat::GetFormatNumber(query["porcentaje"]) : "");
+				m_LCPresupuesto.SetItemText(pos, 2, atof(query["totalporcentaje"]) ? CEditFloat::GetFormatNumber(query["totalporcentaje"]): "");
+				m_LCPresupuesto.SetItemText(pos, 3, atof(query["valor"]) ? CEditFloat::GetFormatNumber(query["valor"]): "");
+				m_LCPresupuesto.SetItemText(pos, 4, atof(query["totalvalor"]) ? CEditFloat::GetFormatNumber(query["totalvalor"]): "");
 				m_LCPresupuesto.SetItemData(pos, atoi(query["id"]));
 			} else if(query.GetID()==query_costosprevios) {
 
@@ -1390,13 +1389,20 @@ void CFactibilidadYRevisionView::UpdateTotal() {
 
 void CFactibilidadYRevisionView::OnEnKillfocusEduracion()
 {
-	for(int i=0; i<m_LCRecursosHumanos.GetItemCount(); i++) {
+	if(m_szOldMeses!=m_EMeses.Text) {
 
-		m_LCRecursosHumanos.SetItemText(i, 5, m_EMeses.Text);
-	}
-	for(int i=0; i<m_LCVarios.GetItemCount(); i++) {
+		CString temp= m_szOldMeses;
+		m_szOldMeses= m_EMeses.Text;
+		for(int i=0; i<m_LCRecursosHumanos.GetItemCount(); i++) {
 
-		m_LCVarios.SetItemText(i, 4, m_EMeses.Text);
+			if(m_LCRecursosHumanos.GetItemText(i, 5)==temp)
+				m_LCRecursosHumanos.SetItemText(i, 5, m_EMeses.Text);
+		}
+		for(int i=0; i<m_LCVarios.GetItemCount(); i++) {
+
+			if(m_LCVarios.GetItemText(i, 4)==temp)
+				m_LCVarios.SetItemText(i, 4, m_EMeses.Text);
+		}
 	}
 }
 

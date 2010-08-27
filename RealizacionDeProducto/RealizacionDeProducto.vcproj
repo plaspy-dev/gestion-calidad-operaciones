@@ -201,6 +201,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\PlanDeProyectoView.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\RealizacionDeProducto.cpp"
 				>
 			</File>
@@ -248,6 +252,10 @@
 			</File>
 			<File
 				RelativePath=".\FiltroFichaTecnicaDlg.h"
+				>
+			</File>
+			<File
+				RelativePath=".\PlanDeProyectoView.h"
 				>
 			</File>
 			<File

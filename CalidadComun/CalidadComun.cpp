@@ -24,6 +24,23 @@
 # include "AccionesPreventivasCalidadView.h"
 # include "ActaComiteCalidadView.h"
 # include "IndicadoresDeGestionCalidadView.h"
+# include "AccionesPreventivasContratosView.h"
+# include "ActaComiteContratosView.h"
+# include "IndicadoresDeGestionContratosView.h"
+# include "ProcedimientoRealizacionView.h"
+# include "ProcedimientoPropuestasView.h"
+# include "ProcedimientoPagosView.h"
+# include "ProcedimientoGestionView.h"
+# include "ProcedimientoContratosView.h"
+# include "ProcedimientoComprasView.h"
+# include "ProcedimientoCalidadView.h"
+# include "DocumentosCalidadView.h"
+# include "DocumentosGestionView.h"
+# include "DocumentosPagosView.h"
+# include "DocumentosComprasView.h"
+# include "DocumentosRealizacionView.h"
+# include "DocumentosContratosView.h"
+# include "DocumentosPropuestasView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -133,6 +150,23 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	(*funciones).Add("AccionesPreventivasCalidadView");
 	(*funciones).Add("ActaComiteCalidadView");
 	(*funciones).Add("IndicadoresDeGestionCalidadView");
+	(*funciones).Add("AccionesPreventivasContratosView");
+	(*funciones).Add("ActaComiteContratosView");
+	(*funciones).Add("IndicadoresDeGestionContratosView");	
+	(*funciones).Add("ProcedimientoRealizacionView");	
+	(*funciones).Add("ProcedimientoPropuestasView");	
+	(*funciones).Add("ProcedimientoPagosView");	
+	(*funciones).Add("ProcedimientoGestionView");	
+	(*funciones).Add("ProcedimientoContratosView");	
+	(*funciones).Add("ProcedimientoComprasView");	
+	(*funciones).Add("ProcedimientoCalidadView");
+	(*funciones).Add("DocumentosCalidadView");
+	(*funciones).Add("DocumentosGestionView");
+	(*funciones).Add("DocumentosPagosView");
+	(*funciones).Add("DocumentosComprasView");
+	(*funciones).Add("DocumentosRealizacionView");
+	(*funciones).Add("DocumentosContratosView");
+	(*funciones).Add("DocumentosPropuestasView");
 	return 1;
 }
 
@@ -313,7 +347,7 @@ __declspec(dllexport) CMultiDocTemplateXP *AccionesPreventivasFinanciero(CString
 		RUNTIME_CLASS(CAccionesPreventivasFinanciero));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Acciones preventivas y correctivas";
-	*parent= "Financiero";
+	*parent= "Pagos";
 	return pDocTemplate;
 }
 
@@ -331,7 +365,7 @@ __declspec(dllexport) CMultiDocTemplateXP *ActaComiteFinancieroView(CString *str
 		RUNTIME_CLASS(CActaComiteFinancieroView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Acta de comité";
-	*parent= "Financiero";
+	*parent= "Pagos";
 	return pDocTemplate;
 }
 
@@ -349,7 +383,7 @@ __declspec(dllexport) CMultiDocTemplateXP *IndicadoresDeGestionFinancieroView(CS
 		RUNTIME_CLASS(CIndicadoresDeGestionFinancieroView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Indicadores de gestión";
-	*parent= "Financiero";
+	*parent= "Pagos";
 	return pDocTemplate;
 }
 
@@ -367,7 +401,7 @@ __declspec(dllexport) CMultiDocTemplateXP *AccionesPreventivasRecursosHumanosVie
 		RUNTIME_CLASS(CAccionesPreventivasRecursosHumanosView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Acciones preventivas y correctivas";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gestión y recursos humanos";
 	return pDocTemplate;
 }
 
@@ -385,7 +419,7 @@ __declspec(dllexport) CMultiDocTemplateXP *ActaComiteRecursosHumanosView(CString
 		RUNTIME_CLASS(CActaComiteRecursosHumanosView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Acta de comité";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gestión y recursos humanos";
 	return pDocTemplate;
 }
 
@@ -403,7 +437,7 @@ __declspec(dllexport) CMultiDocTemplateXP *IndicadoresDeGestionRecursosHumanosVi
 		RUNTIME_CLASS(CIndicadoresDeGestionRecursosHumanosView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Indicadores de gestión";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gestión y recursos humanos";
 	return pDocTemplate;
 }
 
@@ -475,7 +509,7 @@ __declspec(dllexport) CMultiDocTemplateXP *AccionesPreventivasCalidadView(CStrin
 		RUNTIME_CLASS(CAccionesPreventivasCalidadView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Acciones preventivas y correctivas";
-	*parent= "Calidad";
+	*parent= "Gestión de calidad";
 	return pDocTemplate;
 }
 
@@ -493,7 +527,7 @@ __declspec(dllexport) CMultiDocTemplateXP *ActaComiteCalidadView(CString *strLab
 		RUNTIME_CLASS(CActaComiteCalidadView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Acta de comité";
-	*parent= "Calidad";
+	*parent= "Gestión de calidad";
 	return pDocTemplate;
 }
 
@@ -511,7 +545,314 @@ __declspec(dllexport) CMultiDocTemplateXP *IndicadoresDeGestionCalidadView(CStri
 		RUNTIME_CLASS(CIndicadoresDeGestionCalidadView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Indicadores de gestión";
-	*parent= "Calidad";
+	*parent= "Gestión de calidad";
+	return pDocTemplate;
+}
+
+
+__declspec(dllexport) CMultiDocTemplateXP *AccionesPreventivasContratosView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CAccionesPreventivasContratosView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CAccionesPreventivasContratosView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Acciones preventivas y correctivas";
+	*parent= "Contratos";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *ActaComiteContratosView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CActaComiteContratosView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CActaComiteContratosView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Acta de comité";
+	*parent= "Contratos";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *IndicadoresDeGestionContratosView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CIndicadoresDeGestionContratosView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CIndicadoresDeGestionContratosView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Indicadores de gestión";
+	*parent= "Contratos";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *ProcedimientoRealizacionView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CProcedimientoRealizacionView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CProcedimientoRealizacionView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Procedimientos";
+	*parent= "Realización de producto";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *ProcedimientoPropuestasView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CProcedimientoPropuestasView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CProcedimientoPropuestasView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Procedimientos";
+	*parent= "Propuestas y licitaciones";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *ProcedimientoPagosView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CProcedimientoPagosView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CProcedimientoPagosView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Procedimientos";
+	*parent= "Pagos";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *ProcedimientoGestionView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CProcedimientoGestionView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CProcedimientoGestionView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Procedimientos";
+	*parent= "Gestión y recursos humanos";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *ProcedimientoContratosView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CProcedimientoContratosView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CProcedimientoContratosView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Procedimientos";
+	*parent= "Contratos";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *ProcedimientoComprasView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CProcedimientoComprasView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CProcedimientoComprasView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Procedimientos";
+	*parent= "Compras y servicios";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *ProcedimientoCalidadView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CProcedimientoCalidadView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CProcedimientoCalidadView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Procedimientos";
+	*parent= "Gestión de calidad";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *DocumentosCalidadView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CDocumentosCalidadView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CDocumentosCalidadView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Documentos";
+	*parent= "Gestión de calidad";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *DocumentosGestionView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CDocumentosGestionView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CDocumentosGestionView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Documentos";
+	*parent= "Gestión y recursos humanos";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *DocumentosPagosView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CDocumentosPagosView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CDocumentosPagosView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Documentos";
+	*parent= "Pagos";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *DocumentosComprasView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CDocumentosComprasView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CDocumentosComprasView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Documentos";
+	*parent= "Compras y servicios";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *DocumentosRealizacionView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CDocumentosRealizacionView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CDocumentosRealizacionView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Documentos";
+	*parent= "Realización de producto";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *DocumentosContratosView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CDocumentosContratosView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CDocumentosContratosView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Documentos";
+	*parent= "Contratos";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *DocumentosPropuestasView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CDocumentosPropuestasView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CDocumentosPropuestasView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Documentos";
+	*parent= "Propuestas y licitaciones";
 	return pDocTemplate;
 }
 

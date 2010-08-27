@@ -184,6 +184,7 @@ LRESULT CContratoDeConsultoriaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				m_pArchivos.m_szArchivo= query["nombre"];
 				m_SArchivo.SetWindowText(query["nombre"]);
 				m_SArchivo.SetURL("");
+				m_SArchivo.SizeToContent();
 				m_BQuitarArchivo.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
 			} else if(query.GetID()==query_archivo) {
 				m_pArchivos.SetFile(query.GetBinaryData());
@@ -325,6 +326,7 @@ void CContratoDeConsultoriaView::OnBnClickedBexplorar()
 		m_pArchivos.m_szArchivo= dlg.GetFileName();
 		m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
 		m_SArchivo.SetURL("");
+		m_SArchivo.SizeToContent();
 		m_BQuitarArchivo.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
 	}
 }

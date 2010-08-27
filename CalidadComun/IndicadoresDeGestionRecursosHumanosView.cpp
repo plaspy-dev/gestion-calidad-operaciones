@@ -5,7 +5,7 @@ IMPLEMENT_DYNCREATE(CIndicadoresDeGestionRecursosHumanosView, CIndicadoresDeGest
 
 CIndicadoresDeGestionRecursosHumanosView::CIndicadoresDeGestionRecursosHumanosView(void)
 {
-	m_szProceso="Gestión de recursos humanos";
+	m_szProceso="Gestión y recursos humanos";
 }
 
 CIndicadoresDeGestionRecursosHumanosView::~CIndicadoresDeGestionRecursosHumanosView(void)

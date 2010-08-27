@@ -123,7 +123,7 @@ __declspec(dllexport) CMultiDocTemplateXP *MovimientoBancos(CString *strLabel, c
 		RUNTIME_CLASS(CMovimientoBancos));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Movimiento bancos";
-	*parent= "Financiero";
+	*parent= "Pagos";
 	return pDocTemplate;
 }
 
@@ -141,7 +141,7 @@ __declspec(dllexport) CMultiDocTemplateXP *CuentasPorView(CString *strLabel, con
 		RUNTIME_CLASS(CCuentasPorView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Cuentas por pagar y cobrar";
-	*parent= "Financiero";
+	*parent= "Pagos";
 	return pDocTemplate;
 }
 
@@ -159,7 +159,7 @@ __declspec(dllexport) CMultiDocTemplateXP *FacturaView(CString *strLabel, const 
 		RUNTIME_CLASS(CFacturaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Facturación";
-	*parent= "Financiero";
+	*parent= "Pagos";
 	return pDocTemplate;
 }
 
@@ -177,7 +177,7 @@ __declspec(dllexport) CMultiDocTemplateXP *CuentaDeCobroView(CString *strLabel, 
 		RUNTIME_CLASS(CCuentaDeCobroView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Cuenta de cobro";
-	*parent= "Financiero";
+	*parent= "Pagos";
 	return pDocTemplate;
 }
 
@@ -195,7 +195,7 @@ __declspec(dllexport) CMultiDocTemplateXP *RecibosDeCajaView(CString *strLabel, 
 		RUNTIME_CLASS(CRecibosDeCajaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Recibo de caja";
-	*parent= "Financiero";
+	*parent= "Pagos";
 	return pDocTemplate;
 }
 
@@ -213,7 +213,7 @@ __declspec(dllexport) CMultiDocTemplateXP *FormadePagoView(CString *strLabel, co
 		RUNTIME_CLASS(CFormadePagoView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Forma de pago contratos";
-	*parent= "Financiero";
+	*parent= "Pagos";
 	return pDocTemplate;
 }
 
@@ -231,7 +231,7 @@ __declspec(dllexport) CMultiDocTemplateXP *PrestacionDeServiciosView(CString *st
 		RUNTIME_CLASS(CPrestacionDeServiciosView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Prestación de servicios";
-	*parent= "Financiero";
+	*parent= "Pagos";
 	return pDocTemplate;
 }
 
@@ -249,6 +249,6 @@ __declspec(dllexport) CMultiDocTemplateXP *PrestacionDeServiciosView(CString *st
 //		RUNTIME_CLASS(C));
 //	pApp->AddDocTemplate(pDocTemplate);
 //	*strLabel = "";
-//	*parent= "Financiero";
+//	*parent= "Pagos";
 //	return pDocTemplate;
 //}

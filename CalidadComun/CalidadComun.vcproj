@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="9.00"
+	Version="9,00"
 	Name="CalidadComun"
 	ProjectGUID="{C56B2D1F-6C7A-4951-9E43-BBD1D79E76E9}"
 	RootNamespace="CalidadComun"
@@ -232,6 +232,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\AccionesPreventivasContratosView.cpp"
+					>
+				</File>
+				<File
 					RelativePath=".\AccionesPreventivasFinanciero.cpp"
 					>
 				</File>
@@ -261,6 +265,10 @@
 				</File>
 				<File
 					RelativePath=".\ActaComiteComprasView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComiteContratosView.cpp"
 					>
 				</File>
 				<File
@@ -300,6 +308,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\IndicadoresDeGestionContratosView.cpp"
+					>
+				</File>
+				<File
 					RelativePath=".\IndicadoresDeGestionFinancieroView.cpp"
 					>
 				</File>
@@ -321,6 +333,78 @@
 				</File>
 				<File
 					RelativePath=".\IndicadoresDeGestionView.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="procedimiento"
+				>
+				<File
+					RelativePath=".\ProcedimientoCalidadView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoComprasView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoContratosView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoGestionView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoPagosView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoPropuestasView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoRealizacionView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoView.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="documentos"
+				>
+				<File
+					RelativePath=".\DocumentosCalidadView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosComprasView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosContratosView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosGestionView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosPagosView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosPropuestasView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosRealizacionView.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosView.cpp"
 					>
 				</File>
 			</Filter>
@@ -370,6 +454,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\AccionesPreventivasContratosView.h"
+					>
+				</File>
+				<File
 					RelativePath=".\AccionesPreventivasFinanciero.h"
 					>
 				</File>
@@ -399,6 +487,10 @@
 				</File>
 				<File
 					RelativePath=".\ActaComiteComprasView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ActaComiteContratosView.h"
 					>
 				</File>
 				<File
@@ -438,6 +530,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\IndicadoresDeGestionContratosView.h"
+					>
+				</File>
+				<File
 					RelativePath=".\IndicadoresDeGestionFinancieroView.h"
 					>
 				</File>
@@ -459,6 +555,78 @@
 				</File>
 				<File
 					RelativePath=".\IndicadoresDeGestionView.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="procedimiento"
+				>
+				<File
+					RelativePath=".\ProcedimientoCalidadView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoComprasView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoContratosView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoGestionView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoPagosView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoPropuestasView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoRealizacionView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ProcedimientoView.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="documentos"
+				>
+				<File
+					RelativePath=".\DocumentosCalidadView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosComprasView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosContratosView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosGestionView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosPagosView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosPropuestasView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosRealizacionView.h"
+					>
+				</File>
+				<File
+					RelativePath=".\DocumentosView.h"
 					>
 				</File>
 			</Filter>

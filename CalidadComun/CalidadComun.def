@@ -26,7 +26,24 @@ IndicadoresDeGestionGerenciaView	@19
 AccionesPreventivasCalidadView		@20
 ActaComiteCalidadView				@21
 IndicadoresDeGestionCalidadView		@22
+AccionesPreventivasContratosView	@23
+ActaComiteContratosView				@24
+IndicadoresDeGestionContratosView	@25
+ProcedimientoRealizacionView		@26
+ProcedimientoPropuestasView			@27	
+ProcedimientoPagosView				@28
+ProcedimientoGestionView			@29
+ProcedimientoContratosView			@30
+ProcedimientoComprasView			@31
+ProcedimientoCalidadView			@32
+DocumentosCalidadView				@33
+DocumentosGestionView				@34
+DocumentosPagosView					@35
+DocumentosComprasView				@36
+DocumentosRealizacionView			@37
+DocumentosContratosView				@38
+DocumentosPropuestasView			@39
 
 ; Explicit exports can go here
-DllRegisterServer   @30 PRIVATE
-DllUnregisterServer	@31 PRIVATE
+DllRegisterServer   @40 PRIVATE
+DllUnregisterServer	@41 PRIVATE

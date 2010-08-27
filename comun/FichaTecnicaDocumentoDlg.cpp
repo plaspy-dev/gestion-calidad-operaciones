@@ -107,6 +107,7 @@ void CFichaTecnicaDocumentoDlg::OnBnClickedBbuscar()
 		m_pArchivo.m_szArchivo= dlg.GetFileName();
 		m_SArchivo.SetWindowText(m_pArchivo.m_szArchivo);
 		m_SArchivo.SetURL("");
+		m_SArchivo.SizeToContent();
 		m_BEliminar.EnableWindow(!m_pArchivo.m_szArchivo.IsEmpty());
 	}
 }

@@ -65,13 +65,21 @@
 #define IDD_ACTACOMITEVIEW              8102
 #define IDD_EDITARAGENDADLG             10000
 #define IDC_BUTTON1                     10000
+#define IDC_BMAS                        10000
 #define IDD_INDICADORESDEGESTIONVIEW    10001
 #define IDC_CACCIONEFICAZ               10001
+#define IDC_BMENOS                      10001
 #define IDC_ENUEVACCION                 10002
 #define IDC_EPLAZO                      10003
+#define IDD_PROCEDIMIENTOVIEW           10004
 #define IDC_DCUMPLIMIENTO               10005
 #define IDC_EVERIFICADOPOR              10006
-#define IDC_SFIN                        10007
+#define IDD_DOCUMENTOSVIEW              10007
+#define IDC_SFIN                        10015
+#define IDC_SEDITAR                     10016
+#define IDC_SNOMBRE                     10018
+#define IDC_SDESCRIPCION                10019
+#define IDC_SARCHIVOLABEL               10020
 
 // Next default values for new objects
 // 
@@ -79,7 +87,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        10001
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         10008
-#define _APS_NEXT_SYMED_VALUE           10000
+#define _APS_NEXT_CONTROL_VALUE         10021
+#define _APS_NEXT_SYMED_VALUE           10008
 #endif
 #endif

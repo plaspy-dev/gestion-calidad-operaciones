@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2010-08-19 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2010-08-27 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -30,6 +30,7 @@ The 2010-08-19 snapshot contains the Win32 operator workspace. The navigator ope
 - Access consulting contracts from the human resources module.
 - Open management reviews to examine the decisions and actions recorded for the quality system.
 - Review budget control records from the finance module.
+- Open the project plan and work with the accompanying project records.
 - Use the correspondence views to review incoming and outgoing items and their replies.
 - Review the records used to evaluate contracting options.
 - Open the purchase-order forms to review the order and supplier information.
@@ -37,6 +38,7 @@ The 2010-08-19 snapshot contains the Win32 operator workspace. The navigator ope
 - Review supplier records and evaluations before purchasing.
 - Prepare purchase orders and review the supporting supplier information.
 - Inspect procurement options and compare contracting records.
+- Open project plans to review the activities and their supporting information.
 - Consult sales or collections forms and their financial records.
 - Manage operator accounts, permissions and organization records.
 - Open technical files and review the associated documents.
@@ -56,7 +58,7 @@ The 2010-08-19 snapshot contains the Win32 operator workspace. The navigator ope
 
 Download the [official MySQL 5.0.16 Win32 ZIP](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) and check its SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` with `Get-FileHash`. From `mysql-5.0.16-win32/`, copy `include/` into a new client SDK directory, then copy `lib/opt/libmysql.lib` and `lib/opt/libmysql.dll` alongside `include/`. Set `MySqlSdkDir` to that directory. Copy `libmysql.dll` alongside the program before running it.
 
-The exact Visual C++, MFC and database client versions are unknown for this snapshot. The `.vcproj` files declare format `9.00`. The `.sln` files declare format `10.00`.
+The exact Visual C++, MFC and database client versions are unknown for this snapshot. The `.vcproj` files declare format `9,00`. The `.sln` files declare format `10.00`.
 
 ### Getting started
 
@@ -136,7 +138,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2010-08-19 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2010-08-27 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -155,6 +157,7 @@ El corte del 2010-08-19 conserva el entorno Win32 del operador. El navegador abr
 - Consulta los contratos de consultoría desde el módulo de recursos humanos.
 - Abre revisiones por la dirección para consultar las decisiones y acciones del sistema de calidad.
 - Consulta los registros de control presupuestario desde el módulo financiero.
+- Abre el plan del proyecto y trabaja con sus registros asociados.
 - Usa las vistas de correspondencia para consultar los elementos recibidos y enviados junto a sus respuestas.
 - Consulta los registros con que se evalúan las opciones de contratación.
 - Abre los formularios de órdenes de compra para consultar la orden y los datos del proveedor.
@@ -162,6 +165,7 @@ El corte del 2010-08-19 conserva el entorno Win32 del operador. El navegador abr
 - Consulta las fichas y evaluaciones de proveedores antes de comprar.
 - Prepara órdenes de compra y consulta la información de respaldo del proveedor.
 - Consulta las opciones de contratación y compara sus registros.
+- Abre los planes de proyecto para consultar las actividades y sus datos de respaldo.
 - Consulta formularios de facturación o cobro y sus datos financieros.
 - Gestiona cuentas de operador, permisos y registros de entidades.
 - Abre fichas técnicas y consulta sus documentos.
@@ -181,7 +185,7 @@ El corte del 2010-08-19 conserva el entorno Win32 del operador. El navegador abr
 
 Descarga el [ZIP oficial de MySQL 5.0.16 para Win32](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) y comprueba su SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` con `Get-FileHash`. Desde `mysql-5.0.16-win32/`, copia `include/` a una carpeta nueva para el SDK cliente. Copia `lib/opt/libmysql.lib` y `lib/opt/libmysql.dll` junto a `include/`. Indica esa carpeta en `MySqlSdkDir` y copia `libmysql.dll` junto al ejecutable antes de abrirlo.
 
-Las versiones exactas de Visual C++, MFC y el cliente de base de datos son desconocidas para este corte. Los archivos `.vcproj` declaran el formato `9.00`. Las soluciones `.sln` declaran el formato `10.00`.
+Las versiones exactas de Visual C++, MFC y el cliente de base de datos son desconocidas para este corte. Los archivos `.vcproj` declaran el formato `9,00`. Las soluciones `.sln` declaran el formato `10.00`.
 
 ### Cómo empezar
 

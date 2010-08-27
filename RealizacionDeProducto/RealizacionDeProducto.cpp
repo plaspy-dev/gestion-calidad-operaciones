@@ -5,6 +5,7 @@
 #include "RealizacionDeProducto.h"
 # include "CorrespondenciaRecibidaView.h"
 # include "FichaTecnicaView.h"
+# include "PlanDeProyectoView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -91,7 +92,7 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 
 	new CDynLinkLibrary(RealizacionDeProductoDLL);
 	(*funciones).Add("FichaTecnicaView");
-	// (*funciones).Add("CorrespondenciaRecibidaView");
+	(*funciones).Add("PlanDeProyectoView");
 	return 1;
 }
 
@@ -127,7 +128,7 @@ __declspec(dllexport) CMultiDocTemplateXP *FichaTecnicaView(CString *strLabel, c
 		RUNTIME_CLASS(CFichaTecnicaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Ficha técnica contratos";
-	*parent= "Realización de producto";
+	*parent= "Contratos";
 	return pDocTemplate;
 }
 
@@ -218,5 +219,23 @@ __declspec(dllexport) CMultiDocTemplateXP *CorrespondenciaRecibidaViewG(CString 
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Correspondencia";
 	*parent= "Gerencia";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *PlanDeProyectoView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CPlanDeProyectoView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CPlanDeProyectoView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Plan de proyecto";
+	*parent= "Realización de producto";
 	return pDocTemplate;
 }

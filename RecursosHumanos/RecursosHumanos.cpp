@@ -143,7 +143,7 @@ __declspec(dllexport) CMultiDocTemplateXP *EvaluacionDesempeno(CString *strLabel
 		RUNTIME_CLASS(CEvaluacionDesempeno));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Evaluación de desempeño";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gestión y recursos humanos";
 	return pDocTemplate;
 }
 
@@ -161,7 +161,7 @@ __declspec(dllexport) CMultiDocTemplateXP *BaseDeDatosRecusosHumanosView(CString
 		RUNTIME_CLASS(CBaseDeDatosRecusosHumanosView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Base de datos de prestación de servicios";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gestión y recursos humanos";
 	return pDocTemplate;
 }
 
@@ -179,7 +179,7 @@ __declspec(dllexport) CMultiDocTemplateXP *NovedadesPersonalView(CString *strLab
 		RUNTIME_CLASS(CNovedadesPersonalView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Novedades de personal";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gestión y recursos humanos";
 	return pDocTemplate;
 }
 
@@ -197,7 +197,7 @@ __declspec(dllexport) CMultiDocTemplateXP *HojaDeVidaView(CString *strLabel, con
 		RUNTIME_CLASS(CHojaDeVidaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Hoja de vida";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gestión y recursos humanos";
 	return pDocTemplate;
 }
 
@@ -215,7 +215,7 @@ __declspec(dllexport) CMultiDocTemplateXP *ControlyEficaciaCapacitacionesView(CS
 		RUNTIME_CLASS(CControlyEficaciaCapacitacionesView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Control y eficacia de capacitación";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gestión y recursos humanos";
 	return pDocTemplate;
 }
 
@@ -233,7 +233,7 @@ __declspec(dllexport) CMultiDocTemplateXP *ManualDeFuncionesView(CString *strLab
 		RUNTIME_CLASS(CManualDeFuncionesView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Manual de funciones";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gestión y recursos humanos";
 	return pDocTemplate;
 }
 
@@ -251,7 +251,7 @@ __declspec(dllexport) CMultiDocTemplateXP *PerfilDeCargoView(CString *strLabel, 
 		RUNTIME_CLASS(CPerfilDeCargoView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Perfil de cargo";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gestión y recursos humanos";
 	return pDocTemplate;
 }
 
@@ -269,7 +269,7 @@ __declspec(dllexport) CMultiDocTemplateXP *VerificacionDeCompetenciasView(CStrin
 		RUNTIME_CLASS(CVerificacionDeCompetenciasView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Verificación de competencias";
-	*parent= "Gestión de recursos humanos";
+	*parent= "Gestión y recursos humanos";
 	return pDocTemplate;
 }
 
@@ -305,6 +305,6 @@ __declspec(dllexport) CMultiDocTemplateXP *ContratoDeConsultoriaView(CString *st
 //		RUNTIME_CLASS(C));
 //	pApp->AddDocTemplate(pDocTemplate);
 //	*strLabel = "";
-//	*parent= "Gestión de recursos humanos";
+//	*parent= "Gestión y recursos humanos";
 //	return pDocTemplate;
 //}

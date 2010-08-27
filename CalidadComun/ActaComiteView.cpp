@@ -273,6 +273,7 @@ LRESULT CActaComiteView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
 				m_SArchivo.SetURL("");
+				m_SArchivo.SizeToContent();
 				m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
 			} else if(query.GetID()==query_grupos) {
 				m_CBGrupo.SetItemData(m_CBGrupo.AddString(query["nombre"]), atoi(query["id"]));
@@ -851,6 +852,7 @@ void CActaComiteView::OnBnClickedBexaminar()
 		m_pArchivos.m_szArchivo= dlg.GetFileName();
 		m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
 		m_SArchivo.SetURL("");
+		m_SArchivo.SizeToContent();
 		m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
 	}
 }

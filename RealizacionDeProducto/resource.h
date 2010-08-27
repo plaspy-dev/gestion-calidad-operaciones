@@ -79,8 +79,21 @@
 #define IDC_LARCHIVOS                   4006
 #define IDC_COMBO1                      4007
 #define IDC_CGRUPO                      4007
-#define IDC_EDIT1                       4008
 #define IDC_EREFERENCIA                 4008
+#define IDD_PLANDEPROYECTOVIEW          4009
+#define IDC_ENUMERO                     4009
+#define IDC_ENOMBRE                     4010
+#define IDC_ERIESGOS                    4019
+#define IDC_ECONTRATANTE                4023
+#define IDC_EGERENTE                    4024
+#define IDC_ECORDINADOR                 4025
+#define IDC_EJUSTIFICACION              4026
+#define IDC_EDESCRIPCION                4027
+#define IDC_EPRODUCTOS                  4028
+#define IDC_ECRITERIOS                  4029
+#define IDC_BUTTON3                     4030
+#define IDC_BIR                         4030
+#define IDC_BFILTRO                     4031
 
 // Next default values for new objects
 // 
@@ -88,7 +101,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        4004
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         4009
-#define _APS_NEXT_SYMED_VALUE           4000
+#define _APS_NEXT_CONTROL_VALUE         4031
+#define _APS_NEXT_SYMED_VALUE           4010
 #endif
 #endif

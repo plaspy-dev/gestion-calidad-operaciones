@@ -351,6 +351,7 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 
 				m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
 				m_SArchivo.SetURL("");
+				m_SArchivo.SizeToContent();
 				m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
 			} 
 			break;
@@ -963,6 +964,7 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBexaminar()
 		m_pArchivos.m_szArchivo= dlg.GetFileName();
 		m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
 		m_SArchivo.SetURL("");
+		m_SArchivo.SizeToContent();
 		m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
 	}
 }

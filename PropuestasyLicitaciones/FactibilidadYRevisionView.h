@@ -17,6 +17,7 @@ protected:
 	CString		m_szVerificacion;
 	CStringArray	m_saCostosPrevios;
 	CStringArray	m_saCostosVarios;
+	CString		m_szOldMeses;
 	CFactibilidadYRevisionView();           // protected constructor used by dynamic creation
 	virtual ~CFactibilidadYRevisionView();
 

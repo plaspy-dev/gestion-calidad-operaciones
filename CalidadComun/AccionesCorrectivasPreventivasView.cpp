@@ -155,6 +155,7 @@ void CAccionesCorrectivasPreventivasView::OnInitialUpdate()
 	m_LCPlanes.Mensaje="No hay planes";
 
 	m_CBProceso.AddString("Propuestas y licitaciones");
+	m_CBProceso.AddString("Contratos");
 	m_CBProceso.AddString("Realización de producto");
 	m_CBProceso.AddString("Compras y servicios");
 	m_CBProceso.AddString("Financiero");

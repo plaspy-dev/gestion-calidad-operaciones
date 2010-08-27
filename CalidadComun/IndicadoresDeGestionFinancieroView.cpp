@@ -5,7 +5,7 @@ IMPLEMENT_DYNCREATE(CIndicadoresDeGestionFinancieroView, CIndicadoresDeGestionVi
 
 CIndicadoresDeGestionFinancieroView::CIndicadoresDeGestionFinancieroView(void)
 {
-	m_szProceso="Financiero";
+	m_szProceso="Pagos";
 }
 
 CIndicadoresDeGestionFinancieroView::~CIndicadoresDeGestionFinancieroView(void)

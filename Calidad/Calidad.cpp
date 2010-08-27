@@ -123,7 +123,7 @@ __declspec(dllexport) CMultiDocTemplateXP *NoConformidadesView(CString *strLabel
 		RUNTIME_CLASS(CNoConformidadesView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Consolidado de no conformidades";
-	*parent= "Calidad";
+	*parent= "Gestión de calidad";
 	return pDocTemplate;
 }
 
@@ -141,7 +141,7 @@ __declspec(dllexport) CMultiDocTemplateXP *AuditoriaInternaView(CString *strLabe
 		RUNTIME_CLASS(CAuditoriaInternaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Plan de auditoría interna de calidad";
-	*parent= "Calidad";
+	*parent= "Gestión de calidad";
 	return pDocTemplate;
 }
 
@@ -159,7 +159,7 @@ __declspec(dllexport) CMultiDocTemplateXP *ProgramaDeAuditoriaView(CString *strL
 		RUNTIME_CLASS(CProgramaDeAuditoriaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Programa de auditorías internas de calidad";
-	*parent= "Calidad";
+	*parent= "Gestión de calidad";
 	return pDocTemplate;
 }
 
@@ -177,7 +177,7 @@ __declspec(dllexport) CMultiDocTemplateXP *ListaVerificacionAuditoriaView(CStrin
 		RUNTIME_CLASS(CListaVerificacionAuditoriaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Lista de verificación de auditoría interna";
-	*parent= "Calidad";
+	*parent= "Gestión de calidad";
 	return pDocTemplate;
 }
 
@@ -195,7 +195,7 @@ __declspec(dllexport) CMultiDocTemplateXP *InformeAuditoriaCalidad(CString *strL
 		RUNTIME_CLASS(CInformeAuditoriaCalidad));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Informe de auditoría interna de calidad";
-	*parent= "Calidad";
+	*parent= "Gestión de calidad";
 	return pDocTemplate;
 }
 
@@ -213,7 +213,7 @@ __declspec(dllexport) CMultiDocTemplateXP *EncuentaSatisfaccionAuditadoView(CStr
 		RUNTIME_CLASS(CEncuentaSatisfaccionAuditadoView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Encuesta de satisfacción del auditado";
-	*parent= "Calidad";
+	*parent= "Gestión de calidad";
 	return pDocTemplate;
 }
 
@@ -231,7 +231,7 @@ __declspec(dllexport) CMultiDocTemplateXP *EncuestaDeSatisfaccionDelClienteView(
 		RUNTIME_CLASS(CEncuestaDeSatisfaccionDelClienteView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Encuesta de satisfacción del cliente";
-	*parent= "Calidad";
+	*parent= "Gestión de calidad";
 	return pDocTemplate;
 }
 
@@ -249,6 +249,6 @@ __declspec(dllexport) CMultiDocTemplateXP *EncuestaDeSatisfaccionDelClienteView(
 //		RUNTIME_CLASS(C));
 //	pApp->AddDocTemplate(pDocTemplate);
 //	*strLabel = "";
-//	*parent= "Calidad";
+//	*parent= "Gestión de calidad";
 //	return pDocTemplate;
 //}

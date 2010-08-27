@@ -5,7 +5,7 @@ IMPLEMENT_DYNCREATE(CAccionesPreventivasFinanciero, CAccionesCorrectivasPreventi
 
 CAccionesPreventivasFinanciero::CAccionesPreventivasFinanciero(void)
 {
-	m_szProceso="Financiero";
+	m_szProceso="Pagos";
 }
 
 CAccionesPreventivasFinanciero::~CAccionesPreventivasFinanciero(void)

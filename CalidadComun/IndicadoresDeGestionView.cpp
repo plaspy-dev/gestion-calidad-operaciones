@@ -136,6 +136,7 @@ void CIndicadoresDeGestionView::OnInitialUpdate()
 	m_EFrecuencia.InitMultiline();
 
 	m_CBProceso.AddString("Propuestas y licitaciones");
+	m_CBProceso.AddString("Contratos");
 	m_CBProceso.AddString("Realización de producto");
 	m_CBProceso.AddString("Compras y servicios");
 	m_CBProceso.AddString("Financiero");

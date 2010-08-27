@@ -114,15 +114,15 @@ BOOL CDlgUploadFile::OnInitDialog()
 	if(m_pArchivo->GetID()==0) {
 		
 		CByteArray arreglo;
-		arreglo.SetSize(MAX_BYTES);
-		memcpy(arreglo.GetData(),m_pArchivo->GetArchivo()->GetData(),MAX_BYTES);
+		arreglo.SetSize(m_nMaximo==1 ? m_dwTamano : MAX_BYTES);
+		memcpy(arreglo.GetData(),m_pArchivo->GetArchivo()->GetData(),m_nMaximo==1 ? m_dwTamano : MAX_BYTES);
 		m_pQuery->SetBinario("archivo", arreglo);
 		m_pConector->Query(m_pQuery->GetInsert(), query_insertar, this);
 	} else {
 		
 		CByteArray arreglo;
-		arreglo.SetSize(MAX_BYTES);
-		memcpy(arreglo.GetData(),m_pArchivo->GetArchivo()->GetData(),MAX_BYTES);
+		arreglo.SetSize(m_nMaximo==1 ? m_dwTamano : MAX_BYTES);
+		memcpy(arreglo.GetData(),m_pArchivo->GetArchivo()->GetData(),m_nMaximo==1 ? m_dwTamano : MAX_BYTES);
 		m_pQuery->SetBinario("archivo", arreglo);
 
 		temp.Format("%s='%d'", m_szIndice, m_pArchivo->GetID());

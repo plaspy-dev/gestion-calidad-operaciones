@@ -75,7 +75,6 @@ BEGIN_MESSAGE_MAP(CAuditoriaDeLaPropuestaView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
 END_MESSAGE_MAP()
 
-
 // CAuditoriaDeLaPropuestaView diagnostics
 
 #ifdef _DEBUG

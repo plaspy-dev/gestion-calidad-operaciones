@@ -104,12 +104,13 @@ void CAuditoriaInternaView::OnInitialUpdate()
 	m_EDocumento.InitMultiline();
 	m_EAlcance.InitMultiline();
 	
-	m_LCItinerario.AddColumn("Inicio", CMyListCtrl::tipocol_fechahora);
-	m_LCItinerario.AddColumn("Final", CMyListCtrl::tipocol_fechahora);
+	m_LCItinerario.AddColumn("Fecha", CMyListCtrl::tipocol_fechahora);
+	m_LCItinerario.AddColumn("Lugar");
+	m_LCItinerario.AddColumn("Actividad", CListCtrlXP::tipocol_textomultiline, 200);
+	m_LCItinerario.AddColumn("Temas", CListCtrlXP::tipocol_textomultiline, 200);
+	m_LCItinerario.AddColumn("Participantes", CListCtrlXP::tipocol_textomultiline, 200);
 	m_LCItinerario.AddColumn("Auditor");
-	m_LCItinerario.AddColumn("Proceso");
-	m_LCItinerario.AddColumn("Responsable");
-	m_LCItinerario.AddColumn("Requisito Normativo o documento asociado");
+	m_LCItinerario.AddColumn("Duración");
 
 	m_LCItinerario.AutoSizeColumns();
 	m_LCItinerario.Mensaje="No hay itinerario";
@@ -169,25 +170,26 @@ LRESULT CAuditoriaInternaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				CQuery itinerario("itinerario_auditoria_interna_calidad");
 				itinerario+="id";
 				itinerario+="inicio";
-				itinerario+="fin";
+				itinerario+="lugar";
+				itinerario+="actividad";
+				itinerario+="temas";
+				itinerario+="participantes";
 				itinerario+="auditor";
-				itinerario+="proceso";
-				itinerario+="responsable";
-				itinerario+="requisito";
-
+				itinerario+="duracion";
+				
 				m_pConector->Query(itinerario.GetSelect("auditoria='" + m_szCurrentID + "'"), query_itinerario, this);
 				SetModificacion(m_szCurrentID);
 			} else if(query.GetID()==query_itinerario) {
 
 				CMyTime tiempo(query["inicio"]);
 				int pos= m_LCItinerario.AddItem(tiempo.GetFechaHora());
-				m_LCItinerario.SetItemData(pos, atoi(query["id"]));
-				tiempo.SetStringDateTime(query["fin"]);
-				m_LCItinerario.SetItemText(pos, 1, tiempo.GetFechaHora());
-				m_LCItinerario.SetItemText(pos, 2, query["auditor"]);
-				m_LCItinerario.SetItemText(pos, 3, query["proceso"]);
-				m_LCItinerario.SetItemText(pos, 4, query["responsable"]);
-				m_LCItinerario.SetItemText(pos, 5, query["requisito"]);
+				m_LCItinerario.SetItemText(pos, 1, query["lugar"]);
+				m_LCItinerario.SetItemText(pos, 2, query["actividad"]);
+				m_LCItinerario.SetItemText(pos, 3, query["temas"]);
+				m_LCItinerario.SetItemText(pos, 4, query["participantes"]);
+				m_LCItinerario.SetItemText(pos, 5, query["auditor"]);
+				m_LCItinerario.SetItemText(pos, 6, query["duracion"]);
+				m_LCItinerario.SetItemData(pos, atof(query["id"]));
 			}
 			break;
 		case QUERY_END:
@@ -216,20 +218,23 @@ void CAuditoriaInternaView::OnEditar() {
 	CItinerarioDlg dlg;
 
 	dlg.m_dtInicio.ParseDateTime(m_LCItinerario.GetItemText(pos, 0));
-	dlg.m_dtFin.ParseDateTime(m_LCItinerario.GetItemText(pos, 1));
-	dlg.m_szAuditor= m_LCItinerario.GetItemText(pos, 2);
-	dlg.m_szProceso= m_LCItinerario.GetItemText(pos, 3);
-	dlg.m_szResponsable= m_LCItinerario.GetItemText(pos, 4);
-	dlg.m_szRequisito= m_LCItinerario.GetItemText(pos, 5);
+
+	dlg.m_szLugar= m_LCItinerario.GetItemText(pos, 1);
+	dlg.m_szActividad=m_LCItinerario.GetItemText(pos, 2);
+	dlg.m_szTemas=m_LCItinerario.GetItemText(pos, 3);
+	dlg.m_szParticipantes=m_LCItinerario.GetItemText(pos, 4);
+	dlg.m_szAuditor=m_LCItinerario.GetItemText(pos, 5);
+	dlg.m_szDuracion=m_LCItinerario.GetItemText(pos, 6);
 
 	if(dlg.DoModal()==IDOK) {
 
 		m_LCItinerario.SetItemText(pos, 0, dlg.m_dtInicio.GetFechaHora());
-		m_LCItinerario.SetItemText(pos, 1, dlg.m_dtFin.GetFechaHora());
-		m_LCItinerario.SetItemText(pos, 2, dlg.m_szAuditor);
-		m_LCItinerario.SetItemText(pos, 3, dlg.m_szProceso);
-		m_LCItinerario.SetItemText(pos, 4, dlg.m_szResponsable);
-		m_LCItinerario.SetItemText(pos, 5, dlg.m_szRequisito);
+		m_LCItinerario.SetItemText(pos, 1, dlg.m_szLugar);
+		m_LCItinerario.SetItemText(pos, 2, dlg.m_szActividad);
+		m_LCItinerario.SetItemText(pos, 3, dlg.m_szTemas);
+		m_LCItinerario.SetItemText(pos, 4, dlg.m_szParticipantes);
+		m_LCItinerario.SetItemText(pos, 5, dlg.m_szAuditor);
+		m_LCItinerario.SetItemText(pos, 6, dlg.m_szDuracion);
 	}
 }
 
@@ -272,11 +277,12 @@ void CAuditoriaInternaView::OnBnClickedBmas()
 	CItinerarioDlg dlg;
 	if(dlg.DoModal()==IDOK) {
 		int pos= m_LCItinerario.AddItem(dlg.m_dtInicio.GetFechaHora());
-		m_LCItinerario.SetItemText(pos, 1, dlg.m_dtFin.GetFechaHora());
-		m_LCItinerario.SetItemText(pos, 2, dlg.m_szAuditor);
-		m_LCItinerario.SetItemText(pos, 3, dlg.m_szProceso);
-		m_LCItinerario.SetItemText(pos, 4, dlg.m_szResponsable);
-		m_LCItinerario.SetItemText(pos, 5, dlg.m_szRequisito);
+		m_LCItinerario.SetItemText(pos, 1, dlg.m_szLugar);
+		m_LCItinerario.SetItemText(pos, 2, dlg.m_szActividad);
+		m_LCItinerario.SetItemText(pos, 3, dlg.m_szTemas);
+		m_LCItinerario.SetItemText(pos, 4, dlg.m_szParticipantes);
+		m_LCItinerario.SetItemText(pos, 5, dlg.m_szAuditor);
+		m_LCItinerario.SetItemText(pos, 6, dlg.m_szDuracion);
 	}
 }
 
@@ -322,12 +328,12 @@ void CAuditoriaInternaView::OnBnClickedOk()
 
 		tiempo.ParseDateTime(m_LCItinerario.GetItemText(i, 0));
 		itinerario["inicio"]=tiempo.GetFormatoMysql(true);
-		tiempo.ParseDateTime(m_LCItinerario.GetItemText(i, 1));
-		itinerario["fin"]=tiempo.GetFormatoMysql(true);
-		itinerario["auditor"]=m_LCItinerario.GetItemText(i, 2);
-		itinerario["proceso"]=m_LCItinerario.GetItemText(i, 3);
-		itinerario["responsable"]=m_LCItinerario.GetItemText(i, 4);
-		itinerario["requisito"]=m_LCItinerario.GetItemText(i, 5);
+		itinerario["lugar"]=m_LCItinerario.GetItemText(i, 1);
+		itinerario["actividad"]=m_LCItinerario.GetItemText(i, 2);
+		itinerario["temas"]=m_LCItinerario.GetItemText(i, 3);
+		itinerario["participantes"]=m_LCItinerario.GetItemText(i, 4);
+		itinerario["auditor"]=m_LCItinerario.GetItemText(i, 5);
+		itinerario["duracion"]=m_LCItinerario.GetItemText(i, 6);
 
 		if(m_LCItinerario.GetItemData(i)) {
 			CString temp;

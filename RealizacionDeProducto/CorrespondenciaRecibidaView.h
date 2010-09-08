@@ -8,7 +8,7 @@ class CCorrespondenciaRecibidaView : public CConectorFormView
 	DECLARE_DYNCREATE(CCorrespondenciaRecibidaView)
 	UINT		m_nToolBarID;
 	CString		m_szOldQuery;
-
+	bool		m_bLimitador;
 protected:
 	CCorrespondenciaRecibidaView();           // protected constructor used by dynamic creation
 	virtual ~CCorrespondenciaRecibidaView();
@@ -75,6 +75,8 @@ public:
 	afx_msg void OnCbContratosGrupoKillFocus();
 	void UpdateGrupos();
 	afx_msg void OnTimer(UINT_PTR nIDEvent);
+	void OnLimitador();
+	afx_msg void OnUpdateLimitador(CCmdUI *pCmdUI);
 };
 
 

@@ -22,20 +22,22 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public: // variables
 	CMyTime m_dtInicio;
-	CMyTime m_dtFin;
-	CString m_szAuditor;
-	CString m_szProceso;
-	CString m_szResponsable;
-	CString m_szRequisito;
+	CString	m_szLugar;
+	CString	m_szActividad;
+	CString	m_szTemas;
+	CString	m_szParticipantes;
+	CString	m_szAuditor;
+	CString	m_szDuracion;
 public:
 	CDateTimeCtrl m_DTInicio;
-	CDateTimeCtrl m_DTFin;
-	CEditXP m_EAuditor;
-	CEditXP m_EProceso;
-	CEditXP m_EResponsable;
-	CEditXP m_ERequisito;
 	CButtonXP m_EAceptar;
 	CButtonXP m_ECancelar;
 	virtual BOOL OnInitDialog();
 	afx_msg void OnBnClickedOk();
+	CEditXP m_ELugar;
+	CEditXP m_EActividad;
+	CEditXP m_ETemas;
+	CEditXP m_EParticipantes;
+	CEditXP m_EAuditor;
+	CEditXP m_EDuracion;
 };

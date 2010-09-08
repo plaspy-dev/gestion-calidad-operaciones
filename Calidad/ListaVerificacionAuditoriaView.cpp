@@ -29,11 +29,8 @@ void CListaVerificacionAuditoriaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_EPROCESO, m_EProceso);
-	DDX_Control(pDX, IDC_ENUMERALES, m_ENumerales);
 	DDX_Control(pDX, IDC_EAUDITOR, m_EAuditor);
 	DDX_Control(pDX, IDC_EAUDITADO, m_EAuditado);
-	DDX_Control(pDX, IDC_DINICIO, m_DTInicio);
-	DDX_Control(pDX, IDC_DFIN, m_DTFin);
 	DDX_Control(pDX, IDC_LLISTA, m_LCLista);
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
@@ -41,6 +38,9 @@ void CListaVerificacionAuditoriaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
 	DDX_Control(pDX, IDC_BIR, m_BIr);
+	DDX_Control(pDX, IDC_EOBJETIVO, m_EObjetivo);
+	DDX_Control(pDX, IDC_EALCANCE, m_EAlcance);
+	DDX_Control(pDX, IDC_ECRITERIOS, m_ECriterios);
 }
 
 BEGIN_MESSAGE_MAP(CListaVerificacionAuditoriaView, CConectorFormView)
@@ -101,19 +101,25 @@ void CListaVerificacionAuditoriaView::OnInitialUpdate()
 	m_BFiltro.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Lista de verificación de auditoría interna");
 
+	m_EObjetivo.InitMultiline();
+	m_EAlcance.InitMultiline();
+	m_ECriterios.InitMultiline();
+
 	m_LCLista.Init();
 
-	m_LCLista.SetEdit(m_LCLista.AddColumn("Item"));
-	m_LCLista.SetEdit(m_LCLista.AddColumn("Requisito"));
-	m_LCLista.SetEdit(m_LCLista.AddColumn("Cumple si/no"));
-	m_LCLista.SetEdit(m_LCLista.AddColumn("Hallazgos", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
+	m_LCLista.SetEdit(m_LCLista.AddColumn("Actividad"));
+	m_LCLista.SetEdit(m_LCLista.AddColumn("Criterio", CListCtrlXP::tipocol_textomultiline, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
+	m_LCLista.SetEdit(m_LCLista.AddColumn("Información que se espera encontrar", CListCtrlXP::tipocol_textomultiline, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
+	m_LCLista.SetEdit(m_LCLista.AddColumn("Documento o registro", CListCtrlXP::tipocol_textomultiline, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
+	m_LCLista.SetEdit(m_LCLista.AddColumn("Información recolectada en campo", CListCtrlXP::tipocol_textomultiline, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
+	m_LCLista.SetEdit(m_LCLista.AddColumn("Hallazgos", CListCtrlXP::tipocol_textomultiline, AfxGetApp()->GetProfileInt("listas", "ancho", 200)), CListCtrlXP::tipocol_textomultiline);
 	
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
 	m_LCLista.SetImageList(&m_imageList2,LVSIL_SMALL);
 	
 	m_LCLista.AutoSizeColumns();
-	m_LCLista.Mensaje="No hay items";
+	m_LCLista.Mensaje="No hay actividades";
 
 	OnUpdateContratos(0,0);
 	
@@ -147,11 +153,11 @@ void CListaVerificacionAuditoriaView::Clean() {
 	CMyTime tiempo(true);
 	m_DTFecha.SetTime(tiempo);
 	m_EProceso.Text="";
-	m_ENumerales.Text="";
+	m_EObjetivo.Text="";
+	m_EAlcance.Text="";
+	m_ECriterios.Text="";
 	m_EAuditor.Text="";
 	m_EAuditado.Text="";
-	m_DTInicio.SetTime(tiempo);
-	m_DTFin.SetTime(tiempo);
 	m_LCLista.DeleteAllItems();
 }
 
@@ -168,11 +174,11 @@ void CListaVerificacionAuditoriaView::OnEnKillfocusEnumero()
 	listaverificacion+="fecha";
 	listaverificacion+="contrato";
 	listaverificacion+="proceso";
-	listaverificacion+="numerales";
 	listaverificacion+="auditor";
 	listaverificacion+="auditado";
-	listaverificacion+="horai";
-	listaverificacion+="horaf";
+	listaverificacion+="objetivo";
+	listaverificacion+="alcance";
+	listaverificacion+="criterios";
 
 	m_pConector->Query(listaverificacion.GetSelect("id='" + temp + "'"),query_listaverificacion, this);
 }
@@ -236,42 +242,44 @@ LRESULT CListaVerificacionAuditoriaView::OnMySQLMessage(WPARAM wParam, LPARAM lP
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
 				m_CBContrato.SelectedData= atoi(query["contrato"]);
 				m_EProceso.Text= query["proceso"];
-				m_ENumerales.Text=query["numerales"];
 				m_EAuditor.Text=query["auditor"];
 				m_EAuditado.Text=query["auditado"];
-				CMyTime tiempo;
-				tiempo.ParseDateTime(query["horai"]);
-				m_DTInicio.SetTime(tiempo);
-				tiempo.ParseDateTime(query["horaf"]);
-				m_DTFin.SetTime(tiempo);
+				m_ECriterios.Text= query["criterios"];
+				m_EObjetivo.Text=query["objetivo"];
+				m_EAlcance.Text= query["alcance"];
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
-				m_LCLista.Mensaje="Cargando items";
+				m_LCLista.Mensaje="Cargando actividades";
 
 				CQuery items("lista_verificacion_items");
 				
 				items+="id";
-				items+="item";
-				items+="requisito";
-				items+="cumple";
-				items+="hallasgos";
+				items+="actividad";
+				items+="criterio";
+				items+="informacion_encontrar";
+				items+="documento";
+				items+="informacion_recolectada";
+				items+="hallazgos";
 
 				m_pConector->Query(items.GetSelect("lista_verificacion='" + m_szCurrentID + "'"), query_items, this);
 				SetModificacion(m_szCurrentID);
 			} else if(query.GetID()==query_items) {
 
-				int pos= m_LCLista.AddItem(query["item"]);
+				int pos= m_LCLista.AddItem(query["actividad"]);
 				m_LCLista.SetItemData(pos, atoi(query["id"]));
-				m_LCLista.SetItemText(pos, 1, query["requisito"]);
-				m_LCLista.SetItemText(pos, 2, query["cumple"]);
-				m_LCLista.SetItemText(pos, 3, query["hallasgos"]);
+				m_LCLista.SetItemText(pos, 1, query["criterio"]);
+				m_LCLista.SetItemText(pos, 2, query["informacion_encontrar"]);
+				m_LCLista.SetItemText(pos, 3, query["documento"]);
+				m_LCLista.SetItemText(pos, 4, query["informacion_recolectada"]);
+				m_LCLista.SetItemText(pos, 5, query["hallazgos"]);
+
 			} else if(query.GetID()==query_contratos) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
 			}
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_items) {
-				m_LCLista.Mensaje="No hay items";
+				m_LCLista.Mensaje="No hay actividades";
 				m_LCLista.AutoSizeColumns();
 			}
 			break;
@@ -281,6 +289,21 @@ LRESULT CListaVerificacionAuditoriaView::OnMySQLMessage(WPARAM wParam, LPARAM lP
 
 void CListaVerificacionAuditoriaView::OnBnClickedOk()
 {
+
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetError("Por favor seleccione un contrato", &m_CBContrato, 2);
+		return;
+	}
+	if(m_EProceso.Text.IsEmpty()) {
+		SetError("Por favor ingrese un proceso", &m_EProceso, 2);
+		return;
+	}
+	if(m_LCLista.GetItemCount()==0) {
+		SetError("Por favor ingrese por lo menos una actividad", NULL, 2);
+		OnBnClickedBmas();
+		return;
+	}
+
 	CQuery listaverificacion("lista_verificacion");
 
 	CMyTime tiempo;
@@ -291,13 +314,11 @@ void CListaVerificacionAuditoriaView::OnBnClickedOk()
 	temp.Format("%d", m_CBContrato.SelectedData);
 	listaverificacion["contrato"]=temp;
 	listaverificacion["proceso"]= m_EProceso.Text;
-	listaverificacion["numerales"]= m_ENumerales.Text;
 	listaverificacion["auditor"]= m_EAuditor.Text;
 	listaverificacion["auditado"]= m_EAuditado.Text;
-	m_DTInicio.GetTime(tiempo);
-	listaverificacion["horai"]= tiempo.Format("%H:%M:%S");
-	m_DTFin.GetTime(tiempo);
-	listaverificacion["horaf"]= tiempo.Format("%H:%M:%S");
+	listaverificacion["objetivo"]= m_EObjetivo.Text;
+	listaverificacion["alcance"]= m_EAlcance.Text;
+	listaverificacion["criterios"]= m_ECriterios.Text;
 
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
@@ -315,10 +336,12 @@ void CListaVerificacionAuditoriaView::OnBnClickedOk()
 
 		CQuery items("lista_verificacion_items");
 
-		items["item"]=m_LCLista.GetItemText(i, 0);
-		items["requisito"]=m_LCLista.GetItemText(i, 1);
-		items["cumple"]=m_LCLista.GetItemText(i, 2);
-		items["hallasgos"]=m_LCLista.GetItemText(i, 3);
+		items["actividad"]=m_LCLista.GetItemText(i, 0);
+		items["criterio"]=m_LCLista.GetItemText(i, 1);
+		items["informacion_encontrar"]=m_LCLista.GetItemText(i, 2);
+		items["documento"]=m_LCLista.GetItemText(i, 3);
+		items["informacion_recolectada"]=m_LCLista.GetItemText(i, 4);
+		items["hallazgos"]=m_LCLista.GetItemText(i, 5);
 
 		if(m_LCLista.GetItemData(i)) {
 
@@ -350,17 +373,6 @@ void CListaVerificacionAuditoriaView::OnBnClickedBfiltro()
 		SetErrorEx(&m_EProceso, "Por favor ingrese un proceso", 2, "lista de verificacion");
 		return ;
 	}
-
-	CQuery listaverificacion("lista_verificacion");
-
-	listaverificacion+="fecha";
-	listaverificacion+="contrato";
-	listaverificacion+="proceso";
-	listaverificacion+="numerales";
-	listaverificacion+="auditor";
-	listaverificacion+="auditado";
-	listaverificacion+="horai";
-	listaverificacion+="horaf";
 
 	CQuery query("lista_verificacion");
 

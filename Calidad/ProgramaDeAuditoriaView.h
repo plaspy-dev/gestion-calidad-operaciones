@@ -2,7 +2,7 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/MultilineList.h"
 
 
 // CProgramaDeAuditoriaView form view
@@ -38,7 +38,7 @@ protected:
 public:
 	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
-	CListCtrlSize m_LCProgramas;
+	CMultilineList m_LCProgramas;
 	CButtonXP m_BMas;
 	CButtonXP m_BMenos;
 	CButtonXP m_BCancelar;
@@ -68,6 +68,8 @@ protected:
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
 	CButton m_BIr;
+	CEditXP m_EObjetivo;
+	CEditXP m_EAlcance;
 };
 
 

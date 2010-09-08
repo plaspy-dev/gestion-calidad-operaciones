@@ -25,6 +25,8 @@ public:
 		query_numero,
 		query_requisitos,
 		query_contratos,
+		query_documentacion,
+		query_archivo,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -42,7 +44,7 @@ public:
 	CEditXP m_ENombre;
 	CEditXP m_ECargo;
 	CEditXP m_EActividades;
-	CListCtrlXP m_LCRequisitos;
+	CListCtrlSize m_LCRequisitos;
 	CEditXP m_EObservaciones;
 	CEditXP m_EAutorizacion;
 	CButtonXP m_BAceptar;
@@ -71,6 +73,16 @@ protected:
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
 	CButton m_BIr;
+
+	CListCtrlXP m_LCDocumentos;
+	CButtonXP m_BMasDocumentos;
+	CButtonXP m_BMenosDocumentos;
+	afx_msg void OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnBnClickedBmasdocumentos();
+	afx_msg void OnBnClickedBmenosdocumentos();
+	void OnVerDocumento();
+	void OnEditarDocumento();
 };
 
 

@@ -2,7 +2,7 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/MultilineList.h"
 
 
 // CInformeAuditoriaCalidad form view
@@ -38,17 +38,8 @@ protected:
 public:
 	CEditXP m_ENumero;
 	CDateTimeCtrl m_DTFecha;
-	CEditXP m_EPreparadoPor;
-	CEditXP m_ECargo;
-	CEditXP m_EObjetivo;
-	CListCtrlXP m_LCAuditores;
 	CButtonXP m_BMas;
 	CButtonXP m_BMenos;
-	CEditXP m_EActividades;
-	CEditXP m_EHallazgos;
-	CEditXP m_EFortalezas;
-	CEditXP m_EDebilidades;
-	CEditXP m_EPosibilidades;
 	CButtonXP m_BCancelar;
 	CButtonXP m_BAceptar;
 	afx_msg void OnEnKillfocusEnumero();
@@ -75,6 +66,16 @@ protected:
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
 	CButton m_BIr;
+	CEditXP m_EProceso;
+	CEditXP m_EAuditor;
+	CEditXP m_EAuditado;
+	CEditXP m_EObjetivo;
+	CEditXP m_ERequisitos;
+	CEditXP m_EHallazgos;
+	CEditXP m_ENoConformidades;
+	CEditXP m_EObservaciones;
+	CEditXP m_EConclusiones;
+	CMultilineList m_LCNoConformidades;
 };
 
 

@@ -33,6 +33,8 @@ void CProgramaDeAuditoriaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDC_BIR, m_BIr);
+	DDX_Control(pDX, IDC_EOBJETIVO, m_EObjetivo);
+	DDX_Control(pDX, IDC_EALCANCE, m_EAlcance);
 }
 
 BEGIN_MESSAGE_MAP(CProgramaDeAuditoriaView, CConectorFormView)
@@ -100,13 +102,13 @@ void CProgramaDeAuditoriaView::OnInitialUpdate()
 	
 	m_LCProgramas.Init();
 
-	m_LCProgramas.AddColumn("Proyecto", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
-	m_LCProgramas.AddColumn("Macroproceso", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
-	m_LCProgramas.AddColumn("Proceso", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
-	m_LCProgramas.AddColumn("Numerales ISO", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
-	m_LCProgramas.AddColumn("Auditor");
-	m_LCProgramas.AddColumn("Auditado");
-	m_LCProgramas.AddColumn("Procedimiento", CListCtrlXP::tipocol_texto, AfxGetApp()->GetProfileInt("listas", "ancho", 200));
+	m_LCProgramas.SetEdit(m_LCProgramas.AddColumn("Proceso", CListCtrlXP::tipocol_textomultiline, AfxGetApp()->GetProfileInt("listas", "ancho", 200)),CListCtrlXP::tipocol_textomultiline);
+	m_LCProgramas.SetEdit(m_LCProgramas.AddColumn("Responsable", CListCtrlXP::tipocol_textomultiline, AfxGetApp()->GetProfileInt("listas", "ancho", 200)),CListCtrlXP::tipocol_textomultiline);
+	m_LCProgramas.SetEdit(m_LCProgramas.AddColumn("Criterios", CListCtrlXP::tipocol_textomultiline, AfxGetApp()->GetProfileInt("listas", "ancho", 200)),CListCtrlXP::tipocol_textomultiline);
+	m_LCProgramas.SetEdit(m_LCProgramas.AddColumn("Auditor y equipo", CListCtrlXP::tipocol_textomultiline, AfxGetApp()->GetProfileInt("listas", "ancho", 200)),CListCtrlXP::tipocol_textomultiline);
+	m_LCProgramas.SetDateTimePicker(m_LCProgramas.AddColumn("Fecha inicio", CListCtrlXP::tipocol_fechahora));
+	m_LCProgramas.SetDateTimePicker(m_LCProgramas.AddColumn("Fecha final", CListCtrlXP::tipocol_fechahora), true);
+	m_LCProgramas.SetEdit(m_LCProgramas.AddColumn("Observaciones", CListCtrlXP::tipocol_textomultiline, AfxGetApp()->GetProfileInt("listas", "ancho", 200)),CListCtrlXP::tipocol_textomultiline);
 
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
@@ -115,6 +117,9 @@ void CProgramaDeAuditoriaView::OnInitialUpdate()
 	m_LCProgramas.AutoSizeColumns();
 	m_LCProgramas.Mensaje="No hay programas";
 
+	m_EAlcance.InitMultiline();
+	m_EObjetivo.InitMultiline();
+
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
@@ -122,6 +127,8 @@ void CProgramaDeAuditoriaView::OnInitialUpdate()
 void CProgramaDeAuditoriaView::Clean() {
 
 	m_szCurrentID="";
+	m_EObjetivo.Text="";
+	m_EAlcance.Text="";
 	m_DTFecha.SetTime(CMyTime(true));
 	m_LCProgramas.DeleteAllItems();
 }
@@ -138,6 +145,8 @@ void CProgramaDeAuditoriaView::OnEnKillfocusEnumero()
 	CQuery programa("auditoria_interna");
 
 	programa+="fecha";
+	programa+="objetivo";
+	programa+="alcance";
 
 	m_pConector->Query(programa.GetSelect("id='" + temp + "'"),query_programa, this);
 }
@@ -167,46 +176,16 @@ void CProgramaDeAuditoriaView::OnNMRClickLprogramas(NMHDR *pNMHDR, LRESULT *pRes
 }
 
 void CProgramaDeAuditoriaView::OnEditar() {
+
 	if(m_LCProgramas.SelectedIndex==-1)
 		return;
-	int pos= m_LCProgramas.SelectedIndex;
-
-	CProgramaAuditoriaDlg dlg;
-
-	dlg.m_szPrograma= m_LCProgramas.GetItemText(pos, 0);
-	dlg.m_szMacroproceso= m_LCProgramas.GetItemText(pos, 1);
-	dlg.m_szProceso= m_LCProgramas.GetItemText(pos, 2);
-	dlg.m_szNumerales= m_LCProgramas.GetItemText(pos, 3);
-	dlg.m_szAuditor= m_LCProgramas.GetItemText(pos, 4);
-	dlg.m_szAuditado= m_LCProgramas.GetItemText(pos, 5);
-	dlg.m_szProcedimiento= m_LCProgramas.GetItemText(pos, 6);
-	
-	if(dlg.DoModal()==IDOK) {
-
-		m_LCProgramas.SetItemText(pos, 0, dlg.m_szPrograma);
-		m_LCProgramas.SetItemText(pos, 1, dlg.m_szMacroproceso);
-		m_LCProgramas.SetItemText(pos, 2, dlg.m_szProceso);
-		m_LCProgramas.SetItemText(pos, 3, dlg.m_szNumerales);
-		m_LCProgramas.SetItemText(pos, 4, dlg.m_szAuditor);
-		m_LCProgramas.SetItemText(pos, 5, dlg.m_szAuditado);
-		m_LCProgramas.SetItemText(pos, 6, dlg.m_szProcedimiento);
-	}
+	m_LCProgramas.EditCampo(0, m_LCProgramas.SelectedIndex);
 }
 
 void CProgramaDeAuditoriaView::OnBnClickedBadd()
 {
-	CProgramaAuditoriaDlg dlg;
-	if(dlg.DoModal()==IDOK) {
-
-		int pos= m_LCProgramas.AddItem(dlg.m_szPrograma);
-
-		m_LCProgramas.SetItemText(pos, 1, dlg.m_szMacroproceso);
-		m_LCProgramas.SetItemText(pos, 2, dlg.m_szProceso);
-		m_LCProgramas.SetItemText(pos, 3, dlg.m_szNumerales);
-		m_LCProgramas.SetItemText(pos, 4, dlg.m_szAuditor);
-		m_LCProgramas.SetItemText(pos, 5, dlg.m_szAuditado);
-		m_LCProgramas.SetItemText(pos, 6, dlg.m_szProcedimiento);
-	}
+	int pos= m_LCProgramas.AddItem("Nueva");
+	m_LCProgramas.EditCampo(0, pos);
 }
 
 void CProgramaDeAuditoriaView::OnBnClickedBdel()
@@ -244,6 +223,23 @@ void CProgramaDeAuditoriaView::OnBnClickedOk()
 
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]=tiempo.GetFormatoMysql();
+	query["objetivo"]= m_EObjetivo.Text;
+	query["alcance"]= m_EAlcance.Text;
+
+	if(m_EObjetivo.Text.IsEmpty()) {
+		SetError("Por favor ingrese un objetivo", &m_EObjetivo, 2);
+		return;
+	}
+	if(m_EAlcance.Text.IsEmpty()) {
+		SetError("Por favor ingrese un alcance", &m_EAlcance, 2);
+		return;
+	}
+	if(m_LCProgramas.GetItemCount()==0) {
+
+		SetError("Por favor ingrese un programa", NULL, 2);
+		OnBnClickedBadd();
+		return;
+	}
 
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
@@ -261,13 +257,15 @@ void CProgramaDeAuditoriaView::OnBnClickedOk()
 
 		CQuery programa("programa_auditoria_interna");
 
-		programa["proyecto"]=m_LCProgramas.GetItemText(i, 0);
-		programa["macroproceso"]=m_LCProgramas.GetItemText(i, 1);
-		programa["proceso"]=m_LCProgramas.GetItemText(i, 2);
-		programa["manuales"]=m_LCProgramas.GetItemText(i, 3);
-		programa["auditor"]=m_LCProgramas.GetItemText(i, 4);
-		programa["auditado"]=m_LCProgramas.GetItemText(i, 5);
-		programa["procedimiento"]=m_LCProgramas.GetItemText(i, 6);
+		programa["proceso"]=m_LCProgramas.GetItemText(i, 0);
+		programa["responsable"]=m_LCProgramas.GetItemText(i, 1);
+		programa["criterios"]=m_LCProgramas.GetItemText(i, 2);
+		programa["auditor"]=m_LCProgramas.GetItemText(i, 3);
+		tiempo.ParseDateTime(m_LCProgramas.GetItemText(i, 4));
+		programa["inicio"]=tiempo.GetFormatoMysql();
+		tiempo.ParseDateTime(m_LCProgramas.GetItemText(i, 5));
+		programa["fin"]=tiempo.GetFormatoMysql();
+		programa["observaciones"]=m_LCProgramas.GetItemText(i, 6);
 
 		if(m_LCProgramas.GetItemData(i)) {
 			CString temp;
@@ -292,31 +290,33 @@ LRESULT CProgramaDeAuditoriaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			} else if(query.GetID()==query_programa) {
 				m_szCurrentID= m_szOldNumero;
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
+				m_EObjetivo.Text= query["objetivo"];
+				m_EAlcance.Text= query["alcance"];
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCProgramas.Mensaje="Cargando programas";
 
 				CQuery programa("programa_auditoria_interna");
 				programa+="id";
-				programa+="proyecto";
-				programa+="macroproceso";
 				programa+="proceso";
-				programa+="manuales";
+				programa+="responsable";
+				programa+="criterios";
 				programa+="auditor";
-				programa+="auditado";
-				programa+="procedimiento";
+				programa+="inicio";
+				programa+="fin";
+				programa+="observaciones";
 
 				m_pConector->Query(programa.GetSelect("auditoria='" + m_szCurrentID + "'"), query_programas, this);
 				SetModificacion(m_szCurrentID);
 			} else if(query.GetID()==query_programas) {
-				int pos= m_LCProgramas.AddItem(query["proyecto"]);
+				int pos= m_LCProgramas.AddItem(query["proceso"]);
 				m_LCProgramas.SetItemData(pos, atoi(query["id"]));
-				m_LCProgramas.SetItemText(pos, 1, query["macroproceso"]);
-				m_LCProgramas.SetItemText(pos, 2, query["proceso"]);
-				m_LCProgramas.SetItemText(pos, 3, query["manuales"]);
-				m_LCProgramas.SetItemText(pos, 4, query["auditor"]);
-				m_LCProgramas.SetItemText(pos, 5, query["auditado"]);
-				m_LCProgramas.SetItemText(pos, 6, query["procedimiento"]);
+				m_LCProgramas.SetItemText(pos, 1, query["responsable"]);
+				m_LCProgramas.SetItemText(pos, 2, query["criterios"]);
+				m_LCProgramas.SetItemText(pos, 3, query["auditor"]);
+				m_LCProgramas.SetItemText(pos, 4, CMyTime(query["inicio"]).GetFecha());
+				m_LCProgramas.SetItemText(pos, 5, CMyTime(query["fin"]).GetFecha());
+				m_LCProgramas.SetItemText(pos, 6, query["observaciones"]);
 			}
 			break;
 		case QUERY_END:

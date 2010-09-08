@@ -42,11 +42,8 @@ public:
 	CComboBoxXP m_CBContrato;
 	CDateTimeCtrl m_DTFecha;
 	CEditXP m_EProceso;
-	CEditXP m_ENumerales;
 	CEditXP m_EAuditor;
 	CEditXP m_EAuditado;
-	CDateTimeCtrl m_DTInicio;
-	CDateTimeCtrl m_DTFin;
 	CMultilineList m_LCLista;
 	CButtonXP m_BMas;
 	CButtonXP m_BMenos;
@@ -79,6 +76,9 @@ protected:
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
 	CButton m_BIr;
+	CEditXP m_EObjetivo;
+	CEditXP m_EAlcance;
+	CEditXP m_ECriterios;
 };
 
 

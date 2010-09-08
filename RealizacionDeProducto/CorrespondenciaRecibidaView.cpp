@@ -16,6 +16,7 @@
 # define ID_BBUSCAR			2456
 # define ID_BCCONTRATOS		2457
 # define ID_BCCONTRATOSGRUPO	2458
+# define ID_BLIMITADOR		2459
 
 // CCorrespondenciaRecibidaView
 
@@ -34,6 +35,7 @@ CCorrespondenciaRecibidaView::CCorrespondenciaRecibidaView() : CConectorFormView
 	m_CBUsuarios=NULL;
 	m_CBContratosGrupo=NULL;
 	m_CBContratos=NULL;
+	m_bLimitador=true;
 }
 
 CCorrespondenciaRecibidaView::~CCorrespondenciaRecibidaView()
@@ -63,6 +65,8 @@ BEGIN_MESSAGE_MAP(CCorrespondenciaRecibidaView, CConectorFormView)
 	ON_COMMAND(ID_BESPACIO, OnEnChangeBuscar)
 	ON_UPDATE_COMMAND_UI(ID_BCANCELAR, OnUpdateCancelar)
 	ON_COMMAND(ID_BCANCELAR, OnCancelar)
+	ON_COMMAND(ID_BLIMITADOR, OnLimitador)
+	ON_UPDATE_COMMAND_UI(ID_BLIMITADOR, OnUpdateLimitador)
 	ON_WM_SIZE()
 	ON_WM_DESTROY()
 	// combo box usuarios
@@ -194,6 +198,9 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 	pPanelAlmacen->Add(m_CBContratos);
 	m_CBContratosGrupo= new CMFCRibbonComboBox(ID_BCCONTRATOSGRUPO, true);
 	pPanelAlmacen->Add(m_CBContratosGrupo);
+
+	pPanelAlmacen = pCategory->AddPanel("Resultados");
+	pPanelAlmacen->Add(new CMFCRibbonButton(ID_BLIMITADOR, "Limitar"));
 
 	m_TLResultados.InsertColumn("De/Para", TLF_DEFAULT_LEFT, 100);
 	m_TLResultados.InsertColumn("Asunto", TLF_DEFAULT_LEFT, 100);
@@ -786,12 +793,13 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		toda+=temp;
 	}
 	query= "SELECT correspondencia.id,correspondencia.fecha,IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central') AS contrato \
-		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,respuesta.fecha AS repuesta,correspondencia.modificacion AS modificacion,correspondencia.registrocr AS consecutivo FROM correspondencia \
+		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,correspondencia.fecha_respuesta AS repuesta,correspondencia.modificacion AS modificacion,correspondencia.registrocr AS consecutivo FROM correspondencia \
 		   LEFT JOIN contratos ON (contratos.id=correspondencia.contrato) \
 		   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 		   LEFT JOIN entidades ON (entidades.id=contratos.cliente) \
-		   LEFT JOIN correspondencia AS respuesta ON (respuesta.respuesta=correspondencia.id) \
-		   WHERE (correspondencia.estado IS NULL OR correspondencia.estado!=-1) " + toda + " ORDER BY " + columna + " " + ordenar + " LIMIT " + AfxGetApp()->GetProfileString("correspondencia", "limite", "2000");
+		   WHERE (correspondencia.estado IS NULL OR correspondencia.estado!=-1) " + toda + " ORDER BY " + columna + " " + ordenar;
+	if(m_bLimitador)
+		query+= " LIMIT " + AfxGetApp()->GetProfileString("correspondencia", "limite", "2000");
 	// if(query!=m_szOldQuery) {
 	// m_szOldQuery= query;
 	m_pConector->Query(query, query_correspondencia, this);
@@ -934,4 +942,16 @@ void CCorrespondenciaRecibidaView::OnTimer(UINT_PTR nIDEvent)
 		}
 	}
 	CConectorFormView::OnTimer(nIDEvent);
+}
+
+void CCorrespondenciaRecibidaView::OnLimitador() {
+
+	m_bLimitador=!m_bLimitador;
+	OnColumnClick( NULL, NULL);
+}
+
+void CCorrespondenciaRecibidaView::OnUpdateLimitador(CCmdUI *pCmdUI) {
+
+	pCmdUI->SetCheck(m_bLimitador);
+	pCmdUI->Enable(m_TLResultados.GetItemCount()>=atoi(AfxGetApp()->GetProfileString("correspondencia", "limite", "2000")));
 }

@@ -10,6 +10,7 @@
 # include "InformeAuditoriaCalidad.h"
 # include "EncuentaSatisfaccionAuditadoView.h"
 #include "EncuestaDeSatisfaccionDelClienteView.h"
+# include "PQRView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -105,6 +106,7 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	(*funciones).Add("InformeAuditoriaCalidad");
 	(*funciones).Add("EncuentaSatisfaccionAuditadoView");
 	(*funciones).Add("EncuestaDeSatisfaccionDelClienteView");
+	(*funciones).Add("PQRView");
 	return 1;
 }
 
@@ -231,6 +233,24 @@ __declspec(dllexport) CMultiDocTemplateXP *EncuestaDeSatisfaccionDelClienteView(
 		RUNTIME_CLASS(CEncuestaDeSatisfaccionDelClienteView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Encuesta de satisfacción del cliente";
+	*parent= "Gestión de calidad";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *PQRView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CPQRView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CPQRView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Peticiones, quejas y reclamos";
 	*parent= "Gestión de calidad";
 	return pDocTemplate;
 }

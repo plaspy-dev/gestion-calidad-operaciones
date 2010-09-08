@@ -27,20 +27,21 @@ void CInformeAuditoriaCalidad::DoDataExchange(CDataExchange* pDX)
 	CConectorFormView::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
-	DDX_Control(pDX, IDC_EPREPARADOPOR, m_EPreparadoPor);
-	DDX_Control(pDX, IDC_ECARGO, m_ECargo);
-	DDX_Control(pDX, IDC_EOBJETIVO, m_EObjetivo);
-	DDX_Control(pDX, IDC_LAUDITORES, m_LCAuditores);
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
-	DDX_Control(pDX, IDC_EACTIVIDADES, m_EActividades);
-	DDX_Control(pDX, IDC_EHALLAZGOS, m_EHallazgos);
-	DDX_Control(pDX, IDC_EFORTALEZAS, m_EFortalezas);
-	DDX_Control(pDX, IDC_EDEBILIDADES, m_EDebilidades);
-	DDX_Control(pDX, IDC_EPOSIBILIDADES, m_EPosibilidades);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDC_BIR, m_BIr);
+	DDX_Control(pDX, IDC_EPPROCESO, m_EProceso);
+	DDX_Control(pDX, IDC_EAUDITOR, m_EAuditor);
+	DDX_Control(pDX, IDC_EAUDITADO, m_EAuditado);
+	DDX_Control(pDX, IDC_EOBJETIVOS, m_EObjetivo);
+	DDX_Control(pDX, IDC_EREQUISITOS, m_ERequisitos);
+	DDX_Control(pDX, IDC_EHALLAZGO, m_EHallazgos);
+	DDX_Control(pDX, IDC_ENOCONFORMIDADES, m_ENoConformidades);
+	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservaciones);
+	DDX_Control(pDX, IDC_ECONCLUSIONES, m_EConclusiones);
+	DDX_Control(pDX, IDC_LNOCONFORMIDADES, m_LCNoConformidades);
 }
 
 BEGIN_MESSAGE_MAP(CInformeAuditoriaCalidad, CConectorFormView)
@@ -105,23 +106,29 @@ void CInformeAuditoriaCalidad::OnInitialUpdate()
 
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_EObjetivo.InitMultiline();
-	m_EActividades.InitMultiline();
+	m_ERequisitos.InitMultiline();
+	m_ERequisitos.Mensaje="ISO 9001:2008";
 	m_EHallazgos.InitMultiline();
-	m_EFortalezas.InitMultiline();
-	m_EDebilidades.InitMultiline();
-	m_EPosibilidades.InitMultiline();
+	m_EHallazgos.Mensaje="de hallazgos encontrados";
+	m_ENoConformidades.InitMultiline();
+	m_ENoConformidades.Mensaje="de No Conformidades anteriores no cerradas";
+	m_EConclusiones.InitMultiline();
+	m_EObservaciones.InitMultiline();
+	m_EObservaciones.Mensaje="de Observaciones y No Conformidades";
 
-	m_LCAuditores.AddColumn("Numero");
-	m_LCAuditores.SetEdit(m_LCAuditores.AddColumn("Nombre"));
-	m_LCAuditores.SetEdit(m_LCAuditores.AddColumn("Proyecto"));
-	m_LCAuditores.SetEdit(m_LCAuditores.AddColumn("Cargo"));
+	m_LCNoConformidades.AddColumn("Numero");
+	m_LCNoConformidades.SetEdit(m_LCNoConformidades.AddColumn("Numeral de la norma", CListCtrlXP::tipocol_textomultiline, 200), CListCtrlXP::tipocol_textomultiline);
+	m_LCNoConformidades.SetEdit(m_LCNoConformidades.AddColumn("Descripción de la No conformidad", CListCtrlXP::tipocol_textomultiline, 200), CListCtrlXP::tipocol_textomultiline);
+	m_LCNoConformidades.SetEdit(m_LCNoConformidades.AddColumn("Evidencia", CListCtrlXP::tipocol_textomultiline, 200), CListCtrlXP::tipocol_textomultiline);
 
-	m_LCAuditores.Mensaje="No hay auditores";
-	m_LCAuditores.AutoSizeColumns();
+	m_LCNoConformidades.Mensaje="No hay 'No conformidades'";
+	m_LCNoConformidades.AutoSizeColumns();
+
+	m_LCNoConformidades.Init();
 
 	CImageList m_imageList2;
 	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
-	m_LCAuditores.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCNoConformidades.SetImageList(&m_imageList2,LVSIL_SMALL);
 
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
@@ -131,15 +138,16 @@ void CInformeAuditoriaCalidad::Clean() {
 
 	m_szCurrentID="";
 	m_DTFecha.SetTime(CMyTime(true));
-	m_EPreparadoPor.Text="";
-	m_ECargo.Text="";
+	m_LCNoConformidades.DeleteAllItems();
+	m_EProceso.Text="";
+	m_EAuditor.Text="";
+	m_EAuditado.Text="";
 	m_EObjetivo.Text="";
-	m_LCAuditores.DeleteAllItems();
-	m_EActividades.Text="";
+	m_ERequisitos.Text="";
 	m_EHallazgos.Text="";
-	m_EFortalezas.Text="";
-	m_EDebilidades.Text="";
-	m_EPosibilidades.Text="";
+	m_ENoConformidades.Text="";
+	m_EObservaciones.Text="";
+	m_EConclusiones.Text="";
 }
 
 void CInformeAuditoriaCalidad::OnEnKillfocusEnumero()
@@ -153,14 +161,15 @@ void CInformeAuditoriaCalidad::OnEnKillfocusEnumero()
 	CQuery informe("informe_auditoria_interna");
 
 	informe+="fecha";
-	informe+="preparadopor";
-	informe+="cargo";
+	informe+="proceso";
+	informe+="auditor";
+	informe+="auditado";
 	informe+="objetivo";
-	informe+="actividades";
+	informe+="requisitos";
 	informe+="hallazgos";
-	informe+="fortalezas";
-	informe+="debilidades";
-	informe+="mejoras";
+	informe+="noconformidades";
+	informe+="observaciones";
+	informe+="conclusiones";
 
 	m_pConector->Query(informe.GetSelect("id='" + temp + "'"),query_informe, this);
 }
@@ -175,41 +184,43 @@ LRESULT CInformeAuditoriaCalidad::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			} else if(query.GetID()==query_informe) {
 				m_szCurrentID= m_szOldNumero;
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
-				m_EPreparadoPor.Text= query["preparadopor"];
-				m_ECargo.Text= query["cargo"];
-				m_EObjetivo.Text= query["objetivo"];
-				m_EActividades.Text= query["actividades"];
-				m_EHallazgos.Text= query["hallazgos"];
-				m_EFortalezas.Text= query["fortalezas"];
-				m_EDebilidades.Text= query["debilidades"];
-				m_EPosibilidades.Text= query["mejoras"];
+				m_EProceso.Text=query["proceso"];
+				m_EAuditor.Text=query["auditor"];
+				m_EAuditado.Text=query["auditado"];
+				m_EObjetivo.Text=query["objetivo"];
+				m_ERequisitos.Text=query["requisitos"];
+				m_EHallazgos.Text=query["hallazgos"];
+				m_ENoConformidades.Text=query["noconformidades"];
+				m_EObservaciones.Text=query["observaciones"];
+				m_EConclusiones.Text=query["conclusiones"];
+
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
-				m_LCAuditores.Mensaje="Cargando auditores";
+				m_LCNoConformidades.Mensaje="Cargando 'No conformidades'";
 				CQuery auditores("auditores_informe_auditoria_interna");
 
 				auditores+="id";
-				auditores+="nombre";
-				auditores+="proyecto";
-				auditores+="cargo";
+				auditores+="numeral";
+				auditores+="descripcion";
+				auditores+="evidencia";
 
 				m_pConector->Query(auditores.GetSelect("informe='" +  m_szCurrentID + "'"), query_auditores, this);
 				SetModificacion(m_szCurrentID);
 			} else if(query.GetID()==query_auditores) {
 				CString temp;
-				int pos= m_LCAuditores.AddItem("");
+				int pos= m_LCNoConformidades.AddItem("");
 				temp.Format("%d", pos+1);
-				m_LCAuditores.SetItemText(pos, 0, temp);
-				m_LCAuditores.SetItemText(pos, 1, query["nombre"]);
-				m_LCAuditores.SetItemText(pos, 2, query["proyecto"]);
-				m_LCAuditores.SetItemText(pos, 3, query["cargo"]);
-				m_LCAuditores.SetItemData(pos, atoi(query["id"]));
+				m_LCNoConformidades.SetItemText(pos, 0, temp);
+				m_LCNoConformidades.SetItemText(pos, 1, query["numeral"]);
+				m_LCNoConformidades.SetItemText(pos, 2, query["descripcion"]);
+				m_LCNoConformidades.SetItemText(pos, 3, query["evidencia"]);
+				m_LCNoConformidades.SetItemData(pos, atoi(query["id"]));
 			}
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_auditores) {
-				m_LCAuditores.Mensaje="No se encontraron auditores";
-				m_LCAuditores.AutoSizeColumns();
+				m_LCNoConformidades.Mensaje="No se encontraron 'No conformidades'";
+				m_LCNoConformidades.AutoSizeColumns();
 			}
 			break;
 	}
@@ -235,53 +246,86 @@ void CInformeAuditoriaCalidad::OnNMRClickLauditores(NMHDR *pNMHDR, LRESULT *pRes
 
 void CInformeAuditoriaCalidad::OnEditar() {
 
-	if(m_LCAuditores.SelectedIndex==-1)
+	if(m_LCNoConformidades.SelectedIndex==-1)
 		return;
-	m_LCAuditores.EditCampo(1, m_LCAuditores.SelectedIndex);
+	m_LCNoConformidades.EditCampo(1, m_LCNoConformidades.SelectedIndex);
 }
 
 void CInformeAuditoriaCalidad::OnBnClickedBmas()
 {
 	CString temp;
-	int pos=m_LCAuditores.AddItem("");
+	int pos=m_LCNoConformidades.AddItem("");
 	temp.Format("%d", pos+1);
-	m_LCAuditores.SetItemText(pos, 0, temp);
-	m_LCAuditores.SetItemText(pos, 1, "Nuevo");
-	m_LCAuditores.EditCampo(1, pos);
+	m_LCNoConformidades.SetItemText(pos, 0, temp);
+	m_LCNoConformidades.SetItemText(pos, 1, "Nuevo");
+	m_LCNoConformidades.EditCampo(1, pos);
 }
 
 void CInformeAuditoriaCalidad::OnBnClickedBmenos()
 {
-	if(m_LCAuditores.SelectedIndex==-1)
+	if(m_LCNoConformidades.SelectedIndex==-1)
 		return;
-	if(m_LCAuditores.GetItemData(m_LCAuditores.SelectedIndex)) {
+	if(m_LCNoConformidades.GetItemData(m_LCNoConformidades.SelectedIndex)) {
 		if(!m_pUsuario3->CanDelete(this)){
 			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
 		}
 		CString temp;
-		temp.Format("DELETE FROM auditores_informe_auditoria_interna WHERE id='%d'", m_LCAuditores.GetItemData(m_LCAuditores.SelectedIndex));
+		temp.Format("DELETE FROM auditores_informe_auditoria_interna WHERE id='%d'", m_LCNoConformidades.GetItemData(m_LCNoConformidades.SelectedIndex));
 		m_pConector->Query(temp);
 		m_pConector->Query(InsertModification(m_szCurrentID));
 	}
-	m_LCAuditores.DeleteItem(m_LCAuditores.SelectedIndex);
+	m_LCNoConformidades.DeleteItem(m_LCNoConformidades.SelectedIndex);
+	CString temp;
+	for(int i=0; i<m_LCNoConformidades.GetItemCount(); i++) {
+		
+		temp.Format("%d", i+1);
+		m_LCNoConformidades.SetItemText(i, 0, temp);
+	}
 }
 
 void CInformeAuditoriaCalidad::OnBnClickedOk()
 {
+	if(m_EProceso.Text.IsEmpty()) {
+		SetError("Por favor ingrese un proceso", &m_EProceso, 2);
+		return;
+	}
+	if(m_EAuditor.Text.IsEmpty()) {
+		SetError("Por favor ingrese un auditor", &m_EAuditor, 2);
+		return;
+	}
+	if(m_EAuditado.Text.IsEmpty()) {
+		SetError("Por favor ingrese un auditado", &m_EAuditado, 2);
+		return;
+	}
+	if(m_EObjetivo.Text.IsEmpty()) {
+		SetError("Por favor ingrese un objetivo", &m_EObjetivo, 2);
+		return;
+	}
+	if(m_ERequisitos.Text.IsEmpty()) {
+		SetError("Por favor ingrese unos requisitos", &m_ERequisitos, 2);
+		return;
+	}
+	if(m_EHallazgos.Text.IsEmpty()) {
+		SetError("Por favor ingrese un hallazgo", &m_ERequisitos, 2);
+		return;
+	}
+
 	CQuery informe("informe_auditoria_interna");
 	CMyTime tiempo;
 
 	m_DTFecha.GetTime(tiempo);
 	informe["fecha"]=tiempo.GetFormatoMysql();
-	informe["preparadopor"]= m_EPreparadoPor.Text;
-	informe["cargo"]= m_ECargo.Text;
+
+	informe["proceso"]= m_EProceso.Text;
+	informe["auditor"]= m_EAuditor.Text;
+	informe["auditado"]= m_EAuditado.Text;
 	informe["objetivo"]= m_EObjetivo.Text;
-	informe["actividades"]=m_EActividades.Text;
-	informe["hallazgos"]=m_EHallazgos.Text;
-	informe["fortalezas"]= m_EFortalezas.Text;
-	informe["debilidades"]= m_EDebilidades.Text;
-	informe["mejoras"]=m_EPosibilidades.Text;
+	informe["requisitos"]= m_ERequisitos.Text;
+	informe["hallazgos"]= m_EHallazgos.Text;
+	informe["noconformidades"]= m_ENoConformidades.Text;
+	informe["observaciones"]= m_EObservaciones.Text;
+	informe["conclusiones"]= m_EConclusiones.Text;
 
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
@@ -294,17 +338,17 @@ void CInformeAuditoriaCalidad::OnBnClickedOk()
 		m_pConector->Query(informe.GetUpdate("id='" + m_szCurrentID +"'"));
 	}
 	m_pConector->Query(InsertModification(m_szCurrentID));
-	for(int i=0; i<m_LCAuditores.GetItemCount(); i++) {
+	for(int i=0; i<m_LCNoConformidades.GetItemCount(); i++) {
 		
 		CQuery auditores("auditores_informe_auditoria_interna");
 
-		auditores["nombre"]=m_LCAuditores.GetItemText(i, 1);
-		auditores["proyecto"]=m_LCAuditores.GetItemText(i, 2);
-		auditores["cargo"]=m_LCAuditores.GetItemText(i, 3);
+		auditores["numeral"]=m_LCNoConformidades.GetItemText(i, 1);
+		auditores["descripcion"]=m_LCNoConformidades.GetItemText(i, 2);
+		auditores["evidencia"]=m_LCNoConformidades.GetItemText(i, 3);
 
-		if(m_LCAuditores.GetItemData(i)) {
+		if(m_LCNoConformidades.GetItemData(i)) {
 			CString temp;
-			temp.Format("id='%d'", m_LCAuditores.GetItemData(i));
+			temp.Format("id='%d'", m_LCNoConformidades.GetItemData(i));
 			m_pConector->Query(auditores.GetUpdate(temp));
 		} else {
 			auditores["informe"]= m_szCurrentID;

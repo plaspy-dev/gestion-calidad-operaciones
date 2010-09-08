@@ -130,6 +130,7 @@
     <ClCompile Include="ItinerarioDlg.cpp" />
     <ClCompile Include="ListaVerificacionAuditoriaView.cpp" />
     <ClCompile Include="NoConformidadesView.cpp" />
+    <ClCompile Include="PQRView.cpp" />
     <ClCompile Include="ProgramaAuditoriaDlg.cpp" />
     <ClCompile Include="ProgramaDeAuditoriaView.cpp" />
     <ClCompile Include="stdafx.cpp">
@@ -139,6 +140,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Calidad.def" />
+    <None Include="resource.hm" />
     <None Include="res\Calidad.rc2" />
   </ItemGroup>
   <ItemGroup>
@@ -150,6 +152,7 @@
     <ClInclude Include="ItinerarioDlg.h" />
     <ClInclude Include="ListaVerificacionAuditoriaView.h" />
     <ClInclude Include="NoConformidadesView.h" />
+    <ClInclude Include="PQRView.h" />
     <ClInclude Include="ProgramaAuditoriaDlg.h" />
     <ClInclude Include="ProgramaDeAuditoriaView.h" />
     <ClInclude Include="Resource.h" />

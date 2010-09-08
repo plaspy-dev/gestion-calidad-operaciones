@@ -91,8 +91,8 @@ STDAPI DllUnregisterServer(void)
 __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 
 	new CDynLinkLibrary(RealizacionDeProductoDLL);
-	(*funciones).Add("FichaTecnicaView");
 	(*funciones).Add("PlanDeProyectoView");
+	(*funciones).Add("FichaTecnicaView");
 	return 1;
 }
 

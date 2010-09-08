@@ -119,12 +119,14 @@ void CAccionesCorrectivasPreventivasView::OnInitialUpdate()
 	GetDocument()->SetTitle("Acciones correctivas y preventivas");
 	
 	m_EDescripcion.InitMultiline();
+	m_EDescripcion.Mensaje="de la no conformidad";
 	m_EAnalisis.InitMultiline();
+	m_EAnalisis.Mensaje="de causas";
 	m_ECierre.InitMultiline();
 
 	m_LCDocumentos.AddColumn("Documento");
 	m_LCDocumentos.AddColumn("Archivo");
-	m_LCDocumentos.AddColumn("Fecha");
+	m_LCDocumentos.AddColumn("Fecha", CListCtrlXP::tipocol_fechahora);
 	m_LCDocumentos.AddColumn("Ubicación");
 
 	m_LCDocumentos.Mensaje="No hay documentos";
@@ -161,6 +163,7 @@ void CAccionesCorrectivasPreventivasView::OnInitialUpdate()
 	m_CBProceso.AddString("Financiero");
 	m_CBProceso.AddString("Gestión de recursos humanos");
 	m_CBProceso.AddString("Gerencia");
+	m_CBProceso.AddString("Calidad");
 
 	m_CBEstado.SetItemData(m_CBEstado.AddString("Abierta"), 1);
 	m_CBEstado.SetItemData(m_CBEstado.AddString("Cerrada"), 2);
@@ -555,6 +558,7 @@ void CAccionesCorrectivasPreventivasView::OnLvnKeydownLplanes(NMHDR *pNMHDR, LRE
 		OnBnClickedBdel();
 	*pResult = 0;
 }
+
 void CAccionesCorrectivasPreventivasView::OnFileSaveAs(UINT id) {
 
 	CFileDialog dlg(false, id==ID_FILE_SAVE_AS_EXCEL ? "xls" : "pdf", GetDocument()->GetTitle() + (id==ID_FILE_SAVE_AS_EXCEL ? ".xls" : ".pdf"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,"Archivos de Excel|*.xls|Archivos de PDF|*.pdf||", this);

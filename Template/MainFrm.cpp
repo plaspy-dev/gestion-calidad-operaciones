@@ -42,7 +42,7 @@ END_MESSAGE_MAP()
 CMainFrame::CMainFrame()
 {
 	m_pUsuario= NULL;
-	m_nAnimation=0;
+	// m_nAnimation=0;
 	// usadas solo para el linker
 	CFileInfo info;
 	CNumberClass temp;

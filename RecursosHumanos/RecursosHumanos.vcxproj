@@ -140,6 +140,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="RecursosHumanos.def" />
+    <None Include="resource.hm" />
     <None Include="res\RecursosHumanos.rc2" />
   </ItemGroup>
   <ItemGroup>

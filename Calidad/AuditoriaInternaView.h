@@ -2,7 +2,7 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/MultilineList.h"
 
 
 // CAuditoriaInternaView form view
@@ -42,7 +42,7 @@ public:
 	CEditXP m_EObjetivo;
 	CEditXP m_EDocumento;
 	CEditXP m_EAlcance;
-	CListCtrlSize m_LCItinerario;
+	CMultilineList m_LCItinerario;
 	CButtonXP m_BMas;
 	CButtonXP m_BMenos;
 	CButtonXP m_BCancelar;

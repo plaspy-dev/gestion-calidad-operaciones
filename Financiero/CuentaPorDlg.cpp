@@ -87,9 +87,9 @@ BOOL CCuentaPorDlg::OnInitDialog()
 	}
 
 	m_CBContrato.AddString("Oficina central");
-	m_pConector->Query("SELECT contratos.id AS id,CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
+	m_pConector->Query("SELECT contratos.id AS id,CONCAT(LPAD(contratos.id,3,'0'), '-', shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
 					   LEFT JOIN shared ON (shared.id=contratos.unidad) \
-					   LEFT JOIN entidades ON (entidades.id=contratos.cliente)", query_contratos, this);
+					   LEFT JOIN entidades ON (entidades.id=contratos.cliente) ORDER BY contratos.id", query_contratos, this);
 
 	CQuery query("shared");
 	query+="id";

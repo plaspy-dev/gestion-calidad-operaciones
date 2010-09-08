@@ -106,16 +106,22 @@ protected:
 public:
 	CButton m_BFiltrar;
 	afx_msg void OnBnClickedBfiltrar();
-	CArchivosID	m_pArchivos;
-	CHyperLink m_SArchivo;
-	CButton m_BExaminar;
-	CButton m_BEliminar;
 	afx_msg void OnBnClickedSarchivo();
 	afx_msg void OnBnClickedBexaminar();
 	afx_msg void OnBnClickedBeliminar();
 	CComboBoxXP m_CBGrupo;
 	afx_msg void OnCbnSelchangeCgrupo();
 	CButton m_BIr;
+
+	CListCtrlXP m_LCDocumentos;
+	CButtonXP m_BMasDocumentos;
+	CButtonXP m_BMenosDocumentos;
+	afx_msg void OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnBnClickedBmasdocumentos();
+	afx_msg void OnBnClickedBmenosdocumentos();
+	void OnVerDocumento();
+	void OnEditarDocumento();
 };
 
 

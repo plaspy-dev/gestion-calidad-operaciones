@@ -19,6 +19,7 @@ CCuentaPorDlg::CCuentaPorDlg(CConector *conector, CUsuario3 *usuario, CWnd* pPar
 	m_bCobrar=cobrar;
 	m_pUsuario3= usuario;
 	m_dAmortizacion=0;
+	m_dwContrato=-1;
 }
 
 CCuentaPorDlg::~CCuentaPorDlg()
@@ -197,6 +198,10 @@ void CCuentaPorDlg::OnBnClickedOk()
 			cheques["cuentaporpagar"]= m_szID;
 			temp.Format("%d", m_CBContrato.SelectedData);
 			cheques["contrato"]= temp;
+		} else if(m_CBContrato.SelectedData!=m_dwContrato) {
+
+			temp.Format("%d", m_CBContrato.SelectedData);
+			cheques["contrato"]= temp;
 		}
 
 		CMyTime tiempo;
@@ -260,7 +265,7 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
 			} else if(query.GetID()==query_cuenta) {
 
-				m_CBContrato.SelectedData= atoi(query["contrato"]);
+				m_CBContrato.SelectedData= m_dwContrato= atoi(query["contrato"]);
 				m_EConcepto.Text= query["concepto"];
 				m_EBeneficiario.Text = query["beneficiario"];
 				m_ENumero.Text= query["factura"];

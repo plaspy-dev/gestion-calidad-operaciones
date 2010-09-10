@@ -166,6 +166,10 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 		m_pConector->Query(query.GetUpdate("id='" +m_szID + "'"));
 	}
 
+	// actualizamos la fecha y el codigo de la respuesta
+	m_DTFecha.GetTime(tiempo);
+	m_pConector->Query("UPDATE correspondencia SET fechar='" + tiempo.GetFormatoMysql()  + "',registroce='" + m_ERegistroCR.Text + "' WHERE respuesta='" + m_szID + "'");
+
 	// insertamos los documentos
 	for(int i=0; i<m_LCArchivos.GetItemCount(); i++) {
 

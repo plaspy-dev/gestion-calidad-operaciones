@@ -198,12 +198,12 @@ bool CMainFrame::LoadDocumentos() {
 	FUNCTION_STACK_TRACE("AAAAAAAB");
 
 # ifdef _DEBUG
+	CMDIFrameWndXP::LoadDocumentosEx("Gerencia.dll", NULL, *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 	CMDIFrameWndXP::LoadDocumentosEx("PropuestasyLicitaciones.dll", NULL, *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 	CMDIFrameWndXP::LoadDocumentosEx("RealizacionDeProducto.dll", NULL, *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 	CMDIFrameWndXP::LoadDocumentosEx("ComprasYServicios.dll", NULL, *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 	CMDIFrameWndXP::LoadDocumentosEx("Financiero.dll", NULL, *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
-	CMDIFrameWndXP::LoadDocumentosEx("RecursosHumanos.dll", NULL, *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
-	CMDIFrameWndXP::LoadDocumentosEx("Gerencia.dll", NULL, *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
+	CMDIFrameWndXP::LoadDocumentosEx("RecursosHumanos.dll", NULL, *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());	
 	CMDIFrameWndXP::LoadDocumentosEx("Calidad.dll", NULL, *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 	CMDIFrameWndXP::LoadDocumentosEx("CalidadComun.dll", NULL, *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
 	CMDIFrameWndXP::LoadDocumentosEx("Administrador.dll", NULL, *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());

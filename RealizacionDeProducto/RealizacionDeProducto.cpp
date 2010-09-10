@@ -218,7 +218,7 @@ __declspec(dllexport) CMultiDocTemplateXP *CorrespondenciaRecibidaViewG(CString 
 		RUNTIME_CLASS(CCorrespondenciaRecibidaViewG));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Correspondencia";
-	*parent= "Gerencia";
+	*parent= "Planeación Estratégica";
 	return pDocTemplate;
 }
 

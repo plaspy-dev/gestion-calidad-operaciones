@@ -27,6 +27,8 @@ public:
 		query_aspectos,
 		query_aspectosevaluacion,
 		query_nombres,
+		query_archivo,
+		query_documentacion,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -78,6 +80,16 @@ protected:
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
 	CButton m_BIr;
+
+	CListCtrlXP m_LCDocumentos;
+	CButtonXP m_BMasDocumentos;
+	CButtonXP m_BMenosDocumentos;
+	afx_msg void OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnBnClickedBmasdocumentos();
+	afx_msg void OnBnClickedBmenosdocumentos();
+	void OnVerDocumento();
+	void OnEditarDocumento();
 };
 
 

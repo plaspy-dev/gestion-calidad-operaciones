@@ -125,7 +125,7 @@ __declspec(dllexport) CMultiDocTemplateXP *NominaView(CString *strLabel, const C
 		RUNTIME_CLASS(CNominaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Nómina";
-	*parent= "Gerencia";
+	*parent= "Planeación Estratégica";
 	return pDocTemplate;
 }
 
@@ -287,7 +287,7 @@ __declspec(dllexport) CMultiDocTemplateXP *ContratoDeConsultoriaView(CString *st
 		RUNTIME_CLASS(CContratoDeConsultoriaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Contrato de consultoria";
-	*parent= "Gerencia";
+	*parent= "Planeación Estratégica";
 	return pDocTemplate;
 }
 

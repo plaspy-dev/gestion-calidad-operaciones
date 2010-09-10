@@ -119,6 +119,10 @@ int CControlPresupuestoView::AddFecha(const CString &fecha) {
 	CMyTime myfecha(fecha);
 	CString szfecha= myfecha.GetFecha();// myfecha.GetCustomFormat("MMMM yyyy");
 
+	if(szfecha=="02/08/2010") {
+		szfecha=szfecha;
+	}
+
 	for(int i=0; i<m_TLResultados.GetColumnCount(); i++) {
 
 		CMyTime tiempo;

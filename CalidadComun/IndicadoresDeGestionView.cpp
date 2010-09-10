@@ -141,7 +141,7 @@ void CIndicadoresDeGestionView::OnInitialUpdate()
 	m_CBProceso.AddString("Compras y servicios");
 	m_CBProceso.AddString("Financiero");
 	m_CBProceso.AddString("Gestión de recursos humanos");
-	m_CBProceso.AddString("Gerencia");
+	m_CBProceso.AddString("Planeación Estratégica");
 	m_CBProceso.AddString("Calidad");
 
 	m_LCDefiniciones.Init();

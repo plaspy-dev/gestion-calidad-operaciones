@@ -17,6 +17,7 @@ class CCuentaPorDlg : public CDialog
 	CConectorFormView	*m_pParent;
 	CHtmlPrint		m_pHtmlPrint;
 	double			m_dAmortizacion;
+	DWORD			m_dwContrato;
 
 	enum {
 		query_cuenta=1,

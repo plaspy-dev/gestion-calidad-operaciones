@@ -793,7 +793,7 @@ void CCorrespondenciaRecibidaView::OnColumnClick( NMHDR* pNMHDR, LRESULT* pResul
 		toda+=temp;
 	}
 	query= "SELECT correspondencia.id,correspondencia.fecha,IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central') AS contrato \
-		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,correspondencia.fecha_respuesta AS repuesta,correspondencia.modificacion AS modificacion,correspondencia.registrocr AS consecutivo FROM correspondencia \
+		   ,correspondencia.titulo,correspondencia.destinatario,correspondencia.estado,correspondencia.enviada,correspondencia.fechar AS repuesta,correspondencia.modificacion AS modificacion,correspondencia.registrocr AS consecutivo FROM correspondencia \
 		   LEFT JOIN contratos ON (contratos.id=correspondencia.contrato) \
 		   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 		   LEFT JOIN entidades ON (entidades.id=contratos.cliente) \

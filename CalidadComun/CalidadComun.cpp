@@ -455,7 +455,7 @@ __declspec(dllexport) CMultiDocTemplateXP *AccionesPreventivasGerenciaView(CStri
 		RUNTIME_CLASS(CAccionesPreventivasGerenciaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Acciones preventivas y correctivas";
-	*parent= "Gerencia";
+	*parent= "Planeación Estratégica";
 	return pDocTemplate;
 }
 
@@ -473,7 +473,7 @@ __declspec(dllexport) CMultiDocTemplateXP *ActaComiteGerenciaView(CString *strLa
 		RUNTIME_CLASS(CActaComiteGerenciaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Acta de comité";
-	*parent= "Gerencia";
+	*parent= "Planeación Estratégica";
 	return pDocTemplate;
 }
 
@@ -491,7 +491,7 @@ __declspec(dllexport) CMultiDocTemplateXP *IndicadoresDeGestionGerenciaView(CStr
 		RUNTIME_CLASS(CIndicadoresDeGestionGerenciaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Indicadores de gestión";
-	*parent= "Gerencia";
+	*parent= "Planeación Estratégica";
 	return pDocTemplate;
 }
 

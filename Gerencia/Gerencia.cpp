@@ -59,10 +59,12 @@ STDAPI DllRegisterServer(void)
 {
 	CRegKey key;
 	HRESULT result;
-	// registramos la ruta del dll
-	if( (result= key.Create( HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey() + "\\Addins\\50Gerencia"))==ERROR_SUCCESS) {
+	DllUnregisterServer();
 
-		if( (result= key.SetStringValue( "Nombre", "Gerencia"))!= ERROR_SUCCESS)
+	// registramos la ruta del dll
+	if( (result= key.Create( HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey() + "\\Addins\\005Gerencia"))==ERROR_SUCCESS) {
+
+		if( (result= key.SetStringValue( "Nombre", "Planeación Estratégica"))!= ERROR_SUCCESS)
 			return result;
 		if( (result= key.SetStringValue( "Descripcion", "Modulo de Gerencia"))!= ERROR_SUCCESS)
 			return result;
@@ -86,7 +88,11 @@ STDAPI DllUnregisterServer(void)
 	if( (result= key.Open( HKEY_LOCAL_MACHINE, CApplicacion::GetAppKey() + "\\addins\\"))==ERROR_SUCCESS) {
 
 		if( (result= key.DeleteSubKey("50Gerencia"))!=ERROR_SUCCESS)
-			if( (result= key.RecurseDeleteKey("50Gerencia"))!=ERROR_SUCCESS)
+			if( (result= key.RecurseDeleteKey("50Gerencia"))!=ERROR_SUCCESS) {
+				// return result;
+			}
+		if( (result= key.DeleteSubKey("000Gerencia"))!=ERROR_SUCCESS)
+			if( (result= key.RecurseDeleteKey("000Gerencia"))!=ERROR_SUCCESS)
 				return result;
 		key.Close();
 		return S_OK;
@@ -161,7 +167,7 @@ __declspec(dllexport) CMultiDocTemplateXP *RevisionPorLaDireccionView(CString *s
 		RUNTIME_CLASS(CRevisionPorLaDireccionView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Revisión por la dirección";
-	*parent= "Gerencia";
+	*parent= "Planeación Estratégica";
 	return pDocTemplate;
 }
 
@@ -179,7 +185,7 @@ __declspec(dllexport) CMultiDocTemplateXP *FlujoDeCajaView(CString *strLabel, co
 		RUNTIME_CLASS(CFlujoDeCajaView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Flujo de caja";
-	*parent= "Gerencia";
+	*parent= "Planeación Estratégica";
 	return pDocTemplate;
 }
 
@@ -198,7 +204,7 @@ __declspec(dllexport) CMultiDocTemplateXP *NovedadesAsalariales(CString *strLabe
 		RUNTIME_CLASS(CNovedadesAsalariales));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Novedades saláriales";
-	*parent= "Gerencia";
+	*parent= "Planeación Estratégica";
 	return pDocTemplate;
 }
 
@@ -216,7 +222,7 @@ __declspec(dllexport) CMultiDocTemplateXP *ControlPresupuestoView(CString *strLa
 		RUNTIME_CLASS(CControlPresupuestoView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Control presupuesto";
-	*parent= "Gerencia";
+	*parent= "Planeación Estratégica";
 	return pDocTemplate;
 }
 
@@ -234,6 +240,6 @@ __declspec(dllexport) CMultiDocTemplateXP *ControlPresupuestoView(CString *strLa
 //		RUNTIME_CLASS(C));
 //	pApp->AddDocTemplate(pDocTemplate);
 //	*strLabel = "";
-//	*parent= "Gerencia";
+//	*parent= "Planeación Estratégica";
 //	return pDocTemplate;
 //}

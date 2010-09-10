@@ -5,7 +5,7 @@ IMPLEMENT_DYNCREATE(CIndicadoresDeGestionGerenciaView, CIndicadoresDeGestionView
 
 CIndicadoresDeGestionGerenciaView::CIndicadoresDeGestionGerenciaView(void)
 {
-	m_szProceso="Gerencia";
+	m_szProceso="Planeación Estratégica";
 }
 
 CIndicadoresDeGestionGerenciaView::~CIndicadoresDeGestionGerenciaView(void)

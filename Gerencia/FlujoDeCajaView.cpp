@@ -99,7 +99,7 @@ void CFlujoDeCajaView::AddMonth(CMyTime fecha) {
 	m_LCResultados.AddColumn(fecha.GetFecha());
 
 	m_LCResultados.AddColumn("Valor Bruto", CListCtrlXP::tipocol_double);
-	m_LCResultados.AddColumn("Retefuente 11%", CListCtrlXP::tipocol_double);
+	m_LCResultados.AddColumn("Retefuente", CListCtrlXP::tipocol_double);
 	m_LCResultados.AddColumn("IVA 16%", CListCtrlXP::tipocol_double);
 	m_LCResultados.AddColumn("Otros", CListCtrlXP::tipocol_double);
 	m_LCResultados.AddColumn("ReteICA", CListCtrlXP::tipocol_double);
@@ -157,9 +157,13 @@ void CFlujoDeCajaView::OnBnClickedButton1()
 	ingresos["fecha_radicacion"]="forma_de_pago_pagos.fecha_radicacion";
 	ingresos["valor_bruto"]="forma_de_pago_pagos.valor_bruto";
 	ingresos["valor_neto"]="forma_de_pago_pagos.valor_neto";
+	ingresos["retencion"]="IFNULL(presupuesto_factibilidad.porcentaje,11)";
 
 	temp.Format("forma_de_pago_pagos.fecha_radicacion>='%s' AND forma_de_pago_pagos.fecha_radicacion<='%s'", desde.GetFormatoMysql(), hasta.GetFormatoMysql());
-	m_pConector->Query(ingresos.GetSelect(temp, "LEFT JOIN contratos ON (contratos.id=forma_de_pago_pagos.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) \
+	temp+= " AND (contratos.factibilidad IS NULL OR presupuesto_factibilidad.concepto LIKE '%retencion%fuente%')";
+	m_pConector->Query(ingresos.GetSelect(temp, "LEFT JOIN contratos ON (contratos.id=forma_de_pago_pagos.contrato) \
+												LEFT JOIN shared ON (shared.id=contratos.unidad) \
+												LEFT JOIN presupuesto_factibilidad ON (presupuesto_factibilidad.factibilidad=contratos.factibilidad)\
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_ingresos, this);
 
 	// aqui sacamos los egresos
@@ -369,16 +373,18 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_LCResultados.SetItemText(pos, 2,CEditFloat::GetFormatNumber(total)); // este es el total del proyecto
 
+				double retencion= atof(query["retencion"])/100;
+
 				int ncolumna= FindColumna(fecha);
 				if(ncolumna!=-1) {
 
 					bruto+= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(pos, ncolumna+1))); // es lo que estaba mas el mes.
 					m_LCResultados.SetItemText(pos, ncolumna+1, CEditFloat::GetFormatNumber(bruto));
-					m_LCResultados.SetItemText(pos, ncolumna+2, CEditFloat::GetFormatNumber((bruto/1.16)*0.11));
+					m_LCResultados.SetItemText(pos, ncolumna+2, CEditFloat::GetFormatNumber((bruto/1.16)*retencion));
 					m_LCResultados.SetItemText(pos, ncolumna+3, CEditFloat::GetFormatNumber((bruto/1.16)*0.16));
 					m_LCResultados.SetItemText(pos, ncolumna+4, CEditFloat::GetFormatNumber(0));
 					m_LCResultados.SetItemText(pos, ncolumna+5, CEditFloat::GetFormatNumber((bruto/1.16)*0.0069));
-					m_LCResultados.SetItemText(pos, ncolumna+6, CEditFloat::GetFormatNumber( bruto- ((bruto/1.16)*0.11)-((bruto/1.16)*0.08)-((bruto/1.16)*0.0069) ));
+					m_LCResultados.SetItemText(pos, ncolumna+6, CEditFloat::GetFormatNumber( bruto- ((bruto/1.16)*retencion)-((bruto/1.16)*0.08)-((bruto/1.16)*0.0069) ));
 				}
 			} else if(query.GetID()==query_egresos) {
 

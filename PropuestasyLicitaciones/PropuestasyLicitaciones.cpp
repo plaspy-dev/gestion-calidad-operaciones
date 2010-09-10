@@ -138,7 +138,7 @@ __declspec(dllexport) CMultiDocTemplateXP *FactibilidadYRevisionView(CString *st
 		RUNTIME_CLASS(CFactibilidadYRevisionView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Factibilidad";
-	*parent= "Gerencia";
+	*parent= "Planeación Estratégica";
 	return pDocTemplate;
 }
 

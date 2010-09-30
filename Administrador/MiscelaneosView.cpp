@@ -116,6 +116,10 @@ void CMiscelaneosView::OnInitialUpdate()
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Aspectos evaluación clientes"), 29);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Tipo PQR"), 30);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Vía PQR"), 31);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Objetivos plan de proyecto"), 32);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Hitos plan de proyecto"), 33);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Presupuesto plan de proyecto"), 34);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Nivel de autoridad plan de proyecto"), 35);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");

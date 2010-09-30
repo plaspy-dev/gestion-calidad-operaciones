@@ -14,13 +14,11 @@ IMPLEMENT_DYNCREATE(CRecibosDeCajaView, CConectorFormView)
 CRecibosDeCajaView::CRecibosDeCajaView()
 	: CConectorFormView(CRecibosDeCajaView::IDD)
 {
-	m_pFormViewPrint=NULL;
+	
 }
 
 CRecibosDeCajaView::~CRecibosDeCajaView()
 {
-	if( m_pFormViewPrint) 
-		delete m_pFormViewPrint;
 }
 
 void CRecibosDeCajaView::DoDataExchange(CDataExchange* pDX)
@@ -41,6 +39,10 @@ void CRecibosDeCajaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
 	DDX_Control(pDX, IDC_BIR, m_BIr);
+	DDX_Control(pDX, IDC_ESUBTOTAL, m_ESubtotal);
+	DDX_Control(pDX, IDC_ERETEFUENTE, m_ERetefuente);
+	DDX_Control(pDX, IDC_ERETEIVA, m_EReteIVA);
+	DDX_Control(pDX, IDC_ERETEICA, m_EReteICA);
 }
 
 BEGIN_MESSAGE_MAP(CRecibosDeCajaView, CConectorFormView)
@@ -71,6 +73,9 @@ BEGIN_MESSAGE_MAP(CRecibosDeCajaView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
 	ON_NOTIFY(DTN_DATETIMECHANGE, IDC_DFECHA, &CRecibosDeCajaView::OnDtnDatetimechangeDfecha)
+	ON_EN_CHANGE(IDC_ERETEFUENTE, &CRecibosDeCajaView::OnEnChangeEretefuente)
+	ON_EN_CHANGE(IDC_ERETEIVA, &CRecibosDeCajaView::OnEnChangeEretefuente)
+	ON_EN_CHANGE(IDC_ERETEICA, &CRecibosDeCajaView::OnEnChangeEretefuente)
 END_MESSAGE_MAP()
 
 
@@ -167,6 +172,10 @@ void CRecibosDeCajaView::OnBnClickedOk()
 	query["concepto"]=m_EConcepto.Text;
 	query["observaciones"]= m_EObservaciones.Text;
 	query["total"]= m_ETotal.Number;
+	query["subtotal"]= m_ESubtotal.Number;
+	query["reteica"]= m_EReteICA.Number;
+	query["reteiva"]= m_EReteIVA.Number;
+	query["retefuente"]= m_ERetefuente.Number;
 
 	if(m_szCurrentID.IsEmpty()) {
 
@@ -311,7 +320,12 @@ LRESULT CRecibosDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ECheque.Text= query["cheque"];
 				m_EBanco.Text= query["banco"];
 				m_EObservaciones.Text= query["observaciones"];
+				m_ESubtotal.Number= query["subtotal"];
+				m_ERetefuente.Number= query["retefuente"];
+				m_EReteIVA.Number= query["reteiva"];
+				m_EReteICA.Number= query["reteica"];
 				m_ETotal.Number= query["total"];
+
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCDetalle.Mensaje="Cargando detalle";
@@ -364,6 +378,10 @@ void CRecibosDeCajaView::Clean() {
 	m_EConcepto.Text="";
 	m_EObservaciones.Text="";
 	m_ETotal.Number="";
+	m_ESubtotal.Number="";
+	m_ERetefuente.Number="";
+	m_EReteICA.Number="";
+	m_EReteIVA.Number="";
 	m_LCDetalle.DeleteAllItems();
 }
 
@@ -386,6 +404,10 @@ void CRecibosDeCajaView::OnEnKillfocusEnumero()
 	query+="concepto";
 	query+="total";
 	query+="observaciones";
+	query+="subtotal";
+	query+="reteiva";
+	query+="reteica";
+	query+="retefuente";
 
 	CMyTime tiempo;
 	m_DTFecha.GetTime(tiempo);
@@ -405,7 +427,8 @@ void CRecibosDeCajaView::OnLvnEndEditLabelLDetalle(NMHDR *pNMHDR, LRESULT *pResu
 			total+=atof(CEditFloat::GetNormal(m_LCDetalle.GetItemText(i, 1)));
 			total-=atof(CEditFloat::GetNormal(m_LCDetalle.GetItemText(i, 2)));
 		}
-		m_ETotal.Number= fabs(total);
+		m_ESubtotal.Number= fabs(total);
+		OnEnChangeEretefuente();
 	}
 	*pResult=0;
 }
@@ -457,49 +480,58 @@ void CRecibosDeCajaView::OnFileSendMailRange(UINT id) {
 	}
 }
 
+void CRecibosDeCajaView::OnPrepareToPrint() {
 
-BOOL CRecibosDeCajaView::OnPreparePrinting(CPrintInfo* pInfo)
-{
-	if( m_pFormViewPrint)
-		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
-
-	m_pFormViewPrint->SetFormView(this);
-	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
-	m_pFormViewPrint->SetDocTitle(GetDocument()->GetTitle());
-	m_pFormViewPrint->SetFooterIzq(m_pUsuario3->GetNombreCompleto());
-
-	m_pFormViewPrint->OnPreparePrinting(pInfo);
-
-	m_pFormViewPrint->SetMarginBottomPix(AfxGetApp()->GetProfileInt("printer", "cy", 10));
-	m_pFormViewPrint->SetMarginLeftPix(AfxGetApp()->GetProfileInt("printer", "x", 10));
-	m_pFormViewPrint->SetMarginRightPix(AfxGetApp()->GetProfileInt("printer", "cx", 10));
-	m_pFormViewPrint->SetMarginTopPix(AfxGetApp()->GetProfileInt("printer", "y", 10));
+	CString temp;
+	CMyTime fecha;
 
 	// numero-mm-aa
-	CMyTime tiempo;
-	m_DTFecha.GetTime(tiempo);
-	m_ENumero.Text= m_ENumero.Text + tiempo.GetCustomFormat("-MM-yy");
+	m_DTFecha.GetTime(fecha);
 
-	return DoPreparePrinting(pInfo);
+	m_pHtmlPrint["$numero"]=m_ENumero.Text + fecha.GetCustomFormat("-MM-yy");	
+	m_pHtmlPrint["$fecha"]=fecha.GetFecha(true);
+	m_pHtmlPrint["$contrato"]= m_CBContrato.Text;
+	m_pHtmlPrint["$recibidode"]= m_ERecibido.Text;
+	m_pHtmlPrint["$banco"]= m_EBanco.Text;
+	m_pHtmlPrint["$cheque"]= m_ECheque.Text;
+	m_pHtmlPrint["$concepto"]= m_EConcepto.Text;
+	m_pHtmlPrint["$total"]= m_ETotal.Text;
+	m_pHtmlPrint["$retefuente"]= m_ERetefuente.Text;
+	m_pHtmlPrint["$reteiva"]= m_EReteIVA.Text;
+	m_pHtmlPrint["$reteica"]= m_EReteICA.Text;
+
+	for(int i=0; i<m_LCDetalle.GetItemCount(); i++) {
+		temp.Format("$cuenta[%d]", i);
+		m_pHtmlPrint[temp]=m_LCDetalle.GetItemText(i, 0);
+		temp.Format("$debito[%d]", i);
+		m_pHtmlPrint[temp]=m_LCDetalle.GetItemText(i, 1);
+		temp.Format("$credito[%d]", i);
+		m_pHtmlPrint[temp]=m_LCDetalle.GetItemText(i, 2);
+	}
+
+	for(int i=m_LCDetalle.GetItemCount(); i<10; i++) {
+		temp.Format("$cuenta[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$debito[%d]", i);
+		m_pHtmlPrint[temp]="";
+		temp.Format("$credito[%d]", i);
+		m_pHtmlPrint[temp]="";
+	}
+
+	m_pHtmlPrint.SetFooter(" ");
+	m_pHtmlPrint.SetHeader(" ");
 }
 
-void CRecibosDeCajaView::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo)
-{
-	m_pFormViewPrint->OnBeginPrinting(pDC, pInfo);
+void CRecibosDeCajaView::OnFilePrint() {
+
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\recibodecaja.html"), m_pUsuario3->GetNombreCompleto());
 }
 
-void CRecibosDeCajaView::OnPrint(CDC* pDC, CPrintInfo* pInfo)
-{
-	m_pFormViewPrint->OnPrint(pDC, pInfo);
-}
+void CRecibosDeCajaView::OnFilePrintPreview() {
 
-void CRecibosDeCajaView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
-{
-	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
-	delete m_pFormViewPrint;
-	m_pFormViewPrint= NULL;
-	m_ENumero.Text= m_szCurrentNumero;
+	OnPrepareToPrint();
+	m_pHtmlPrint.OnPrintPreview(this, CApplicacion::GetAppPath("impresion\\recibodecaja.html"), m_pUsuario3->GetNombreCompleto());
 }
 
 void CRecibosDeCajaView::OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResult)
@@ -514,4 +546,10 @@ void CRecibosDeCajaView::OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResu
 	temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM recibo_caja WHERE DATE_FORMAT(fecha,'%%y%%m')='%s'", tiempo.Format("%y%m"));
 	m_pConector->Query(temp, query_numero, this);
 	*pResult = 0;
+}
+
+void CRecibosDeCajaView::OnEnChangeEretefuente()
+{
+	double total= atof(m_ESubtotal.Number);
+	m_ETotal.SetNumero(total-atof(m_ERetefuente.Number)-atof(m_EReteICA.Number)-atof(m_EReteIVA.Number));
 }

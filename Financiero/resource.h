@@ -58,8 +58,9 @@
 #define IDC_EPUC                        6015
 #define IDC_LPRESTACION                 6018
 #define IDC_ENIT                        6023
-#define IDC_EDIT2                       6024
 #define IDC_ECLIENTE                    6024
+#define IDC_ERETEFUENTE                 6025
+#define IDC_EDIT4                       6027
 
 // Next default values for new objects
 // 
@@ -67,7 +68,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        6004
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         6024
+#define _APS_NEXT_CONTROL_VALUE         6028
 #define _APS_NEXT_SYMED_VALUE           6008
 #endif
 #endif

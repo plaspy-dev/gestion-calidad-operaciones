@@ -1,7 +1,8 @@
 #pragma once
 #include "afxwin.h"
 #include "afxdtctl.h"
-
+#include "afxcmn.h"
+# include "../comun/MultilineList.h"
 
 
 // Vista de formulario de CPlanDeProyectoView
@@ -13,6 +14,11 @@ class CPlanDeProyectoView : public CConectorFormView
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
 	CPrintFormView	*m_pFormViewPrint;
+	CStringArray m_saObjetivos;
+	CStringArray m_saHitos;
+	CStringArray m_saPresupuesto;
+	CStringArray m_saAutoridad;
+
 
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 protected:
@@ -24,7 +30,14 @@ public:
 	enum {
 		query_numero=1,
 		query_plan,
-
+		query_sharedobjetivos,
+		query_sharedpresupuesto,
+		query_sharedhitos,
+		query_sharedautoridad,
+		query_objetivos,
+		query_presupuesto,
+		query_hitos,
+		query_autoridad,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -72,6 +85,38 @@ protected:
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
 	afx_msg void OnDestroy();
+	CMultilineList m_LCObjetivos;
+	CListCtrlSize m_LCHitos;
+	CListCtrlSize m_LCPresupuesto;
+	CMultilineList m_LCAutoridad;
+	CButtonXP m_BMasObjetivos;
+	CButtonXP m_BMasHitos;
+	CButtonXP m_BMasPresupuesto;
+	CButtonXP m_BMasAutoridad;
+	CButtonXP m_BMenosObjetivos;
+	CButtonXP m_BMenosHitos;
+	CButtonXP m_BMenosPresupuesto;
+	CButtonXP m_BMenosAutoridad;
+	afx_msg void OnLvnKeydownLobjetivos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLhitos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLpresupuesto(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLautoridad(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLobjetivos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLhitos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLpresupuesto(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLautoridad(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnBnClickedBmasobjetivos();
+	afx_msg void OnBnClickedBmashitos();
+	afx_msg void OnBnClickedBmaspresupuesto();
+	afx_msg void OnBnClickedBmasautoridad();
+	afx_msg void OnBnClickedBmenosobjetivos();
+	afx_msg void OnBnClickedBmenoshitos();
+	afx_msg void OnBnClickedBmenospresupuesto();
+	afx_msg void OnBnClickedBmenosautoridad();
+	afx_msg void OnEditarObjetivos();
+	afx_msg void OnEditarHitos();
+	afx_msg void OnEditarPresupuesto();
+	afx_msg void OnEditarAutoridad();
 };
 
 

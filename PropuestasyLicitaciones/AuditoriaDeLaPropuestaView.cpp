@@ -320,6 +320,7 @@ void CAuditoriaDeLaPropuestaView::OnBnClickedOk()
 
 	CQuery auditoria("auditoria_propuesta");
 
+	temp= m_EAuditores.Text;
 	auditoria["auditores"]= m_EAuditores.Text;
 	m_DTEAuditoria.GetTime(tiempo);
 	auditoria["entregaauditoria"]= tiempo.GetFormatoMysql();
@@ -343,6 +344,8 @@ void CAuditoriaDeLaPropuestaView::OnBnClickedOk()
 		if(m_szCurrentIDAutitoria.IsEmpty()) {
 			auditoria["id"]= m_szCurrentID;
 			m_pConector->Query(auditoria.GetInsert());
+		} else {
+			m_pConector->Query(auditoria.GetUpdate("id='" + m_szCurrentIDAutitoria + "'"));
 		}
 	}
 

@@ -39,6 +39,18 @@ void CPlanDeProyectoView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_ERIESGOS, m_ERiesgos);
 	DDX_Control(pDX, IDOK, m_BAceptar);
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
+	DDX_Control(pDX, IDC_LOBJETIVOS, m_LCObjetivos);
+	DDX_Control(pDX, IDC_LHITOS, m_LCHitos);
+	DDX_Control(pDX, IDC_LPRESUPUESTO, m_LCPresupuesto);
+	DDX_Control(pDX, IDC_LAUTORIDAD, m_LCAutoridad);
+	DDX_Control(pDX, IDC_BMASOBJETIVOS, m_BMasObjetivos);
+	DDX_Control(pDX, IDC_BMASHITOS, m_BMasHitos);
+	DDX_Control(pDX, IDC_BMASPRESUPUESTO, m_BMasPresupuesto);
+	DDX_Control(pDX, IDC_BMASAUTORIDAD, m_BMasAutoridad);
+	DDX_Control(pDX, IDC_BMENOSOBJETIVOS, m_BMenosObjetivos);
+	DDX_Control(pDX, IDC_BMENOSHITOS, m_BMenosHitos);
+	DDX_Control(pDX, IDC_BMENOSPRESUPUESTO, m_BMenosPresupuesto);
+	DDX_Control(pDX, IDC_BMENOSAUTORIDAD, m_BMenosAutoridad);
 }
 
 BEGIN_MESSAGE_MAP(CPlanDeProyectoView, CConectorFormView)
@@ -65,6 +77,30 @@ BEGIN_MESSAGE_MAP(CPlanDeProyectoView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LOBJETIVOS, &CPlanDeProyectoView::OnLvnKeydownLobjetivos)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LHITOS, &CPlanDeProyectoView::OnLvnKeydownLhitos)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LPRESUPUESTO, &CPlanDeProyectoView::OnLvnKeydownLpresupuesto)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LAUTORIDAD, &CPlanDeProyectoView::OnLvnKeydownLautoridad)
+	ON_NOTIFY(NM_RCLICK, IDC_LOBJETIVOS, &CPlanDeProyectoView::OnNMRClickLobjetivos)
+	ON_NOTIFY(NM_RCLICK, IDC_LHITOS, &CPlanDeProyectoView::OnNMRClickLhitos)
+	ON_NOTIFY(NM_RCLICK, IDC_LPRESUPUESTO, &CPlanDeProyectoView::OnNMRClickLpresupuesto)
+	ON_NOTIFY(NM_RCLICK, IDC_LAUTORIDAD, &CPlanDeProyectoView::OnNMRClickLautoridad)
+	ON_BN_CLICKED(IDC_BMASOBJETIVOS, &CPlanDeProyectoView::OnBnClickedBmasobjetivos)
+	ON_BN_CLICKED(IDC_BMASHITOS, &CPlanDeProyectoView::OnBnClickedBmashitos)
+	ON_BN_CLICKED(IDC_BMASPRESUPUESTO, &CPlanDeProyectoView::OnBnClickedBmaspresupuesto)
+	ON_BN_CLICKED(IDC_BMASAUTORIDAD, &CPlanDeProyectoView::OnBnClickedBmasautoridad)
+	ON_BN_CLICKED(IDC_BMENOSOBJETIVOS, &CPlanDeProyectoView::OnBnClickedBmenosobjetivos)
+	ON_BN_CLICKED(IDC_BMENOSHITOS, &CPlanDeProyectoView::OnBnClickedBmenoshitos)
+	ON_BN_CLICKED(IDC_BMENOSPRESUPUESTO, &CPlanDeProyectoView::OnBnClickedBmenospresupuesto)
+	ON_BN_CLICKED(IDC_BMENOSAUTORIDAD, &CPlanDeProyectoView::OnBnClickedBmenosautoridad)
+	ON_COMMAND(2001, OnEditarObjetivos)
+	ON_COMMAND(3001, OnEditarHitos)
+	ON_COMMAND(4001, OnEditarPresupuesto)
+	ON_COMMAND(5001, OnEditarAutoridad)
+	ON_COMMAND(2002, OnBnClickedBmenosobjetivos)
+	ON_COMMAND(3002, OnBnClickedBmenoshitos)
+	ON_COMMAND(4002, OnBnClickedBmenospresupuesto)
+	ON_COMMAND(5002, OnBnClickedBmenosautoridad)
 END_MESSAGE_MAP()
 
 
@@ -105,6 +141,48 @@ void CPlanDeProyectoView::OnInitialUpdate()
 	m_ECriterios.InitMultiline();
 	m_ERiesgos.InitMultiline();
 
+	CImageList m_imageList2;
+	m_imageList2.Create(1,20,ILC_COLOR4,1,1);
+
+	m_LCObjetivos.SetEdit(m_LCObjetivos.AddColumn("Tipo"));
+	m_LCObjetivos.SetEdit(m_LCObjetivos.AddColumn("Objetivo", CListCtrlXP::tipocol_textomultiline, 300), CListCtrlXP::tipocol_textomultiline);
+	m_LCObjetivos.SetEdit(m_LCObjetivos.AddColumn("Criterios de éxito", CListCtrlXP::tipocol_textomultiline, 300), CListCtrlXP::tipocol_textomultiline);
+	m_LCObjetivos.SetEdit(m_LCObjetivos.AddColumn("Persona que aprueba", CListCtrlXP::tipocol_textomultiline, 300), CListCtrlXP::tipocol_textomultiline);
+	m_LCObjetivos.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCObjetivos.Init();
+	m_LCObjetivos.AutoSizeColumns();
+	m_LCObjetivos.Mensaje="No hay objetivos";
+
+	m_LCHitos.SetEdit(m_LCHitos.AddColumn("Resumen"));
+	m_LCHitos.SetEdit(m_LCHitos.AddColumn("Fecha vencimiento"));
+	m_LCHitos.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCHitos.Init();
+	m_LCHitos.AutoSizeColumns();
+	m_LCHitos.Mensaje="No hay hitos";
+
+	m_LCPresupuesto.SetEdit(m_LCPresupuesto.AddColumn("Presupuesto"));
+	m_LCPresupuesto.SetEdit(m_LCPresupuesto.AddColumn("valor"));
+	m_LCPresupuesto.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCPresupuesto.Init();
+	m_LCPresupuesto.AutoSizeColumns();
+	m_LCPresupuesto.Mensaje="No hay presupuestos";
+
+	m_LCAutoridad.SetEdit(m_LCAutoridad.AddColumn("Tipo"));
+	m_LCAutoridad.SetEdit(m_LCAutoridad.AddColumn("Nivel de autoridad", CListCtrlXP::tipocol_textomultiline, 300), CListCtrlXP::tipocol_textomultiline);
+	m_LCAutoridad.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCAutoridad.Init();
+	m_LCAutoridad.AutoSizeColumns();
+	m_LCAutoridad.Mensaje="No hay niveles de autoridad";
+
+	CQuery shared("shared");
+
+	shared+="nombre";
+
+	m_pConector->Query(shared.GetSelect("nReservado=32 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedobjetivos, this);
+	m_pConector->Query(shared.GetSelect("nReservado=33 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedhitos, this);
+	m_pConector->Query(shared.GetSelect("nReservado=34 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedpresupuesto, this);
+	m_pConector->Query(shared.GetSelect("nReservado=35 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedautoridad, this);
+
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	OnBnClickedCancel();
 }
@@ -122,6 +200,22 @@ void CPlanDeProyectoView::Clean() {
 	m_EProductos.Text="";
 	m_ECriterios.Text="";
 	m_ERiesgos.Text="";
+	m_LCObjetivos.DeleteAllItems();
+	m_LCHitos.DeleteAllItems();
+	m_LCPresupuesto.DeleteAllItems();
+	m_LCAutoridad.DeleteAllItems();
+
+	for(int i=0; i<m_saPresupuesto.GetCount(); i++)
+		m_LCPresupuesto.AddItem(m_saPresupuesto[i]);
+
+	for(int i=0; i<m_saHitos.GetCount(); i++)
+		m_LCHitos.AddItem(m_saHitos[i]);
+
+	for(int i=0; i<m_saObjetivos.GetCount(); i++)
+		m_LCObjetivos.AddItem(m_saObjetivos[i]);
+
+	for(int i=0; i<m_saAutoridad.GetCount(); i++)
+		m_LCAutoridad.AddItem(m_saAutoridad[i]);
 }
 
 void CPlanDeProyectoView::OnBnClickedBir()
@@ -199,6 +293,68 @@ void CPlanDeProyectoView::OnBnClickedOk()
 
 	m_pConector->Query(InsertModification(m_szCurrentID));
 
+	for(int i=0; i<m_LCObjetivos.GetItemCount(); i++) {
+		
+		CQuery objetivos("plan_proyecto_objetivos");
+		objetivos["tipo"]=m_LCObjetivos.GetItemText(i, 0);
+		objetivos["alcance"]=m_LCObjetivos.GetItemText(i, 1);
+		objetivos["criterios"]=m_LCObjetivos.GetItemText(i, 2);
+		objetivos["aprueba"]=m_LCObjetivos.GetItemText(i, 3);
+
+		if(m_LCObjetivos.GetItemData(i)) {
+			temp.Format("id='%d'", m_LCObjetivos.GetItemData(i));
+			m_pConector->Query(objetivos.GetUpdate(temp));
+		} else {
+			objetivos["plan_proyecto"]= m_szCurrentID;
+			m_pConector->Query(objetivos.GetInsert());
+		}
+	}
+
+	for(int i=0; i<m_LCHitos.GetItemCount(); i++) {
+
+		CQuery hitos("plan_proyecto_hitos");
+		hitos["resumen"]=m_LCHitos.GetItemText(i, 0);
+		hitos["vencimiento"]=m_LCHitos.GetItemText(i, 1);
+		
+		if(m_LCHitos.GetItemData(i)) {
+			temp.Format("id='%d'", m_LCHitos.GetItemData(i));
+			m_pConector->Query(hitos.GetUpdate(temp));
+		} else {
+			hitos["plan_proyecto"]= m_szCurrentID;
+			m_pConector->Query(hitos.GetInsert());
+		}
+	}
+
+	for(int i=0; i<m_LCPresupuesto.GetItemCount(); i++) {
+
+		CQuery presupuesto("plan_proyecto_presupuesto");
+		presupuesto["presupuesto"]=m_LCPresupuesto.GetItemText(i, 0);
+		presupuesto["valor"]=m_LCPresupuesto.GetItemText(i, 1);
+		
+		if(m_LCPresupuesto.GetItemData(i)) {
+			temp.Format("id='%d'", m_LCPresupuesto.GetItemData(i));
+			m_pConector->Query(presupuesto.GetUpdate(temp));
+		} else {
+			presupuesto["plan_proyecto"]= m_szCurrentID;
+			m_pConector->Query(presupuesto.GetInsert());
+		}
+	}
+
+	for(int i=0; i<m_LCAutoridad.GetItemCount(); i++) {
+
+		CQuery autoridad("plan_proyecto_autoridad");
+		autoridad["autoridad"]=m_LCAutoridad.GetItemText(i, 0);
+		autoridad["nivel"]=m_LCAutoridad.GetItemText(i, 1);
+		
+		if(m_LCAutoridad.GetItemData(i)) {
+			temp.Format("id='%d'", m_LCAutoridad.GetItemData(i));
+			m_pConector->Query(autoridad.GetUpdate(temp));
+		} else {
+			autoridad["plan_proyecto"]= m_szCurrentID;
+			m_pConector->Query(autoridad.GetInsert());
+		}
+	}
+
 	OnBnClickedCancel();
 }
 
@@ -257,9 +413,114 @@ LRESULT CPlanDeProyectoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ECriterios.Text= query["criterios"];
 				m_ERiesgos.Text= query["riesgos"];
 
+				m_LCObjetivos.Mensaje="Cargando objetivos";
+				m_LCObjetivos.DeleteAllItems();
+
+				CQuery objetivos("plan_proyecto_objetivos");
+
+				objetivos+="id";
+				objetivos+="tipo";
+				objetivos+="alcance";
+				objetivos+="criterios";
+				objetivos+="aprueba";
+
+				m_pConector->Query(objetivos.GetSelect("plan_proyecto='" + m_szCurrentID + "'"), query_objetivos, this);
+
+				m_LCHitos.Mensaje="Cargando hitos";
+				m_LCHitos.DeleteAllItems();
+
+				CQuery hitos("plan_proyecto_hitos");
+
+				hitos+="id";
+				hitos+="resumen";
+				hitos+="vencimiento";
+				
+				m_pConector->Query(hitos.GetSelect("plan_proyecto='" + m_szCurrentID + "'"), query_hitos, this);
+
+				m_LCPresupuesto.Mensaje="Cargando presupuesto";
+				m_LCPresupuesto.DeleteAllItems();
+
+				CQuery presupuesto("plan_proyecto_presupuesto");
+
+				presupuesto+="id";
+				presupuesto+="presupuesto";
+				presupuesto+="valor";
+
+				m_pConector->Query(presupuesto.GetSelect("plan_proyecto='" + m_szCurrentID + "'"), query_presupuesto, this);
+
+
+				m_LCAutoridad.Mensaje="Cargando niveles de autoridad";
+				m_LCAutoridad.DeleteAllItems();
+
+				CQuery autoridad("plan_proyecto_autoridad");
+
+				autoridad+="id";
+				autoridad+="autoridad";
+				autoridad+="nivel";
+
+				m_pConector->Query(autoridad.GetSelect("plan_proyecto='" + m_szCurrentID + "'"), query_autoridad, this);
+				
+
 				SetModificacion(m_szCurrentID);
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
-			}
+			} else if(query.GetID()==query_sharedobjetivos) {
+
+				int pos=m_saObjetivos.Add(query["nombre"]);
+				m_LCObjetivos.AddItem(m_saObjetivos[pos]);
+			} else if(query.GetID()==query_sharedpresupuesto) {
+
+				int pos=m_saPresupuesto.Add(query["nombre"]);
+				m_LCPresupuesto.AddItem(m_saPresupuesto[pos]);
+			} else if(query.GetID()==query_sharedhitos) {
+
+				int pos=m_saHitos.Add(query["nombre"]);
+				m_LCHitos.AddItem(m_saHitos[pos]);
+			} else if(query.GetID()==query_sharedautoridad) {
+
+				int pos=m_saAutoridad.Add(query["nombre"]);
+				m_LCAutoridad.AddItem(m_saAutoridad[pos]);
+			} else if(query.GetID()==query_objetivos) {
+
+				int pos= m_LCObjetivos.AddItem(query["tipo"]);
+				m_LCObjetivos.SetItemText(pos, 1, query["alcance"]);
+				m_LCObjetivos.SetItemText(pos, 2, query["criterios"]);
+				m_LCObjetivos.SetItemText(pos, 3, query["aprueba"]);
+				m_LCObjetivos.SetItemData(pos, atoi(query["id"]));
+			} else if(query.GetID()==query_hitos) {
+
+				int pos= m_LCHitos.AddItem(query["resumen"]);
+				m_LCHitos.SetItemText(pos, 1, query["vencimiento"]);
+				m_LCHitos.SetItemData(pos, atoi(query["id"]));
+			} else if(query.GetID()==query_presupuesto) {
+
+				int pos= m_LCPresupuesto.AddItem(query["presupuesto"]);
+				m_LCPresupuesto.SetItemText(pos, 1, query["valor"]);
+				m_LCPresupuesto.SetItemData(pos, atoi(query["id"]));
+			} else if(query.GetID()==query_autoridad) {
+
+				int pos= m_LCAutoridad.AddItem(query["autoridad"]);
+				m_LCAutoridad.SetItemText(pos, 1, query["nivel"]);
+				m_LCAutoridad.SetItemData(pos, atoi(query["id"]));
+			} 
+			break;
+		case QUERY_END:
+			if(query.GetID()==query_objetivos) {
+
+				m_LCObjetivos.AutoSizeColumns();
+				m_LCObjetivos.Mensaje="No se encontraron objetivos";				
+			} else if(query.GetID()==query_hitos) {
+
+				m_LCHitos.AutoSizeColumns();
+				m_LCHitos.Mensaje="No se encontraron hitos";
+			} else if(query.GetID()==query_presupuesto) {
+
+				m_LCHitos.AutoSizeColumns();
+				m_LCHitos.Mensaje="No se encontraron presupuestos";
+			} else if(query.GetID()==query_autoridad) {
+
+				m_LCHitos.AutoSizeColumns();
+				m_LCHitos.Mensaje="No se encontraron niveles de autoridad";
+			} 
 			break;
 	}
 	return 0;
@@ -348,4 +609,230 @@ void CPlanDeProyectoView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
+}
+
+void CPlanDeProyectoView::OnLvnKeydownLobjetivos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenosobjetivos();
+	*pResult = 0;
+}
+
+void CPlanDeProyectoView::OnLvnKeydownLhitos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenoshitos();
+	*pResult = 0;
+}
+
+void CPlanDeProyectoView::OnLvnKeydownLpresupuesto(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenospresupuesto();
+	*pResult = 0;
+}
+
+void CPlanDeProyectoView::OnLvnKeydownLautoridad(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnBnClickedBmenosautoridad();
+	*pResult = 0;
+}
+
+void CPlanDeProyectoView::OnNMRClickLobjetivos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<LPNMITEMACTIVATE>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+		
+		CMenu menu;
+
+		menu.CreatePopupMenu();
+		menu.AppendMenu(MF_STRING, 2001, "&Editar");
+		menu.AppendMenu(MF_STRING, 2002, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
+}
+
+void CPlanDeProyectoView::OnNMRClickLhitos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<LPNMITEMACTIVATE>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+
+		CMenu menu;
+
+		menu.CreatePopupMenu();
+		menu.AppendMenu(MF_STRING, 3001, "&Editar");
+		menu.AppendMenu(MF_STRING, 3002, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+
+	*pResult = 0;
+}
+
+void CPlanDeProyectoView::OnNMRClickLpresupuesto(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<LPNMITEMACTIVATE>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+
+		CMenu menu;
+
+		menu.CreatePopupMenu();
+		menu.AppendMenu(MF_STRING, 4001, "&Editar");
+		menu.AppendMenu(MF_STRING, 4002, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+
+	*pResult = 0;
+}
+
+void CPlanDeProyectoView::OnNMRClickLautoridad(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<LPNMITEMACTIVATE>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+
+		CMenu menu;
+
+		menu.CreatePopupMenu();
+		menu.AppendMenu(MF_STRING, 5001, "&Editar");
+		menu.AppendMenu(MF_STRING, 5002, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
+}
+
+void CPlanDeProyectoView::OnBnClickedBmasobjetivos()
+{
+	m_LCObjetivos.EditCampo(0,m_LCObjetivos.AddItem(""));
+}
+
+void CPlanDeProyectoView::OnBnClickedBmashitos()
+{
+	m_LCHitos.EditCampo(0,m_LCHitos.AddItem(""));
+}
+
+void CPlanDeProyectoView::OnBnClickedBmaspresupuesto()
+{
+	m_LCPresupuesto.EditCampo(0,m_LCPresupuesto.AddItem(""));
+}
+
+void CPlanDeProyectoView::OnBnClickedBmasautoridad()
+{
+	m_LCAutoridad.EditCampo(0,m_LCAutoridad.AddItem(""));
+}
+
+void CPlanDeProyectoView::OnBnClickedBmenosobjetivos()
+{
+	if(m_LCObjetivos.SelectedIndex==-1)
+		return;
+	if(m_LCObjetivos.GetItemData(m_LCObjetivos.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
+		CString temp;
+		temp.Format("DELETE FROM plan_proyecto_objetivos WHERE id='%d'", m_LCObjetivos.GetItemData(m_LCObjetivos.SelectedIndex));
+		m_pConector->Query(temp);
+		m_pConector->Query(InsertModification(m_szCurrentID));
+	}
+	m_LCObjetivos.DeleteItem(m_LCObjetivos.SelectedIndex);
+}
+
+void CPlanDeProyectoView::OnBnClickedBmenoshitos()
+{
+	if(m_LCHitos.SelectedIndex==-1)
+		return;
+	if(m_LCHitos.GetItemData(m_LCHitos.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
+		CString temp;
+		temp.Format("DELETE FROM plan_proyecto_hitos WHERE id='%d'", m_LCHitos.GetItemData(m_LCHitos.SelectedIndex));
+		m_pConector->Query(temp);
+		m_pConector->Query(InsertModification(m_szCurrentID));
+	}
+	m_LCHitos.DeleteItem(m_LCHitos.SelectedIndex);
+}
+
+void CPlanDeProyectoView::OnBnClickedBmenospresupuesto()
+{
+	if(m_LCPresupuesto.SelectedIndex==-1)
+		return;
+	if(m_LCPresupuesto.GetItemData(m_LCPresupuesto.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
+		CString temp;
+		temp.Format("DELETE FROM plan_proyecto_presupuesto WHERE id='%d'", m_LCPresupuesto.GetItemData(m_LCPresupuesto.SelectedIndex));
+		m_pConector->Query(temp);
+		m_pConector->Query(InsertModification(m_szCurrentID));
+	}
+	m_LCPresupuesto.DeleteItem(m_LCPresupuesto.SelectedIndex);
+}
+
+void CPlanDeProyectoView::OnBnClickedBmenosautoridad()
+{
+	if(m_LCAutoridad.SelectedIndex==-1)
+		return;
+	if(m_LCAutoridad.GetItemData(m_LCAutoridad.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
+		CString temp;
+		temp.Format("DELETE FROM plan_proyecto_autoridad WHERE id='%d'", m_LCAutoridad.GetItemData(m_LCAutoridad.SelectedIndex));
+		m_pConector->Query(temp);
+		m_pConector->Query(InsertModification(m_szCurrentID));
+	}
+	m_LCAutoridad.DeleteItem(m_LCAutoridad.SelectedIndex);
+}
+
+void CPlanDeProyectoView::OnEditarObjetivos() {
+
+	if(m_LCObjetivos.SelectedIndex==-1)
+		return;
+	m_LCObjetivos.EditCampo(0, m_LCObjetivos.SelectedIndex);
+}
+
+void CPlanDeProyectoView::OnEditarHitos() {
+
+	if(m_LCHitos.SelectedIndex==-1)
+		return;
+	m_LCHitos.EditCampo(0, m_LCHitos.SelectedIndex);
+}
+
+void CPlanDeProyectoView::OnEditarPresupuesto() {
+
+	if(m_LCPresupuesto.SelectedIndex==-1)
+		return;
+	m_LCPresupuesto.EditCampo(0, m_LCPresupuesto.SelectedIndex);
+}
+
+void CPlanDeProyectoView::OnEditarAutoridad() {
+
+	if(m_LCAutoridad.SelectedIndex==-1)
+		return;
+	m_LCAutoridad.EditCampo(0, m_LCAutoridad.SelectedIndex);
 }

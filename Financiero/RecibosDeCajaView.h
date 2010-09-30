@@ -12,7 +12,7 @@ class CRecibosDeCajaView : public CConectorFormView
 	DECLARE_DYNCREATE(CRecibosDeCajaView)
 
 protected:
-	CPrintFormView	*m_pFormViewPrint;
+	CHtmlPrint	m_pHtmlPrint;
 	CRecibosDeCajaView();           // protected constructor used by dynamic creation
 	virtual ~CRecibosDeCajaView();
 	CString	m_szCurrentNumero;
@@ -71,14 +71,17 @@ public:
 	void OnFileSendMail();
 	void OnFileSendMailRange(UINT id);
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
-protected:
-	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
-	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
-	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
-	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
 	afx_msg void OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResult);
 	CButton m_BIr;
+	void OnFilePrint();
+	void OnFilePrintPreview();
+	void OnPrepareToPrint();
+	CEditFloat m_ESubtotal;
+	CEditFloat m_ERetefuente;
+	CEditFloat m_EReteIVA;
+	CEditFloat m_EReteICA;
+	afx_msg void OnEnChangeEretefuente();
 };
 
 

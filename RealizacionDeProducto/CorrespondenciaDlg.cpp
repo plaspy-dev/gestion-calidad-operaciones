@@ -121,10 +121,12 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 	temp.Format("%d", m_CBContrato.SelectedData);
 	if(m_dwContrato!=-1 && m_dwContrato!=m_CBContrato.SelectedData) {
 		// se cambio el contrato entonces se cambia el consecutivo para que no altere nada.
-		query["consecutivo"]="0";
+		m_szConsecutivo="";
+		// query["consecutivo"]="0";
 	} else if(m_dwGrupo!=-1 && m_dwGrupo!=m_CBGrupo.SelectedData) {
 		// se cambio el contrato entonces se cambia el consecutivo para que no altere nada.
-		query["consecutivo"]="0";
+		m_szConsecutivo="";
+		// query["consecutivo"]="0";
 	}
 	query["contrato"]= temp;
 	if(m_CBGrupo.IsWindowEnabled()) {

@@ -75,14 +75,23 @@
 #define IDC_EENTIDADFACTIBILIDAD        4003
 #define IDC_BUTTON1                     4004
 #define IDC_BFILTRARFACTIBILIADA        4004
+#define IDC_BMASOBJETIVOS               4004
 #define IDC_ECENTRODECOSTO              4005
+#define IDC_BMENOSOBJETIVOS             4005
 #define IDC_LARCHIVOS                   4006
+#define IDC_BMASHITOS                   4006
 #define IDC_COMBO1                      4007
 #define IDC_CGRUPO                      4007
+#define IDC_BMENOSHITOS                 4007
 #define IDC_EREFERENCIA                 4008
+#define IDC_BMASPRESUPUESTO             4008
 #define IDD_PLANDEPROYECTOVIEW          4009
 #define IDC_ENUMERO                     4009
 #define IDC_ENOMBRE                     4010
+#define IDC_BMENOSPRESUPUESTO           4011
+#define IDC_BMASAUTORIDAD               4012
+#define IDC_BUTTON8                     4013
+#define IDC_BMENOSAUTORIDAD             4013
 #define IDC_ERIESGOS                    4019
 #define IDC_ECONTRATANTE                4023
 #define IDC_EGERENTE                    4024
@@ -91,9 +100,12 @@
 #define IDC_EDESCRIPCION                4027
 #define IDC_EPRODUCTOS                  4028
 #define IDC_ECRITERIOS                  4029
-#define IDC_BUTTON3                     4030
 #define IDC_BIR                         4030
 #define IDC_BFILTRO                     4031
+#define IDC_LOBJETIVOS                  4032
+#define IDC_LHITOS                      4033
+#define IDC_LPRESUPUESTO                4035
+#define IDC_LAUTORIDAD                  4036
 
 // Next default values for new objects
 // 
@@ -101,7 +113,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        4004
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         4031
+#define _APS_NEXT_CONTROL_VALUE         4037
 #define _APS_NEXT_SYMED_VALUE           4010
 #endif
 #endif

@@ -80,6 +80,8 @@
 #define IDC_SNOMBRE                     10018
 #define IDC_SDESCRIPCION                10019
 #define IDC_SARCHIVOLABEL               10020
+#define IDC_EDIT1                       10021
+#define IDC_ESEGUIMIENTO                10021
 
 // Next default values for new objects
 // 
@@ -87,7 +89,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        10001
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         10021
+#define _APS_NEXT_CONTROL_VALUE         10022
 #define _APS_NEXT_SYMED_VALUE           10008
 #endif
 #endif

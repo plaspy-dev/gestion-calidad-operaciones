@@ -81,6 +81,8 @@ BOOL CCuentaPorDlg::OnInitDialog()
 
 	m_LCPagos.Mensaje="No hay pagos";
 
+	m_ESaldo.SetReadOnly(true);
+
 	if(m_bCobrar) {
 		SetWindowText("Cuenta por cobrar");
 	} else {

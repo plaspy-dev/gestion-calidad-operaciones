@@ -177,6 +177,7 @@ void CVerificacionDeCompetenciasView::OnDestroy()
 
 void CVerificacionDeCompetenciasView::Clean() {
 
+	m_szCurrentID="";
 	m_CBContrato.Text="";
 	m_ENombre.Text="";
 	m_ECargo.Text="";

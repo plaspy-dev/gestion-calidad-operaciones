@@ -52,6 +52,7 @@ void CAccionesCorrectivasPreventivasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EPLAZO, m_EPlazo);
 	DDX_Control(pDX, IDC_DCUMPLIMIENTO, m_DTCumplimiento);
 	DDX_Control(pDX, IDC_EVERIFICADOPOR, m_EVerificadoPor);
+	DDX_Control(pDX, IDC_ESEGUIMIENTO, m_ESeguimiento);
 }
 
 BEGIN_MESSAGE_MAP(CAccionesCorrectivasPreventivasView, CConectorFormView)
@@ -123,6 +124,9 @@ void CAccionesCorrectivasPreventivasView::OnInitialUpdate()
 	m_EAnalisis.InitMultiline();
 	m_EAnalisis.Mensaje="de causas";
 	m_ECierre.InitMultiline();
+	m_ECierre.Mensaje="a la no conformidad";
+	m_ESeguimiento.InitMultiline();
+	m_ESeguimiento.Mensaje="a las acciones tomadas";
 
 	m_LCDocumentos.AddColumn("Documento");
 	m_LCDocumentos.AddColumn("Archivo");
@@ -201,6 +205,7 @@ void CAccionesCorrectivasPreventivasView::Clean()
 	m_szCurrentID="";
 	m_CBProceso.Text=m_szProceso;
 	m_ECierre.Text="";
+	m_ESeguimiento.Text="";
 	m_DTFecha.SetTime(tiempo);
 	m_CBTipo.Text="";
 	m_CBFuente.Text="";
@@ -259,6 +264,7 @@ void CAccionesCorrectivasPreventivasView::OnEnKillfocusEnumero()
 	accion+="plazo";
 	accion+="cumplimiento";
 	accion+="verificadopor";
+	accion+="seguimiento";
 
 	m_pConector->Query(accion.GetSelect("id='" + temp + "'"),query_accion, this);
 }
@@ -319,6 +325,7 @@ void CAccionesCorrectivasPreventivasView::OnBnClickedOk()
 	temp.Format("%d", m_CBEstado.SelectedData);
 	accion["estado"]=temp;
 	accion["cierre"]=m_ECierre.Text;
+	accion["seguimiento"]=m_ESeguimiento.Text;
 
 	temp.Format("%d", m_CBAccionEficaz.GetCheck());
 	accion["fueeficaz"]= temp;
@@ -458,6 +465,7 @@ LRESULT CAccionesCorrectivasPreventivasView::OnMySQLMessage(WPARAM wParam, LPARA
 				m_CBProceso.Text=query["proceso"];
 				m_CBEstado.SelectedData=atoi(query["estado"]);
 				m_ECierre.Text= query["cierre"];
+				m_ESeguimiento.Text=query["seguimiento"];
 
 				m_CBAccionEficaz.SetCheck(atoi(query["fueeficaz"]));
 				OnBnClickedCaccioneficaz();

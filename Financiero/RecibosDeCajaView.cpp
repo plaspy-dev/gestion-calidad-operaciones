@@ -250,6 +250,7 @@ void CRecibosDeCajaView::OnBnClickedOk()
 			m_pConector->Query(cheques.GetInsert());
 		}
 	}
+
 	OnBnClickedCancel();
 }
 

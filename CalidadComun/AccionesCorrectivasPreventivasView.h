@@ -99,6 +99,7 @@ public:
 	CDateTimeCtrl m_DTCumplimiento;
 	CEditXP m_EVerificadoPor;
 	afx_msg void OnBnClickedCaccioneficaz();
+	CEditXP m_ESeguimiento;
 };
 
 

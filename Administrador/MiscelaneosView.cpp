@@ -9,10 +9,10 @@
 
 // CMiscelaneosView
 
-IMPLEMENT_DYNCREATE(CMiscelaneosView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CMiscelaneosView, CFormViewOrganizationExample17)
 
 CMiscelaneosView::CMiscelaneosView()
-	: CConectorFormView(CMiscelaneosView::IDD)
+	: CFormViewOrganizationExample17(CMiscelaneosView::IDD)
 {
 	m_nReservado=0;
 	m_dwCurrentID=0;
@@ -24,7 +24,7 @@ CMiscelaneosView::~CMiscelaneosView()
 
 void CMiscelaneosView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_LTIPO, m_LCTipo);
 	DDX_Control(pDX, IDC_LELEMENTOS, m_LCElementos);
 	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
@@ -35,7 +35,7 @@ void CMiscelaneosView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_SDESCRIPCION, m_SDescripcion);
 }
 
-BEGIN_MESSAGE_MAP(CMiscelaneosView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CMiscelaneosView, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDC_BACEPTAR, &CMiscelaneosView::OnBnClickedBaceptar)
 	ON_BN_CLICKED(IDC_BCANCELAR, &CMiscelaneosView::OnBnClickedBcancelar)
 	ON_NOTIFY(NM_DBLCLK, IDC_LELEMENTOS, &CMiscelaneosView::OnNMDblclkLelementos)
@@ -55,13 +55,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CMiscelaneosView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CMiscelaneosView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -80,7 +80,7 @@ void CMiscelaneosView::OnInitialUpdate()
 	AddAnchor(IDC_BCANCELAR, BOTTOM_RIGHT);
 	AddAnchor(IDC_BACEPTAR, BOTTOM_RIGHT);
 
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 
 	GetDocument()->SetTitle("Misceláneos");
 

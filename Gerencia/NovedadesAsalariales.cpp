@@ -8,10 +8,10 @@
 
 // CNovedadesAsalariales
 
-IMPLEMENT_DYNCREATE(CNovedadesAsalariales, CConectorFormView)
+IMPLEMENT_DYNCREATE(CNovedadesAsalariales, CFormViewOrganizationExample17)
 
 CNovedadesAsalariales::CNovedadesAsalariales()
-	: CConectorFormView(CNovedadesAsalariales::IDD)
+	: CFormViewOrganizationExample17(CNovedadesAsalariales::IDD)
 {
 	m_pFormViewPrint=NULL;
 }
@@ -24,7 +24,7 @@ CNovedadesAsalariales::~CNovedadesAsalariales()
 
 void CNovedadesAsalariales::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_CNOMBRE, m_CBNombre);
@@ -42,7 +42,7 @@ void CNovedadesAsalariales::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CNovedadesAsalariales, CConectorFormView)
+BEGIN_MESSAGE_MAP(CNovedadesAsalariales, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CNovedadesAsalariales::OnEnKillfocusEnumero)
 	ON_BN_CLICKED(IDC_BFILTRO, &CNovedadesAsalariales::OnBnClickedBfiltro)
@@ -78,13 +78,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CNovedadesAsalariales::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CNovedadesAsalariales::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -94,7 +94,7 @@ void CNovedadesAsalariales::Dump(CDumpContext& dc) const
 
 void CNovedadesAsalariales::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltrar.SetBitmap(::GetIconoFiltro());
 
@@ -126,7 +126,7 @@ void CNovedadesAsalariales::OnInitialUpdate()
 void CNovedadesAsalariales::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CNovedadesAsalariales::Clean() {
@@ -447,7 +447,7 @@ BOOL CNovedadesAsalariales::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->OmitirCWnd(&m_LCNovedades);

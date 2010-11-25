@@ -9,13 +9,14 @@
 # define TAMANO_DATECTRL	100
 // CIndicadoresDeGestionView
 
-IMPLEMENT_DYNCREATE(CIndicadoresDeGestionView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CIndicadoresDeGestionView, CFormViewOrganizationExample17)
 
 CIndicadoresDeGestionView::CIndicadoresDeGestionView()
-	: CConectorFormView(CIndicadoresDeGestionView::IDD)
+	: CFormViewOrganizationExample17(CIndicadoresDeGestionView::IDD)
 {
 	m_dwCurrentID=0;
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-015","4","03/02/2010");
 }
 
 CIndicadoresDeGestionView::~CIndicadoresDeGestionView()
@@ -26,7 +27,7 @@ CIndicadoresDeGestionView::~CIndicadoresDeGestionView()
 
 void CIndicadoresDeGestionView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
 	DDX_Control(pDX, IDC_ERESPONSABLE, m_EResponsable);
 	DDX_Control(pDX, IDC_ECODIGO, m_ECodigo);
@@ -54,7 +55,7 @@ void CIndicadoresDeGestionView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMENOSDOCUMENTOS, m_BMenosDocumentos);
 }
 
-BEGIN_MESSAGE_MAP(CIndicadoresDeGestionView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CIndicadoresDeGestionView, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDC_BAGREGAR, &CIndicadoresDeGestionView::OnBnClickedBagregar)
 	ON_BN_CLICKED(IDOK, &CIndicadoresDeGestionView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CIndicadoresDeGestionView::OnBnClickedCancel)
@@ -101,13 +102,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CIndicadoresDeGestionView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CIndicadoresDeGestionView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -117,7 +118,7 @@ void CIndicadoresDeGestionView::Dump(CDumpContext& dc) const
 
 void CIndicadoresDeGestionView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BFiltrar.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Indicadores de gestión");
 
@@ -593,7 +594,7 @@ void CIndicadoresDeGestionView::OnDestroy()
 		delete info;
 	}
 	m_LCDocumentos.DeleteAllItems();
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CIndicadoresDeGestionView::OnBnClickedBcancelar()
@@ -691,7 +692,7 @@ BOOL CIndicadoresDeGestionView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

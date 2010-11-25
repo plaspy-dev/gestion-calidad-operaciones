@@ -1,12 +1,12 @@
 #pragma once
 #include "afxdtctl.h"
 #include "afxwin.h"
-
+# include "../comun/comun.h"
 
 
 // CNominaView form view
 
-class CNominaView : public CConectorFormView
+class CNominaView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CNominaView)
 

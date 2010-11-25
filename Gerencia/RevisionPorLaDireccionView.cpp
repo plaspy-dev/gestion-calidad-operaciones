@@ -8,12 +8,13 @@
 
 // CRevisionPorLaDireccionView
 
-IMPLEMENT_DYNCREATE(CRevisionPorLaDireccionView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CRevisionPorLaDireccionView, CFormViewOrganizationExample17)
 
 CRevisionPorLaDireccionView::CRevisionPorLaDireccionView()
-	: CConectorFormView(CRevisionPorLaDireccionView::IDD)
+	: CFormViewOrganizationExample17(CRevisionPorLaDireccionView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MG-004","3","03/02/2010");
 }
 
 CRevisionPorLaDireccionView::~CRevisionPorLaDireccionView()
@@ -24,7 +25,7 @@ CRevisionPorLaDireccionView::~CRevisionPorLaDireccionView()
 
 void CRevisionPorLaDireccionView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_EFecha);
 	DDX_Control(pDX, IDC_EPROCESO, m_EProceso);
@@ -45,7 +46,7 @@ void CRevisionPorLaDireccionView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CRevisionPorLaDireccionView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CRevisionPorLaDireccionView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CRevisionPorLaDireccionView::OnEnKillfocusEnumero)
 	ON_NOTIFY(NM_RCLICK, IDC_LACCIONES, &CRevisionPorLaDireccionView::OnNMRClickLacciones)
@@ -81,13 +82,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CRevisionPorLaDireccionView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CRevisionPorLaDireccionView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -97,7 +98,7 @@ void CRevisionPorLaDireccionView::Dump(CDumpContext& dc) const
 
 void CRevisionPorLaDireccionView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Revisión por la dirección");
 	m_EResultados.InitMultiline();
@@ -125,7 +126,7 @@ void CRevisionPorLaDireccionView::OnInitialUpdate()
 void CRevisionPorLaDireccionView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CRevisionPorLaDireccionView::Clean() {
@@ -380,7 +381,7 @@ BOOL CRevisionPorLaDireccionView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

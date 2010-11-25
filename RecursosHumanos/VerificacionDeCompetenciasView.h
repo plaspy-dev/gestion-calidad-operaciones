@@ -2,18 +2,18 @@
 #include "afxwin.h"
 #include "afxcmn.h"
 #include "afxdtctl.h"
-
+# include "../comun/comun.h"
 
 
 // CVerificacionDeCompetenciasView form view
 
-class CVerificacionDeCompetenciasView : public CConectorFormView
+class CVerificacionDeCompetenciasView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CVerificacionDeCompetenciasView)
 
 	CString m_szCurrentID;
 	CString m_szOldNumero;
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 protected:
 	CVerificacionDeCompetenciasView();           // protected constructor used by dynamic creation
 	virtual ~CVerificacionDeCompetenciasView();

@@ -8,12 +8,13 @@
 
 // CListaVerificacionAuditoriaView
 
-IMPLEMENT_DYNCREATE(CListaVerificacionAuditoriaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CListaVerificacionAuditoriaView, CFormViewOrganizationExample17)
 
 CListaVerificacionAuditoriaView::CListaVerificacionAuditoriaView()
-	: CConectorFormView(CListaVerificacionAuditoriaView::IDD)
+	: CFormViewOrganizationExample17(CListaVerificacionAuditoriaView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-007","4","02/07/2010");
 }
 
 CListaVerificacionAuditoriaView::~CListaVerificacionAuditoriaView()
@@ -24,7 +25,7 @@ CListaVerificacionAuditoriaView::~CListaVerificacionAuditoriaView()
 
 void CListaVerificacionAuditoriaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
@@ -43,7 +44,7 @@ void CListaVerificacionAuditoriaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_ECRITERIOS, m_ECriterios);
 }
 
-BEGIN_MESSAGE_MAP(CListaVerificacionAuditoriaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CListaVerificacionAuditoriaView, CFormViewOrganizationExample17)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CListaVerificacionAuditoriaView::OnEnKillfocusEnumero)
 	ON_NOTIFY(NM_RCLICK, IDC_LLISTA, &CListaVerificacionAuditoriaView::OnNMRClickLlista)
 	ON_BN_CLICKED(IDC_BMAS, &CListaVerificacionAuditoriaView::OnBnClickedBmas)
@@ -81,13 +82,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CListaVerificacionAuditoriaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CListaVerificacionAuditoriaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -96,7 +97,7 @@ void CListaVerificacionAuditoriaView::Dump(CDumpContext& dc) const
 // CListaVerificacionAuditoriaView message handlers
 void CListaVerificacionAuditoriaView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltro.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Lista de verificación de auditoría interna");
@@ -143,7 +144,7 @@ LRESULT CListaVerificacionAuditoriaView::OnUpdateContratos(WPARAM wParam, LPARAM
 void CListaVerificacionAuditoriaView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CListaVerificacionAuditoriaView::Clean() {
@@ -442,7 +443,7 @@ BOOL CListaVerificacionAuditoriaView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

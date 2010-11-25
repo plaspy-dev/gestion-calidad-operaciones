@@ -1,17 +1,16 @@
 #pragma once
 #include "afxwin.h"
 #include "afxcmn.h"
-
-
+# include "../comun/comun.h"
 
 // CEvaluacionDesempeno form view
 
-class CEvaluacionDesempeno : public CConectorFormView
+class CEvaluacionDesempeno : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CEvaluacionDesempeno)
 
 protected:
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CEvaluacionDesempeno();           // protected constructor used by dynamic creation
 	virtual ~CEvaluacionDesempeno();
 	CString		m_szCurrentID;

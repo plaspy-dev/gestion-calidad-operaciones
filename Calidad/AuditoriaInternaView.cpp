@@ -8,12 +8,13 @@
 # include "../comun/comun.h"
 // CAuditoriaInternaView
 
-IMPLEMENT_DYNCREATE(CAuditoriaInternaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CAuditoriaInternaView, CFormViewOrganizationExample17)
 
 CAuditoriaInternaView::CAuditoriaInternaView()
-	: CConectorFormView(CAuditoriaInternaView::IDD)
+	: CFormViewOrganizationExample17(CAuditoriaInternaView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-006","4","02/07/2010");
 }
 
 CAuditoriaInternaView::~CAuditoriaInternaView()
@@ -24,7 +25,7 @@ CAuditoriaInternaView::~CAuditoriaInternaView()
 
 void CAuditoriaInternaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_ECRITERIOS, m_ECriterio);
@@ -40,7 +41,7 @@ void CAuditoriaInternaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CAuditoriaInternaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CAuditoriaInternaView, CFormViewOrganizationExample17)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CAuditoriaInternaView::OnEnKillfocusEnumero)
 	ON_NOTIFY(NM_DBLCLK, IDC_LITINERARIO, &CAuditoriaInternaView::OnNMDblclkLitinerario)
 	ON_NOTIFY(NM_RCLICK, IDC_LITINERARIO, &CAuditoriaInternaView::OnNMRClickLitinerario)
@@ -78,13 +79,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CAuditoriaInternaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CAuditoriaInternaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -93,7 +94,7 @@ void CAuditoriaInternaView::Dump(CDumpContext& dc) const
 // CAuditoriaInternaView message handlers
 void CAuditoriaInternaView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltro.SetBitmap(::GetIconoFiltro());
@@ -350,7 +351,7 @@ void CAuditoriaInternaView::OnBnClickedOk()
 void CAuditoriaInternaView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CAuditoriaInternaView::OnBnClickedBfiltro()
@@ -427,7 +428,7 @@ BOOL CAuditoriaInternaView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

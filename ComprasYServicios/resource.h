@@ -79,6 +79,8 @@
 #define IDC_ETOTALVIATICOS              5019
 #define IDC_ETOTALVIAJE                 5020
 #define IDC_BUTTON1                     5023
+#define IDC_CHECK1                      5024
+#define IDC_CAPROBADOPOR                5024
 #define IDC_BEXPLORAR                   7018
 #define IDC_SARCHIVOLINK                7021
 
@@ -88,7 +90,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        5003
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         5024
+#define _APS_NEXT_CONTROL_VALUE         5025
 #define _APS_NEXT_SYMED_VALUE           5005
 #endif
 #endif

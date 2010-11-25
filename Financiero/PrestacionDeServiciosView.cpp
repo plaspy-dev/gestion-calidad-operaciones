@@ -9,10 +9,10 @@
 
 // CPrestacionDeServiciosView
 
-IMPLEMENT_DYNCREATE(CPrestacionDeServiciosView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CPrestacionDeServiciosView, CFormViewOrganizationExample17)
 
 CPrestacionDeServiciosView::CPrestacionDeServiciosView()
-	: CConectorFormView(CPrestacionDeServiciosView::IDD)
+	: CFormViewOrganizationExample17(CPrestacionDeServiciosView::IDD)
 {
 	m_pFormViewPrint=NULL;
 }
@@ -25,7 +25,7 @@ CPrestacionDeServiciosView::~CPrestacionDeServiciosView()
 
 void CPrestacionDeServiciosView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 	DDX_Control(pDX, IDC_BFILTRO, m_BFiltrar);
@@ -37,7 +37,7 @@ void CPrestacionDeServiciosView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 }
 
-BEGIN_MESSAGE_MAP(CPrestacionDeServiciosView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CPrestacionDeServiciosView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_NOTIFY(NM_KILLFOCUS, IDC_DFECHA, &CPrestacionDeServiciosView::OnNMKillfocusDfecha)
 	ON_BN_CLICKED(IDC_BFILTRO, &CPrestacionDeServiciosView::OnBnClickedBfiltro)
@@ -76,13 +76,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CPrestacionDeServiciosView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CPrestacionDeServiciosView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -92,7 +92,7 @@ void CPrestacionDeServiciosView::Dump(CDumpContext& dc) const
 
 void CPrestacionDeServiciosView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Prestación de servicios");
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltrar.SetBitmap(::GetIconoFiltro());
@@ -141,7 +141,7 @@ void CPrestacionDeServiciosView::OnDestroy()
 	m_DTFecha.GetTime(tiempo);
 	tiempo.SetDate(tiempo.GetYear(), tiempo.GetMonth(), 1);
 	m_szOldTime=tiempo.GetFormatoMysql();
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CPrestacionDeServiciosView::OnNMKillfocusDfecha(NMHDR *pNMHDR, LRESULT *pResult)
@@ -436,7 +436,7 @@ BOOL CPrestacionDeServiciosView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

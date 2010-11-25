@@ -8,12 +8,13 @@
 
 // COrdenDeCompraView
 
-IMPLEMENT_DYNCREATE(COrdenDeCompraView, CConectorFormView)
+IMPLEMENT_DYNCREATE(COrdenDeCompraView, CFormViewOrganizationExample17)
 
 COrdenDeCompraView::COrdenDeCompraView()
-	: CConectorFormView(COrdenDeCompraView::IDD)
+	: CFormViewOrganizationExample17(COrdenDeCompraView::IDD)
 {
 	m_nAprobado=0;
+	SetParametros("RG-EB-MA-209","3","03/03/2010");
 }
 
 COrdenDeCompraView::~COrdenDeCompraView()
@@ -22,7 +23,7 @@ COrdenDeCompraView::~COrdenDeCompraView()
 
 void COrdenDeCompraView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_CPROVEEDOR, m_CBProveedor);
@@ -47,7 +48,7 @@ void COrdenDeCompraView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(COrdenDeCompraView, CConectorFormView)
+BEGIN_MESSAGE_MAP(COrdenDeCompraView, CFormViewOrganizationExample17)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &COrdenDeCompraView::OnEnKillfocusEnumero)
 	ON_CBN_SELCHANGE(IDC_CPROVEEDOR, &COrdenDeCompraView::OnCbnSelchangeCproveedor)
 	ON_EN_KILLFOCUS(IDC_EDESCUENTO, &COrdenDeCompraView::OnEnChangeEdescuento)
@@ -88,13 +89,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void COrdenDeCompraView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void COrdenDeCompraView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -103,7 +104,7 @@ void COrdenDeCompraView::Dump(CDumpContext& dc) const
 
 void COrdenDeCompraView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Orden de compra");
 	m_EObservaciones.InitMultiline();
@@ -298,7 +299,7 @@ void COrdenDeCompraView::OnDestroy()
 {
 	m_ENumero.Text="";
 	m_CBProveedor.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void COrdenDeCompraView::OnBnClickedOk()

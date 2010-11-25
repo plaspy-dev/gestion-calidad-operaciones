@@ -3,11 +3,11 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 
-
+# include "../comun/comun.h"
 
 // CAdquisicionesDeBienesYServicios form view
 
-class CAdquisicionesDeBienesYServicios : public CConectorFormView
+class CAdquisicionesDeBienesYServicios : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CAdquisicionesDeBienesYServicios)
 

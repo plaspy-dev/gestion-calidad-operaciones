@@ -9,12 +9,13 @@
 // CEvaluacionDesempeno
 # define TAMANO_DATECTRL	100
 
-IMPLEMENT_DYNCREATE(CEvaluacionDesempeno, CConectorFormView)
+IMPLEMENT_DYNCREATE(CEvaluacionDesempeno, CFormViewOrganizationExample17)
 
 CEvaluacionDesempeno::CEvaluacionDesempeno()
-	: CConectorFormView(CEvaluacionDesempeno::IDD)
+	: CFormViewOrganizationExample17(CEvaluacionDesempeno::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-019","5","01/07/2010");
 }
 
 CEvaluacionDesempeno::~CEvaluacionDesempeno()
@@ -25,7 +26,7 @@ CEvaluacionDesempeno::~CEvaluacionDesempeno()
 
 void CEvaluacionDesempeno::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_ECARGO, m_ECargo);
 	DDX_Control(pDX, IDC_EAREA, m_EArea);
@@ -49,7 +50,7 @@ void CEvaluacionDesempeno::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMENOSDOCUMENTOS, m_BMenosDocumentos);
 }
 
-BEGIN_MESSAGE_MAP(CEvaluacionDesempeno, CConectorFormView)
+BEGIN_MESSAGE_MAP(CEvaluacionDesempeno, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CEvaluacionDesempeno::OnEnKillfocusEnumero)
 	ON_BN_CLICKED(IDOK, &CEvaluacionDesempeno::OnBnClickedOk)
@@ -88,13 +89,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CEvaluacionDesempeno::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CEvaluacionDesempeno::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -104,7 +105,7 @@ void CEvaluacionDesempeno::Dump(CDumpContext& dc) const
 
 void CEvaluacionDesempeno::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Evaluación de desempeño");
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltro.SetBitmap(::GetIconoFiltro());
@@ -161,7 +162,7 @@ void CEvaluacionDesempeno::OnInitialUpdate()
 void CEvaluacionDesempeno::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CEvaluacionDesempeno::OnEnKillfocusEnumero()
@@ -559,7 +560,7 @@ BOOL CEvaluacionDesempeno::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

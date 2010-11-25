@@ -8,10 +8,10 @@
 
 // CFormadePagoView
 
-IMPLEMENT_DYNCREATE(CFormadePagoView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CFormadePagoView, CFormViewOrganizationExample17)
 
 CFormadePagoView::CFormadePagoView()
-	: CConectorFormView(CFormadePagoView::IDD)
+	: CFormViewOrganizationExample17(CFormadePagoView::IDD)
 {
 	m_dwCurrentID=0;
 	m_dwOldID=0;
@@ -26,7 +26,7 @@ CFormadePagoView::~CFormadePagoView()
 
 void CFormadePagoView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
 	DDX_Control(pDX, IDC_LPAGOS, m_LCPagos);
 	DDX_Control(pDX, IDC_EOBSERVACIONES, m_EObservaciones);
@@ -40,7 +40,7 @@ void CFormadePagoView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CFormadePagoView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CFormadePagoView, CFormViewOrganizationExample17)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_WM_DESTROY()
 	ON_CBN_KILLFOCUS(IDC_CCONTRATO, &CFormadePagoView::OnCbnKillfocusCcontrato)
@@ -78,13 +78,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CFormadePagoView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CFormadePagoView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -94,7 +94,7 @@ void CFormadePagoView::Dump(CDumpContext& dc) const
 
 void CFormadePagoView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Forma de pago contratos");
 	m_EObservaciones.InitMultiline();
@@ -249,7 +249,7 @@ LRESULT CFormadePagoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 void CFormadePagoView::OnDestroy()
 {
 	m_CBContrato.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CFormadePagoView::OnCbnKillfocusCcontrato()
@@ -428,7 +428,7 @@ BOOL CFormadePagoView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

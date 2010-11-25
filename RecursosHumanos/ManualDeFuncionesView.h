@@ -2,19 +2,19 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 
 
 // CManualDeFuncionesView form view
 
-class CManualDeFuncionesView : public CConectorFormView
+class CManualDeFuncionesView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CManualDeFuncionesView)
 
 protected:
 	CManualDeFuncionesView();
 	virtual ~CManualDeFuncionesView();
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 
 	CString m_szCurrentID;
 	CString m_szOldNumero;

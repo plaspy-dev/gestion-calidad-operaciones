@@ -3,16 +3,17 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 # include <JPrint/JPrint.h>
+# include "../comun/comun.h"
 // CAuditoriaDeLaPropuestaView form view
 
-class CAuditoriaDeLaPropuestaView : public CConectorFormView
+class CAuditoriaDeLaPropuestaView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CAuditoriaDeLaPropuestaView)
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
 	CString		m_szCurrentIDAutitoria;
 	CStringArray	m_saRequisitos;
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);

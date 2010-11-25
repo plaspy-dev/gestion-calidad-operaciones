@@ -3,11 +3,11 @@
 #include "afxwin.h"
 #include "afxcmn.h"
 
-
+# include "../comun/comun.h"
 
 // Vista de formulario de CFlujoDeCajaView
 
-class CFlujoDeCajaView : public CConectorFormView
+class CFlujoDeCajaView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CFlujoDeCajaView)
 	CListDemoViewPrint	*m_pFormViewPrint;

@@ -8,15 +8,16 @@
 
 // CMovimientoBancos
 
-IMPLEMENT_DYNCREATE(CMovimientoBancos, CConectorFormView)
+IMPLEMENT_DYNCREATE(CMovimientoBancos, CFormViewOrganizationExample17)
 
 CMovimientoBancos::CMovimientoBancos()
-	: CConectorFormView(CMovimientoBancos::IDD)
+	: CFormViewOrganizationExample17(CMovimientoBancos::IDD)
 {
 	m_dwCurrentID=0;
 	m_bChange=true;
 	m_pListViewPrint=NULL;
 	m_nOldSeleccion=-1;
+	SetParametros("RG-EB-MA-211","3","03/02/2010");
 }
 
 CMovimientoBancos::~CMovimientoBancos()
@@ -27,7 +28,7 @@ CMovimientoBancos::~CMovimientoBancos()
 
 void CMovimientoBancos::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_CCUENTAS, m_CBCuenta);
 	DDX_Control(pDX, IDC_ECHEQUE, m_ECheque);
@@ -42,7 +43,7 @@ void CMovimientoBancos::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIMPRESION, m_BImprimir);
 }
 
-BEGIN_MESSAGE_MAP(CMovimientoBancos, CConectorFormView)
+BEGIN_MESSAGE_MAP(CMovimientoBancos, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_WM_SIZE()
 	ON_BN_CLICKED(IDOK, &CMovimientoBancos::OnBnClickedOk)
@@ -81,13 +82,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CMovimientoBancos::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CMovimientoBancos::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -97,7 +98,7 @@ void CMovimientoBancos::Dump(CDumpContext& dc) const
 
 void CMovimientoBancos::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Movimiento de bancos");
 
 	m_LCCheques.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
@@ -150,12 +151,12 @@ LRESULT CMovimientoBancos::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 
 void CMovimientoBancos::OnDestroy()
 {
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CMovimientoBancos::OnSize(UINT nType, int cx, int cy)
 {
-	CConectorFormView::OnSize(nType, cx, cy);
+	CFormViewOrganizationExample17::OnSize(nType, cx, cy);
 	if( ::IsWindow(m_LCCheques)) {
 		CRect rect;
 		m_LCCheques.GetWindowRect(rect);

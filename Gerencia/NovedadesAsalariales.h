@@ -3,14 +3,14 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 
-
+# include "../comun/comun.h"
 
 // Vista de formulario de CNovedadesAsalariales
 
-class CNovedadesAsalariales : public CConectorFormView
+class CNovedadesAsalariales : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CNovedadesAsalariales)
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CString m_szCurrentID;
 	CString m_szOldNumero;
 	CString	m_szAprobado;

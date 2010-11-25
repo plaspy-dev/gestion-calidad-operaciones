@@ -2,7 +2,7 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 
 // CCuentaPorDlg dialog
 
@@ -14,16 +14,18 @@ class CCuentaPorDlg : public CDialog
 	CUsuario3 *m_pUsuario3;
 	CStringArray	m_saBancos;
 	CStringArray	m_saBancosID;
-	CConectorFormView	*m_pParent;
+	CFormViewOrganizationExample17	*m_pParent;
 	CHtmlPrint		m_pHtmlPrint;
 	double			m_dAmortizacion;
 	DWORD			m_dwContrato;
+	CMiscelaneosEx	m_pContratos;
 
 	enum {
 		query_cuenta=1,
 		query_contratos,
 		query_bancos,
 		query_cheques,
+		query_factibilidad,
 	};
 public:
 	CConector *m_pConector;
@@ -71,4 +73,7 @@ public:
 	void OnImprimir();
 	void UpdateImprimir(CCmdUI *pCmdUI);
 	void OnPrepareToPrint(int pos);
+	CComboBoxXP m_CBAfectacion;
+	afx_msg void OnCbnSelchangeCafectacion();
+	afx_msg void OnCbnSelchangeCcontrato();
 };

@@ -8,12 +8,13 @@
 # include "../comun/comun.h"
 // CProgramaDeAuditoriaView
 
-IMPLEMENT_DYNCREATE(CProgramaDeAuditoriaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CProgramaDeAuditoriaView, CFormViewOrganizationExample17)
 
 CProgramaDeAuditoriaView::CProgramaDeAuditoriaView()
-	: CConectorFormView(CProgramaDeAuditoriaView::IDD)
+	: CFormViewOrganizationExample17(CProgramaDeAuditoriaView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-005","4","02/07/2010");
 }
 
 CProgramaDeAuditoriaView::~CProgramaDeAuditoriaView()
@@ -24,7 +25,7 @@ CProgramaDeAuditoriaView::~CProgramaDeAuditoriaView()
 
 void CProgramaDeAuditoriaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_LPROGRAMAS, m_LCProgramas);
@@ -37,7 +38,7 @@ void CProgramaDeAuditoriaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EALCANCE, m_EAlcance);
 }
 
-BEGIN_MESSAGE_MAP(CProgramaDeAuditoriaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CProgramaDeAuditoriaView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CProgramaDeAuditoriaView::OnEnKillfocusEnumero)
 	ON_NOTIFY(NM_DBLCLK, IDC_LPROGRAMAS, &CProgramaDeAuditoriaView::OnNMDblclkLprogramas)
@@ -74,13 +75,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CProgramaDeAuditoriaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CProgramaDeAuditoriaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -91,12 +92,12 @@ void CProgramaDeAuditoriaView::Dump(CDumpContext& dc) const
 void CProgramaDeAuditoriaView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CProgramaDeAuditoriaView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Programa de auditorías internas de calidad");
 	
@@ -379,7 +380,7 @@ BOOL CProgramaDeAuditoriaView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

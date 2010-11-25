@@ -2,17 +2,17 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 
 
 // CHojaDeVidaView form view
 
-class CHojaDeVidaView : public CConectorFormView
+class CHojaDeVidaView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CHojaDeVidaView)
 
 protected:
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CHojaDeVidaView();
 	virtual ~CHojaDeVidaView();
 	CString m_szCurrentID;

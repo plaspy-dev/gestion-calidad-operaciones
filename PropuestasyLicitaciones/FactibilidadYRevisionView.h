@@ -2,16 +2,18 @@
 #include "afxwin.h"
 #include "afxcmn.h"
 
-
+# include "../comun/comun.h"
+# include "../comun/Formulacion.h"
 
 // CFactibilidadYRevisionView form view
 
-class CFactibilidadYRevisionView : public CConectorFormView
+class CFactibilidadYRevisionView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CFactibilidadYRevisionView)
 
 protected:
-	CPrintFormView	*m_pFormViewPrint;
+	CFormulacion	*m_pFormulacion;
+	CCalidadPrint	*m_pFormViewPrint;
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
 	CString		m_szVerificacion;

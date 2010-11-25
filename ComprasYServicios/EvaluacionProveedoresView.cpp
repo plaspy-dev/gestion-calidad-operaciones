@@ -9,12 +9,13 @@
 # include "../comun/comun.h"
 // CEvaluacionProveedoresView
 
-IMPLEMENT_DYNCREATE(CEvaluacionProveedoresView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CEvaluacionProveedoresView, CFormViewOrganizationExample17)
 
 CEvaluacionProveedoresView::CEvaluacionProveedoresView()
-	: CConectorFormView(CEvaluacionProveedoresView::IDD)
+	: CFormViewOrganizationExample17(CEvaluacionProveedoresView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-203","3","03/03/2010");
 }
 
 CEvaluacionProveedoresView::~CEvaluacionProveedoresView()
@@ -25,7 +26,7 @@ CEvaluacionProveedoresView::~CEvaluacionProveedoresView()
 
 void CEvaluacionProveedoresView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_CPROVEEDOR, m_CBProveedor);
 	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
 	DDX_Control(pDX, IDC_ESERVICIOS, m_EServicios);
@@ -42,7 +43,7 @@ void CEvaluacionProveedoresView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CEvaluacionProveedoresView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CEvaluacionProveedoresView, CFormViewOrganizationExample17)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CEvaluacionProveedoresView::OnEnKillfocusEnumero)
 	ON_CBN_SELCHANGE(IDC_CPROVEEDOR, &CEvaluacionProveedoresView::OnCbnSelchangeCproveedor)
 	ON_BN_CLICKED(IDC_BFILTRAR, &CEvaluacionProveedoresView::OnBnClickedBfiltrar)
@@ -78,13 +79,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CEvaluacionProveedoresView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CEvaluacionProveedoresView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -94,7 +95,7 @@ void CEvaluacionProveedoresView::Dump(CDumpContext& dc) const
 
 void CEvaluacionProveedoresView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltrar.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Evaluación proveedores");
@@ -373,7 +374,7 @@ void CEvaluacionProveedoresView::OnDestroy()
 {
 	m_szNumero="";
 	m_CBProveedor.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CEvaluacionProveedoresView::OnLvnEndEditLabelLEvaluacion(NMHDR *pNMHDR, LRESULT *pResult) {
@@ -405,7 +406,7 @@ BOOL CEvaluacionProveedoresView::PreTranslateMessage(MSG* pMsg)
 			}
 		}
 	}
-	return CConectorFormView::PreTranslateMessage(pMsg);
+	return CFormViewOrganizationExample17::PreTranslateMessage(pMsg);
 }
 
 void CEvaluacionProveedoresView::OnLvnKeydownLevaluacion(NMHDR *pNMHDR, LRESULT *pResult)
@@ -458,7 +459,7 @@ BOOL CEvaluacionProveedoresView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

@@ -8,10 +8,10 @@
 
 // CGruposView
 
-IMPLEMENT_DYNCREATE(CGruposView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CGruposView, CFormViewOrganizationExample17)
 
 CGruposView::CGruposView()
-	: CConectorFormView(CGruposView::IDD)
+	: CFormViewOrganizationExample17(CGruposView::IDD)
 {
 	m_dwCurrentGrupo=0;
 }
@@ -22,7 +22,7 @@ CGruposView::~CGruposView()
 
 void CGruposView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_LGRUPO, m_LCGrupo);
 	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
 	DDX_Control(pDX, IDC_EDESCRIPCION, m_EDescripcion);
@@ -31,7 +31,7 @@ void CGruposView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDOK, m_BAceptar);
 }
 
-BEGIN_MESSAGE_MAP(CGruposView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CGruposView, CFormViewOrganizationExample17)
 	ON_NOTIFY(NM_DBLCLK, IDC_LGRUPO, &CGruposView::OnNMDblclkLgrupo)
 	ON_NOTIFY(NM_RCLICK, IDC_LGRUPO, &CGruposView::OnNMRClickLgrupo)
 	ON_BN_CLICKED(IDOK, &CGruposView::OnBnClickedOk)
@@ -51,13 +51,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CGruposView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CGruposView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -81,7 +81,7 @@ void CGruposView::OnInitialUpdate()
 	AddAnchor(IDC_SPERMISOS, TOP_LEFT, BOTTOM_RIGHT);
 	
 
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Grupos");
 
 	m_LCGrupo.AddColumn("Grupo");

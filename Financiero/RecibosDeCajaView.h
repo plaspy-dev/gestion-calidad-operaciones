@@ -2,12 +2,12 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 
 
 // CRecibosDeCajaView form view
 
-class CRecibosDeCajaView : public CConectorFormView
+class CRecibosDeCajaView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CRecibosDeCajaView)
 

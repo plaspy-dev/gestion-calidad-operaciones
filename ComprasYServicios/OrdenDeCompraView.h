@@ -3,9 +3,10 @@
 #include "afxdtctl.h"
 # include "../comun/ArchivosID.h"
 # include "../comun/MultilineList.h"
+# include "../comun/comun.h"
 // COrdenDeCompraView form view
 
-class COrdenDeCompraView : public CConectorFormView
+class COrdenDeCompraView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(COrdenDeCompraView)
 

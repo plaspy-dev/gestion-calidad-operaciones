@@ -16,13 +16,14 @@
 # define ID_BCCONTRATOS				3005
 // CCuentasPorView
 
-IMPLEMENT_DYNCREATE(CCuentasPorView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CCuentasPorView, CFormViewOrganizationExample17)
 
 CCuentasPorView::CCuentasPorView()
-	: CConectorFormView(CCuentasPorView::IDD)
+	: CFormViewOrganizationExample17(CCuentasPorView::IDD)
 {
 	m_dwSelectedItem=0;
 	m_CBContratos=NULL;
+	SetParametros("RG-EB-MA-204","3","03/02/2010");
 }
 
 CCuentasPorView::~CCuentasPorView()
@@ -31,10 +32,10 @@ CCuentasPorView::~CCuentasPorView()
 
 void CCuentasPorView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 }
 
-BEGIN_MESSAGE_MAP(CCuentasPorView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CCuentasPorView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_NOTIFY(NM_DBLCLK, IDC_TCUENTASPOR, OnDbClickedArbol)
@@ -67,13 +68,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CCuentasPorView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CCuentasPorView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -113,7 +114,7 @@ void CCuentasPorView::OnInitialUpdate()
 		);
 
 	// AddAnchor(IDC_TCUENTASPOR, TOP_LEFT, BOTTOM_RIGHT);
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 
 	CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
 
@@ -218,7 +219,7 @@ void CCuentasPorView::OnDestroy()
 		main->m_wndRibbonBar.RecalcLayout();
 		main->m_wndRibbonBar.RedrawWindow();
 	}
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 
@@ -604,7 +605,7 @@ void CCuentasPorView::OnVer() {
 
 void CCuentasPorView::OnSize(UINT nType, int cx, int cy)
 {
-	CConectorFormView::OnSize(nType, cx, cy);
+	CFormViewOrganizationExample17::OnSize(nType, cx, cy);
 	if(::IsWindow(m_TLResultados)) {
 		m_TLResultados.MoveWindow(5,5,cx-10,cy-10);
 	}
@@ -613,7 +614,7 @@ void CCuentasPorView::OnSize(UINT nType, int cx, int cy)
 void CCuentasPorView::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView)
 {
 	SetTimer(1, 100, NULL);
-	CConectorFormView::OnActivateView(bActivate, pActivateView, pDeactiveView);
+	CFormViewOrganizationExample17::OnActivateView(bActivate, pActivateView, pDeactiveView);
 }
 
 LRESULT CCuentasPorView::OnChangeFacturas(WPARAM wParam, LPARAM lParam) {
@@ -657,7 +658,7 @@ void CCuentasPorView::OnTimer(UINT_PTR nIDEvent)
 			main->m_wndRibbonBar.RedrawWindow();
 		}
 	}
-	CConectorFormView::OnTimer(nIDEvent);
+	CFormViewOrganizationExample17::OnTimer(nIDEvent);
 }
 
 void CCuentasPorView::OnCbContratosKillFocus() {

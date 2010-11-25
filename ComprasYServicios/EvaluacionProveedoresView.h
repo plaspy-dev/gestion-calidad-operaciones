@@ -3,16 +3,16 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 # include "../comun/MultilineList.h"
-
+# include "../comun/comun.h"
 
 // CEvaluacionProveedoresView form view
 
-class CEvaluacionProveedoresView : public CConectorFormView
+class CEvaluacionProveedoresView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CEvaluacionProveedoresView)
 
 protected:
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CEvaluacionProveedoresView();           // protected constructor used by dynamic creation
 	CString			m_szNumero;
 	CString			m_szCurrentNumero;

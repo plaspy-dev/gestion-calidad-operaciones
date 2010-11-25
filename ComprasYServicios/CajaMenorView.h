@@ -1,12 +1,12 @@
 #pragma once
 #include "afxwin.h"
 #include "afxdtctl.h"
-
+# include "../comun/comun.h"
 
 
 // CCajaMenorView form view
 
-class CCajaMenorView : public CConectorFormView
+class CCajaMenorView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CCajaMenorView)
 

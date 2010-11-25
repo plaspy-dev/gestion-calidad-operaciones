@@ -2,14 +2,14 @@
 #include "afxwin.h"
 #include "afxcmn.h"
 
-
+# include "../comun/comun.h"
 
 // Vista de formulario de CFormadePagoView
 
-class CFormadePagoView : public CConectorFormView
+class CFormadePagoView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CFormadePagoView)
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 protected:
 	CFormadePagoView();
 	virtual ~CFormadePagoView();

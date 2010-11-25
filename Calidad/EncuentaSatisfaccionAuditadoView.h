@@ -3,18 +3,18 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 
-
+# include "../comun/comun.h"
 
 // CEncuentaSatisfaccionAuditadoView form view
 
-class CEncuentaSatisfaccionAuditadoView : public CConectorFormView
+class CEncuentaSatisfaccionAuditadoView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CEncuentaSatisfaccionAuditadoView)
 
 	CString m_szCurrentID;
 	CString m_szOldNumero;
 	CStringArray m_saPreguntas;
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 protected:
 	CEncuentaSatisfaccionAuditadoView();           // protected constructor used by dynamic creation
 	virtual ~CEncuentaSatisfaccionAuditadoView();

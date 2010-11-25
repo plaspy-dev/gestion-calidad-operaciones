@@ -3,14 +3,14 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 # include "../comun/MultilineList.h"
-
+# include "../comun/comun.h"
 
 // CInformeAuditoriaCalidad form view
 
-class CInformeAuditoriaCalidad : public CConectorFormView
+class CInformeAuditoriaCalidad : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CInformeAuditoriaCalidad)
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 protected:
 	CInformeAuditoriaCalidad();           // protected constructor used by dynamic creation
 	virtual ~CInformeAuditoriaCalidad();

@@ -2,21 +2,22 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 
 
 // CRequisicionView form view
 
-class CRequisicionView : public CConectorFormView
+class CRequisicionView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CRequisicionView)
 
 protected:
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CRequisicionView();           // protected constructor used by dynamic creation
 	virtual ~CRequisicionView();
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
+	int			m_nAprobado;
 
 	enum {
 		query_contratos=1,
@@ -24,6 +25,7 @@ protected:
 		query_numero,
 		query_descripcion,
 		query_estados,
+		query_aprobador,
 	};
 
 public:
@@ -76,6 +78,8 @@ protected:
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
 	CButton m_BIr;
+	CButton m_BAprobado;
+	afx_msg void OnBnClickedCaprobadopor();
 };
 
 

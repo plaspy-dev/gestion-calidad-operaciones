@@ -1,6 +1,7 @@
 #pragma once
 #include "afxwin.h"
 # include "resource.h"
+# include "../comun/comun.h"
 // CDlgEditar dialog
 
 class CDlgEditar : public CDialog
@@ -16,7 +17,7 @@ public:
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
-	CConectorFormView	*m_pParent;
+	CFormViewOrganizationExample17	*m_pParent;
 	DECLARE_MESSAGE_MAP()
 public:
 	CString m_szContrasena;

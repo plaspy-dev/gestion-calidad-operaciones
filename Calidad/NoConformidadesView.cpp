@@ -8,12 +8,12 @@
 # define IDC_TLISTADO 1542
 // CNoConformidadesView
 
-IMPLEMENT_DYNCREATE(CNoConformidadesView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CNoConformidadesView, CFormViewOrganizationExample17)
 
 CNoConformidadesView::CNoConformidadesView()
-	: CConectorFormView(CNoConformidadesView::IDD)
+	: CFormViewOrganizationExample17(CNoConformidadesView::IDD)
 {
-
+	SetParametros("RG-EB-MA-014","3","03/03/2010");
 }
 
 CNoConformidadesView::~CNoConformidadesView()
@@ -22,10 +22,10 @@ CNoConformidadesView::~CNoConformidadesView()
 
 void CNoConformidadesView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 }
 
-BEGIN_MESSAGE_MAP(CNoConformidadesView, CConectorFormView)	
+BEGIN_MESSAGE_MAP(CNoConformidadesView, CFormViewOrganizationExample17)	
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_WM_SIZE()
 	ON_COMMAND(ID_FILE_SAVE_AS, OnFileSave)
@@ -48,13 +48,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CNoConformidadesView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CNoConformidadesView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -91,7 +91,7 @@ void CNoConformidadesView::OnInitialUpdate()
 		| TLC_BUTTON								// show expand/collapse button [+]
 		);
 
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Consolidado de no conformidades");
 
 	m_TLResultados.InsertColumn("Consecutivo/Acción", TLF_DEFAULT_LEFT, 100);
@@ -186,7 +186,7 @@ LRESULT CNoConformidadesView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 void CNoConformidadesView::OnSize(UINT nType, int cx, int cy)
 {
-	CConectorFormView::OnSize(nType, cx, cy);
+	CFormViewOrganizationExample17::OnSize(nType, cx, cy);
 	if(::IsWindow(m_TLResultados)) 
 		m_TLResultados.MoveWindow(5,5,cx-10,cy-10);
 }

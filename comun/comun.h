@@ -12,6 +12,8 @@
 # include "FiltroDlg.h"
 # include "ArchivosID.h"
 #include "FichaTecnicaDocumentoDlg.h"
+# include "FormViewOrganizationExample17.h"
+# include "CalidadPrint.h"
 
 # define WM_CHANGECONTRATOS				WM_USER+1500
 # define WM_CHANGEFACTURAS				WM_USER+1501

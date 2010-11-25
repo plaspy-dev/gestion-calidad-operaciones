@@ -3,11 +3,11 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 
-
+# include "../comun/comun.h"
 
 // CBaseDeDatosRecusosHumanosView form view
 
-class CBaseDeDatosRecusosHumanosView : public CConectorFormView
+class CBaseDeDatosRecusosHumanosView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CBaseDeDatosRecusosHumanosView)
 	DWORD	m_dwCurrentID;

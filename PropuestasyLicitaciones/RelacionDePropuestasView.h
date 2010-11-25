@@ -2,12 +2,12 @@
 #include "afxdtctl.h"
 #include "afxwin.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 
 
 // CRelacionDePropuestasView form view
 
-class CRelacionDePropuestasView : public CConectorFormView
+class CRelacionDePropuestasView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CRelacionDePropuestasView)
 

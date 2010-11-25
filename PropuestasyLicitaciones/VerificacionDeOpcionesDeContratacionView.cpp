@@ -8,12 +8,13 @@
 # include <IOFile/IOFile.h>
 // CVerificacionDeOpcionesDeContratacionView
 
-IMPLEMENT_DYNCREATE(CVerificacionDeOpcionesDeContratacionView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CVerificacionDeOpcionesDeContratacionView, CFormViewOrganizationExample17)
 
 CVerificacionDeOpcionesDeContratacionView::CVerificacionDeOpcionesDeContratacionView()
-	: CConectorFormView(CVerificacionDeOpcionesDeContratacionView::IDD)
+	: CFormViewOrganizationExample17(CVerificacionDeOpcionesDeContratacionView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MP-100A","1","06/21/2010");
 }
 
 CVerificacionDeOpcionesDeContratacionView::~CVerificacionDeOpcionesDeContratacionView()
@@ -24,7 +25,7 @@ CVerificacionDeOpcionesDeContratacionView::~CVerificacionDeOpcionesDeContratacio
 
 void CVerificacionDeOpcionesDeContratacionView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_EENTIDAD, m_EEntidad);
@@ -62,7 +63,7 @@ void CVerificacionDeOpcionesDeContratacionView::DoDataExchange(CDataExchange* pD
 	DDX_Control(pDX, IDC_BELIMINAR, m_BEliminar);
 }
 
-BEGIN_MESSAGE_MAP(CVerificacionDeOpcionesDeContratacionView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CVerificacionDeOpcionesDeContratacionView, CFormViewOrganizationExample17)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CVerificacionDeOpcionesDeContratacionView::OnEnKillfocusEnumero)
 	ON_NOTIFY(NM_RCLICK, IDC_LFECHAS, &CVerificacionDeOpcionesDeContratacionView::OnNMRClickLfechas)
 	ON_NOTIFY(NM_RCLICK, IDC_LINSCRIPCIONES, &CVerificacionDeOpcionesDeContratacionView::OnNMRClickLinscripciones)
@@ -125,13 +126,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CVerificacionDeOpcionesDeContratacionView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CVerificacionDeOpcionesDeContratacionView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -140,7 +141,7 @@ void CVerificacionDeOpcionesDeContratacionView::Dump(CDumpContext& dc) const
 // CVerificacionDeOpcionesDeContratacionView message handlers
 void CVerificacionDeOpcionesDeContratacionView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltrar.SetBitmap(::GetIconoFiltro());
 
@@ -206,7 +207,7 @@ void CVerificacionDeOpcionesDeContratacionView::OnInitialUpdate()
 void CVerificacionDeOpcionesDeContratacionView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CVerificacionDeOpcionesDeContratacionView::Clean() {
@@ -900,7 +901,7 @@ BOOL CVerificacionDeOpcionesDeContratacionView::OnPreparePrinting(CPrintInfo* pI
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

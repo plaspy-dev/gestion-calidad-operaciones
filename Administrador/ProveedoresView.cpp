@@ -8,10 +8,10 @@
 
 // CProveedoresView
 
-IMPLEMENT_DYNCREATE(CProveedoresView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CProveedoresView, CFormViewOrganizationExample17)
 
 CProveedoresView::CProveedoresView()
-	: CConectorFormView(CProveedoresView::IDD)
+	: CFormViewOrganizationExample17(CProveedoresView::IDD)
 {
 	m_dwCurrentID=0;
 }
@@ -34,7 +34,7 @@ void CProveedoresView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EDIRECCION, m_EDireccion);
 }
 
-BEGIN_MESSAGE_MAP(CProveedoresView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CProveedoresView, CFormViewOrganizationExample17)
 	ON_NOTIFY(NM_DBLCLK, IDC_LENTIDADES, &CProveedoresView::OnNMDblclkLentidades)
 	ON_NOTIFY(NM_RCLICK, IDC_LENTIDADES, &CProveedoresView::OnNMRClickLentidades)
 	ON_BN_CLICKED(IDOK, &CProveedoresView::OnBnClickedOk)
@@ -50,13 +50,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CProveedoresView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CProveedoresView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -84,7 +84,7 @@ void CProveedoresView::OnInitialUpdate()
 	AddAnchor(IDOK, BOTTOM_RIGHT);
 	AddAnchor(IDCANCEL, BOTTOM_RIGHT);
 
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 
 	GetDocument()->SetTitle("Proveedores");
 

@@ -3,11 +3,11 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 # include "../comun/MultilineList.h"
-
+# include "../comun/comun.h"
 
 // CListaVerificacionAuditoriaView form view
 
-class CListaVerificacionAuditoriaView : public CConectorFormView
+class CListaVerificacionAuditoriaView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CListaVerificacionAuditoriaView)
 
@@ -16,7 +16,7 @@ protected:
 	virtual ~CListaVerificacionAuditoriaView();
 	CString m_szOldNumero;
 	CString m_szCurrentID;
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 
 public:
 	enum { IDD = IDD_LISTAVERIFICACIONAUDITORIAVIEW };

@@ -268,7 +268,7 @@ __declspec(dllexport) CMultiDocTemplateXP *VerificacionDeCompetenciasView(CStrin
 		RUNTIME_CLASS(CMDIChildWndXP),
 		RUNTIME_CLASS(CVerificacionDeCompetenciasView));
 	pApp->AddDocTemplate(pDocTemplate);
-	*strLabel = "Verificación de competencias";
+	*strLabel = "Selección por competencias";
 	*parent= "Gestión y recursos humanos";
 	return pDocTemplate;
 }

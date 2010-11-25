@@ -8,12 +8,13 @@
 
 // CRequisicionView
 
-IMPLEMENT_DYNCREATE(CRequisicionView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CRequisicionView, CFormViewOrganizationExample17)
 
 CRequisicionView::CRequisicionView()
-	: CConectorFormView(CRequisicionView::IDD)
+	: CFormViewOrganizationExample17(CRequisicionView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-212","4","03/03/2010");
 }
 
 CRequisicionView::~CRequisicionView()
@@ -24,7 +25,7 @@ CRequisicionView::~CRequisicionView()
 
 void CRequisicionView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_ESOLICITANTE, m_ESolicitante);
@@ -38,9 +39,10 @@ void CRequisicionView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CESTADO, m_CBEstado);
 	DDX_Control(pDX, IDC_EOBJETIVO, m_EObjetivo);
 	DDX_Control(pDX, IDC_BIR, m_BIr);
+	DDX_Control(pDX, IDC_CAPROBADOPOR, m_BAprobado);
 }
 
-BEGIN_MESSAGE_MAP(CRequisicionView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CRequisicionView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CRequisicionView::OnEnKillfocusEnumero)
 	ON_BN_CLICKED(IDOK, &CRequisicionView::OnBnClickedOk)
@@ -66,6 +68,7 @@ BEGIN_MESSAGE_MAP(CRequisicionView, CConectorFormView)
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
+	ON_BN_CLICKED(IDC_CAPROBADOPOR, &CRequisicionView::OnBnClickedCaprobadopor)
 END_MESSAGE_MAP()
 
 
@@ -74,13 +77,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CRequisicionView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CRequisicionView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -90,7 +93,7 @@ void CRequisicionView::Dump(CDumpContext& dc) const
 
 void CRequisicionView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Requisición");
 	m_EObservaciones.InitMultiline();
@@ -121,6 +124,7 @@ void CRequisicionView::OnInitialUpdate()
 	OnUpdateContratos(0,0);
 	
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
+	m_BAprobado.EnableWindow(m_pUsuario3->IsAdmin(this));
 	OnBnClickedCancel();
 }
 
@@ -141,7 +145,7 @@ LRESULT CRequisicionView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 void CRequisicionView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 LRESULT CRequisicionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -162,6 +166,10 @@ LRESULT CRequisicionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EObjetivo.Text=query["objetivos"];
 				m_CBEstado.SelectedData= atoi(query["estado"]);
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
+				m_BAprobado.SetCheck(atoi(query["aprobado"]));
+				m_nAprobado= atoi(query["aprobado"]);
+				if(m_BAprobado.GetCheck()) 
+					m_pConector->Query("SELECT nombre FROM usuario WHERE id='" + query["aprobado"] + "'", query_aprobador, this);
 
 				m_LCSolicitudes.Mensaje="Cargando requisiciones";
 				CQuery requisicion("descripcion_requisicion");
@@ -182,6 +190,8 @@ LRESULT CRequisicionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
 			} else if(query.GetID()==query_estados) {
 				m_CBEstado.SetItemData(m_CBEstado.AddString(query["nombre"]),atoi(query["id"]));
+			} else if(query.GetID()==query_aprobador) {
+				m_BAprobado.SetWindowText("Aprobado por " + query[0]);
 			}
 			break;
 		case QUERY_END:
@@ -197,6 +207,8 @@ LRESULT CRequisicionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 void CRequisicionView::Clean() {
 
 	m_szCurrentID="";
+	m_nAprobado=0;
+	m_BAprobado.SetCheck(false);
 	m_EObservaciones.Text="";
 	m_EObjetivo.Text="";
 	m_DTFecha.SetTime(CMyTime(true));
@@ -204,7 +216,7 @@ void CRequisicionView::Clean() {
 	m_CBEstado.Text="";
 	m_CBContrato.Text="";
 	m_LCSolicitudes.DeleteAllItems();
-
+	OnBnClickedCaprobadopor();
 }
 
 void CRequisicionView::OnEnKillfocusEnumero()
@@ -222,6 +234,7 @@ void CRequisicionView::OnEnKillfocusEnumero()
 	query+="observaciones";
 	query+="objetivos";
 	query+="estado";
+	query+="aprobado";
 
 	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_requisicion, this);
 }
@@ -250,6 +263,12 @@ void CRequisicionView::OnBnClickedOk()
 	query["estado"]= temp;
 	query["observaciones"]= m_EObservaciones.Text;
 	query["objetivos"]=m_EObjetivo.Text;
+	if(m_nAprobado && m_BAprobado.GetCheck()) {
+		// no se hace nada
+	} else {
+		temp.Format("%d", m_BAprobado.GetCheck() ? m_pUsuario3->GetID() : 0);
+		query["aprobado"]=temp;
+	}
 
 	if(m_szCurrentID.IsEmpty()) {
 
@@ -368,7 +387,7 @@ BOOL CRequisicionView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
@@ -400,4 +419,9 @@ void CRequisicionView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
+}
+
+void CRequisicionView::OnBnClickedCaprobadopor()
+{
+	m_BAprobado.SetWindowText(m_BAprobado.GetCheck() ? ("Aprobado por " + m_pUsuario3->GetNombreCompleto()) : "Sin aprobar");
 }

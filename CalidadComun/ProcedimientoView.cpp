@@ -8,10 +8,10 @@
 
 // CProcedimientoView
 
-IMPLEMENT_DYNCREATE(CProcedimientoView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CProcedimientoView, CFormViewOrganizationExample17)
 
 CProcedimientoView::CProcedimientoView()
-	: CConectorFormView(CProcedimientoView::IDD)
+	: CFormViewOrganizationExample17(CProcedimientoView::IDD)
 {
 	m_bModificado=false;
 }
@@ -22,7 +22,7 @@ CProcedimientoView::~CProcedimientoView()
 
 void CProcedimientoView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_LDOCUMENTOS, m_LCDocumentos);
 	DDX_Control(pDX, IDC_BMAS, m_BAdd);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
@@ -35,7 +35,7 @@ void CProcedimientoView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 }
 
-BEGIN_MESSAGE_MAP(CProcedimientoView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CProcedimientoView, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDC_BMAS, &CProcedimientoView::OnBnClickedBmas)
 	ON_BN_CLICKED(IDC_BMENOS, &CProcedimientoView::OnBnClickedBmenos)
 	ON_NOTIFY(NM_DBLCLK, IDC_LDOCUMENTOS, &CProcedimientoView::OnNMDblclkLdocumentos)
@@ -58,13 +58,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CProcedimientoView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CProcedimientoView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -89,7 +89,7 @@ void CProcedimientoView::OnInitialUpdate()
 	AddAnchor(IDC_SFIN, BOTTOM_RIGHT);
 	AddAnchor(IDC_SARCHIVO, BOTTOM_LEFT);
 
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Procedimientos");
 
 	CImageList m_imageList2;
@@ -390,7 +390,7 @@ void CProcedimientoView::OnDestroy()
 		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
 		delete info;
 	}
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CProcedimientoView::OnEditar() {

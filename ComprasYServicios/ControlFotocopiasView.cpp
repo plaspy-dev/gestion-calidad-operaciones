@@ -8,10 +8,10 @@
 
 // CControlFotocopiasView
 
-IMPLEMENT_DYNCREATE(CControlFotocopiasView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CControlFotocopiasView, CFormViewOrganizationExample17)
 
 CControlFotocopiasView::CControlFotocopiasView()
-	: CConectorFormView(CControlFotocopiasView::IDD)
+	: CFormViewOrganizationExample17(CControlFotocopiasView::IDD)
 {
 	m_dwCurrentID=0;
 }
@@ -22,7 +22,7 @@ CControlFotocopiasView::~CControlFotocopiasView()
 
 void CControlFotocopiasView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
 	DDX_Control(pDX, IDC_EPORDOCUMENTO, m_EPorDocumento);
@@ -34,7 +34,7 @@ void CControlFotocopiasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CSOLICITANTE, m_CBSolicitante);
 }
 
-BEGIN_MESSAGE_MAP(CControlFotocopiasView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CControlFotocopiasView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_WM_SIZE()
 	ON_BN_CLICKED(IDOK, &CControlFotocopiasView::OnBnClickedOk)
@@ -65,13 +65,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CControlFotocopiasView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CControlFotocopiasView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -81,7 +81,7 @@ void CControlFotocopiasView::Dump(CDumpContext& dc) const
 
 void CControlFotocopiasView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 
 	GetDocument()->SetTitle("Control de fotocopias");
 
@@ -127,12 +127,12 @@ LRESULT CControlFotocopiasView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) 
 
 void CControlFotocopiasView::OnDestroy()
 {
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CControlFotocopiasView::OnSize(UINT nType, int cx, int cy)
 {
-	CConectorFormView::OnSize(nType, cx, cy);
+	CFormViewOrganizationExample17::OnSize(nType, cx, cy);
 	if( ::IsWindow(m_LCFotocopiar)) {
 		CRect rect;
 		m_LCFotocopiar.GetWindowRect(rect);

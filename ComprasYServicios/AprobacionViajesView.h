@@ -1,14 +1,13 @@
 #pragma once
 #include "afxwin.h"
-
-
+# include "../comun/comun.h"
 
 // Vista de formulario de CAprobacionViajesView
 
-class CAprobacionViajesView : public CConectorFormView
+class CAprobacionViajesView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CAprobacionViajesView)
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
 	int			m_nAprobado;

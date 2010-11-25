@@ -1,15 +1,15 @@
 #pragma once
 #include "afxwin.h"
 #include "afxdtctl.h"
-
+# include "../comun/comun.h"
 
 
 // CNovedadesPersonalView form view
 
-class CNovedadesPersonalView : public CConectorFormView
+class CNovedadesPersonalView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CNovedadesPersonalView)
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CString m_szCurrentID;
 	CString m_szOldNumero;
 	CString	m_szAprobado;

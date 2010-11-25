@@ -8,12 +8,13 @@
 
 // CNovedadesPersonalView
 
-IMPLEMENT_DYNCREATE(CNovedadesPersonalView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CNovedadesPersonalView, CFormViewOrganizationExample17)
 
 CNovedadesPersonalView::CNovedadesPersonalView()
-	: CConectorFormView(CNovedadesPersonalView::IDD)
+	: CFormViewOrganizationExample17(CNovedadesPersonalView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-220","2","03/03/2010");
 }
 
 CNovedadesPersonalView::~CNovedadesPersonalView()
@@ -24,7 +25,7 @@ CNovedadesPersonalView::~CNovedadesPersonalView()
 
 void CNovedadesPersonalView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_ECARGO, m_ECargo);
@@ -42,7 +43,7 @@ void CNovedadesPersonalView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CNovedadesPersonalView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CNovedadesPersonalView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CNovedadesPersonalView::OnEnKillfocusEnumero)
@@ -74,13 +75,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CNovedadesPersonalView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CNovedadesPersonalView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -90,7 +91,7 @@ void CNovedadesPersonalView::Dump(CDumpContext& dc) const
 
 void CNovedadesPersonalView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltro.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Novedades de personal");
@@ -112,7 +113,7 @@ void CNovedadesPersonalView::OnInitialUpdate()
 void CNovedadesPersonalView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CNovedadesPersonalView::Clean() {
@@ -342,7 +343,7 @@ BOOL CNovedadesPersonalView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

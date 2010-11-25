@@ -8,12 +8,13 @@
 
 // CCajaMenorView
 
-IMPLEMENT_DYNCREATE(CCajaMenorView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CCajaMenorView, CFormViewOrganizationExample17)
 
 CCajaMenorView::CCajaMenorView()
-	: CConectorFormView(CCajaMenorView::IDD)
+	: CFormViewOrganizationExample17(CCajaMenorView::IDD)
 {
 	m_dwCurrentCaja=0;
+	SetParametros("RG-EB-MA-207","3","03/02/2010");
 }
 
 CCajaMenorView::~CCajaMenorView()
@@ -22,7 +23,7 @@ CCajaMenorView::~CCajaMenorView()
 
 void CCajaMenorView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ECODIGO, m_ECodigo);
 	DDX_Control(pDX, IDC_EVALOR, m_EValor);
 	DDX_Control(pDX, IDC_ECONCEPTO, m_EConcepto);
@@ -35,7 +36,7 @@ void CCajaMenorView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EBENEFICIARIO, m_EBeneficiario);
 }
 
-BEGIN_MESSAGE_MAP(CCajaMenorView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CCajaMenorView, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDOK, &CCajaMenorView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CCajaMenorView::OnBnClickedCancel)
 	ON_NOTIFY(NM_DBLCLK, IDC_LCAJAMENOR, &CCajaMenorView::OnNMDblclkLcajamenor)
@@ -66,13 +67,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CCajaMenorView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CCajaMenorView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -97,7 +98,7 @@ void CCajaMenorView::OnInitialUpdate()
 
 	AddAnchor(IDC_LCAJAMENOR, TOP_LEFT, BOTTOM_RIGHT);
 
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Caja menor");
 
 	m_CBTipo.SetItemData(m_CBTipo.AddString("Débito"), 1);

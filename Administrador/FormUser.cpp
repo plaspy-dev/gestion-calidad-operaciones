@@ -9,10 +9,10 @@
 # include "DlgPasswd.h"
 // CFormUser
 
-IMPLEMENT_DYNCREATE(CFormUser, CConectorFormView)
+IMPLEMENT_DYNCREATE(CFormUser, CFormViewOrganizationExample17)
 
 CFormUser::CFormUser()
-	: CConectorFormView(CFormUser::IDD)
+	: CFormViewOrganizationExample17(CFormUser::IDD)
 {
 	m_nCurrentGroup= -1;
 }
@@ -28,13 +28,13 @@ CFormUser::~CFormUser()
 
 void CFormUser::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_LISTGRUPOS, m_LCGrupos);
 	DDX_Control(pDX, IDC_LISTUSUARIOS, m_LCUser);
 	DDX_Control(pDX, IDC_BUTTONNUEVO, m_BNuevo);
 }
 
-BEGIN_MESSAGE_MAP(CFormUser, CConectorFormView)
+BEGIN_MESSAGE_MAP(CFormUser, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDC_BUTTONNUEVO, OnBnClickedButtonnuevo)
 	ON_NOTIFY(NM_DBLCLK, IDC_LISTGRUPOS, OnNMDblclkListgrupos)
 	ON_NOTIFY(NM_DBLCLK, IDC_LISTUSUARIOS, OnNMDblclkListusuarios)
@@ -54,12 +54,12 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CFormUser::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 void CFormUser::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif //_DEBUG
 
@@ -275,12 +275,12 @@ LRESULT CFormUser::WindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 			}
 			return 0;
 	}
-	return CConectorFormView::WindowProc(message, wParam, lParam);
+	return CFormViewOrganizationExample17::WindowProc(message, wParam, lParam);
 }
 
 void CFormUser::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Usuarios");
 
 	m_LCGrupos.InsertColumn(0, "Grupo");
@@ -394,7 +394,7 @@ void CFormUser::OnNMRclickListusuarios(NMHDR *pNMHDR, LRESULT *pResult)
 
 void CFormUser::OnSize(UINT nType, int cx, int cy)
 {
-	CConectorFormView::OnSize(nType, cx, cy);
+	CFormViewOrganizationExample17::OnSize(nType, cx, cy);
 	if(::IsWindow(m_LCGrupos.GetSafeHwnd())) {
 		CRect rect;
 		m_LCGrupos.MoveWindow(5, 5, cx/4-5, cy-5);
@@ -429,5 +429,5 @@ void CFormUser::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDea
 		AfxGetMainWnd()->SendMessage(WM_USER+5000,3, (LPARAM) (const char *)"administrador\\usuarios.htm");
 		AfxGetMainWnd()->SendMessage(WM_USER+5000,4, (LPARAM) (const char *)"administrador\\nuevo.htm");
 	}
-	CConectorFormView::OnActivateView(bActivate, pActivateView, pDeactiveView);
+	CFormViewOrganizationExample17::OnActivateView(bActivate, pActivateView, pDeactiveView);
 }

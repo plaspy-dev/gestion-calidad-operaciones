@@ -232,7 +232,7 @@ __declspec(dllexport) CMultiDocTemplateXP *EncuestaDeSatisfaccionDelClienteView(
 		RUNTIME_CLASS(CMDIChildWndXP),
 		RUNTIME_CLASS(CEncuestaDeSatisfaccionDelClienteView));
 	pApp->AddDocTemplate(pDocTemplate);
-	*strLabel = "Encuesta de satisfacción del cliente";
+	*strLabel = "Encuesta de Satisfacción al cliente interno";
 	*parent= "Gestión de calidad";
 	return pDocTemplate;
 }

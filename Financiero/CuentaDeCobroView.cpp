@@ -8,10 +8,10 @@
 
 // CCuentaDeCobroView
 
-IMPLEMENT_DYNCREATE(CCuentaDeCobroView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CCuentaDeCobroView, CFormViewOrganizationExample17)
 
 CCuentaDeCobroView::CCuentaDeCobroView()
-	: CConectorFormView(CCuentaDeCobroView::IDD)
+	: CFormViewOrganizationExample17(CCuentaDeCobroView::IDD)
 {
 	m_dwOldContrato=-1;
 }
@@ -22,7 +22,7 @@ CCuentaDeCobroView::~CCuentaDeCobroView()
 
 void CCuentaDeCobroView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_LCONCEPTO, m_LCConcepto);
@@ -39,7 +39,7 @@ void CCuentaDeCobroView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CCuentaDeCobroView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CCuentaDeCobroView, CFormViewOrganizationExample17)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CCuentaDeCobroView::OnEnKillfocusEnumero)
 	ON_NOTIFY(NM_RCLICK, IDC_LCONCEPTO, &CCuentaDeCobroView::OnNMRClickLconcepto)
 	ON_BN_CLICKED(IDC_BMAS, &CCuentaDeCobroView::OnBnClickedBmas)
@@ -78,13 +78,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CCuentaDeCobroView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CCuentaDeCobroView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -94,7 +94,7 @@ void CCuentaDeCobroView::Dump(CDumpContext& dc) const
 
 void CCuentaDeCobroView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltro.SetBitmap(::GetIconoFiltro());
 
@@ -380,7 +380,7 @@ void CCuentaDeCobroView::OnDestroy()
 {
 	m_ENumero.Text="";
 	m_CBContrato.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CCuentaDeCobroView::OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *pResult) {

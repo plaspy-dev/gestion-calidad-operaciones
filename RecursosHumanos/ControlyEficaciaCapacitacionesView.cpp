@@ -9,10 +9,10 @@
 # define TAMANO_DATECTRL	100
 // CControlyEficaciaCapacitacionesView
 
-IMPLEMENT_DYNCREATE(CControlyEficaciaCapacitacionesView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CControlyEficaciaCapacitacionesView, CFormViewOrganizationExample17)
 
 CControlyEficaciaCapacitacionesView::CControlyEficaciaCapacitacionesView()
-	: CConectorFormView(CControlyEficaciaCapacitacionesView::IDD)
+	: CFormViewOrganizationExample17(CControlyEficaciaCapacitacionesView::IDD)
 {
 	m_pFormViewPrint=NULL;
 }
@@ -25,7 +25,7 @@ CControlyEficaciaCapacitacionesView::~CControlyEficaciaCapacitacionesView()
 
 void CControlyEficaciaCapacitacionesView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_EOBJETIVO, m_EObjetivo);
@@ -42,7 +42,7 @@ void CControlyEficaciaCapacitacionesView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMENOSDOCUMENTOS, m_BMenosDocumentos);
 }
 
-BEGIN_MESSAGE_MAP(CControlyEficaciaCapacitacionesView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CControlyEficaciaCapacitacionesView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CControlyEficaciaCapacitacionesView::OnEnKillfocusEnumero)
 	ON_BN_CLICKED(IDC_BUTTON1, &CControlyEficaciaCapacitacionesView::OnBnClickedAceptar)
@@ -85,13 +85,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CControlyEficaciaCapacitacionesView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CControlyEficaciaCapacitacionesView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -101,7 +101,7 @@ void CControlyEficaciaCapacitacionesView::Dump(CDumpContext& dc) const
 
 void CControlyEficaciaCapacitacionesView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Control y eficacia de capacitación");
 	
@@ -149,7 +149,7 @@ void CControlyEficaciaCapacitacionesView::OnDestroy()
 		delete info;
 	}
 	m_LCDocumentos.DeleteAllItems();
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CControlyEficaciaCapacitacionesView::OnEnKillfocusEnumero()
@@ -500,7 +500,7 @@ BOOL CControlyEficaciaCapacitacionesView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

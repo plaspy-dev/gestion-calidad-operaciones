@@ -10,10 +10,10 @@
 
 // CAdquisicionesDeBienesYServicios
 
-IMPLEMENT_DYNCREATE(CAdquisicionesDeBienesYServicios, CConectorFormView)
+IMPLEMENT_DYNCREATE(CAdquisicionesDeBienesYServicios, CFormViewOrganizationExample17)
 
 CAdquisicionesDeBienesYServicios::CAdquisicionesDeBienesYServicios()
-	: CConectorFormView(CAdquisicionesDeBienesYServicios::IDD)
+	: CFormViewOrganizationExample17(CAdquisicionesDeBienesYServicios::IDD)
 {
 
 }
@@ -24,7 +24,7 @@ CAdquisicionesDeBienesYServicios::~CAdquisicionesDeBienesYServicios()
 
 void CAdquisicionesDeBienesYServicios::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_CPROVEEDOR, m_CBProveedor);
@@ -42,7 +42,7 @@ void CAdquisicionesDeBienesYServicios::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
 }
 
-BEGIN_MESSAGE_MAP(CAdquisicionesDeBienesYServicios, CConectorFormView)
+BEGIN_MESSAGE_MAP(CAdquisicionesDeBienesYServicios, CFormViewOrganizationExample17)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CAdquisicionesDeBienesYServicios::OnEnKillfocusEnumero)
 	ON_BN_CLICKED(IDC_BAGREGARPROVEEDOR, &CAdquisicionesDeBienesYServicios::OnBnClickedBagregarproveedor)
 	ON_BN_CLICKED(IDC_BAGREGARBIEN, &CAdquisicionesDeBienesYServicios::OnBnClickedBagregarbien)
@@ -78,13 +78,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CAdquisicionesDeBienesYServicios::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CAdquisicionesDeBienesYServicios::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -94,7 +94,7 @@ void CAdquisicionesDeBienesYServicios::Dump(CDumpContext& dc) const
 
 void CAdquisicionesDeBienesYServicios::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Adquisición de bienes");
 
 	m_LCElementos.Init();
@@ -666,7 +666,7 @@ void CAdquisicionesDeBienesYServicios::OnDestroy()
 		delete info;
 	}
 	m_LCDocumentos.DeleteAllItems();
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CAdquisicionesDeBienesYServicios::OnBnClickedBfiltrar()

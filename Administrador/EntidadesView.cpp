@@ -7,10 +7,10 @@
 
 // CEntidadesView
 
-IMPLEMENT_DYNCREATE(CEntidadesView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CEntidadesView, CFormViewOrganizationExample17)
 
 CEntidadesView::CEntidadesView()
-	: CConectorFormView(CEntidadesView::IDD)
+	: CFormViewOrganizationExample17(CEntidadesView::IDD)
 {
 	m_dwCurrentID=0;
 }
@@ -21,7 +21,7 @@ CEntidadesView::~CEntidadesView()
 
 void CEntidadesView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_LENTIDADES, m_LCEntidades);
 	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
 	DDX_Control(pDX, IDOK, m_BAceptar);
@@ -33,7 +33,7 @@ void CEntidadesView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_ENIT, m_ENit);
 }
 
-BEGIN_MESSAGE_MAP(CEntidadesView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CEntidadesView, CFormViewOrganizationExample17)
 	ON_NOTIFY(NM_DBLCLK, IDC_LENTIDADES, &CEntidadesView::OnNMDblclkLentidades)
 	ON_NOTIFY(NM_RCLICK, IDC_LENTIDADES, &CEntidadesView::OnNMRClickLentidades)
 	ON_BN_CLICKED(IDOK, &CEntidadesView::OnBnClickedOk)
@@ -49,13 +49,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CEntidadesView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CEntidadesView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -82,7 +82,7 @@ void CEntidadesView::OnInitialUpdate()
 	AddAnchor(IDOK, BOTTOM_RIGHT);
 	AddAnchor(IDCANCEL, BOTTOM_RIGHT);
 
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 
 	GetDocument()->SetTitle("Entidades");
 

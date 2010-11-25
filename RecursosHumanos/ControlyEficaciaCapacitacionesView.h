@@ -6,12 +6,12 @@
 
 // CControlyEficaciaCapacitacionesView form view
 
-class CControlyEficaciaCapacitacionesView : public CConectorFormView
+class CControlyEficaciaCapacitacionesView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CControlyEficaciaCapacitacionesView)
 
 protected:
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CControlyEficaciaCapacitacionesView();           // protected constructor used by dynamic creation
 	virtual ~CControlyEficaciaCapacitacionesView();
 	CString m_szCurrentID;

@@ -9,14 +9,15 @@
 // CActaComiteView
 
 # define TAMANO_DATECTRL	100
-IMPLEMENT_DYNCREATE(CActaComiteView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CActaComiteView, CFormViewOrganizationExample17)
 
 CActaComiteView::CActaComiteView()
-	: CConectorFormView(CActaComiteView::IDD)
+	: CFormViewOrganizationExample17(CActaComiteView::IDD)
 {
 	m_dwOldContrato=-1;
 	m_dwOldGrupo=-1;
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MG-013","5","03/10/2010");
 }
 
 CActaComiteView::~CActaComiteView()
@@ -27,7 +28,7 @@ CActaComiteView::~CActaComiteView()
 
 void CActaComiteView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
@@ -54,7 +55,7 @@ void CActaComiteView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMENOSDOCUMENTOS, m_BMenosDocumentos);
 }
 
-BEGIN_MESSAGE_MAP(CActaComiteView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CActaComiteView, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDC_BADDPARTICIPANTE, &CActaComiteView::OnBnClickedBaddparticipante)
 	ON_BN_CLICKED(IDC_BDELPARTICIPANTE, &CActaComiteView::OnBnClickedBdelparticipante)
 	ON_BN_CLICKED(IDC_BADDAGENDA, &CActaComiteView::OnBnClickedBaddagenda)
@@ -114,13 +115,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CActaComiteView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CActaComiteView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -130,7 +131,7 @@ void CActaComiteView::Dump(CDumpContext& dc) const
 
 void CActaComiteView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltrar.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Acta de comité");
@@ -702,7 +703,7 @@ void CActaComiteView::OnDestroy()
 		delete info;
 	}
 	m_LCDocumentos.DeleteAllItems();
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CActaComiteView::OnEditarParticipante() {
@@ -833,7 +834,7 @@ BOOL CActaComiteView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

@@ -8,12 +8,13 @@
 
 // CEncuestaDeSatisfaccionDelClienteView
 
-IMPLEMENT_DYNCREATE(CEncuestaDeSatisfaccionDelClienteView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CEncuestaDeSatisfaccionDelClienteView, CFormViewOrganizationExample17)
 
 CEncuestaDeSatisfaccionDelClienteView::CEncuestaDeSatisfaccionDelClienteView()
-	: CConectorFormView(CEncuestaDeSatisfaccionDelClienteView::IDD)
+	: CFormViewOrganizationExample17(CEncuestaDeSatisfaccionDelClienteView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MG-016","1","06/1572010");
 }
 
 CEncuestaDeSatisfaccionDelClienteView::~CEncuestaDeSatisfaccionDelClienteView()
@@ -24,7 +25,7 @@ CEncuestaDeSatisfaccionDelClienteView::~CEncuestaDeSatisfaccionDelClienteView()
 
 void CEncuestaDeSatisfaccionDelClienteView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_EENCUESTADOR, m_EEncuestador);
@@ -43,7 +44,7 @@ void CEncuestaDeSatisfaccionDelClienteView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BUTTON6, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CEncuestaDeSatisfaccionDelClienteView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CEncuestaDeSatisfaccionDelClienteView, CFormViewOrganizationExample17)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CEncuestaDeSatisfaccionDelClienteView::OnEnKillfocusEnumero)
 	ON_BN_CLICKED(IDC_BFILTRAR, &CEncuestaDeSatisfaccionDelClienteView::OnBnClickedBfiltrar)
 	ON_BN_CLICKED(IDC_BMAS, &CEncuestaDeSatisfaccionDelClienteView::OnBnClickedBmas)
@@ -80,21 +81,21 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CEncuestaDeSatisfaccionDelClienteView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CEncuestaDeSatisfaccionDelClienteView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
 
 void CEncuestaDeSatisfaccionDelClienteView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
-	GetDocument()->SetTitle("Encuesta de satisfacción del cliente");
+	CFormViewOrganizationExample17::OnInitialUpdate();
+	GetDocument()->SetTitle("Encuesta de Satisfacción al cliente interno");
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltrar.SetBitmap(::GetIconoFiltro());
 
@@ -360,7 +361,7 @@ void CEncuestaDeSatisfaccionDelClienteView::OnNMRClickLaspectos(NMHDR *pNMHDR, L
 void CEncuestaDeSatisfaccionDelClienteView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 
@@ -408,7 +409,7 @@ BOOL CEncuestaDeSatisfaccionDelClienteView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

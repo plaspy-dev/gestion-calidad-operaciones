@@ -9,10 +9,10 @@
 
 // CFacturaView
 
-IMPLEMENT_DYNCREATE(CFacturaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CFacturaView, CFormViewOrganizationExample17)
 
 CFacturaView::CFacturaView()
-	: CConectorFormView(CFacturaView::IDD)
+	: CFormViewOrganizationExample17(CFacturaView::IDD)
 {
 	m_bEliminado=false;
 }
@@ -23,7 +23,7 @@ CFacturaView::~CFacturaView()
 
 void CFacturaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_LCONCEPTO, m_LCConcepto);
@@ -47,7 +47,7 @@ void CFacturaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_ECLIENTE, m_ECliente);
 }
 
-BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CFacturaView, CFormViewOrganizationExample17)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CFacturaView::OnEnKillfocusEnumero)
 	ON_NOTIFY(NM_RCLICK, IDC_LCONCEPTO, &CFacturaView::OnNMRClickLconcepto)
 	ON_BN_CLICKED(IDC_BMAS, &CFacturaView::OnBnClickedBmas)
@@ -82,6 +82,7 @@ BEGIN_MESSAGE_MAP(CFacturaView, CConectorFormView)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
 	ON_MESSAGE(WM_CHANGEFACTURAS, OnChangeFacturas)
 	ON_CBN_SELCHANGE(IDC_CCONTRATO, &CFacturaView::OnCbnSelchangeCcontrato)
+	ON_CBN_KILLFOCUS(IDC_CCONTRATO, &CFacturaView::OnCbnKillfocusCcontrato)
 END_MESSAGE_MAP()
 
 
@@ -90,13 +91,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CFacturaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CFacturaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -104,7 +105,7 @@ void CFacturaView::Dump(CDumpContext& dc) const
 // CFacturaView message handlers
 void CFacturaView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltro.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Facturación");
@@ -134,11 +135,11 @@ void CFacturaView::OnInitialUpdate()
 LRESULT CFacturaView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 
 	m_CBContrato.ResetContent(false);
-	// m_CBContrato.AddString("Oficina central");
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	contratos["consorcio"]= "contratos.consorcio";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	return 0;
@@ -152,7 +153,9 @@ void CFacturaView::OnEnKillfocusEnumero()
 	m_szCurrentNumero=temp;
 	Clean();
 	CQuery query("factura");
+	CString szQuery;
 
+	query["id"]= "factura.id";
 	query["fecha"]="factura.fecha";
 	query["contrato"]="factura.contrato";
 	query["subtotal"]="factura.subtotal";
@@ -166,14 +169,22 @@ void CFacturaView::OnEnKillfocusEnumero()
 	query["cliente"]="factura.cliente";
 	query["nit"]="factura.nit";
 
-	m_pConector->Query(query.GetSelect("factura.id='" + temp + "'", "LEFT JOIN cuenta ON (cuenta.idfactura=factura.id)"), query_factura, this);
+	if(EsConsorcio()) {
+		szQuery.Format("factura.numero='%s' AND factura.contrato", temp, m_CBContrato.SelectedData);
+		szQuery= query.GetSelect(szQuery, "LEFT JOIN cuenta ON (cuenta.idfactura=factura.id)");
+		szQuery.Replace("factura", "factura_consorcio");
+		szQuery.Replace("cuenta.idfactura_consorcio", "cuenta.idfacturaconsorcio");
+	} else {
+		szQuery= query.GetSelect("factura.id='" + temp + "'", "LEFT JOIN cuenta ON (cuenta.idfactura=factura.id)");
+	}
+	m_pConector->Query(szQuery, query_factura, this);
 }
 
 void CFacturaView::Clean() {
 
 	m_szCurrentID="";
+	m_dwContrato=0;
 	m_CBIVA.Text="16%";
-	m_CBContrato.Text="";
 	m_ERenteIVA.Number="";
 	m_EReteICA.Number="";
 	m_ERetencion.Number="";
@@ -191,6 +202,19 @@ void CFacturaView::Clean() {
 	m_bEliminado=false;
 }
 
+bool CFacturaView::EsConsorcio(DWORD_PTR valor/*=-1*/) {
+
+	if(valor==-1) {
+		if(m_CBContrato.SelectedIndex==-1)
+			return false;
+		valor= m_CBContrato.SelectedData;
+	}
+	for(int i=0; i<m_uaConsorcios.GetCount(); i++)
+		if(m_uaConsorcios[i]==valor)
+			return true;
+	return false;
+}
+
 LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 	
 	CMySQLMessage query(lParam);
@@ -203,11 +227,11 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			} else if(query.GetID()==query_factura) {
 
 				CString temp;
-				m_szCurrentID=m_szCurrentNumero;
+				m_szCurrentID=query["id"];
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
 				m_ENIT.Text= query["nit"];
 				m_ECliente.Text= query["cliente"];
-				m_CBContrato.SelectedData= atoi(query["contrato"]);
+				m_CBContrato.SelectedData= m_dwContrato= atoi(query["contrato"]);
 
 				if(!m_ENIT.Text.IsEmpty() && !m_ECliente.Text.IsEmpty())
 					m_pConector->KillQuery(query_cliente, this);
@@ -228,7 +252,7 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_LCConcepto.Mensaje="Cargando conceptos";
 
-				CQuery items("facturaitems");
+				CQuery items(EsConsorcio() ? "factura_consorcio_items" : "facturaitems");
 
 				items+="id";
 				items+="concepto";
@@ -244,6 +268,8 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 			} else if(query.GetID()==query_contratos) {
 				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
+				if(query["consorcio"]=="1") 
+					m_uaConsorcios.Add(atoi(query["id"]));
 			} else if(query.GetID()==query_cliente) {
 
 				m_ECliente.Text= query["nombre"];
@@ -308,7 +334,9 @@ void CFacturaView::OnBnClickedBmenos()
 		}
 
 		CString temp;
-		temp.Format("DELETE FROM facturaitems WHERE id='%d'", m_LCConcepto.GetItemData(m_LCConcepto.SelectedIndex));
+		if(EsConsorcio())
+			temp.Format("DELETE FROM factura_consorcio_items WHERE id='%d'", m_LCConcepto.GetItemData(m_LCConcepto.SelectedIndex));
+		else temp.Format("DELETE FROM facturaitems WHERE id='%d'", m_LCConcepto.GetItemData(m_LCConcepto.SelectedIndex));
 		m_pConector->Query(temp);
 		m_pConector->Query(InsertModification(m_szCurrentID));
 		m_bEliminado=true;
@@ -330,7 +358,8 @@ void CFacturaView::OnBnClickedCancel()
 	Clean();
 	m_szCurrentNumero="";
 	m_ENumero.Text="";
-	m_ENumero.SetFocus();
+	m_CBContrato.Text="";
+	m_CBContrato.SetFocus();
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM factura", query_numero, this);
 }
@@ -340,6 +369,7 @@ void CFacturaView::OnBnClickedOk()
 	CQuery query("factura");
 	CMyTime tiempo;
 	CString temp;
+	CString numero;
 	bool nueva= m_szCurrentID.IsEmpty();
 	
 	if(m_CBContrato.SelectedIndex==-1) {
@@ -356,6 +386,9 @@ void CFacturaView::OnBnClickedOk()
 		SetError("Por favor ingrese un cliente", &m_ECliente, 2);
 		return;
 	}
+
+	if(EsConsorcio())
+		query.SetTabla("factura_consorcio");
 
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]= tiempo.GetFormatoMysql();
@@ -374,6 +407,13 @@ void CFacturaView::OnBnClickedOk()
 	if(m_szCurrentID.IsEmpty()) {
 		
 		CStringArray valores;
+		if(EsConsorcio()) {
+
+			temp.Format("SELECT IFNULL(MAX(numero)+1,1) FROM factura_consorcio WHERE contrato='%d'", m_CBContrato.SelectedData);
+			if(m_pConector->Find(temp, this, &valores)<1)
+				return ;
+			query["numero"]=numero= valores[0];
+		}
 		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
 			return ;
 		m_szCurrentID=valores[0];
@@ -405,19 +445,27 @@ void CFacturaView::OnBnClickedOk()
 
 	if(nueva) {
 
-		cuenta["concepto"]= "Cobro factura " + m_szCurrentID;
 		cuenta["tipo"]= "1";
-		cuenta["idfactura"]= m_szCurrentID;
+		if(EsConsorcio()) {
+			cuenta["idfacturaconsorcio"]= m_szCurrentID;
+			cuenta["concepto"]= "Cobro factura " + numero;
+		} else {
+			cuenta["idfactura"]= m_szCurrentID;
+			cuenta["concepto"]= "Cobro factura " + m_szCurrentID;
+		}
 		m_pConector->Query(cuenta.GetInsert());
 	} else {
 
-		temp.Format("idfactura='%s'", m_szCurrentID);
+		if(EsConsorcio()) {
+			temp.Format("idfacturaconsorcio='%s'", m_szCurrentID);
+		} else temp.Format("idfactura='%s'", m_szCurrentID);
 		m_pConector->Query(cuenta.GetUpdate(temp));
 	}
 
 	for(int i=0; i<m_LCConcepto.GetItemCount(); i++) {
 		
-		CQuery items("facturaitems");
+		CQuery items(EsConsorcio() ? "factura_consorcio_items" : "facturaitems");
+
 		items["concepto"]=m_LCConcepto.GetItemText(i, 0);
 		items["valor"]=CEditFloat::GetNormal(m_LCConcepto.GetItemText(i, 1));
 		if(m_LCConcepto.GetItemData(i)) {
@@ -446,7 +494,8 @@ LRESULT CFacturaView::OnChangeFacturas(WPARAM wParam, LPARAM lParam) {
 void CFacturaView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	m_CBContrato.SelectedIndex=-1;
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CFacturaView::OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *pResult) {
@@ -492,8 +541,13 @@ void CFacturaView::OnBnClickedBfiltro()
 	CString temp;
 	temp.Format("factura.contrato='%d'", m_CBContrato.SelectedData);
 
-	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect(temp, "LEFT JOIN contratos ON (contratos.id=factura.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) \
-					LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), "Nombre " + m_CBContrato.Text);
+	CString szQuery= query.GetSelect(temp, "LEFT JOIN contratos ON (contratos.id=factura.contrato) LEFT JOIN shared ON (shared.id=contratos.unidad) \
+										   LEFT JOIN entidades ON (entidades.id=contratos.cliente) ");
+	if(EsConsorcio())
+		szQuery.Replace("factura", "factura_consorcio");
+	// szQuery.Replace("cuenta.idfactura_consorcio", "cuenta.idfacturaconsorcio");
+
+	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, szQuery, "Nombre " + m_CBContrato.Text);
 
 	if(dlg) {
 		m_szCurrentNumero="";
@@ -523,10 +577,31 @@ void CFacturaView::OnEnChangeEretencion()
 	m_ETotal.Number= subtotal+adelantos;
 }
 
+CString CFacturaView::GetFile() {
+
+	if(EsConsorcio()) {
+		CString temp;
+		temp.Format("impresion\\factura%d.html", m_CBContrato.SelectedData);
+		temp= CApplicacion::GetAppPath(temp);
+		CFile file;
+		if(!file.Open(temp, CFile::modeRead)) {
+			if(MessageBox("No se puede tener acceso al archivo '" + temp + "',\ncompruebe que el archivo exista o no este siendo usado por otro proceso.\n¿Desea usar el archivo de factura por defecto?", NULL, MB_ICONQUESTION | MB_YESNOCANCEL)!=IDYES) {
+				return "";
+			}
+			return CApplicacion::GetAppPath("impresion\\factura.html");
+		}
+		file.Close();
+		return temp;
+	}
+	return CApplicacion::GetAppPath("impresion\\factura.html");
+}
+
 void CFacturaView::OnFilePrint() {
 
 	OnPrepareToPrint();
-	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\factura.html"), m_pUsuario3->GetNombreCompleto());
+	CString temp=GetFile();
+	if(!temp.IsEmpty())
+		m_pHtmlPrint.OnPrint(this, temp, m_pUsuario3->GetNombreCompleto());
 }
 
 void CFacturaView::OnUpdateFilePrint(CCmdUI *pCmdUI) {
@@ -537,7 +612,9 @@ void CFacturaView::OnUpdateFilePrint(CCmdUI *pCmdUI) {
 void CFacturaView::OnFilePrintPreview() {
 
 	OnPrepareToPrint();
-	m_pHtmlPrint.OnPrintPreview(this, CApplicacion::GetAppPath("impresion\\factura.html"), m_pUsuario3->GetNombreCompleto());
+	CString temp=GetFile();
+	if(!temp.IsEmpty())
+		m_pHtmlPrint.OnPrintPreview(this, temp, m_pUsuario3->GetNombreCompleto());
 }
 
 void CFacturaView::OnPrepareToPrint() {
@@ -651,11 +728,35 @@ void CFacturaView::OnCbnSelchangeCcontrato()
 		return;
 
 	CString temp;
-	CQuery cliente("contratos"); 
+	CQuery cliente("contratos");
 
 	cliente["nit"]="entidades.nit";
 	cliente["nombre"]="entidades.nombre";
 
 	temp.Format("contratos.id='%d'",m_CBContrato.SelectedData);
 	m_pConector->Query(cliente.GetSelect(temp, "LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_cliente, this);	
+}
+
+void CFacturaView::OnCbnKillfocusCcontrato()
+{
+	if(m_CBContrato.SelectedIndex==-1)
+		return;
+	if(!m_szCurrentID.IsEmpty()) {
+		if(EsConsorcio()!=EsConsorcio(m_dwContrato)) { // cambiamos uno que es consorcio a uno que no lo es.
+			int index= m_CBContrato.SelectedIndex;
+			OnBnClickedCancel();
+			m_CBContrato.SelectedIndex=index;
+			m_ENumero.SetFocus();
+		} else {
+			return;
+		}
+	}
+	CString temp;
+
+	if(EsConsorcio()) {
+		temp.Format("SELECT IFNULL(MAX(numero)+1,1) FROM factura_consorcio WHERE contrato='%d'", m_CBContrato.SelectedData);
+		m_pConector->Query(temp, query_numero, this);
+	} else {
+		m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM factura", query_numero, this);
+	}
 }

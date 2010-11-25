@@ -2,10 +2,10 @@
 # include <conector/Conector.h>
 # include "../comun/ArchivosID.h"
 # include "resource.h"
-
+# include "../comun/comun.h"
 // Vista de formulario de CDocumentosView
 
-class CDocumentosView : public CConectorFormView
+class CDocumentosView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CDocumentosView)
 	CArchivosID	m_pArchivos;

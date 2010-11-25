@@ -2,9 +2,10 @@
 #include "afxcmn.h"
 #include "afxwin.h"
 # include "resource.h"
+# include "../comun/comun.h"
 // CFormUser form view
 
-class CFormUser : public CConectorFormView
+class CFormUser : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CFormUser)
 

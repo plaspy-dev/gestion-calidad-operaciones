@@ -1,12 +1,12 @@
 #pragma once
 #include "afxcmn.h"
 #include "afxwin.h"
-
+# include "../comun/comun.h"
 
 
 // CGruposView form view
 
-class CGruposView : public CConectorFormView
+class CGruposView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CGruposView)
 

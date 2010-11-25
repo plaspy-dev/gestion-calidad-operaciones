@@ -2,15 +2,15 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 
 
 // Vista de formulario de CPQRView
 
-class CPQRView : public CConectorFormView
+class CPQRView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CPQRView)
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CString		m_szCurrentID;
 	CString		m_szOldNumero;
 protected:

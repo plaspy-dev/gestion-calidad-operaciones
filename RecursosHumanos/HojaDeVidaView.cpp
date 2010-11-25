@@ -9,13 +9,14 @@
 # define TAMANO_DATECTRL	100
 // CHojaDeVidaView
 
-IMPLEMENT_DYNCREATE(CHojaDeVidaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CHojaDeVidaView, CFormViewOrganizationExample17)
 
 CHojaDeVidaView::CHojaDeVidaView()
-	: CConectorFormView(CHojaDeVidaView::IDD)
+	: CFormViewOrganizationExample17(CHojaDeVidaView::IDD)
 {
 	m_dwCurrentID=0;
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-221","3","08/30/2010");
 }
 
 CHojaDeVidaView::~CHojaDeVidaView()
@@ -26,7 +27,7 @@ CHojaDeVidaView::~CHojaDeVidaView()
 
 void CHojaDeVidaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
 	DDX_Control(pDX, IDC_EIDENTIFICACION, m_EIdentificacion);
@@ -62,7 +63,7 @@ void CHojaDeVidaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CHojaDeVidaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CHojaDeVidaView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_BN_CLICKED(IDC_BAGREGAR, &CHojaDeVidaView::OnBnClickedBagregar)
@@ -108,13 +109,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CHojaDeVidaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CHojaDeVidaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -124,7 +125,7 @@ void CHojaDeVidaView::Dump(CDumpContext& dc) const
 
 void CHojaDeVidaView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltrar.SetBitmap(::GetIconoFiltro());
 
@@ -178,7 +179,7 @@ void CHojaDeVidaView::OnDestroy()
 		delete info;
 	}
 	m_LCDocumentos.DeleteAllItems();
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CHojaDeVidaView::Clean() {
@@ -808,7 +809,7 @@ BOOL CHojaDeVidaView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

@@ -8,12 +8,12 @@
 
 // CNominaView
 
-IMPLEMENT_DYNCREATE(CNominaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CNominaView, CFormViewOrganizationExample17)
 
 CNominaView::CNominaView()
-	: CConectorFormView(CNominaView::IDD)
+	: CFormViewOrganizationExample17(CNominaView::IDD)
 {
-
+	SetParametros("RG-EB-MA-208","3","03/02/2010");
 }
 
 CNominaView::~CNominaView()
@@ -22,7 +22,7 @@ CNominaView::~CNominaView()
 
 void CNominaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_DDESDE, m_DTDesde);
 	DDX_Control(pDX, IDC_DHASTA, m_DTHasta);
 	DDX_Control(pDX, IDC_LNOMINA, m_LCNomina);
@@ -34,7 +34,7 @@ void CNominaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BVER, m_BVerTodas);
 }
 
-BEGIN_MESSAGE_MAP(CNominaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CNominaView, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDOK, &CNominaView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CNominaView::OnBnClickedCancel)
 	ON_NOTIFY(NM_KILLFOCUS, IDC_DDESDE, &CNominaView::OnNMKillfocusDdesde)
@@ -67,13 +67,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CNominaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CNominaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -83,7 +83,7 @@ void CNominaView::Dump(CDumpContext& dc) const
 
 void CNominaView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Nómina");
 
 	m_LCNomina.SetEdit(m_LCNomina.AddColumn("Nombre"));
@@ -421,7 +421,7 @@ void CNominaView::OnDestroy()
 	CMyTime tiempo;
 	m_DTDesde.GetTime(tiempo);
 	m_szOldTime=tiempo.GetFormatoMysql();
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CNominaView::OnFilePrint() {

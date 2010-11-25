@@ -9,10 +9,10 @@
 
 // CRecibosDeCajaView
 
-IMPLEMENT_DYNCREATE(CRecibosDeCajaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CRecibosDeCajaView, CFormViewOrganizationExample17)
 
 CRecibosDeCajaView::CRecibosDeCajaView()
-	: CConectorFormView(CRecibosDeCajaView::IDD)
+	: CFormViewOrganizationExample17(CRecibosDeCajaView::IDD)
 {
 	
 }
@@ -23,7 +23,7 @@ CRecibosDeCajaView::~CRecibosDeCajaView()
 
 void CRecibosDeCajaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_ERECIBIDO, m_ERecibido);
@@ -45,7 +45,7 @@ void CRecibosDeCajaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_ERETEICA, m_EReteICA);
 }
 
-BEGIN_MESSAGE_MAP(CRecibosDeCajaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CRecibosDeCajaView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_BN_CLICKED(IDOK, &CRecibosDeCajaView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CRecibosDeCajaView::OnBnClickedCancel)
@@ -84,13 +84,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CRecibosDeCajaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CRecibosDeCajaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -100,7 +100,7 @@ void CRecibosDeCajaView::Dump(CDumpContext& dc) const
 
 void CRecibosDeCajaView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Recibo de caja");
 
@@ -151,7 +151,7 @@ void CRecibosDeCajaView::OnDestroy()
 	m_DTFecha.GetTime(tiempo);
 	m_szOldTime= tiempo.Format("%y%m");
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CRecibosDeCajaView::OnBnClickedOk()

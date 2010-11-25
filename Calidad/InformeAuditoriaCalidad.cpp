@@ -8,12 +8,13 @@
 
 // CInformeAuditoriaCalidad
 
-IMPLEMENT_DYNCREATE(CInformeAuditoriaCalidad, CConectorFormView)
+IMPLEMENT_DYNCREATE(CInformeAuditoriaCalidad, CFormViewOrganizationExample17)
 
 CInformeAuditoriaCalidad::CInformeAuditoriaCalidad()
-	: CConectorFormView(CInformeAuditoriaCalidad::IDD)
+	: CFormViewOrganizationExample17(CInformeAuditoriaCalidad::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-008","4","02/07/2010");
 }
 
 CInformeAuditoriaCalidad::~CInformeAuditoriaCalidad()
@@ -24,7 +25,7 @@ CInformeAuditoriaCalidad::~CInformeAuditoriaCalidad()
 
 void CInformeAuditoriaCalidad::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
@@ -44,7 +45,7 @@ void CInformeAuditoriaCalidad::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_LNOCONFORMIDADES, m_LCNoConformidades);
 }
 
-BEGIN_MESSAGE_MAP(CInformeAuditoriaCalidad, CConectorFormView)
+BEGIN_MESSAGE_MAP(CInformeAuditoriaCalidad, CFormViewOrganizationExample17)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CInformeAuditoriaCalidad::OnEnKillfocusEnumero)
 	ON_NOTIFY(NM_RCLICK, IDC_LAUDITORES, &CInformeAuditoriaCalidad::OnNMRClickLauditores)
 	ON_BN_CLICKED(IDC_BMAS, &CInformeAuditoriaCalidad::OnBnClickedBmas)
@@ -80,13 +81,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CInformeAuditoriaCalidad::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CInformeAuditoriaCalidad::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -96,12 +97,12 @@ void CInformeAuditoriaCalidad::Dump(CDumpContext& dc) const
 void CInformeAuditoriaCalidad::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CInformeAuditoriaCalidad::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Informe de auditoria interna de calidad");
 
 	m_BIr.SetBitmap(::GetFlechaIr());
@@ -421,7 +422,7 @@ BOOL CInformeAuditoriaCalidad::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

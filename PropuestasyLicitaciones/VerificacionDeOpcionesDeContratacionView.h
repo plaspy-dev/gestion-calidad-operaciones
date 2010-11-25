@@ -7,13 +7,13 @@
 
 // CVerificacionDeOpcionesDeContratacionView form view
 
-class CVerificacionDeOpcionesDeContratacionView : public CConectorFormView
+class CVerificacionDeOpcionesDeContratacionView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CVerificacionDeOpcionesDeContratacionView)
 
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	enum {
 		query_numero=1,
 		query_verificacion,

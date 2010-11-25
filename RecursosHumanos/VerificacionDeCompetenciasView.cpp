@@ -9,12 +9,13 @@
 # define TAMANO_DATECTRL	100
 // CVerificacionDeCompetenciasView
 
-IMPLEMENT_DYNCREATE(CVerificacionDeCompetenciasView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CVerificacionDeCompetenciasView, CFormViewOrganizationExample17)
 
 CVerificacionDeCompetenciasView::CVerificacionDeCompetenciasView()
-	: CConectorFormView(CVerificacionDeCompetenciasView::IDD)
+	: CFormViewOrganizationExample17(CVerificacionDeCompetenciasView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-202","6","08/20/2010");
 }
 
 CVerificacionDeCompetenciasView::~CVerificacionDeCompetenciasView()
@@ -25,7 +26,7 @@ CVerificacionDeCompetenciasView::~CVerificacionDeCompetenciasView()
 
 void CVerificacionDeCompetenciasView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
 	DDX_Control(pDX, IDC_ECARGO, m_ECargo);
@@ -44,7 +45,7 @@ void CVerificacionDeCompetenciasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMENOSDOCUMENTOS, m_BMenosDocumentos);
 }
 
-BEGIN_MESSAGE_MAP(CVerificacionDeCompetenciasView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CVerificacionDeCompetenciasView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CVerificacionDeCompetenciasView::OnEnKillfocusEnumero)
 	ON_BN_CLICKED(IDOK, &CVerificacionDeCompetenciasView::OnBnClickedOk)
@@ -83,13 +84,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CVerificacionDeCompetenciasView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CVerificacionDeCompetenciasView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -99,10 +100,10 @@ void CVerificacionDeCompetenciasView::Dump(CDumpContext& dc) const
 
 void CVerificacionDeCompetenciasView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_BFiltro.SetBitmap(::GetIconoFiltro());
-	GetDocument()->SetTitle("Verificación de competencias");
+	GetDocument()->SetTitle("Selección por competencias");
 
 	m_EActividades.InitMultiline();
 	m_EObservaciones.InitMultiline();
@@ -172,7 +173,7 @@ void CVerificacionDeCompetenciasView::OnDestroy()
 		delete info;
 	}
 	m_LCDocumentos.DeleteAllItems();
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CVerificacionDeCompetenciasView::Clean() {
@@ -530,7 +531,7 @@ BOOL CVerificacionDeCompetenciasView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

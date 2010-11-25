@@ -12,12 +12,13 @@
 
 // CFichaTecnicaView
 
-IMPLEMENT_DYNCREATE(CFichaTecnicaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CFichaTecnicaView, CFormViewOrganizationExample17)
 
 CFichaTecnicaView::CFichaTecnicaView()
-	: CConectorFormView(CFichaTecnicaView::IDD)
+	: CFormViewOrganizationExample17(CFichaTecnicaView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-214","3","03/03/2010");
 }
 
 CFichaTecnicaView::~CFichaTecnicaView()
@@ -28,7 +29,7 @@ CFichaTecnicaView::~CFichaTecnicaView()
 
 void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ECONTRATO, m_ENumero);
 	DDX_Control(pDX, IDC_EOBJETO, m_EObjeto);
 	DDX_Control(pDX, IDC_CUNIDAD, m_CBUnidad);
@@ -70,9 +71,10 @@ void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EFACTIBILIDAD, m_EFactibilidad);
 	DDX_Control(pDX, IDC_BFILTRARFACTIBILIADA, m_BFiltrarFactibilidad);
 	DDX_Control(pDX, IDC_ECENTRODECOSTO, m_ECentroDeCosto);
+	DDX_Control(pDX, IDC_CCONSORCIO, m_BConsorcio);
 }
 
-BEGIN_MESSAGE_MAP(CFichaTecnicaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CFichaTecnicaView, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDOK, &CFichaTecnicaView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CFichaTecnicaView::OnBnClickedCancel)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
@@ -128,13 +130,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CFichaTecnicaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CFichaTecnicaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -143,7 +145,7 @@ void CFichaTecnicaView::Dump(CDumpContext& dc) const
 // CFichaTecnicaView message handlers
 void CFichaTecnicaView::OnInitialUpdate() {
 
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Ficha técnica contratos");
 	m_BFiltrarFactibilidad.SetBitmap(::GetIconoFiltro());
 
@@ -259,6 +261,7 @@ void CFichaTecnicaView::OnBnClickedOk()
 	contrato["director"]= m_EDirectorProyecto.Text;
 	contrato["factibilidad"]= m_EFactibilidad.Text;
 	contrato["centrodecosto"]= m_ECentroDeCosto.Text;
+	contrato["consorcio"]= m_BConsorcio.GetCheck() ? "1" : "";
 	
 	if(m_szID.IsEmpty()) { // nuevo
 		CStringArray valores;
@@ -461,6 +464,7 @@ void CFichaTecnicaView::Clean() {
 	m_EAno.Text="";
 	m_EFactibilidad.Text="";
 	m_ECentroDeCosto.Text="";
+	m_BConsorcio.SetCheck(0);
 
 	// tiempos
 	m_DTActaInicio.SetTime(tiempo);
@@ -510,6 +514,7 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ENumeroContrato.Text=query["numero"];
 				m_EFactibilidad.Text=query["factibilidad"];
 				m_ECentroDeCosto.Text=query["centrodecosto"];
+				m_BConsorcio.SetCheck(atoi(query["consorcio"]));
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				if(m_EObjeto.Text.IsEmpty())
@@ -715,7 +720,7 @@ void CFichaTecnicaView::OnDestroy()
 		delete info;
 	}
 	m_LCDocumentos.DeleteAllItems();
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CFichaTecnicaView::OnEnKillfocusEcontrato()
@@ -739,6 +744,8 @@ void CFichaTecnicaView::OnEnKillfocusEcontrato()
 	query+="numero";
 	query+="factibilidad";
 	query+="centrodecosto";
+	query+="consorcio";
+
 	m_pConector->Query(query.GetSelect("id='" + m_szNumero + "'"), query_contrato, this);
 }
 
@@ -1085,7 +1092,7 @@ BOOL CFichaTecnicaView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

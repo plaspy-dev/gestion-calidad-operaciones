@@ -7,12 +7,12 @@
 
 // Vista de formulario de CPrestacionDeServiciosView
 
-class CPrestacionDeServiciosView : public CConectorFormView
+class CPrestacionDeServiciosView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CPrestacionDeServiciosView)
 	CString		m_szOldTime;
 	CString		m_szCurrentID;
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	enum {
 		query_nomina=1,
 		query_empleados,

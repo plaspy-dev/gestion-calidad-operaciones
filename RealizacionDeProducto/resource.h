@@ -90,7 +90,6 @@
 #define IDC_ENOMBRE                     4010
 #define IDC_BMENOSPRESUPUESTO           4011
 #define IDC_BMASAUTORIDAD               4012
-#define IDC_BUTTON8                     4013
 #define IDC_BMENOSAUTORIDAD             4013
 #define IDC_ERIESGOS                    4019
 #define IDC_ECONTRATANTE                4023
@@ -106,6 +105,8 @@
 #define IDC_LHITOS                      4033
 #define IDC_LPRESUPUESTO                4035
 #define IDC_LAUTORIDAD                  4036
+#define IDC_CHECK1                      4037
+#define IDC_CCONSORCIO                  4037
 
 // Next default values for new objects
 // 
@@ -113,7 +114,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        4004
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         4037
+#define _APS_NEXT_CONTROL_VALUE         4038
 #define _APS_NEXT_SYMED_VALUE           4010
 #endif
 #endif

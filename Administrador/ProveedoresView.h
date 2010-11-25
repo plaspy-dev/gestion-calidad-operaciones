@@ -1,11 +1,11 @@
 #pragma once
 #include "afxwin.h"
-
+# include "../comun/comun.h"
 
 
 // CProveedoresView form view
 
-class CProveedoresView : public CConectorFormView
+class CProveedoresView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CProveedoresView)
 	DWORD_PTR m_dwCurrentID;

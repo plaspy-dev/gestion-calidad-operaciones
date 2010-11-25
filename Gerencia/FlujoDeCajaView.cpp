@@ -8,10 +8,10 @@
 
 // CFlujoDeCajaView
 
-IMPLEMENT_DYNCREATE(CFlujoDeCajaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CFlujoDeCajaView, CFormViewOrganizationExample17)
 
 CFlujoDeCajaView::CFlujoDeCajaView()
-	: CConectorFormView(CFlujoDeCajaView::IDD)
+	: CFormViewOrganizationExample17(CFlujoDeCajaView::IDD)
 {
 	m_nCurrentPos=0;
 	m_nTotalIngresos=-1;
@@ -29,14 +29,14 @@ CFlujoDeCajaView::~CFlujoDeCajaView()
 
 void CFlujoDeCajaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_DDESDE, m_DTDesde);
 	DDX_Control(pDX, IDC_DHASTA, m_DTHasta);
 	DDX_Control(pDX, IDC_BGENERAR, m_BGenerar);
 	DDX_Control(pDX, IDC_LRESULTADO, m_LCResultados);
 }
 
-BEGIN_MESSAGE_MAP(CFlujoDeCajaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CFlujoDeCajaView, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDC_BGENERAR, &CFlujoDeCajaView::OnBnClickedButton1)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_COMMAND(ID_FILE_SAVE_AS, OnFileSave)
@@ -61,13 +61,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CFlujoDeCajaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CFlujoDeCajaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -78,7 +78,7 @@ void CFlujoDeCajaView::Dump(CDumpContext& dc) const
 void CFlujoDeCajaView::OnInitialUpdate()
 {
 	AddAnchor(IDC_LRESULTADO, TOP_LEFT, BOTTOM_RIGHT);
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Flujo de caja");
 	
 	CMyTime tiempo(true);

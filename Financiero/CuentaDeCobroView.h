@@ -1,11 +1,11 @@
 #pragma once
 #include "afxwin.h"
 # include "../comun/MultilineList.h"
-
+# include "../comun/comun.h"
 
 // CCuentaDeCobroView form view
 
-class CCuentaDeCobroView : public CConectorFormView
+class CCuentaDeCobroView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CCuentaDeCobroView)
 

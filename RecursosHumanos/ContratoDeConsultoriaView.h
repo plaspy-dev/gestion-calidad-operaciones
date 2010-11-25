@@ -6,11 +6,11 @@
 # include "../comun/MultilineList.h"
 // CContratoDeConsultoriaView form view
 
-class CContratoDeConsultoriaView : public CConectorFormView
+class CContratoDeConsultoriaView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CContratoDeConsultoriaView)
 	CString		m_szOldNumero;
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CString		m_szCurrentID;
 	CArchivosID	m_pArchivos;
 	CMiscelaneosEx	m_pClausulas;

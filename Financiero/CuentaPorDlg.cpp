@@ -13,7 +13,7 @@ IMPLEMENT_DYNAMIC(CCuentaPorDlg, CDialog)
 CCuentaPorDlg::CCuentaPorDlg(CConector *conector, CUsuario3 *usuario, CWnd* pParent, bool cobrar/*=true*/,const CString &id/*=""*/)
 	: CDialog(CCuentaPorDlg::IDD, pParent)
 {
-	m_pParent= (CConectorFormView *)pParent;
+	m_pParent= (CFormViewOrganizationExample17 *)pParent;
 	m_pConector=conector;
 	m_szID= id;
 	m_bCobrar=cobrar;
@@ -46,6 +46,7 @@ void CCuentaPorDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_LPAGOS, m_LCPagos);
 	DDX_Control(pDX, IDC_BMAS, m_BMas);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
+	DDX_Control(pDX, IDC_CAFECTACION, m_CBAfectacion);
 }
 
 
@@ -65,6 +66,8 @@ BEGIN_MESSAGE_MAP(CCuentaPorDlg, CDialog)
 	ON_COMMAND(5001, &CCuentaPorDlg::OnBnClickedBmenos)
 	ON_COMMAND(5002, &CCuentaPorDlg::OnImprimir)
 	ON_UPDATE_COMMAND_UI(5002, &CCuentaPorDlg::UpdateImprimir)
+	ON_CBN_SELCHANGE(IDC_CAFECTACION, &CCuentaPorDlg::OnCbnSelchangeCafectacion)
+	ON_CBN_SELCHANGE(IDC_CCONTRATO, &CCuentaPorDlg::OnCbnSelchangeCcontrato)
 END_MESSAGE_MAP()
 
 // CCuentaPorDlg message handlers
@@ -84,13 +87,14 @@ BOOL CCuentaPorDlg::OnInitDialog()
 	m_ESaldo.SetReadOnly(true);
 
 	if(m_bCobrar) {
+		m_CBAfectacion.EnableWindow(false);
 		SetWindowText("Cuenta por cobrar");
 	} else {
 		SetWindowText("Cuenta por pagar");
 	}
 
-	m_CBContrato.AddString("Oficina central");
-	m_pConector->Query("SELECT contratos.id AS id,CONCAT(LPAD(contratos.id,3,'0'), '-', shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
+	m_CBContrato.SetItemData(m_CBContrato.AddString("Oficina central"), ( DWORD_PTR )m_pContratos.Add("Oficina central", 0));
+	m_pConector->Query("SELECT contratos.factibilidad AS factibilidad, contratos.id AS id,CONCAT(LPAD(contratos.id,3,'0'), '-', shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
 					   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 					   LEFT JOIN entidades ON (entidades.id=contratos.cliente) ORDER BY contratos.id", query_contratos, this);
 
@@ -120,6 +124,7 @@ BOOL CCuentaPorDlg::OnInitDialog()
 		query+="fecha";
 		query+="amortizacion";
 		query+="vencimiento";
+		query+="afectacion";
 
 		m_pConector->Query(query.GetSelect("id='" + m_szID + "'" ), query_cuenta, this);
 
@@ -146,12 +151,20 @@ void CCuentaPorDlg::OnBnClickedOk()
 	CQuery query("cuenta");
 	CString temp;
 
-	if(m_CBContrato.SelectedIndex!=-1)
-		temp.Format("%d", m_CBContrato.SelectedData);
-	else if(!m_CBContrato.Text.IsEmpty()) {
+	if(m_CBContrato.SelectedIndex!=-1) {
+
+		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+		temp.Format("%d", info->GetData());
+	} else if(!m_CBContrato.Text.IsEmpty()) {
 		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "cuentasdlg");
 		return;
 	}
+	if(m_CBAfectacion.IsWindowEnabled() && m_CBAfectacion.SelectedIndex==-1) {
+
+		SetErrorEx(&m_CBAfectacion, "Por favor seleccione una afectación", 2, "cuentasdlg");
+		return;
+	}
+
 	query["contrato"]= temp;
 	query["concepto"]= m_EConcepto.Text;
 	if(m_EConcepto.Text.IsEmpty()) {
@@ -174,6 +187,7 @@ void CCuentaPorDlg::OnBnClickedOk()
 	query["reteiva"]=m_EReteIVA.GetCleanNumero();
 	query["reteica"]=m_EReteICA.GetCleanNumero();
 	query["retefuente"]=m_ERetencion.GetCleanNumero();
+	query["afectacion"]= m_CBAfectacion.IsWindowEnabled() ? GetLeftString(m_CBAfectacion.Text," ") : "";
 
 	CMyTime tiempo;
 	m_DTFecha.GetTime(tiempo);
@@ -196,13 +210,15 @@ void CCuentaPorDlg::OnBnClickedOk()
 
 	for(int i=0; i<m_LCPagos.GetItemCount(); i++) {
 		CQuery cheques("cheque");
+		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+
 		if(m_LCPagos.GetItemData(i)==0) {
 			cheques["cuentaporpagar"]= m_szID;
-			temp.Format("%d", m_CBContrato.SelectedData);
+			temp.Format("%d", info->GetData());
 			cheques["contrato"]= temp;
-		} else if(m_CBContrato.SelectedData!=m_dwContrato) {
+		} else if(info->GetData()!=m_dwContrato) {
 
-			temp.Format("%d", m_CBContrato.SelectedData);
+			temp.Format("%d", info->GetData());
 			cheques["contrato"]= temp;
 		}
 
@@ -264,10 +280,18 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 	switch(wParam) {
 		case QUERY_RESULT:
 			if(query.GetID()==query_contratos) {
-				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), ( DWORD_PTR )m_pContratos.Add(query["codigo"], atoi(query["id"]), query["factibilidad"]));
 			} else if(query.GetID()==query_cuenta) {
 
-				m_CBContrato.SelectedData= m_dwContrato= atoi(query["contrato"]);
+				m_dwContrato= atoi(query["contrato"]);
+				for(int i=0; i<m_CBContrato.GetCount(); i++) {
+					CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.GetItemData(i);
+					if(info->GetData()==m_dwContrato) {
+						m_CBContrato.SelectedIndex= i;
+						break;
+					}
+				}
+				m_CBAfectacion.Text= query["afectacion"];
 				m_EConcepto.Text= query["concepto"];
 				m_EBeneficiario.Text = query["beneficiario"];
 				m_ENumero.Text= query["factura"];
@@ -306,11 +330,27 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 					m_LCPagos.SetItemText(pos, 4, CEditFloat::GetFormatNumber(query["debito"]));
 				else m_LCPagos.SetItemText(pos, 4, CEditFloat::GetFormatNumber(query["credito"]));
 				m_LCPagos.SetItemText(pos, 5, query["codigoPUC"]);
+			} else if(query.GetID()==query_factibilidad) {
+				m_CBAfectacion.AddString( query["codigo"] + "." + query["numero"]+ " " + query["item"]);
 			}
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_cheques) {
 				m_LCPagos.AutoSizeColumns();
+			} else if(query.GetID()==query_factibilidad) {
+				
+				CString temp= m_CBAfectacion.Text;
+				CString label;
+
+				for(int i=0; i<m_CBAfectacion.GetCount(); i++) {
+				
+					m_CBAfectacion.GetLBText(i, label);
+					label= GetLeftString(label, " ");
+					if(label==temp) {
+						m_CBAfectacion.SelectedIndex= i;
+						break;
+					}
+				}
 			}
 			break;
 	}
@@ -536,5 +576,45 @@ void CCuentaPorDlg::OnImprimir() {
 		if(MessageBox("Por favor inserte la copia del comprobante de egreso en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
 			return;
 		m_pHtmlPrint.OnPrintDirect(this, CApplicacion::GetAppPath("impresion\\egreso.html"));
+	}
+}
+
+void CCuentaPorDlg::OnCbnSelchangeCafectacion()
+{
+	
+}
+
+void CCuentaPorDlg::OnCbnSelchangeCcontrato()
+{
+	if(m_CBContrato.SelectedIndex==-1)
+		return;
+	if(!m_bCobrar) {
+
+		m_pConector->KillQuery(query_factibilidad, this);
+
+		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+		m_CBAfectacion.EnableWindow(!info->GetExtra().IsEmpty());
+
+		if(info->GetExtra().IsEmpty()) 
+			return;
+
+		m_CBAfectacion.ResetContent(false);
+
+		CQuery varios("costosprevios_factibilidad");
+
+		varios+="codigo";
+		varios+="numero";
+		varios+="item";
+
+		m_pConector->Query(varios.GetSelect("factibilidad='" + info->GetExtra() + "'"), query_factibilidad, this);
+
+		CQuery personal("recursos_humanos_factibilidad");
+		personal+="codigo";
+		personal+="numero";
+		personal["item"]="nombre";
+		m_pConector->Query(personal.GetSelect("factibilidad='" + info->GetExtra() + "'"), query_factibilidad, this);
+
+		varios.SetTabla("costos_varios_factibilidad");
+		m_pConector->Query(varios.GetSelect("factibilidad='" + info->GetExtra() + "'"), query_factibilidad, this);
 	}
 }

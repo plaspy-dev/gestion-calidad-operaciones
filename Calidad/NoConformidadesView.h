@@ -2,10 +2,10 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 // CNoConformidadesView form view
 
-class CNoConformidadesView : public CConectorFormView
+class CNoConformidadesView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CNoConformidadesView)
 	CTreeListCtrl	m_TLResultados;

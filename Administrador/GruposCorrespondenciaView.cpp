@@ -8,12 +8,12 @@
 
 // CGruposCorrespondenciaView
 
-IMPLEMENT_DYNCREATE(CGruposCorrespondenciaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CGruposCorrespondenciaView, CFormViewOrganizationExample17)
 
 IMPLEMENT_DYNCREATE(CGruposActasView, CGruposCorrespondenciaView)
 
 CGruposCorrespondenciaView::CGruposCorrespondenciaView()
-	: CConectorFormView(CGruposCorrespondenciaView::IDD)
+	: CFormViewOrganizationExample17(CGruposCorrespondenciaView::IDD)
 {
 	m_szTabla= "grupo_correspondencia";
 	m_szTitulo= "Grupos Correspondencia";
@@ -27,7 +27,7 @@ CGruposCorrespondenciaView::~CGruposCorrespondenciaView()
 
 void CGruposCorrespondenciaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_LCONTRATO, m_LCContrato);
 	DDX_Control(pDX, IDC_LELEMENTOS, m_LCGrupos);
 	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
@@ -36,7 +36,7 @@ void CGruposCorrespondenciaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BCANCELAR, m_BCancelar);
 }
 
-BEGIN_MESSAGE_MAP(CGruposCorrespondenciaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CGruposCorrespondenciaView, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDC_BACEPTAR, &CGruposCorrespondenciaView::OnBnClickedBaceptar)
 	ON_BN_CLICKED(IDC_BCANCELAR, &CGruposCorrespondenciaView::OnBnClickedBcancelar)
 	ON_NOTIFY(NM_DBLCLK, IDC_LELEMENTOS, &CGruposCorrespondenciaView::OnNMDblclkLelementos)
@@ -57,13 +57,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CGruposCorrespondenciaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CGruposCorrespondenciaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -82,7 +82,7 @@ void CGruposCorrespondenciaView::OnInitialUpdate()
 	AddAnchor(IDC_BCANCELAR, BOTTOM_RIGHT);
 	AddAnchor(IDC_BACEPTAR, BOTTOM_RIGHT);
 
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 
 	GetDocument()->SetTitle(m_szTitulo);
 	

@@ -8,12 +8,13 @@
 
 // CRelacionDePropuestasView
 
-IMPLEMENT_DYNCREATE(CRelacionDePropuestasView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CRelacionDePropuestasView, CFormViewOrganizationExample17)
 
 CRelacionDePropuestasView::CRelacionDePropuestasView()
-	: CConectorFormView(CRelacionDePropuestasView::IDD)
+	: CFormViewOrganizationExample17(CRelacionDePropuestasView::IDD)
 {
 	m_dwCurrentID=0;
+	SetParametros("RG-EB-MP-100","2","03/03/2010");
 }
 
 CRelacionDePropuestasView::~CRelacionDePropuestasView()
@@ -22,7 +23,7 @@ CRelacionDePropuestasView::~CRelacionDePropuestasView()
 
 void CRelacionDePropuestasView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_DPUBLICACION, m_DTPublicacion);
 	DDX_Control(pDX, IDC_ELUGAR, m_ELugar);
@@ -49,7 +50,7 @@ void CRelacionDePropuestasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_DLISTACORTA, m_DTListaCorta);
 }
 
-BEGIN_MESSAGE_MAP(CRelacionDePropuestasView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CRelacionDePropuestasView, CFormViewOrganizationExample17)
 	ON_NOTIFY(NM_KILLFOCUS, IDC_DFECHA, &CRelacionDePropuestasView::OnNMKillfocusDfecha)
 	ON_BN_CLICKED(IDC_BAGREGAR, &CRelacionDePropuestasView::OnBnClickedBagregar)
 	ON_BN_CLICKED(IDC_BCANCELAR, &CRelacionDePropuestasView::OnBnClickedBcancelar)
@@ -68,20 +69,20 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CRelacionDePropuestasView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CRelacionDePropuestasView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
 
 void CRelacionDePropuestasView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Relación de propuestas");
 
 	m_EObservaciones.InitMultiline();
@@ -288,7 +289,7 @@ void CRelacionDePropuestasView::OnDestroy()
 	m_DTFecha.GetTime(tiempo);
 	tiempo.SetDate(tiempo.GetYear(), tiempo.GetMonth(), 1);
 	m_szCurrentNumero= tiempo.GetFormatoMysql();
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CRelacionDePropuestasView::Clean() {

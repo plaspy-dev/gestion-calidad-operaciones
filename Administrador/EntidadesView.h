@@ -1,12 +1,12 @@
 #pragma once
 #include "afxcmn.h"
 #include "afxwin.h"
-
+# include "../comun/comun.h"
 
 
 // CEntidadesView form view
 
-class CEntidadesView : public CConectorFormView
+class CEntidadesView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CEntidadesView)
 	DWORD m_dwCurrentID;

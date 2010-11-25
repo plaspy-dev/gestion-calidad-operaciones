@@ -1,8 +1,9 @@
 #pragma once
+# include "../comun/comun.h"
 
 // CCuentasPorView form view
 
-class CCuentasPorView : public CConectorFormView
+class CCuentasPorView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CCuentasPorView)
 	DWORD_PTR m_dwSelectedItem;

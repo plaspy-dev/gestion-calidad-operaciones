@@ -8,12 +8,13 @@
 
 // CPerfilDeCargoView
 
-IMPLEMENT_DYNCREATE(CPerfilDeCargoView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CPerfilDeCargoView, CFormViewOrganizationExample17)
 
 CPerfilDeCargoView::CPerfilDeCargoView()
-	: CConectorFormView(CPerfilDeCargoView::IDD)
+	: CFormViewOrganizationExample17(CPerfilDeCargoView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-201","5","08/20/2010");
 }
 
 CPerfilDeCargoView::~CPerfilDeCargoView()
@@ -24,7 +25,7 @@ CPerfilDeCargoView::~CPerfilDeCargoView()
 
 void CPerfilDeCargoView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_ECARGO, m_ECargo);
@@ -54,7 +55,7 @@ void CPerfilDeCargoView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CDISPONIBILIDAD, m_CBDisponibilidad);
 }
 
-BEGIN_MESSAGE_MAP(CPerfilDeCargoView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CPerfilDeCargoView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CPerfilDeCargoView::OnEnKillfocusEnumero)
 	ON_BN_CLICKED(IDOK, &CPerfilDeCargoView::OnBnClickedOk)
@@ -88,13 +89,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CPerfilDeCargoView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CPerfilDeCargoView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -104,7 +105,7 @@ void CPerfilDeCargoView::Dump(CDumpContext& dc) const
 
 void CPerfilDeCargoView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BFiltro.SetBitmap(::GetIconoFiltro());
 
 	GetDocument()->SetTitle("Perfil de cargo");
@@ -155,7 +156,7 @@ LRESULT CPerfilDeCargoView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 void CPerfilDeCargoView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CPerfilDeCargoView::Clean() {
@@ -517,7 +518,7 @@ BOOL CPerfilDeCargoView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

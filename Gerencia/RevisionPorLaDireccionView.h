@@ -3,11 +3,11 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 # include "../comun/MultilineList.h"
-
+# include "../comun/comun.h"
 
 // CRevisionPorLaDireccionView form view
 
-class CRevisionPorLaDireccionView : public CConectorFormView
+class CRevisionPorLaDireccionView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CRevisionPorLaDireccionView)
 
@@ -16,7 +16,7 @@ protected:
 	virtual ~CRevisionPorLaDireccionView();
 	CString		m_szOldNumero;
 	CString		m_szCurrentID;
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 
 public:
 	enum { IDD = IDD_REVISIONPORLADIRECCIONVIEW };

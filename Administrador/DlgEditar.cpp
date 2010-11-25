@@ -11,7 +11,7 @@ IMPLEMENT_DYNAMIC(CDlgEditar, CDialog)
 CDlgEditar::CDlgEditar(CUsuario3 *usuario, CWnd* pParent /*=NULL*/)
 	: CDialog(CDlgEditar::IDD, pParent)
 {
-	m_pParent= (CConectorFormView *)pParent;
+	m_pParent= (CFormViewOrganizationExample17 *)pParent;
 	m_pUsuario3= usuario;
 	m_pActual= NULL;
 	m_dwGrupo=0;

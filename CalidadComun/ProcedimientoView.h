@@ -4,10 +4,10 @@
 # include <conector/Conector.h>
 # include "../comun/ArchivosID.h"
 # include "resource.h"
-
+# include "../comun/comun.h"
 // Vista de formulario de CProcedimientoView
 
-class CProcedimientoView : public CConectorFormView
+class CProcedimientoView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CProcedimientoView)
 

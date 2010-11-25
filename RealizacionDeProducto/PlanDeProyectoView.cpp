@@ -5,14 +5,15 @@
 #include "RealizacionDeProducto.h"
 #include "PlanDeProyectoView.h"
 # include "../comun/comun.h"
-
+# define TAMANO_DATECTRL	100
 // CPlanDeProyectoView
 
-IMPLEMENT_DYNCREATE(CPlanDeProyectoView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CPlanDeProyectoView, CFormViewOrganizationExample17)
 
-CPlanDeProyectoView::CPlanDeProyectoView() : CConectorFormView(CPlanDeProyectoView::IDD)
+CPlanDeProyectoView::CPlanDeProyectoView() : CFormViewOrganizationExample17(CPlanDeProyectoView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MP-103","2","08/03/2010");
 }
 
 CPlanDeProyectoView::~CPlanDeProyectoView()
@@ -23,7 +24,7 @@ CPlanDeProyectoView::~CPlanDeProyectoView()
 
 void CPlanDeProyectoView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
@@ -51,9 +52,12 @@ void CPlanDeProyectoView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMENOSHITOS, m_BMenosHitos);
 	DDX_Control(pDX, IDC_BMENOSPRESUPUESTO, m_BMenosPresupuesto);
 	DDX_Control(pDX, IDC_BMENOSAUTORIDAD, m_BMenosAutoridad);
+	DDX_Control(pDX, IDC_LDOCUMENTOS, m_LCDocumentos);
+	DDX_Control(pDX, IDC_BMASDOCUMENTOS, m_BMasDocumentos);
+	DDX_Control(pDX, IDC_BMENOSDOCUMENTOS, m_BMenosDocumentos);
 }
 
-BEGIN_MESSAGE_MAP(CPlanDeProyectoView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CPlanDeProyectoView, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDC_BIR, &CPlanDeProyectoView::OnBnClickedBir)
 	ON_BN_CLICKED(IDC_BFILTRO, &CPlanDeProyectoView::OnBnClickedBfiltro)
 	ON_BN_CLICKED(IDOK, &CPlanDeProyectoView::OnBnClickedOk)
@@ -101,6 +105,13 @@ BEGIN_MESSAGE_MAP(CPlanDeProyectoView, CConectorFormView)
 	ON_COMMAND(3002, OnBnClickedBmenoshitos)
 	ON_COMMAND(4002, OnBnClickedBmenospresupuesto)
 	ON_COMMAND(5002, OnBnClickedBmenosautoridad)
+	ON_NOTIFY(NM_RCLICK, IDC_LDOCUMENTOS, &CPlanDeProyectoView::OnNMRClickLdocumentos)
+	ON_NOTIFY(NM_DBLCLK, IDC_LDOCUMENTOS, &CPlanDeProyectoView::OnNMDblclkLdocumentos)
+	ON_BN_CLICKED(IDC_BMASDOCUMENTOS, &CPlanDeProyectoView::OnBnClickedBmasdocumentos)
+	ON_BN_CLICKED(IDC_BMENOSDOCUMENTOS, &CPlanDeProyectoView::OnBnClickedBmenosdocumentos)
+	ON_COMMAND(6000, OnVerDocumento)
+	ON_COMMAND(6001, OnEditarDocumento)
+	ON_COMMAND(6002, OnBnClickedBmenosdocumentos)
 END_MESSAGE_MAP()
 
 
@@ -109,13 +120,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CPlanDeProyectoView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CPlanDeProyectoView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -125,7 +136,7 @@ void CPlanDeProyectoView::Dump(CDumpContext& dc) const
 
 void CPlanDeProyectoView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Plan de proyecto");
 
 	m_BIr.SetBitmap(::GetFlechaIr());
@@ -174,6 +185,22 @@ void CPlanDeProyectoView::OnInitialUpdate()
 	m_LCAutoridad.AutoSizeColumns();
 	m_LCAutoridad.Mensaje="No hay niveles de autoridad";
 
+	m_LCDocumentos.AddColumn("Documento");
+	m_LCDocumentos.AddColumn("Archivo");
+	m_LCDocumentos.AddColumn("Fecha", CListCtrlXP::tipocol_fechahora);
+	m_LCDocumentos.AddColumn("Ubicación");
+
+	m_LCDocumentos.Mensaje="No hay documentos";
+
+	m_LCDocumentos.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCDocumentos.AutoSizeColumns();
+
+	if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+		int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
+		m_LCDocumentos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+		m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
+	}
+
 	CQuery shared("shared");
 
 	shared+="nombre";
@@ -216,6 +243,19 @@ void CPlanDeProyectoView::Clean() {
 
 	for(int i=0; i<m_saAutoridad.GetCount(); i++)
 		m_LCAutoridad.AddItem(m_saAutoridad[i]);
+
+	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
+		delete info;
+	}
+	m_LCDocumentos.DeleteAllItems();
+	m_LCDocumentos.AutoSizeColumns();
+
+	if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+		int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
+		m_LCDocumentos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+		m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
+	}
 }
 
 void CPlanDeProyectoView::OnBnClickedBir()
@@ -355,6 +395,41 @@ void CPlanDeProyectoView::OnBnClickedOk()
 		}
 	}
 
+	// insertamos los documentos
+	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
+
+		temp.Empty();
+		if(info && info->GetID()) 
+			temp.Format("id='%d'", info->GetID());
+
+		CQuery documentos("documentos_plan_proyecto");
+		if(info->m_szDocumento.IsEmpty()) {
+			if(temp.IsEmpty())
+				continue;
+		}
+		ASSERT(info);
+		documentos["documento"]=info->m_szDocumento;
+		documentos["nombre"]=info->m_szArchivo;
+		documentos["fecha"]= info->m_dtFecha.GetFormatoMysql();
+		documentos["ubicacion"]= info->m_szUbicacion;
+		if(info->m_szArchivo.IsEmpty()) { // limpiamos el archivo.
+			documentos["archivo"]="";
+			info->GetArchivo()->RemoveAll();
+		}
+		if(info->HasFile()) {
+			if(temp.IsEmpty()) 
+				documentos["plan_proyecto"]= m_szCurrentID;
+			GetUploadDlg(&documentos, info, "Subiendo " + info->m_szArchivo);
+		} else {
+			if(temp.IsEmpty()) {
+				documentos["plan_proyecto"]= m_szCurrentID;
+				m_pConector->Query(documentos.GetInsert());
+			} else m_pConector->Query(documentos.GetUpdate(temp));
+		}
+	}
+
+
 	OnBnClickedCancel();
 }
 
@@ -460,6 +535,18 @@ LRESULT CPlanDeProyectoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_pConector->Query(autoridad.GetSelect("plan_proyecto='" + m_szCurrentID + "'"), query_autoridad, this);
 				
+				CQuery documentos("documentos_plan_proyecto");
+
+				documentos+="id";
+				documentos+="documento";
+				documentos+="nombre";
+				documentos+="fecha";
+				documentos+="ubicacion";
+
+				m_LCDocumentos.DeleteAllItems();
+				m_LCDocumentos.Mensaje="Cargando documentos";
+
+				m_pConector->Query(documentos.GetSelect("plan_proyecto='" +  m_szCurrentID + "'"), query_documentos, this);
 
 				SetModificacion(m_szCurrentID);
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
@@ -501,6 +588,30 @@ LRESULT CPlanDeProyectoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				int pos= m_LCAutoridad.AddItem(query["autoridad"]);
 				m_LCAutoridad.SetItemText(pos, 1, query["nivel"]);
 				m_LCAutoridad.SetItemData(pos, atoi(query["id"]));
+			} else if(query.GetID()==query_documentos) {
+
+				int pos= m_LCDocumentos.AddItem(query["documento"]);
+				CArchivosID *info= new CArchivosID(atoi(query["id"]));
+				info->m_szDocumento=query["documento"];
+				info->m_szArchivo= query["nombre"];
+				info->m_dtFecha= CMyTime(query["fecha"]);
+				info->m_szUbicacion= query["ubicacion"];
+
+				m_LCDocumentos.SetItemData(pos, ( DWORD_PTR) info);
+				m_LCDocumentos.SetItemText(pos, 1, query["nombre"]);
+				m_LCDocumentos.SetItemText(pos, 2, CMyTime(query["fecha"]).GetFecha());
+				m_LCDocumentos.SetItemText(pos, 3, query["ubicacion"]);
+			} else if(query.GetID()==query_file) {
+				CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
+				ASSERT(info);
+				if(info) {
+					info->SetFile(query.GetBinaryData());
+					AfxGetApp()->EndWaitCursor();
+					if(info->HasFile())
+						OnVerDocumento();
+				} else {
+					AfxGetApp()->EndWaitCursor();
+				}
 			} 
 			break;
 		case QUERY_END:
@@ -520,7 +631,15 @@ LRESULT CPlanDeProyectoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_LCHitos.AutoSizeColumns();
 				m_LCHitos.Mensaje="No se encontraron niveles de autoridad";
-			} 
+			} else if(query.GetID()==query_documentos) {
+				m_LCDocumentos.AutoSizeColumns();
+				if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+					int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
+					m_LCDocumentos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+					m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
+				}
+				m_LCDocumentos.Mensaje="No se encontraron documentos.";
+			}
 			break;
 	}
 	return 0;
@@ -529,7 +648,12 @@ LRESULT CPlanDeProyectoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 void CPlanDeProyectoView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
+		delete info;
+	}
+	m_LCDocumentos.DeleteAllItems();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 
@@ -577,7 +701,7 @@ BOOL CPlanDeProyectoView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());
@@ -835,4 +959,106 @@ void CPlanDeProyectoView::OnEditarAutoridad() {
 	if(m_LCAutoridad.SelectedIndex==-1)
 		return;
 	m_LCAutoridad.EditCampo(0, m_LCAutoridad.SelectedIndex);
+}
+
+void CPlanDeProyectoView::OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+		CNewMenu menu;
+		menu.CreatePopupMenu();
+		if(!m_LCDocumentos.GetItemText(pNMItemActivate->iItem, 1).IsEmpty()) 
+			menu.AppendMenu(MF_STRING, 6000, "&Ver archivo");
+		menu.AppendMenu(MF_STRING, 6001, "&Editar");
+		menu.AppendMenu(MF_STRING, 6002, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
+
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
+}
+
+void CPlanDeProyectoView::OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<LPNMITEMACTIVATE>(pNMHDR);
+	if(!m_LCDocumentos.GetItemText(pNMItemActivate->iItem, 1).IsEmpty()) 
+		OnVerDocumento();
+	else OnEditarDocumento();
+	*pResult = 0;
+}
+
+void CPlanDeProyectoView::OnBnClickedBmasdocumentos()
+{
+	CFichaTecnicaDocumentoDlg *dlg= GetDlgDocumento(m_pConector);
+	if(dlg) {
+
+		CArchivosID *info= new CArchivosID();
+		*info= dlg->m_pArchivo;
+		int pos= m_LCDocumentos.AddItem(info->m_szDocumento);
+		m_LCDocumentos.SetItemText(pos, 1, info->m_szArchivo);
+		m_LCDocumentos.SetItemText(pos, 2, info->m_dtFecha.GetFecha());
+		m_LCDocumentos.SetItemText(pos, 3, info->m_szUbicacion);
+		m_LCDocumentos.SetItemData(pos, (DWORD_PTR) info);
+		delete dlg;
+	}	
+}
+
+void CPlanDeProyectoView::OnBnClickedBmenosdocumentos()
+{
+	if(m_LCDocumentos.SelectedIndex==-1)
+		return;
+	if(m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
+		CString temp;
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
+		temp.Format("DELETE FROM documentos_plan_proyecto WHERE id='%d'", info->GetID());
+		m_pConector->Query(temp);
+		m_pConector->Query(InsertModification(m_szCurrentID));
+		delete info;
+	}
+	m_LCDocumentos.DeleteItem(m_LCDocumentos.SelectedIndex);
+}
+
+void CPlanDeProyectoView::OnVerDocumento() {
+
+	if(m_LCDocumentos.SelectedIndex==-1)
+		return;
+	CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
+	if(info->GetID() && !info->m_szArchivo.IsEmpty() && !info->HasFile() ) { // cargamos el archivo de la base de datos
+		AfxGetApp()->BeginWaitCursor();
+		CString temp;
+		temp.Format("SELECT archivo FROM documentos_plan_proyecto WHERE id='%d'", info->GetID());
+		m_pConector->QueryBinary(temp, query_file, this);
+		return;
+	}
+	if(!info->HasFile())
+		return;
+	CWaitCursor wait;
+	CString archivo= CImport::GetTemporalPath(info->m_szArchivo);
+	if(info->SaveFile(archivo))
+		ShellExecute(NULL, "open", archivo, NULL,NULL,SW_SHOWNORMAL);
+}
+
+void CPlanDeProyectoView::OnEditarDocumento() {
+
+	if(m_LCDocumentos.SelectedIndex==-1)
+		return;
+	int pos= m_LCDocumentos.SelectedIndex;
+
+	CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(pos);
+	CFichaTecnicaDocumentoDlg *dlg= GetDlgDocumento(m_pConector, info);
+	if(dlg) {
+
+		*info= dlg->m_pArchivo;
+		m_LCDocumentos.SetItemText(pos, 0, info->m_szDocumento);
+		m_LCDocumentos.SetItemText(pos, 1, info->m_szArchivo);
+		m_LCDocumentos.SetItemText(pos, 2, info->m_dtFecha.GetFecha());
+		m_LCDocumentos.SetItemText(pos, 3, info->m_szUbicacion);
+		delete dlg;
+	}
 }

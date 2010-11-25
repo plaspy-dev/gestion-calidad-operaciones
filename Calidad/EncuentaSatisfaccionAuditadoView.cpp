@@ -8,12 +8,13 @@
 
 // CEncuentaSatisfaccionAuditadoView
 
-IMPLEMENT_DYNCREATE(CEncuentaSatisfaccionAuditadoView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CEncuentaSatisfaccionAuditadoView, CFormViewOrganizationExample17)
 
 CEncuentaSatisfaccionAuditadoView::CEncuentaSatisfaccionAuditadoView()
-	: CConectorFormView(CEncuentaSatisfaccionAuditadoView::IDD)
+	: CFormViewOrganizationExample17(CEncuentaSatisfaccionAuditadoView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-009","3","03/03/2010");
 }
 
 CEncuentaSatisfaccionAuditadoView::~CEncuentaSatisfaccionAuditadoView()
@@ -24,7 +25,7 @@ CEncuentaSatisfaccionAuditadoView::~CEncuentaSatisfaccionAuditadoView()
 
 void CEncuentaSatisfaccionAuditadoView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_EAUDITADO, m_EAuditado);
@@ -38,7 +39,7 @@ void CEncuentaSatisfaccionAuditadoView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CEncuentaSatisfaccionAuditadoView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CEncuentaSatisfaccionAuditadoView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CEncuentaSatisfaccionAuditadoView::OnEnKillfocusEnumero)
 	ON_NOTIFY(NM_RCLICK, IDC_LPREGUNTAS, &CEncuentaSatisfaccionAuditadoView::OnNMRClickLpreguntas)
@@ -74,13 +75,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CEncuentaSatisfaccionAuditadoView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CEncuentaSatisfaccionAuditadoView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -91,12 +92,12 @@ void CEncuentaSatisfaccionAuditadoView::Dump(CDumpContext& dc) const
 void CEncuentaSatisfaccionAuditadoView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CEncuentaSatisfaccionAuditadoView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Encuesta de satisfacción del auditado");
 	m_EFortalezas.InitMultiline();
@@ -360,7 +361,7 @@ BOOL CEncuentaSatisfaccionAuditadoView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

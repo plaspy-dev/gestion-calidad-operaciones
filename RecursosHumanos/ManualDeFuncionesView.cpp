@@ -8,12 +8,13 @@
 
 // CManualDeFuncionesView
 
-IMPLEMENT_DYNCREATE(CManualDeFuncionesView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CManualDeFuncionesView, CFormViewOrganizationExample17)
 
 CManualDeFuncionesView::CManualDeFuncionesView()
-	: CConectorFormView(CManualDeFuncionesView::IDD)
+	: CFormViewOrganizationExample17(CManualDeFuncionesView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-200","5","19/08/2010");
 }
 
 CManualDeFuncionesView::~CManualDeFuncionesView()
@@ -24,7 +25,7 @@ CManualDeFuncionesView::~CManualDeFuncionesView()
 
 void CManualDeFuncionesView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
 	DDX_Control(pDX, IDC_EUNIDAD, m_EUnidad);
@@ -42,7 +43,7 @@ void CManualDeFuncionesView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
 }
 
-BEGIN_MESSAGE_MAP(CManualDeFuncionesView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CManualDeFuncionesView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CManualDeFuncionesView::OnEnKillfocusEnumero)
 	ON_BN_CLICKED(IDOK, &CManualDeFuncionesView::OnBnClickedOk)
@@ -77,13 +78,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CManualDeFuncionesView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CManualDeFuncionesView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -93,7 +94,7 @@ void CManualDeFuncionesView::Dump(CDumpContext& dc) const
 
 void CManualDeFuncionesView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BFiltro.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Manual de funciones");
 	
@@ -135,7 +136,7 @@ LRESULT CManualDeFuncionesView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) 
 
 void CManualDeFuncionesView::OnDestroy()
 {
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CManualDeFuncionesView::OnEnKillfocusEnumero()
@@ -419,7 +420,7 @@ BOOL CManualDeFuncionesView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

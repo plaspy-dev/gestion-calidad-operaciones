@@ -3,17 +3,19 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 # include "../comun/MultilineList.h"
-
+# include "../comun/comun.h"
 
 // CFacturaView form view
 
-class CFacturaView : public CConectorFormView
+class CFacturaView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CFacturaView)
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
 	CHtmlPrint	m_pHtmlPrint;
 	bool		m_bEliminado;
+	CUIntArray	m_uaConsorcios;
+	DWORD_PTR	m_dwContrato;
 
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
@@ -38,7 +40,6 @@ public:
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
-
 	DECLARE_MESSAGE_MAP()
 public:
 	CEditXP m_ENumero;
@@ -89,6 +90,9 @@ public:
 	CEditXP m_ENIT;
 	CEditXP m_ECliente;
 	afx_msg void OnCbnSelchangeCcontrato();
+	bool EsConsorcio(DWORD_PTR valor=-1);
+	CString GetFile();
+	afx_msg void OnCbnKillfocusCcontrato();
 };
 
 

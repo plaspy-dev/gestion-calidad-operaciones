@@ -3,14 +3,15 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
+# include "../comun/comun.h"
 
 // CFichaTecnicaView form view
 
-class CFichaTecnicaView : public CConectorFormView
+class CFichaTecnicaView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CFichaTecnicaView)
 protected:
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CFichaTecnicaView();           // protected constructor used by dynamic creation
 	virtual ~CFichaTecnicaView();
 	CString m_szNumero;
@@ -133,6 +134,7 @@ public:
 	afx_msg void OnEnKillfocusEfactibilidad();
 	afx_msg void OnBnClickedBfiltrarfactibiliada();
 	CEditXP m_ECentroDeCosto;
+	CButton m_BConsorcio;
 };
 
 

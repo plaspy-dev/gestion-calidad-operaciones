@@ -19,7 +19,7 @@ CCorrespondenciaDlg::CCorrespondenciaDlg(CConector *conector,CUsuario3 *usuario,
 	m_szID=id;
 	m_pUsuario3= usuario;
 	m_bEstado=true;
-	m_pParent= (CConectorFormView *)pParent;
+	m_pParent= (CFormViewOrganizationExample17 *)pParent;
 	m_bFecha=false;
 	m_pRect=rect;
 	m_dwContrato=-1;

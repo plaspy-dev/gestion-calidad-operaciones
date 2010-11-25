@@ -1,0 +1,18 @@
+#pragma once
+# include "MathParser.h"
+# include <Componentes/Componentes.h>
+
+class __declspec(dllexport) CFormulacion
+{
+protected:
+	CListCtrlXP	*m_pLista;
+	CMathParser m_pParser;
+	CMapPtrToPtr m_pFormulas;
+	CString Calcular(const CString &formula);
+public:
+	CFormulacion(CListCtrlXP *lista);
+	~CFormulacion(void);
+	void AddRegla(int row, int col, const CString &valor);
+	void Calcular(int row, int col);
+	CString GetFormula(int row, int col);
+};

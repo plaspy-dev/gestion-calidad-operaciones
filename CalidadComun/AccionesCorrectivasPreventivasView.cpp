@@ -10,12 +10,13 @@
 # define TAMANO_DATECTRL	100
 // CAccionesCorrectivasPreventivasView
 
-IMPLEMENT_DYNCREATE(CAccionesCorrectivasPreventivasView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CAccionesCorrectivasPreventivasView, CFormViewOrganizationExample17)
 
 CAccionesCorrectivasPreventivasView::CAccionesCorrectivasPreventivasView()
-	: CConectorFormView(CAccionesCorrectivasPreventivasView::IDD)
+	: CFormViewOrganizationExample17(CAccionesCorrectivasPreventivasView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MA-010","4","07/02/2010");
 }
 
 CAccionesCorrectivasPreventivasView::~CAccionesCorrectivasPreventivasView()
@@ -26,7 +27,7 @@ CAccionesCorrectivasPreventivasView::~CAccionesCorrectivasPreventivasView()
 
 void CAccionesCorrectivasPreventivasView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_CTIPO, m_CBTipo);
@@ -55,7 +56,7 @@ void CAccionesCorrectivasPreventivasView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_ESEGUIMIENTO, m_ESeguimiento);
 }
 
-BEGIN_MESSAGE_MAP(CAccionesCorrectivasPreventivasView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CAccionesCorrectivasPreventivasView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CAccionesCorrectivasPreventivasView::OnEnKillfocusEnumero)
 	ON_NOTIFY(NM_RCLICK, IDC_LPLANES, &CAccionesCorrectivasPreventivasView::OnNMRClickLplanes)
@@ -100,13 +101,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CAccionesCorrectivasPreventivasView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CAccionesCorrectivasPreventivasView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -115,7 +116,7 @@ void CAccionesCorrectivasPreventivasView::Dump(CDumpContext& dc) const
 // CAccionesCorrectivasPreventivasView message handlers
 void CAccionesCorrectivasPreventivasView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Acciones correctivas y preventivas");
 	
@@ -196,7 +197,7 @@ void CAccionesCorrectivasPreventivasView::OnDestroy()
 		delete info;
 	}
 	m_LCDocumentos.DeleteAllItems();
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CAccionesCorrectivasPreventivasView::Clean()
@@ -612,7 +613,7 @@ BOOL CAccionesCorrectivasPreventivasView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

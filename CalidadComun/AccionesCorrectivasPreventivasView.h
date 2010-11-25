@@ -5,16 +5,16 @@
 # include <Conector/Conector.h>
 # include <JPrint/JPrint.h>
 # include "resource.h"
-
+# include "../comun/comun.h"
 // CAccionesCorrectivasPreventivasView form view
 
-class CAccionesCorrectivasPreventivasView : public CConectorFormView
+class CAccionesCorrectivasPreventivasView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CAccionesCorrectivasPreventivasView)
 	CString		m_szProceso;
 
 protected:
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CAccionesCorrectivasPreventivasView();           // protected constructor used by dynamic creation
 	virtual ~CAccionesCorrectivasPreventivasView();
 	CString		m_szCurrentID;

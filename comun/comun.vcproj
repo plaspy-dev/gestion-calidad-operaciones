@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="Windows-1252"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
-	Version="9.00"
+	Version="9,00"
 	Name="comun"
 	ProjectGUID="{2B80BD03-2A58-4900-A6DD-1DB4BC33252E}"
 	RootNamespace="comun"
@@ -191,6 +191,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\CalidadPrint.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\comun.cpp"
 				>
 			</File>
@@ -211,7 +215,23 @@
 				>
 			</File>
 			<File
+				RelativePath=".\Formulacion.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\FormViewOrganizationExample17.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\MathParser.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\MultilineList.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\SavePDF.cpp"
 				>
 			</File>
 			<File
@@ -245,6 +265,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\CalidadPrint.h"
+				>
+			</File>
+			<File
 				RelativePath=".\comun.h"
 				>
 			</File>
@@ -261,11 +285,27 @@
 				>
 			</File>
 			<File
+				RelativePath=".\Formulacion.h"
+				>
+			</File>
+			<File
+				RelativePath=".\FormViewOrganizationExample17.h"
+				>
+			</File>
+			<File
+				RelativePath=".\MathParser.h"
+				>
+			</File>
+			<File
 				RelativePath=".\MultilineList.h"
 				>
 			</File>
 			<File
 				RelativePath=".\Resource.h"
+				>
+			</File>
+			<File
+				RelativePath=".\SavePDF.h"
 				>
 			</File>
 			<File

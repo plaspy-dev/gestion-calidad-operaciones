@@ -2,12 +2,12 @@
 #include "afxdtctl.h"
 #include "afxwin.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 
 
 // CMovimientoBancos form view
 
-class CMovimientoBancos : public CConectorFormView
+class CMovimientoBancos : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CMovimientoBancos)
 	CListDemoViewPrint	*m_pListViewPrint;

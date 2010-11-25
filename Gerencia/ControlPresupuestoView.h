@@ -1,12 +1,12 @@
 #pragma once
 #include "afxwin.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 
 
 // Vista de formulario de CControlPresupuestoView
 
-class CControlPresupuestoView : public CConectorFormView
+class CControlPresupuestoView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CControlPresupuestoView)
 	HTREELISTITEM m_hIngresoRow;

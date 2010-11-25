@@ -7,10 +7,10 @@
 
 // CContratoDeConsultoriaView
 
-IMPLEMENT_DYNCREATE(CContratoDeConsultoriaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CContratoDeConsultoriaView, CFormViewOrganizationExample17)
 
 CContratoDeConsultoriaView::CContratoDeConsultoriaView()
-	: CConectorFormView(CContratoDeConsultoriaView::IDD)
+	: CFormViewOrganizationExample17(CContratoDeConsultoriaView::IDD)
 {
 	m_pFormViewPrint=NULL;
 }
@@ -23,7 +23,7 @@ CContratoDeConsultoriaView::~CContratoDeConsultoriaView()
 
 void CContratoDeConsultoriaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_EPROYECTOS, m_EProyectos);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
@@ -47,7 +47,7 @@ void CContratoDeConsultoriaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CContratoDeConsultoriaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CContratoDeConsultoriaView, CFormViewOrganizationExample17)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CContratoDeConsultoriaView::OnEnKillfocusEnumero)
 	ON_BN_CLICKED(IDC_BCONSULTOR, &CContratoDeConsultoriaView::OnBnClickedBconsultor)
 	ON_BN_CLICKED(IDC_BADDCLAUSULA, &CContratoDeConsultoriaView::OnBnClickedBaddclausula)
@@ -84,13 +84,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CContratoDeConsultoriaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CContratoDeConsultoriaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -100,7 +100,7 @@ void CContratoDeConsultoriaView::Dump(CDumpContext& dc) const
 
 void CContratoDeConsultoriaView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	m_EBuscarConsultor.SetBitmap(::GetIconoFiltro());
 	GetDocument()->SetTitle("Contrato de consultoria");	
@@ -409,7 +409,7 @@ void CContratoDeConsultoriaView::OnBnClickedCancel()
 void CContratoDeConsultoriaView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CContratoDeConsultoriaView::OnLvnKeydownLclausulas(NMHDR *pNMHDR, LRESULT *pResult)
@@ -481,7 +481,7 @@ BOOL CContratoDeConsultoriaView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

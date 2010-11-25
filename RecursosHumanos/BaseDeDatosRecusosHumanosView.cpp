@@ -8,12 +8,13 @@
 
 // CBaseDeDatosRecusosHumanosView
 
-IMPLEMENT_DYNCREATE(CBaseDeDatosRecusosHumanosView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CBaseDeDatosRecusosHumanosView, CFormViewOrganizationExample17)
 
 CBaseDeDatosRecusosHumanosView::CBaseDeDatosRecusosHumanosView()
-	: CConectorFormView(CBaseDeDatosRecusosHumanosView::IDD)
+	: CFormViewOrganizationExample17(CBaseDeDatosRecusosHumanosView::IDD)
 {
 	m_dwCurrentID=0;
+	SetParametros("RG-EB-MA-216","3","03/03/2010");
 }
 
 CBaseDeDatosRecusosHumanosView::~CBaseDeDatosRecusosHumanosView()
@@ -22,7 +23,7 @@ CBaseDeDatosRecusosHumanosView::~CBaseDeDatosRecusosHumanosView()
 
 void CBaseDeDatosRecusosHumanosView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ECARGO, m_ECargo);
 	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
 	DDX_Control(pDX, IDC_DNACIMIENTO, m_DTNacimiento);
@@ -46,7 +47,7 @@ void CBaseDeDatosRecusosHumanosView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CTIPO, m_CBTipo);
 }
 
-BEGIN_MESSAGE_MAP(CBaseDeDatosRecusosHumanosView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CBaseDeDatosRecusosHumanosView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_BN_CLICKED(IDOK, &CBaseDeDatosRecusosHumanosView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CBaseDeDatosRecusosHumanosView::OnBnClickedCancel)
@@ -76,13 +77,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CBaseDeDatosRecusosHumanosView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CBaseDeDatosRecusosHumanosView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -92,7 +93,7 @@ void CBaseDeDatosRecusosHumanosView::Dump(CDumpContext& dc) const
 
 void CBaseDeDatosRecusosHumanosView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Base de datos de prestación de servicios");
 	m_LCListado.AddColumn("Cargo");
 	m_LCListado.AddColumn("Nombre");
@@ -153,7 +154,7 @@ void CBaseDeDatosRecusosHumanosView::OnInitialUpdate()
 
 void CBaseDeDatosRecusosHumanosView::OnDestroy()
 {
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CBaseDeDatosRecusosHumanosView::OnBnClickedOk()
@@ -405,7 +406,7 @@ void CBaseDeDatosRecusosHumanosView::OnEliminar() {
 
 void CBaseDeDatosRecusosHumanosView::OnSize(UINT nType, int cx, int cy)
 {
-	CConectorFormView::OnSize(nType, cx, cy);
+	CFormViewOrganizationExample17::OnSize(nType, cx, cy);
 	if(::IsWindow(m_LCListado)) {
 		CRect rect;
 		m_LCListado.GetWindowRect(rect);

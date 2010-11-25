@@ -2,8 +2,9 @@
 # include <Conector/Conector.h>
 // CCorrespondenciaRecibidaView form view
 # define ID_CORRESPONDENCIA_TOOLBAR	501
+# include "../comun/comun.h"
 
-class CCorrespondenciaRecibidaView : public CConectorFormView
+class CCorrespondenciaRecibidaView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CCorrespondenciaRecibidaView)
 	UINT		m_nToolBarID;

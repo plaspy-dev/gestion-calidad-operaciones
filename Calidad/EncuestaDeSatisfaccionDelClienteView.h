@@ -2,15 +2,15 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 
 
 // Vista de formulario de CEncuestaDeSatisfaccionDelClienteView
 
-class CEncuestaDeSatisfaccionDelClienteView : public CConectorFormView
+class CEncuestaDeSatisfaccionDelClienteView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CEncuestaDeSatisfaccionDelClienteView)
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CString m_szOldNumero;
 	CString m_szCurrentID;
 	CStringArray m_saAspectos;

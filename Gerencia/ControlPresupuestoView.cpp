@@ -9,10 +9,10 @@
 # define IDC_TREERECIBIDOS			1002
 // CControlPresupuestoView
 
-IMPLEMENT_DYNCREATE(CControlPresupuestoView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CControlPresupuestoView, CFormViewOrganizationExample17)
 
 CControlPresupuestoView::CControlPresupuestoView()
-	: CConectorFormView(CControlPresupuestoView::IDD)
+	: CFormViewOrganizationExample17(CControlPresupuestoView::IDD)
 {
 	m_hIngresoRow=NULL;
 	m_hEgresosRow=NULL;
@@ -32,12 +32,12 @@ CControlPresupuestoView::~CControlPresupuestoView()
 
 void CControlPresupuestoView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
 	DDX_Control(pDX, IDC_BREALIZAR, m_BRealizar);
 }
 
-BEGIN_MESSAGE_MAP(CControlPresupuestoView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CControlPresupuestoView, CFormViewOrganizationExample17)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
 	ON_BN_CLICKED(IDC_BREALIZAR, &CControlPresupuestoView::OnBnClickedBrealizar)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
@@ -50,13 +50,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CControlPresupuestoView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CControlPresupuestoView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -66,7 +66,7 @@ void CControlPresupuestoView::Dump(CDumpContext& dc) const
 
 void CControlPresupuestoView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Control presupuesto");
 
 	DWORD style= 0x50810000 | WS_VISIBLE | WS_HSCROLL;
@@ -275,7 +275,7 @@ LRESULT CControlPresupuestoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 						cheques+="beneficiario";
 
 						m_nFaltantes++;
-						temp.Format("contrato='0' AND credito IS NOT NULL AND MONTH(fecha)='%d' AND YEAR(fecha)='%d' ORDER BY FECHA", tiempo.GetMonth(), tiempo.GetYear());
+						temp.Format("contrato='0' AND concepto_recibo IS NULL AND credito IS NOT NULL AND MONTH(fecha)='%d' AND YEAR(fecha)='%d' ORDER BY FECHA", tiempo.GetMonth(), tiempo.GetYear());
 						m_pConector->Query(cheques.GetSelect(temp), query_oficinacentral, this);
 					}
 				}
@@ -424,13 +424,13 @@ void CControlPresupuestoView::OnBnClickedBrealizar()
 	cheques+="concepto";
 	cheques+="beneficiario";
 
-	temp.Format("contrato='%d' ORDER BY fecha", m_CBContrato.SelectedData);
+	temp.Format("contrato='%d' AND concepto_recibo IS NULL ORDER BY fecha", m_CBContrato.SelectedData);
 	m_pConector->Query(cheques.GetSelect(temp), query_movimientos, this);
 }
 
 void CControlPresupuestoView::OnSize(UINT nType, int cx, int cy)
 {
-	CConectorFormView::OnSize(nType, cx, cy);
+	CFormViewOrganizationExample17::OnSize(nType, cx, cy);
 	if(::IsWindow(m_TLResultados)) 
 		m_TLResultados.MoveWindow(5,40,cx-10,cy-40);
 }

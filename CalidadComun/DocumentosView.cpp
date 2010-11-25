@@ -8,10 +8,10 @@
 
 // CDocumentosView
 
-IMPLEMENT_DYNCREATE(CDocumentosView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CDocumentosView, CFormViewOrganizationExample17)
 
 CDocumentosView::CDocumentosView()
-	: CConectorFormView(CDocumentosView::IDD)
+	: CFormViewOrganizationExample17(CDocumentosView::IDD)
 {
 	m_bModificado=false;
 }
@@ -22,7 +22,7 @@ CDocumentosView::~CDocumentosView()
 
 void CDocumentosView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_LDOCUMENTOS, m_LCDocumentos);
 	DDX_Control(pDX, IDC_BMAS, m_BAdd);
 	DDX_Control(pDX, IDC_BMENOS, m_BMenos);
@@ -35,7 +35,7 @@ void CDocumentosView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDCANCEL, m_BCancelar);
 }
 
-BEGIN_MESSAGE_MAP(CDocumentosView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CDocumentosView, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDC_BMAS, &CDocumentosView::OnBnClickedBmas)
 	ON_BN_CLICKED(IDC_BMENOS, &CDocumentosView::OnBnClickedBmenos)
 	ON_NOTIFY(NM_DBLCLK, IDC_LDOCUMENTOS, &CDocumentosView::OnNMDblclkLdocumentos)
@@ -58,13 +58,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CDocumentosView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CDocumentosView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -90,7 +90,7 @@ void CDocumentosView::OnInitialUpdate()
 	AddAnchor(IDC_SFIN, BOTTOM_RIGHT);
 	AddAnchor(IDC_SARCHIVO, BOTTOM_LEFT);
 
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Documentos");
 
 	CImageList m_imageList2;
@@ -391,7 +391,7 @@ void CDocumentosView::OnDestroy()
 		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
 		delete info;
 	}
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CDocumentosView::OnEditar() {

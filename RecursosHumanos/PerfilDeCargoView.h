@@ -2,19 +2,19 @@
 #include "afxwin.h"
 #include "afxdtctl.h"
 #include "afxcmn.h"
-
+# include "../comun/comun.h"
 
 
 // CPerfilDeCargoView form view
 
-class CPerfilDeCargoView : public CConectorFormView
+class CPerfilDeCargoView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CPerfilDeCargoView)
 
 	CString m_szCurrentID;
 	CString m_szOldNumero;
 	CStringArray m_saHabilidades;
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 protected:
 	CPerfilDeCargoView();           // protected constructor used by dynamic creation
 	virtual ~CPerfilDeCargoView();

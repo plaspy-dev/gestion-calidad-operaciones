@@ -4,15 +4,15 @@
 # include <Conector/Conector.h>
 # include "resource.h"
 # include <JPrint/JPrint.h>
-
+# include "../comun/comun.h"
 // CIndicadoresDeGestionView form view
 
-class CIndicadoresDeGestionView : public CConectorFormView
+class CIndicadoresDeGestionView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CIndicadoresDeGestionView)
 
 protected:
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CIndicadoresDeGestionView();           // protected constructor used by dynamic creation
 	virtual ~CIndicadoresDeGestionView();
 	CString		m_szCurrentID;

@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2010-10-05 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2010-11-25 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -29,6 +29,7 @@ The 2010-10-05 snapshot contains the Win32 operator workspace. The navigator ope
 - Configure the groups used to route correspondence.
 - Open the register of requests, complaints and claims.
 - Access consulting contracts from the human resources module.
+- The operating modules include purchasing and travel approval, quality audits and nonconformities, and organizational correspondence. Management has separate views for planning and financial oversight.
 - Open management reviews to examine the decisions and actions recorded for the quality system.
 - Review budget control records from the finance module.
 - Open the project plan and work with the accompanying project records.
@@ -139,7 +140,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2010-10-05 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2010-11-25 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -157,6 +158,7 @@ El corte del 2010-10-05 conserva el entorno Win32 del operador. El navegador abr
 - Configura los grupos usados para organizar la correspondencia.
 - Abre el registro de peticiones, quejas y reclamos (PQR).
 - Consulta los contratos de consultoría desde el módulo de recursos humanos.
+- Los módulos operativos incluyen compras y aprobación de viajes, auditorías de calidad y no conformidades, y correspondencia institucional. Gerencia dispone de vistas separadas para planificación y seguimiento financiero.
 - Abre revisiones por la dirección para consultar las decisiones y acciones del sistema de calidad.
 - Consulta los registros de control presupuestario desde el módulo financiero.
 - Abre el plan del proyecto y trabaja con sus registros asociados.

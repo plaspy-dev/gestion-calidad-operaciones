@@ -3,17 +3,17 @@
 #include "afxdtctl.h"
 #include "afxcmn.h"
 # include "../comun/MultilineList.h"
-
+# include "../comun/comun.h"
 
 // Vista de formulario de CPlanDeProyectoView
 
-class CPlanDeProyectoView : public CConectorFormView
+class CPlanDeProyectoView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CPlanDeProyectoView)
 
 	CString		m_szCurrentNumero;
 	CString		m_szCurrentID;
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 	CStringArray m_saObjetivos;
 	CStringArray m_saHitos;
 	CStringArray m_saPresupuesto;
@@ -38,6 +38,8 @@ public:
 		query_presupuesto,
 		query_hitos,
 		query_autoridad,
+		query_documentos,
+		query_file,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -117,6 +119,16 @@ public:
 	afx_msg void OnEditarHitos();
 	afx_msg void OnEditarPresupuesto();
 	afx_msg void OnEditarAutoridad();
+
+	CListCtrlXP m_LCDocumentos;
+	CButtonXP m_BMasDocumentos;
+	CButtonXP m_BMenosDocumentos;
+	afx_msg void OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnBnClickedBmasdocumentos();
+	afx_msg void OnBnClickedBmenosdocumentos();
+	void OnVerDocumento();
+	void OnEditarDocumento();
 };
 
 

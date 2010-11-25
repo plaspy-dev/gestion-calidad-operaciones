@@ -26,9 +26,9 @@ IMPLEMENT_DYNCREATE(CCorrespondenciaRecibidaViewF, CCorrespondenciaRecibidaView)
 IMPLEMENT_DYNCREATE(CCorrespondenciaRecibidaViewGRH, CCorrespondenciaRecibidaView)
 IMPLEMENT_DYNCREATE(CCorrespondenciaRecibidaViewG, CCorrespondenciaRecibidaView)
 
-IMPLEMENT_DYNCREATE(CCorrespondenciaRecibidaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CCorrespondenciaRecibidaView, CFormViewOrganizationExample17)
 
-CCorrespondenciaRecibidaView::CCorrespondenciaRecibidaView() : CConectorFormView(CCorrespondenciaRecibidaView::IDD)
+CCorrespondenciaRecibidaView::CCorrespondenciaRecibidaView() : CFormViewOrganizationExample17(CCorrespondenciaRecibidaView::IDD)
 {
 	m_nToolBarID= ID_CORRESPONDENCIA_TOOLBAR;
 	m_dwSelectedItem=0;
@@ -44,10 +44,10 @@ CCorrespondenciaRecibidaView::~CCorrespondenciaRecibidaView()
 
 void CCorrespondenciaRecibidaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 }
 
-BEGIN_MESSAGE_MAP(CCorrespondenciaRecibidaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CCorrespondenciaRecibidaView, CFormViewOrganizationExample17)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_NOTIFY(NM_DBLCLK, IDC_TREERECIBIDOS, OnDbClickedArbol)
 	ON_NOTIFY(NM_RCLICK, IDC_TREERECIBIDOS, OnRClickArbol)
@@ -90,13 +90,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CCorrespondenciaRecibidaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CCorrespondenciaRecibidaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -136,7 +136,7 @@ void CCorrespondenciaRecibidaView::OnInitialUpdate()
 		);
 
 	// AddAnchor(IDC_TREERECIBIDOS, TOP_LEFT, BOTTOM_RIGHT);
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
 
 	CMFCRibbonCategory* pCategory = main->m_wndRibbonBar.AddContextCategory("Correspondencia", "Correspondencia", m_nToolBarID, AFX_CategoryColor_Green, IDB_BPEQUENO, IDB_BGRANDE);
@@ -232,7 +232,7 @@ LRESULT CCorrespondenciaRecibidaView::OnUpdateContratos(WPARAM wParam, LPARAM lP
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
-											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) ORDER BY contratos.id"), query_contratos, this);
 	return 0;
 }
 
@@ -819,7 +819,7 @@ void CCorrespondenciaRecibidaView::OnNuevaCorrespondencia(UINT id) {
 
 void CCorrespondenciaRecibidaView::OnSize(UINT nType, int cx, int cy)
 {
-	CConectorFormView::OnSize(nType, cx, cy);
+	CFormViewOrganizationExample17::OnSize(nType, cx, cy);
 	if(::IsWindow(m_TLResultados)) 
 		m_TLResultados.MoveWindow(5,5,cx-10,cy-10);
 }
@@ -827,7 +827,7 @@ void CCorrespondenciaRecibidaView::OnSize(UINT nType, int cx, int cy)
 void CCorrespondenciaRecibidaView::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView)
 {
 	SetTimer(1, 100, NULL);
-	CConectorFormView::OnActivateView(bActivate, pActivateView, pDeactiveView);
+	CFormViewOrganizationExample17::OnActivateView(bActivate, pActivateView, pDeactiveView);
 }
 
 void CCorrespondenciaRecibidaView::OnDestroy()
@@ -850,7 +850,7 @@ void CCorrespondenciaRecibidaView::OnDestroy()
 		main->m_wndRibbonBar.RecalcLayout();
 		main->m_wndRibbonBar.RedrawWindow();
 	}
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CCorrespondenciaRecibidaView::OnCbContratosGrupoKillFocus() {
@@ -941,7 +941,7 @@ void CCorrespondenciaRecibidaView::OnTimer(UINT_PTR nIDEvent)
 			main->m_wndRibbonBar.RedrawWindow();
 		}
 	}
-	CConectorFormView::OnTimer(nIDEvent);
+	CFormViewOrganizationExample17::OnTimer(nIDEvent);
 }
 
 void CCorrespondenciaRecibidaView::OnLimitador() {

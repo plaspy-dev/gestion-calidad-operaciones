@@ -9,12 +9,13 @@
 // CPQRView
 # define TAMANO_DATECTRL	100
 
-IMPLEMENT_DYNCREATE(CPQRView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CPQRView, CFormViewOrganizationExample17)
 
 CPQRView::CPQRView()
-	: CConectorFormView(CPQRView::IDD)
+	: CFormViewOrganizationExample17(CPQRView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MP-107","1","06/07/2010");
 }
 
 CPQRView::~CPQRView()
@@ -25,7 +26,7 @@ CPQRView::~CPQRView()
 
 void CPQRView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_CTIPO, m_CBTipo);
@@ -53,7 +54,7 @@ void CPQRView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CPQRView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CPQRView, CFormViewOrganizationExample17)
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CPQRView::OnEnKillfocusEnumero)
 	ON_NOTIFY(LVN_KEYDOWN, IDC_LDOCUMENTOS, &CPQRView::OnLvnKeydownLdocumentos)
 	ON_NOTIFY(NM_DBLCLK, IDC_LDOCUMENTOS, &CPQRView::OnNMDblclkLdocumentos)
@@ -91,13 +92,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CPQRView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CPQRView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -107,7 +108,7 @@ void CPQRView::Dump(CDumpContext& dc) const
 
 void CPQRView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 	GetDocument()->SetTitle("Peticiones, quejas y reclamos");
 	m_EDescripcion.InitMultiline();
@@ -542,7 +543,7 @@ void CPQRView::OnDestroy()
 		delete info;
 	}
 	m_LCDocumentos.DeleteAllItems();
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 
@@ -591,7 +592,7 @@ BOOL CPQRView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

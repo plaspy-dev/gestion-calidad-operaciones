@@ -7,17 +7,17 @@
 # include <JPrint/JPrint.h>
 # include "../comun/ArchivosID.h"
 # include "../comun/multilinelist.h"
-
+# include "../comun/comun.h"
 // CActaComiteView form view
 
-class CActaComiteView : public CConectorFormView
+class CActaComiteView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CActaComiteView)
 	CString		m_szCurrentID;
 	CString		m_szOldNumero;
 	DWORD		m_dwOldContrato;
 	DWORD		m_dwOldGrupo;
-	CPrintFormView	*m_pFormViewPrint;
+	CCalidadPrint	*m_pFormViewPrint;
 protected:
 	CString		m_szProceso;
 protected:

@@ -8,12 +8,13 @@
 # include <IOFile/IOFile.h>
 // CAuditoriaDeLaPropuestaView
 
-IMPLEMENT_DYNCREATE(CAuditoriaDeLaPropuestaView, CConectorFormView)
+IMPLEMENT_DYNCREATE(CAuditoriaDeLaPropuestaView, CFormViewOrganizationExample17)
 
 CAuditoriaDeLaPropuestaView::CAuditoriaDeLaPropuestaView()
-	: CConectorFormView(CAuditoriaDeLaPropuestaView::IDD)
+	: CFormViewOrganizationExample17(CAuditoriaDeLaPropuestaView::IDD)
 {
 	m_pFormViewPrint=NULL;
+	SetParametros("RG-EB-MP-100C","1","06/21/2010");
 }
 
 CAuditoriaDeLaPropuestaView::~CAuditoriaDeLaPropuestaView()
@@ -24,7 +25,7 @@ CAuditoriaDeLaPropuestaView::~CAuditoriaDeLaPropuestaView()
 
 void CAuditoriaDeLaPropuestaView::DoDataExchange(CDataExchange* pDX)
 {
-	CConectorFormView::DoDataExchange(pDX);
+	CFormViewOrganizationExample17::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_DFECHA, m_DTFecha);
 	DDX_Control(pDX, IDC_EAUDITORES, m_EAuditores);
@@ -45,7 +46,7 @@ void CAuditoriaDeLaPropuestaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 }
 
-BEGIN_MESSAGE_MAP(CAuditoriaDeLaPropuestaView, CConectorFormView)
+BEGIN_MESSAGE_MAP(CAuditoriaDeLaPropuestaView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_EN_KILLFOCUS(IDC_ENUMERO, &CAuditoriaDeLaPropuestaView::OnEnKillfocusEnumero)
 	ON_NOTIFY(NM_RCLICK, IDC_LREQUISITOS, &CAuditoriaDeLaPropuestaView::OnNMRClickLrequisitos)
@@ -80,13 +81,13 @@ END_MESSAGE_MAP()
 #ifdef _DEBUG
 void CAuditoriaDeLaPropuestaView::AssertValid() const
 {
-	CConectorFormView::AssertValid();
+	CFormViewOrganizationExample17::AssertValid();
 }
 
 #ifndef _WIN32_WCE
 void CAuditoriaDeLaPropuestaView::Dump(CDumpContext& dc) const
 {
-	CConectorFormView::Dump(dc);
+	CFormViewOrganizationExample17::Dump(dc);
 }
 #endif
 #endif //_DEBUG
@@ -96,7 +97,7 @@ void CAuditoriaDeLaPropuestaView::Dump(CDumpContext& dc) const
 
 void CAuditoriaDeLaPropuestaView::OnInitialUpdate()
 {
-	CConectorFormView::OnInitialUpdate();
+	CFormViewOrganizationExample17::OnInitialUpdate();
 	m_BIr.SetBitmap(::GetFlechaIr());
 
 	GetDocument()->SetTitle("Auditoría de la propuesta");
@@ -129,7 +130,7 @@ void CAuditoriaDeLaPropuestaView::OnInitialUpdate()
 void CAuditoriaDeLaPropuestaView::OnDestroy()
 {
 	m_ENumero.Text="";
-	CConectorFormView::OnDestroy();
+	CFormViewOrganizationExample17::OnDestroy();
 }
 
 void CAuditoriaDeLaPropuestaView::OnEnKillfocusEnumero()
@@ -439,7 +440,7 @@ BOOL CAuditoriaDeLaPropuestaView::OnPreparePrinting(CPrintInfo* pInfo)
 {
 	if( m_pFormViewPrint)
 		delete m_pFormViewPrint;
-	m_pFormViewPrint= new CPrintFormView();
+	m_pFormViewPrint= new CCalidadPrint();
 
 	m_pFormViewPrint->SetFormView(this);
 	m_pFormViewPrint->SetAppName(CApplicacion::GetAppName());

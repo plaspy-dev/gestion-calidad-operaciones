@@ -17,7 +17,7 @@ class CCorrespondenciaDlg : public CDialog
 	CUsuario3	*m_pUsuario3;
 	bool		m_bEstado;
 	CString		m_szConsecutivo;
-	CConectorFormView	*m_pParent;
+	CFormViewOrganizationExample17	*m_pParent;
 	bool		m_bFecha;
 	CRect		m_pRect;
 	CMiscelaneosEx	m_pGruposCorrespondencia;

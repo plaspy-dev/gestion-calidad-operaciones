@@ -4,6 +4,7 @@
 #include "afxcmn.h"
 
 # include "../comun/comun.h"
+# include "../comun/Formulacion.h"
 
 // Vista de formulario de CFlujoDeCajaView
 
@@ -11,6 +12,7 @@ class CFlujoDeCajaView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CFlujoDeCajaView)
 	CListDemoViewPrint	*m_pFormViewPrint;
+	CFormulacion	*m_pFormulacion;
 
 protected:
 	CFlujoDeCajaView();           // Constructor protegido utilizado por la creación dinámica
@@ -56,6 +58,7 @@ public:
 	void BuildColumns(CMyTime desde, CMyTime hasta);
 	void AddMonth(CMyTime fecha);
 	int FindContrato(DWORD id);
+	int FindContrato(const CString &contrato);
 	void RestoreTittle();
 	int FindColumna(CMyTime fecha);
 	void OnFileSave();
@@ -68,6 +71,16 @@ protected:
 	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
+public:
+	CEditFloat m_EOficinaCentral;
+	afx_msg void OnDestroy();
+	void AddFila(int fila, double retencion, bool ingreso=true);
+	void AgregarTotales(int fila, int desde, bool ingreso=true);
+	void AgregarPromedios(int fila, int desde);
+	void AgregarAcumulados(int total, int acumulados, bool ingreso=true);
+	int AddContrato(const CString &contrato);
+	void AddOficinaCentral();
+	void AddEgreso(const CString &egreso, int columna);
 };
 
 

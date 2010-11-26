@@ -68,6 +68,7 @@ BEGIN_MESSAGE_MAP(CCuentaPorDlg, CDialog)
 	ON_UPDATE_COMMAND_UI(5002, &CCuentaPorDlg::UpdateImprimir)
 	ON_CBN_SELCHANGE(IDC_CAFECTACION, &CCuentaPorDlg::OnCbnSelchangeCafectacion)
 	ON_CBN_SELCHANGE(IDC_CCONTRATO, &CCuentaPorDlg::OnCbnSelchangeCcontrato)
+	ON_WM_DESTROY()
 END_MESSAGE_MAP()
 
 // CCuentaPorDlg message handlers
@@ -617,4 +618,10 @@ void CCuentaPorDlg::OnCbnSelchangeCcontrato()
 		varios.SetTabla("costos_varios_factibilidad");
 		m_pConector->Query(varios.GetSelect("factibilidad='" + info->GetExtra() + "'"), query_factibilidad, this);
 	}
+}
+
+void CCuentaPorDlg::OnDestroy()
+{
+	m_CBContrato.Text="";
+	CDialog::OnDestroy();
 }

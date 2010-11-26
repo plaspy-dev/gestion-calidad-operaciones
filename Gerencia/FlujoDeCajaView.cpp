@@ -5,7 +5,8 @@
 #include "Gerencia.h"
 #include "FlujoDeCajaView.h"
 # include "../comun/comun.h"
-
+# include "../comun/MathParser.h"
+# define COLUMNAS_MENSUALES	7
 // CFlujoDeCajaView
 
 IMPLEMENT_DYNCREATE(CFlujoDeCajaView, CFormViewOrganizationExample17)
@@ -19,12 +20,14 @@ CFlujoDeCajaView::CFlujoDeCajaView()
 	m_nTotalEgresos=-1;
 	m_nEgresosAcumulados=-1;
 	m_pFormViewPrint=NULL;
+	m_pFormulacion= new CFormulacion(&m_LCResultados);
 }
 
 CFlujoDeCajaView::~CFlujoDeCajaView()
 {
 	if( m_pFormViewPrint) 
 		delete m_pFormViewPrint;
+	delete m_pFormulacion;
 }
 
 void CFlujoDeCajaView::DoDataExchange(CDataExchange* pDX)
@@ -34,6 +37,7 @@ void CFlujoDeCajaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_DHASTA, m_DTHasta);
 	DDX_Control(pDX, IDC_BGENERAR, m_BGenerar);
 	DDX_Control(pDX, IDC_LRESULTADO, m_LCResultados);
+	DDX_Control(pDX, IDC_EOFICINACENTRAL, m_EOficinaCentral);
 }
 
 BEGIN_MESSAGE_MAP(CFlujoDeCajaView, CFormViewOrganizationExample17)
@@ -53,6 +57,7 @@ BEGIN_MESSAGE_MAP(CFlujoDeCajaView, CFormViewOrganizationExample17)
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
+	ON_WM_DESTROY()
 END_MESSAGE_MAP()
 
 
@@ -87,6 +92,13 @@ void CFlujoDeCajaView::OnInitialUpdate()
 	m_DTDesde.SetTime(tiempo);
 	tiempo+=COleDateTimeSpan(60, 0, 0, 0);
 	m_DTHasta.SetTime(tiempo);
+
+# ifdef _DEBUG
+	m_DTDesde.SetTime(COleDateTime(2010,01,1,0,0,0));
+	m_DTHasta.SetTime(COleDateTime(2010,12,31,0,0,0));
+# endif
+
+	m_EOficinaCentral.Number=AfxGetApp()->GetProfileString("flujodecaja", "oficinacentral");
 
 	m_LCResultados.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
 	m_LCResultados.Mensaje="Seleccione el rango de fechas";
@@ -165,7 +177,6 @@ void CFlujoDeCajaView::OnBnClickedButton1()
 												LEFT JOIN shared ON (shared.id=contratos.unidad) \
 												LEFT JOIN presupuesto_factibilidad ON (presupuesto_factibilidad.factibilidad=contratos.factibilidad)\
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_ingresos, this);
-
 	// aqui sacamos los egresos
 	
 	CQuery egresos("contratos");
@@ -185,6 +196,39 @@ void CFlujoDeCajaView::OnBnClickedButton1()
 
 	// tambien agregarmos las cuentas por pagar
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	return;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	CQuery cuentas("cuenta");
 
 	cuentas["id"]="cuenta.id";
@@ -199,7 +243,25 @@ void CFlujoDeCajaView::OnBnClickedButton1()
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente)"), query_cuentas, this);
 }
 
+int CFlujoDeCajaView::FindContrato(const CString &contrato) {
+
+	int inicial=m_nIngresosAcumulados+1, pos=-1;
+
+	if(inicial!=-1) {
+		for(int i=inicial; i<m_LCResultados.GetItemCount(); i++) {
+			if(m_LCResultados.GetItemData(i)==0 && m_LCResultados.GetItemText(i, 0)==contrato) {
+				pos=i;
+				break;
+			}
+		}
+	}
+	return pos;
+}
+
 int CFlujoDeCajaView::FindContrato(DWORD id) {
+
+	if(id==0)
+		return FindContrato("Oficina central");
 
 	int inicial=m_nIngresosAcumulados+1, pos=-1;
 
@@ -214,79 +276,165 @@ int CFlujoDeCajaView::FindContrato(DWORD id) {
 	return pos;
 }
 
+void CFlujoDeCajaView::AgregarTotales(int fila, int desde, bool ingreso/*=true*/) {
+
+	CString temp;
+	CString szTotal;
+
+	// el total de los ingresos
+	for(int j=2; j<m_LCResultados.GetColumnCount(); j++) {
+		if(j%COLUMNAS_MENSUALES==3) 
+			continue;
+		if(!ingreso) {
+			if(j!=2 && j%COLUMNAS_MENSUALES!=4)
+				continue;
+		}
+		szTotal="";
+		for(int i=desde; i<fila; i++) {
+			temp.Format("cell(%d,%d)",i, j);
+			if(!szTotal.IsEmpty())
+				szTotal+="+";
+			szTotal+= temp;
+		}
+		m_pFormulacion->AddRegla(fila, j, szTotal);
+	}
+}
+
+void CFlujoDeCajaView::AgregarPromedios(int fila, int desde) {
+
+	CString temp;
+	// calculamos los promedios
+	for(int i=desde; i<fila-1; i++) {
+
+		temp.Format("cell(%d,2)/cell(%d,2)*100",i, fila);
+		m_pFormulacion->AddRegla(i, 1, temp);
+	}
+}
+
+void CFlujoDeCajaView::AgregarAcumulados(int total, int acumulados, bool ingreso/*=true*/) {
+
+	CString temp;
+	// calculamos el acumulado
+	for(int i=4; i<m_LCResultados.GetColumnCount(); i+=COLUMNAS_MENSUALES) {
+
+		if(i==4) { // primer mes
+			temp.Format("cell(%d,%d)", total, i);
+			m_pFormulacion->AddRegla(acumulados, i, temp);
+			if(ingreso) {
+				temp.Format("cell(%d,%d)", total, i+1);
+				m_pFormulacion->AddRegla(acumulados, i+1, temp);
+				temp.Format("cell(%d,%d)", total, i+2);
+				m_pFormulacion->AddRegla(acumulados, i+2, temp);
+				temp.Format("cell(%d,%d)", total, i+3);
+				m_pFormulacion->AddRegla(acumulados, i+3, temp);
+				temp.Format("cell(%d,%d)", total, i+4);
+				m_pFormulacion->AddRegla(acumulados, i+4, temp);
+				temp.Format("cell(%d,%d)", total, i+5);
+				m_pFormulacion->AddRegla(acumulados, i+5, temp);
+			}
+		} else {
+			temp.Format("cell(%d,%d)+cell(%d,%d)", total, i, acumulados, i-COLUMNAS_MENSUALES);
+			m_pFormulacion->AddRegla(acumulados, i, temp);
+			if(ingreso) {
+
+				temp.Format("cell(%d,%d)+cell(%d,%d)", total, i+1, acumulados, i+1-COLUMNAS_MENSUALES);
+				m_pFormulacion->AddRegla(acumulados, i+1, temp);
+				temp.Format("cell(%d,%d)+cell(%d,%d)", total, i+2, acumulados, i+2-COLUMNAS_MENSUALES);
+				m_pFormulacion->AddRegla(acumulados, i+2, temp);
+				temp.Format("cell(%d,%d)+cell(%d,%d)", total, i+3, acumulados, i+3-COLUMNAS_MENSUALES);
+				m_pFormulacion->AddRegla(acumulados, i+3, temp);
+				temp.Format("cell(%d,%d)+cell(%d,%d)", total, i+4, acumulados, i+4-COLUMNAS_MENSUALES);
+				m_pFormulacion->AddRegla(acumulados, i+4, temp);
+				temp.Format("cell(%d,%d)+cell(%d,%d)", total, i+5, acumulados, i+5-COLUMNAS_MENSUALES);
+				m_pFormulacion->AddRegla(acumulados, i+5, temp);
+			}
+		}
+	}
+}
+
+int CFlujoDeCajaView::AddContrato(const CString &contrato) {
+
+	int pos= FindContrato(contrato);
+	if(pos==-1) {
+
+		int inicial=m_nIngresosAcumulados+1;
+		if(inicial!=-1) {
+			for(int i=inicial; i<m_LCResultados.GetItemCount(); i++) {
+				if(m_LCResultados.GetItemData(i)==-1) {
+					pos= m_LCResultados.InsertItem(i-1, contrato);
+					AddFila(pos, 0, false);
+					if(m_nTotalEgresos!=-1)
+						m_nTotalEgresos++;
+					break;
+				}
+			}
+		}
+	}
+	return pos;
+}
+
+void CFlujoDeCajaView::AddOficinaCentral() {
+
+	// agregamos la oficina central
+	int pos= AddContrato("Oficina central");
+	for(int i=4; i<m_LCResultados.GetColumnCount(); i+=COLUMNAS_MENSUALES) {
+
+		m_LCResultados.SetItemText(pos, i, m_EOficinaCentral.Text);
+		m_pFormulacion->Calcular(pos, i);
+	}
+}
+
+void CFlujoDeCajaView::AddEgreso(const CString &egreso, int columna) {
+	
+	int pos= AddContrato(egreso);
+	CString temp;
+	for(int i=columna; i<m_LCResultados.GetColumnCount(); i+=COLUMNAS_MENSUALES) {
+
+		temp.Format("cell(%d,%d)", m_nTotalIngresos,i);
+		m_pFormulacion->AddRegla(pos, i-(columna-4), temp);
+	}
+}
+
 void CFlujoDeCajaView::RestoreTittle() {
 
-	// finalizamos las cuentas
-	int inicial=m_nIngresosAcumulados+1;
-	int pos=m_nTotalEgresos;
-	if(inicial!=-1) {
+	CString temp;
 
-		for(int j=1; j<m_LCResultados.GetColumnCount(); j++) {
+	AddOficinaCentral();
+	AddEgreso("IVA", 6);
+	AddEgreso("Retención en la fuente", 5);
+	AddEgreso("ICA", 8);
+	AddEgreso("Otros", 7);
 
-			double total=0;
-			for(int i=inicial; i<m_LCResultados.GetItemCount(); i++) {
-
-				if(pos==i+1)
-					break;
-
-				total+= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(i, j)));
-			}
-			if(total)
-				m_LCResultados.SetItemText(pos, j, CEditFloat::GetFormatNumber(total));
-		}
-
-		for(int i=inicial; i<m_LCResultados.GetItemCount(); i++) {
-
-			if(pos==i+1)
-				break;
-
-			double subtotal= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(i, 2))); // este es el total del contrato
-			if(subtotal) {
-
-				double total= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(pos, 2)));
-				if(total)
-					m_LCResultados.SetItemText(i, 1, CEditFloat::GetFormatNumber(subtotal*100/total) + "%");
-			}
-		}
-	}
-
-	// ahora los egresos acumulados
-	pos= m_nEgresosAcumulados= m_LCResultados.AddItem("Egresos acumulados");
+	// agregamos los titulos que faltan
+	int pos= m_nEgresosAcumulados= m_LCResultados.AddItem("Egresos acumulados");
 	m_LCResultados.SetItemData(pos, -2); // aqui totalizamos todo
 
-	m_LCResultados.SetItemText(pos, 2, m_LCResultados.GetItemText(pos-1, 2));
-	for(int j=3; j<m_LCResultados.GetColumnCount(); j++) {
-		double total= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(pos-1, j))); // este es el de arriba
-		if(j>9) {
-			total+=atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(pos, j-7))); // este es el anterior
-		}
-		if(total)
-			m_LCResultados.SetItemText(pos, j, CEditFloat::GetFormatNumber(total));
-	}
+	AgregarTotales(m_nTotalIngresos,2);
+	AgregarTotales(m_nTotalEgresos, m_nIngresosAcumulados+4, false);
+	
+	AgregarPromedios(m_nTotalIngresos, 2);
+	AgregarPromedios(m_nTotalEgresos, m_nIngresosAcumulados+4);
 
-	// ahora Saldo mensual
+	AgregarAcumulados(m_nTotalIngresos, m_nIngresosAcumulados);
+	AgregarAcumulados(m_nTotalEgresos, m_nEgresosAcumulados, false);
+
 	m_LCResultados.AddItem("");
-	pos= m_LCResultados.AddItem("Saldo mensual");
+	int saldo= m_LCResultados.AddItem("Saldo mensual");
 
-	for(int j=4; j<m_LCResultados.GetColumnCount(); j+=7) {
+	for(int i=4; i<m_LCResultados.GetColumnCount(); i+=COLUMNAS_MENSUALES) {
 
-		double valor=atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(m_nTotalIngresos, j)))
-			-atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(m_nTotalEgresos, j)));
-		if(valor)
-			m_LCResultados.SetItemText(pos, j, CEditFloat::GetFormatNumber(valor));
+		temp.Format("cell(%d,%d)-cell(%d,%d)", m_nTotalIngresos, i, m_nTotalEgresos, i);
+		m_pFormulacion->AddRegla(saldo, i, temp);
 	}
 
-	pos= m_LCResultados.AddItem("Saldo acumulado");
-	for(int j=4; j<m_LCResultados.GetColumnCount(); j+=7) {
+	int acumuladopos= m_LCResultados.AddItem("Saldo acumulado");
+	AgregarAcumulados(saldo, acumuladopos, false);
 
-		double valor=atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(m_nIngresosAcumulados, j)))
-			-atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(m_nEgresosAcumulados, j)));
-		if(valor)
-			m_LCResultados.SetItemText(pos, j, CEditFloat::GetFormatNumber(valor));
-	}
+	// el ultimo total
+	temp.Format("cell(%d,%d)-cell(%d,%d)", m_nTotalIngresos, 2, m_nTotalEgresos, 2);
+	m_pFormulacion->AddRegla(saldo, 2, temp);
 
-
-	// finalizamos los titulos
+	// finalizamos restaurando los titulos
 	for(int i=0; i<m_LCResultados.GetColumnCount(); i++) {
 
 		CMyTime columna;
@@ -303,6 +451,7 @@ void CFlujoDeCajaView::RestoreTittle() {
 			m_LCResultados.SetColumn(i, &col);
 		}
 	}
+	
 }
 
 int CFlujoDeCajaView::FindColumna(CMyTime fecha) {
@@ -331,6 +480,40 @@ int CFlujoDeCajaView::FindColumna(CMyTime fecha) {
 	return ncolumna;
 }
 
+void CFlujoDeCajaView::AddFila(int fila, double retencion, bool ingreso/*=true*/) {
+
+	CString temp;
+	CString total;
+
+	for(int i=4; i<m_LCResultados.GetColumnCount(); i+=COLUMNAS_MENSUALES) {
+
+		temp.Format("cell(%d,%d)", fila, i);
+		if(!total.IsEmpty())
+			total+="+";
+		total+=temp;
+	}
+	m_pFormulacion->AddRegla(fila, 2, total);
+
+	if(ingreso) {
+
+		for(int i=5; i<m_LCResultados.GetColumnCount(); i+=COLUMNAS_MENSUALES) {
+
+			
+			temp.Format("(cell(%d,%d)/1.16)*%f",fila, i-1, retencion);
+			m_pFormulacion->AddRegla(fila, i, temp); // retencion
+
+			temp.Format("(cell(%d,%d)/1.16)*0.16",fila, i-1);
+			m_pFormulacion->AddRegla(fila, i+1, temp); //iva
+
+			temp.Format("(cell(%d,%d)/1.16)*0.0069",fila, i-1);
+			m_pFormulacion->AddRegla(fila, i+3, temp); // reteica
+
+			temp.Format("(cell(%d,%d)-cell(%d,%d)-cell(%d,%d)/2-cell(%d,%d)",fila, i-1, fila, i, fila, i+1, fila, i+3);
+			m_pFormulacion->AddRegla(fila, i+4, temp); // ingreso neto
+		}
+	}
+}
+
 LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 	CMySQLMessage query(lParam);
@@ -354,6 +537,7 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			break;
 		case QUERY_RESULT:
 			if(query.GetID()==query_ingresos) {
+
 				int id=atoi(query["id"]);
 				CMyTime fecha(query["fecha_radicacion"]);
 
@@ -364,39 +548,33 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 						break;
 					}
 				}
+				double retencion= atof(query["retencion"])/100;
 				if(pos==-1) {
 					pos= m_LCResultados.AddItem(query["codigo"]);
 					m_LCResultados.SetItemData(pos, id);
+					AddFila(pos, retencion);
 				}
 				double bruto= atof(query["valor_bruto"]);
-				double total= bruto+atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(pos, 2)));
-
-				m_LCResultados.SetItemText(pos, 2,CEditFloat::GetFormatNumber(total)); // este es el total del proyecto
-
-				double retencion= atof(query["retencion"])/100;
-
+				
 				int ncolumna= FindColumna(fecha);
 				if(ncolumna!=-1) {
 
-					bruto+= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(pos, ncolumna+1))); // es lo que estaba mas el mes.
 					m_LCResultados.SetItemText(pos, ncolumna+1, CEditFloat::GetFormatNumber(bruto));
-					m_LCResultados.SetItemText(pos, ncolumna+2, CEditFloat::GetFormatNumber((bruto/1.16)*retencion));
-					m_LCResultados.SetItemText(pos, ncolumna+3, CEditFloat::GetFormatNumber((bruto/1.16)*0.16));
-					m_LCResultados.SetItemText(pos, ncolumna+4, CEditFloat::GetFormatNumber(0));
-					m_LCResultados.SetItemText(pos, ncolumna+5, CEditFloat::GetFormatNumber((bruto/1.16)*0.0069));
-					m_LCResultados.SetItemText(pos, ncolumna+6, CEditFloat::GetFormatNumber( bruto- ((bruto/1.16)*retencion)-((bruto/1.16)*0.08)-((bruto/1.16)*0.0069) ));
+					m_pFormulacion->Calcular(pos, ncolumna+1);
 				}
 			} else if(query.GetID()==query_egresos) {
 
 				int pos= FindContrato(atoi(query["id"]));
 				if(pos==-1) {
 					pos= m_LCResultados.AddItem(query["codigo"]);
+					AddFila(pos, 0, false);
 					m_LCResultados.SetItemData(pos, atoi(query["id"]));
 				}
 
 				m_pFechas.Add(query["inicial"], atoi(query["id"]), query["final"]);
 				if(query["factibilidad"].IsEmpty()) {
-					m_LCResultados.SetItemText(pos, 2, "No se encontro la factibilidad Asociada al proyecto");
+					m_LCResultados.SetItemText(pos, 0, 
+						m_LCResultados.GetItemText(pos, 0 ) + " (No se encontro la factibilidad Asociada al proyecto)");
 				} else {
 
 					m_nCurrentPos++;
@@ -430,7 +608,7 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				CString temp;
 				CMiscelaneosEx *info= m_pTotales.Find(atoi(m_szCurrentContrato));
 				if(!info) 
-					info= m_pTotales.Add("", atoi(m_szCurrentContrato));
+					info= m_pTotales.Add("0", atoi(m_szCurrentContrato));
 				temp.Format("%lf", atof(info->GetNombre())+atof(query["porcentaje"]));
 				info->SetNombre(temp);
 			} else if(query.GetID()==query_varios) {
@@ -439,7 +617,7 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				CString temp;
 				CMiscelaneosEx *info= m_pTotales.Find(atoi(m_szCurrentContrato));
 				if(!info) 
-					info= m_pTotales.Add("", atoi(m_szCurrentContrato));
+					info= m_pTotales.Add("0", atoi(m_szCurrentContrato));
 				temp.Format("%lf", atof(info->GetNombre())+atof(query["incidencia"]));
 				info->SetNombre(temp);
 			} else if(query.GetID()==query_recursoshumanos) {
@@ -449,7 +627,7 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				double valorcontrato= atof(query["total"])*100/atof(query["incidencia"]);
 				CMiscelaneosEx *info= m_pTotales.Find(atoi(m_szCurrentContrato));
 				if(!info) 
-					info= m_pTotales.Add("", atoi(m_szCurrentContrato));
+					info= m_pTotales.Add("0", atoi(m_szCurrentContrato));
 				temp.Format("%lf", atof(info->GetNombre())+atof(query["incidencia"]));
 				info->SetNombre(temp);
 				temp.Format("%lf", valorcontrato/atof(query["duracion"])); // valor por mes
@@ -464,6 +642,7 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 						for(int i=inicial; i<m_LCResultados.GetItemCount(); i++) {
 							if(m_LCResultados.GetItemData(i)==-1) {
 								pos= m_LCResultados.InsertItem(i-1, query["codigo"]);
+								AddFila(pos, 0, false);
 								m_LCResultados.SetItemData(pos, atoi(query["contrato"]));
 								if(m_nTotalEgresos!=-1)
 									m_nTotalEgresos++;
@@ -475,17 +654,8 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				if(pos!=-1) {
 					int ncolumna= FindColumna(CMyTime(query["vencimiento"]));
 					if(ncolumna!=-1) {
-
-						if(m_LCResultados.GetItemText(pos, ncolumna+1).IsEmpty()) {
-							double total= atof(query["valor"])+atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(pos, 2)));
-							m_LCResultados.SetItemText(pos, 2,CEditFloat::GetFormatNumber(total)); // este es el total del proyecto
-						}
 						m_LCResultados.SetItemText(pos, ncolumna+1, CEditFloat::GetFormatNumber(atof(query["valor"])));
-						/*m_LCResultados.SetItemText(pos, ncolumna+2, CEditFloat::GetFormatNumber((bruto/1.16)*0.11));
-						m_LCResultados.SetItemText(pos, ncolumna+3, CEditFloat::GetFormatNumber((bruto/1.16)*0.16));
-						m_LCResultados.SetItemText(pos, ncolumna+4, CEditFloat::GetFormatNumber(0));
-						m_LCResultados.SetItemText(pos, ncolumna+5, CEditFloat::GetFormatNumber((bruto/1.16)*0.0069));
-						m_LCResultados.SetItemText(pos, ncolumna+6, CEditFloat::GetFormatNumber(query["valor_neto"]));*/
+						m_pFormulacion->Calcular(pos, ncolumna+1);
 					}
 				}
 			}
@@ -497,47 +667,9 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				int pos= m_nTotalIngresos= m_LCResultados.AddItem("Total Ingresos");
 				m_LCResultados.SetItemData(pos, -1);
 
-				for(int j=1; j<m_LCResultados.GetColumnCount(); j++) {
-					
-					double total=0;
-					for(int i=1; i<m_LCResultados.GetItemCount(); i++) {
-
-						if(pos==i+1)
-							break;
-						total+= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(i, j)));
-					}
-					if(total)
-						m_LCResultados.SetItemText(pos, j, CEditFloat::GetFormatNumber(total));
-				}
-
-				for(int i=1; i<m_LCResultados.GetItemCount(); i++) {
-
-					if(pos==i+1)
-						break;
-
-					double subtotal= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(i, 2))); // este es el total del contrato
-					if(subtotal) {
-						
-						double total= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(pos, 2)));
-						if(total)
-							m_LCResultados.SetItemText(i, 1, CEditFloat::GetFormatNumber(subtotal*100/total) + "%");
-					}
-				}
-
-				// ahora los ingresos acumulados
 				pos= m_nIngresosAcumulados= m_LCResultados.AddItem("Acumulado ingresos");
 				m_LCResultados.SetItemData(pos, -2); // aqui totalizamos todo
-
-				m_LCResultados.SetItemText(pos, 2, m_LCResultados.GetItemText(pos-1, 2));
-				for(int j=3; j<m_LCResultados.GetColumnCount(); j++) {
-					double total= atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(pos-1, j))); // este es el de arriba
-					if(j>9) {
-						total+=atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(pos, j-7))); // este es el anterior
-					}
-					if(total)
-						m_LCResultados.SetItemText(pos, j, CEditFloat::GetFormatNumber(total));
-				}
-
+				
 				m_LCResultados.Mensaje="No se encontraron resultados";
 				m_LCResultados.AutoSizeColumns();
 			} else if(query.GetID()==query_egresos) {
@@ -561,37 +693,22 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 						if(pos!=-1) {
 							
-							while(inicio<final) {
+							if(final.EsValido()) {
+								while(inicio<final) {
 
-								int ncolumna= FindColumna(inicio);
-								if(ncolumna!=-1) {
-
-									if(m_LCResultados.GetItemText(pos, ncolumna+1).IsEmpty()) {
-										double total= mes+atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(pos, 2)));
-										m_LCResultados.SetItemText(pos, 2,CEditFloat::GetFormatNumber(total)); // este es el total del proyecto
+									int ncolumna= FindColumna(inicio);
+									if(ncolumna!=-1) {
+										m_LCResultados.SetItemText(pos, ncolumna+1, CEditFloat::GetFormatNumber(mes));
+										m_pFormulacion->Calcular(pos, ncolumna+1);
 									}
-									m_LCResultados.SetItemText(pos, ncolumna+1, CEditFloat::GetFormatNumber(mes));
-									/*m_LCResultados.SetItemText(pos, ncolumna+2, CEditFloat::GetFormatNumber((bruto/1.16)*0.11));
-									m_LCResultados.SetItemText(pos, ncolumna+3, CEditFloat::GetFormatNumber((bruto/1.16)*0.16));
-									m_LCResultados.SetItemText(pos, ncolumna+4, CEditFloat::GetFormatNumber(0));
-									m_LCResultados.SetItemText(pos, ncolumna+5, CEditFloat::GetFormatNumber((bruto/1.16)*0.0069));
-									m_LCResultados.SetItemText(pos, ncolumna+6, CEditFloat::GetFormatNumber(query["valor_neto"]));*/
+									inicio+=COleDateTimeSpan(30,0,0,0);
 								}
-								inicio+=COleDateTimeSpan(30,0,0,0);
 							}
 							int ncolumna= FindColumna(inicio);
 							if(ncolumna!=-1) {
 								
-								if(m_LCResultados.GetItemText(pos, ncolumna+1).IsEmpty()) {
-									double total= mes+atof(CEditFloat::GetNormal(m_LCResultados.GetItemText(pos, 2)));
-									m_LCResultados.SetItemText(pos, 2,CEditFloat::GetFormatNumber(total)); // este es el total del proyecto
-								}
 								m_LCResultados.SetItemText(pos, ncolumna+1, CEditFloat::GetFormatNumber(mes));
-								/*m_LCResultados.SetItemText(pos, ncolumna+2, CEditFloat::GetFormatNumber((bruto/1.16)*0.11));
-								m_LCResultados.SetItemText(pos, ncolumna+3, CEditFloat::GetFormatNumber((bruto/1.16)*0.16));
-								m_LCResultados.SetItemText(pos, ncolumna+4, CEditFloat::GetFormatNumber(0));
-								m_LCResultados.SetItemText(pos, ncolumna+5, CEditFloat::GetFormatNumber((bruto/1.16)*0.0069));
-								m_LCResultados.SetItemText(pos, ncolumna+6, CEditFloat::GetFormatNumber(query["valor_neto"]));*/
+								m_pFormulacion->Calcular(pos, ncolumna+1);
 							}
 						}
 					}
@@ -602,7 +719,7 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 					RestoreTittle();
 				m_LCResultados.AutoSizeColumns();
 			} else if(query.GetID()==query_cuentas) {
-
+				
 				if(!m_nCurrentPos)
 					RestoreTittle();
 				m_LCResultados.AutoSizeColumns();
@@ -679,4 +796,10 @@ void CFlujoDeCajaView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
+}
+
+void CFlujoDeCajaView::OnDestroy()
+{
+	AfxGetApp()->WriteProfileString("flujodecaja", "oficinacentral", m_EOficinaCentral.Number);
+	CFormViewOrganizationExample17::OnDestroy();
 }

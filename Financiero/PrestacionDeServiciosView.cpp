@@ -19,6 +19,16 @@ CPrestacionDeServiciosView::CPrestacionDeServiciosView()
 
 CPrestacionDeServiciosView::~CPrestacionDeServiciosView()
 {
+	POSITION pos;
+	DWORD_PTR key;
+	CStringArray *valor;
+
+	for (pos = m_pFactibilidad.GetStartPosition(); pos != NULL;)
+	{
+		m_pFactibilidad.GetNextAssoc(pos, (void *&)key, (void *&)valor);
+		delete valor;
+	}
+
 	if( m_pFormViewPrint) 
 		delete m_pFormViewPrint;
 }
@@ -68,6 +78,7 @@ BEGIN_MESSAGE_MAP(CPrestacionDeServiciosView, CFormViewOrganizationExample17)
 	ON_COMMAND(2001,OnBnClickedBmenos)
 	ON_COMMAND(2000, OnEditar)
 	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
+	ON_NOTIFY(LVN_BEGINLABELEDIT, IDC_LPRESTACION, &CPrestacionDeServiciosView::OnLvnBeginlabeleditLprestacion)
 END_MESSAGE_MAP()
 
 
@@ -99,7 +110,10 @@ void CPrestacionDeServiciosView::OnInitialUpdate()
 
 	m_LCPrestadores.SetEdit(m_LCPrestadores.AddColumn("Nombre"));
 	m_LCPrestadores.SetCombo(m_LCPrestadores.AddColumn("Contrato"));
+	CComboBoxXP* combo= m_LCPrestadores.SetCombo(m_LCPrestadores.AddColumn("Afectación"));
+	combo->ModifyStyleEx(CBS_SORT, 0);
 	m_LCPrestadores.SetEdit(m_LCPrestadores.AddColumn("Valor", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
+	m_LCPrestadores.SetOrdenable();
 	
 	m_LCPrestadores.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
 	m_LCPrestadores.Mensaje="No hay prestadores de servicio";
@@ -125,11 +139,12 @@ LRESULT CPrestacionDeServiciosView::OnUpdateContratos(WPARAM wParam, LPARAM lPar
 
 	CComboBoxXP *combo= (CComboBoxXP *)m_LCPrestadores.GetControl(1);
 	combo->ResetContent(false);
-	combo->AddString("Oficina central");
+	combo->SetItemData(combo->AddString("Oficina central"), ( DWORD_PTR )m_pContratos.Add("Oficina central", 0));
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	contratos["factibilidad"]="contratos.factibilidad";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	return 0;
@@ -248,9 +263,29 @@ void CPrestacionDeServiciosView::OnBnClickedOk()
 			m_LCPrestadores.EditCampo(1, i);
 			return;
 		}
-		if(m_LCPrestadores.GetItemText(i, 2).IsEmpty()) {
+
+		combo=(CComboBoxXP *)m_LCPrestadores.GetControl(2);
+
+		if(FillFactiblidad(i)) {
+			
+			combo->Text= m_LCPrestadores.GetItemText(i, 2);
+			if(combo->SelectedIndex==-1) {
+				SetError("Por favor seleccione un afectación.", NULL, 2);
+				m_LCPrestadores.EditCampo(2, i);
+				return;
+			}
+		} else {
+
+			if(!m_LCPrestadores.GetItemText(i, 2).IsEmpty()) {
+				SetError("Este contrato no tiene factiblidad.", NULL, 2);
+				m_LCPrestadores.EditCampo(2, i);
+				return;
+			}
+		}
+
+		if(m_LCPrestadores.GetItemText(i, 3).IsEmpty()) {
 			SetError("Por favor ingrese un valor", NULL, 2);
-			m_LCPrestadores.EditCampo(2, i);
+			m_LCPrestadores.EditCampo(3, i);
 			return;
 		}
 	}
@@ -273,7 +308,6 @@ void CPrestacionDeServiciosView::OnBnClickedOk()
 		m_pConector->Query(query.GetUpdate("fecha='" + m_szCurrentID + "'"));
 	}
 	m_pConector->Query(InsertModification(m_szCurrentID));
-
 	for(int i=0; i<m_LCPrestadores.GetItemCount(); i++) {
 		
 		CQuery empleados("prestacion_de_servicios_prestadores");
@@ -282,11 +316,13 @@ void CPrestacionDeServiciosView::OnBnClickedOk()
 		CComboBoxXP *combo=(CComboBoxXP *)m_LCPrestadores.GetControl(1);
 		combo->Text= m_LCPrestadores.GetItemText(i, 1);
 		if(combo->SelectedIndex==-1) {
-			// errro
+			// error
 		}
-		temp.Format("%d", combo->SelectedData);
+		CMiscelaneosEx *info=(CMiscelaneosEx *)combo->SelectedData;
+		temp.Format("%d", info->GetData());
 		empleados["contrato"]=temp;
-		empleados["valor"]= CEditFloat::GetNormal(m_LCPrestadores.GetItemText(i, 2));
+		empleados["afectacion"]= GetLeftString(m_LCPrestadores.GetItemText(i, 2), " ");
+		empleados["valor"]= CEditFloat::GetNormal(m_LCPrestadores.GetItemText(i, 3));
 		
 		if(m_LCPrestadores.GetItemData(i)) {
 			temp.Format("id='%d'", m_LCPrestadores.GetItemData(i));
@@ -319,9 +355,38 @@ LRESULT CPrestacionDeServiciosView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				
 				int pos= m_LCPrestadores.AddItem(query["nombre"]);
 				CComboBoxXP *combo=(CComboBoxXP *)m_LCPrestadores.GetControl(1);
-				combo->SelectedData=atoi(query["contrato"]);
+				for(int i=0; i<combo->GetCount(); i++) {
+					CMiscelaneosEx *info= (CMiscelaneosEx *)combo->GetItemData(i);
+					if(info->GetData()==atoi(query["contrato"])) {
+						combo->SelectedIndex= pos;
+						break;
+					}
+				}
 				m_LCPrestadores.SetItemText(pos, 1, combo->Text);
-				m_LCPrestadores.SetItemText(pos, 2, CEditFloat::GetFormatNumber(query["valor"]));
+
+				if(query["afectacion"].IsEmpty()) {
+					m_LCPrestadores.SetItemText(pos, 2, "");
+				} else if(FillFactiblidad(pos)) {
+
+					combo=(CComboBoxXP *)m_LCPrestadores.GetControl(2);
+					CString temp= query["afectacion"];
+					combo->Text= temp;
+					CString label;
+
+					for(int i=0; i<combo->GetCount(); i++) {
+
+						combo->GetLBText(i, label);
+						label= GetLeftString(label, " ");
+						if(label==temp) {
+							combo->SelectedIndex= i;
+							break;
+						}
+					}					
+					m_LCPrestadores.SetItemText(pos, 2, combo->Text);
+				} else {
+					m_LCPrestadores.SetItemText(pos, 2, query["afectacion"]);
+				}
+				m_LCPrestadores.SetItemText(pos, 3, CEditFloat::GetFormatNumber(query["valor"]));
 
 			} else if(query.GetID()==query_nomina) {
 			
@@ -334,22 +399,82 @@ LRESULT CPrestacionDeServiciosView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				empleados+="id";
 				empleados+="nombre";
 				empleados+="contrato";
+				empleados+="afectacion";
 				empleados+="valor";
 
-				m_pConector->Query(empleados.GetSelect("prestacion='" + m_szCurrentID + "'"), query_empleados, this);
+				m_pConector->Query(empleados.GetSelect("prestacion='" + m_szCurrentID + "' ORDER BY nombre"), query_empleados, this);
 				SetModificacion(m_szCurrentID);
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 			} else if(query.GetID()==query_empleados) {
 
 				int pos= m_LCPrestadores.AddItem(query["nombre"]);
 				CComboBoxXP *combo=(CComboBoxXP *)m_LCPrestadores.GetControl(1);
-				combo->SelectedData=atoi(query["contrato"]);
+				for(int i=0; i<combo->GetCount(); i++) {
+					CMiscelaneosEx *info= (CMiscelaneosEx *)combo->GetItemData(i);
+					if(info->GetData()==atoi(query["contrato"])) {
+						combo->SelectedIndex= i;
+						break;
+					}
+				}
 				m_LCPrestadores.SetItemText(pos, 1, combo->Text);
-				m_LCPrestadores.SetItemText(pos, 2, CEditFloat::GetFormatNumber(query["valor"]));
+
+				if(query["afectacion"].IsEmpty()) {
+					m_LCPrestadores.SetItemText(pos, 2, "");
+				} else if(FillFactiblidad(pos)) {
+
+					combo=(CComboBoxXP *)m_LCPrestadores.GetControl(2);
+					CString temp= query["afectacion"];
+					combo->Text= temp;
+					CString label;
+
+					for(int i=0; i<combo->GetCount(); i++) {
+
+						combo->GetLBText(i, label);
+						label= GetLeftString(label, " ");
+						if(label==temp) {
+							combo->SelectedIndex= i;
+							break;
+						}
+					}					
+					m_LCPrestadores.SetItemText(pos, 2, combo->Text);
+				} else {
+					m_LCPrestadores.SetItemText(pos, 2, query["afectacion"]);
+				}
+				m_LCPrestadores.SetItemText(pos, 3, CEditFloat::GetFormatNumber(query["valor"]));
 				m_LCPrestadores.SetItemData(pos, atoi(query["id"]));
+
 			} else if(query.GetID()==query_contratos) {
 				CComboBoxXP *combo=(CComboBoxXP *)m_LCPrestadores.GetControl(1);
-				combo->SetItemData(combo->AddString(query["codigo"]), atoi(query["id"]));
+				combo->SetItemData(combo->AddString(query["codigo"]), (DWORD_PTR)m_pContratos.Add(query["codigo"],atoi(query["id"]), query["factibilidad"]));
+				if(!query["factibilidad"].IsEmpty()) {
+
+					/*CQuery varios("costosprevios_factibilidad");
+
+					varios+="codigo";
+					varios+="numero";
+					varios+="item";
+					varios["contrato"]=query["id"];
+
+					m_pConector->Query(varios.GetSelect("factibilidad='" + query["factibilidad"] + "'"), query_factibilidad, this);*/
+
+					CQuery personal("recursos_humanos_factibilidad");
+					personal+="codigo";
+					personal+="numero";
+					personal["item"]="nombre";
+					personal["contrato"]=query["id"];
+					m_pConector->Query(personal.GetSelect("factibilidad='" + query["factibilidad"] + "'"), query_factibilidad, this);
+
+					/*varios.SetTabla("costos_varios_factibilidad");
+					m_pConector->Query(varios.GetSelect("factibilidad='" + query["factibilidad"] + "'"), query_factibilidad, this);*/
+				}
+			} else if(query.GetID()==query_factibilidad) {
+
+				CStringArray *valores= (CStringArray *)m_pFactibilidad[(void *)atoi(query["contrato"])];
+				if(!valores) {
+					valores= new CStringArray();
+					m_pFactibilidad[(void *)atoi(query["contrato"])]= valores;
+				}
+				valores->Add(query["codigo"] + "." + query["numero"]+ " " + query["item"]);
 			}
 			break;
 		case QUERY_END:
@@ -386,9 +511,10 @@ void CPrestacionDeServiciosView::OnBnClickedBnueva()
 
 		query+="nombre";
 		query+="valor";
+		query+="afectacion";
 		query+="contrato";
 		
-		m_pConector->Query(query.GetSelect("prestacion=(SELECT MAX(fecha) FROM prestacion_de_servicios)"), query_antigua, this);
+		m_pConector->Query(query.GetSelect("prestacion=(SELECT MAX(fecha) FROM prestacion_de_servicios) ORDER BY nombre"), query_antigua, this);
 	}
 }
 
@@ -468,4 +594,33 @@ void CPrestacionDeServiciosView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 	m_pFormViewPrint->OnEndPrinting(pDC, pInfo);
 	delete m_pFormViewPrint;
 	m_pFormViewPrint= NULL;
+}
+
+bool CPrestacionDeServiciosView::FillFactiblidad(int fila) {
+
+	CMiscelaneosEx *info= m_pContratos.Find(m_LCPrestadores.GetItemText(fila, 1));
+	if(info) {
+		CComboBoxXP *combo= (CComboBoxXP*) m_LCPrestadores.GetControl(2);
+		combo->ResetContent(false);
+		if(!info->GetExtra().IsEmpty()) { // tiene factibilidad
+			CStringArray *valores= (CStringArray *)m_pFactibilidad[(void *)info->GetData()];
+			if(valores) {
+				for(int i=0; i<valores->GetCount(); i++) {
+					combo->AddString(valores->GetAt(i));
+				}
+				return true;
+			}
+		}
+		return false;
+	}
+	return false;
+}
+
+void CPrestacionDeServiciosView::OnLvnBeginlabeleditLprestacion(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	NMITEMACTIVATE *pDispInfo = (NMITEMACTIVATE *)pNMHDR;
+	if(pDispInfo->iSubItem==2) {
+		FillFactiblidad(pDispInfo->iItem);
+	}
+	*pResult = 0;
 }

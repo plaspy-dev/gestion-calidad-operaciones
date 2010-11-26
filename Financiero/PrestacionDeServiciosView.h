@@ -13,11 +13,14 @@ class CPrestacionDeServiciosView : public CFormViewOrganizationExample17
 	CString		m_szOldTime;
 	CString		m_szCurrentID;
 	CCalidadPrint	*m_pFormViewPrint;
+	CMiscelaneosEx	m_pContratos;
+	CMapPtrToPtr	m_pFactibilidad;
 	enum {
 		query_nomina=1,
 		query_empleados,
 		query_antigua,
 		query_contratos,
+		query_factibilidad,
 	};
 protected:
 	CPrestacionDeServiciosView();           // Constructor protegido utilizado por la creación dinámica
@@ -71,6 +74,9 @@ protected:
 	afx_msg void OnBnClickedBnueva();
 	void OnEditar();
 	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
+public:
+	afx_msg void OnLvnBeginlabeleditLprestacion(NMHDR *pNMHDR, LRESULT *pResult);
+	bool FillFactiblidad(int fila);
 };
 
 

@@ -22,6 +22,8 @@ CFormulacion::~CFormulacion(void)
 void CFormulacion::AddRegla(int row, int col, const CString &valor) {
 
 	m_pFormulas[(void *)MAKELPARAM(row, col)]= new CString(valor);
+	m_pLista->SetItemText(row, col, Calcular(valor));
+	Calcular(row, col);
 }
 
 CString CFormulacion::GetFormula(int row, int col) {

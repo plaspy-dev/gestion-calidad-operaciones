@@ -1,6 +1,6 @@
 #pragma once
 
-class CMathParser
+class __declspec(dllexport) CMathParser
 {
 	class COperadores {
 	public:

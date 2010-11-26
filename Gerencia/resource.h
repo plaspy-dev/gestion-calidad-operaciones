@@ -42,6 +42,8 @@
 #define IDD_CONTROLPRESUPUESTOVIEW      8006
 #define IDC_CCONTRATO                   8006
 #define IDC_LRESULTADOS                 8007
+#define IDC_EDIT1                       8008
+#define IDC_EOFICINACENTRAL             8008
 
 // Next default values for new objects
 // 
@@ -49,7 +51,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        8000
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         8008
+#define _APS_NEXT_CONTROL_VALUE         8009
 #define _APS_NEXT_SYMED_VALUE           8007
 #endif
 #endif

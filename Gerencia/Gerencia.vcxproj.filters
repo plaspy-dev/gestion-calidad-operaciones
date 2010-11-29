@@ -15,22 +15,22 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="CorrespondenciaDlg.cpp">
+    <ClCompile Include="ControlPresupuestoView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="CorrespondenciaRecibidaView.cpp">
+    <ClCompile Include="FlujoDeCajaView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="FichaTecnicaView.cpp">
+    <ClCompile Include="Gerencia.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="FiltroFichaTecnicaDlg.cpp">
+    <ClCompile Include="GraficarDlg.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="PlanDeProyectoView.cpp">
+    <ClCompile Include="NovedadesAsalariales.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="RealizacionDeProducto.cpp">
+    <ClCompile Include="RevisionPorLaDireccionView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="stdafx.cpp">
@@ -38,36 +38,33 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="RealizacionDeProducto.def">
+    <None Include="Gerencia.def">
       <Filter>Source Files</Filter>
     </None>
-    <None Include="resource.hm">
-      <Filter>Header Files</Filter>
-    </None>
-    <None Include="res\RealizacionDeProducto.rc2">
+    <None Include="res\Gerencia.rc2">
       <Filter>Resource Files</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="CorrespondenciaDlg.h">
+    <ClInclude Include="ControlPresupuestoView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="CorrespondenciaRecibidaView.h">
+    <ClInclude Include="FlujoDeCajaView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="FichaTecnicaView.h">
+    <ClInclude Include="Gerencia.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="FiltroFichaTecnicaDlg.h">
+    <ClInclude Include="GraficarDlg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="PlanDeProyectoView.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="RealizacionDeProducto.h">
+    <ClInclude Include="NovedadesAsalariales.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RevisionPorLaDireccionView.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="stdafx.h">
@@ -78,15 +75,7 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="res\grande.bmp">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="res\pequeno.bmp">
-      <Filter>Resource Files</Filter>
-    </Image>
-  </ItemGroup>
-  <ItemGroup>
-    <ResourceCompile Include="RealizacionDeProducto.rc">
+    <ResourceCompile Include="Gerencia.rc">
       <Filter>Resource Files</Filter>
     </ResourceCompile>
   </ItemGroup>

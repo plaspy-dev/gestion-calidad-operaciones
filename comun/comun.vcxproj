@@ -125,7 +125,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="ArchivosID.cpp" />
+    <ClCompile Include="BarChart.cpp" />
     <ClCompile Include="CalidadPrint.cpp" />
+    <ClCompile Include="ColorListCtrl.cpp" />
     <ClCompile Include="comun.cpp" />
     <ClCompile Include="DlgUploadFile.cpp" />
     <ClCompile Include="FichaTecnicaDocumentoDlg.cpp" />
@@ -146,7 +148,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ArchivosID.h" />
+    <ClInclude Include="BarChart.h" />
     <ClInclude Include="CalidadPrint.h" />
+    <ClInclude Include="ColorListCtrl.h" />
     <ClInclude Include="comun.h" />
     <ClInclude Include="DlgUploadFile.h" />
     <ClInclude Include="FichaTecnicaDocumentoDlg.h" />

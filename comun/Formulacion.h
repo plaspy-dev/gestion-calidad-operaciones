@@ -8,7 +8,7 @@ protected:
 	CListCtrlXP	*m_pLista;
 	CMathParser m_pParser;
 	CMapPtrToPtr m_pFormulas;
-	CString Calcular(const CString &formula);
+	// CString Calcular(const CString &formula);
 public:
 	CFormulacion(CListCtrlXP *lista);
 	~CFormulacion(void);

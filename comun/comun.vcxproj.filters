@@ -18,7 +18,13 @@
     <ClCompile Include="ArchivosID.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="BarChart.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="CalidadPrint.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ColorListCtrl.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="comun.cpp">
@@ -64,7 +70,13 @@
     <ClInclude Include="ArchivosID.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="BarChart.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="CalidadPrint.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ColorListCtrl.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="comun.h">

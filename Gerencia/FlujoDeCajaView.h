@@ -5,6 +5,8 @@
 
 # include "../comun/comun.h"
 # include "../comun/Formulacion.h"
+# include "../comun/ColorListCtrl.h"
+# include "GraficarDlg.h"
 
 // Vista de formulario de CFlujoDeCajaView
 
@@ -13,6 +15,7 @@ class CFlujoDeCajaView : public CFormViewOrganizationExample17
 	DECLARE_DYNCREATE(CFlujoDeCajaView)
 	CListDemoViewPrint	*m_pFormViewPrint;
 	CFormulacion	*m_pFormulacion;
+	CGraficarDlg	*m_pGraficar;
 
 protected:
 	CFlujoDeCajaView();           // Constructor protegido utilizado por la creación dinámica
@@ -51,7 +54,7 @@ public:
 	CDateTimeCtrl m_DTDesde;
 	CDateTimeCtrl m_DTHasta;
 	CButtonXP m_BGenerar;
-	CListCtrlXP m_LCResultados;
+	CColorListCtrl m_LCResultados;
 	virtual void OnInitialUpdate();
 	afx_msg void OnBnClickedButton1();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
@@ -81,6 +84,10 @@ public:
 	int AddContrato(const CString &contrato);
 	void AddOficinaCentral();
 	void AddEgreso(const CString &egreso, int columna);
+	void SetItemText(int fila, int columna, const CString &texto);
+	afx_msg void OnLvnEndlabeleditLresultado(NMHDR *pNMHDR, LRESULT *pResult);
+	CButton m_BGraficar;
+	afx_msg void OnBnClickedBgraficar();
 };
 
 

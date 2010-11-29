@@ -201,6 +201,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\GraficarDlg.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\NovedadesAsalariales.cpp"
 				>
 			</File>
@@ -244,6 +248,10 @@
 			</File>
 			<File
 				RelativePath=".\Gerencia.h"
+				>
+			</File>
+			<File
+				RelativePath=".\GraficarDlg.h"
 				>
 			</File>
 			<File

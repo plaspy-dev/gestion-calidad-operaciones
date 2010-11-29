@@ -191,7 +191,15 @@
 				>
 			</File>
 			<File
+				RelativePath=".\BarChart.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\CalidadPrint.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\ColorListCtrl.cpp"
 				>
 			</File>
 			<File
@@ -265,7 +273,15 @@
 				>
 			</File>
 			<File
+				RelativePath=".\BarChart.h"
+				>
+			</File>
+			<File
 				RelativePath=".\CalidadPrint.h"
+				>
+			</File>
+			<File
+				RelativePath=".\ColorListCtrl.h"
 				>
 			</File>
 			<File

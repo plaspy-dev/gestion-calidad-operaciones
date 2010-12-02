@@ -15,6 +15,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="ControlCostosView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="ControlPresupuestoView.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -46,6 +49,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ControlCostosView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="ControlPresupuestoView.h">
       <Filter>Header Files</Filter>
     </ClInclude>

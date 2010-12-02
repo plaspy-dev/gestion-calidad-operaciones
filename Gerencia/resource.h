@@ -45,7 +45,10 @@
 #define IDC_EOFICINACENTRAL             8008
 #define IDC_BGRAFICAR                   8009
 #define IDD_GRAFICARDLG                 8010
-#define IDC_COMBO2                      8012
+#define IDD_CONTROLCOSTOSVIEW           8011
+#define IDC_LIST1                       8014
+#define IDC_LCOSTOS                     8014
+#define IDC_LFACTIBILIDAD               8015
 
 // Next default values for new objects
 // 
@@ -53,7 +56,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        8000
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         8013
-#define _APS_NEXT_SYMED_VALUE           8011
+#define _APS_NEXT_CONTROL_VALUE         8015
+#define _APS_NEXT_SYMED_VALUE           8012
 #endif
 #endif

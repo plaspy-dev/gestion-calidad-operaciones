@@ -135,7 +135,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="RealizacionDeProducto.def" />
-    <None Include="resource.hm" />
     <None Include="res\RealizacionDeProducto.rc2" />
   </ItemGroup>
   <ItemGroup>

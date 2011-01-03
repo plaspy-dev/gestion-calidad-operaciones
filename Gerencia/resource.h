@@ -32,10 +32,13 @@
 #define IDD_FLUJODECAJAVIEW             8000
 #define IDC_DDESDE                      8000
 #define IDC_DHASTA                      8001
+#define IDD_FACTIBILIDADDLG             8001
 #define IDC_BUTTON1                     8002
 #define IDC_BGENERAR                    8002
 #define IDC_BREALIZAR                   8002
+#define IDB_BGRANDE                     8002
 #define IDC_LRESULTADO                  8003
+#define IDB_BPEQUENO                    8003
 #define IDD_NOVEDADESASALARIALES        8004
 #define IDC_LNOVEDADES                  8004
 #define IDC_ESALARIO                    8005
@@ -43,20 +46,23 @@
 #define IDC_CCONTRATO                   8006
 #define IDC_LRESULTADOS                 8007
 #define IDC_EOFICINACENTRAL             8008
-#define IDC_BGRAFICAR                   8009
 #define IDD_GRAFICARDLG                 8010
 #define IDD_CONTROLCOSTOSVIEW           8011
-#define IDC_LIST1                       8014
 #define IDC_LCOSTOS                     8014
 #define IDC_LFACTIBILIDAD               8015
+#define IDC_ENOMBRE                     8016
+#define IDC_BHISTORIAL					8017
+#define IDC_BGUARDAR					8018
+#define IDC_BGRAFICAR					8019
+#define IDC_PROGRESO					8020
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        8000
+#define _APS_NEXT_RESOURCE_VALUE        8004
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         8015
+#define _APS_NEXT_CONTROL_VALUE         8019
 #define _APS_NEXT_SYMED_VALUE           8012
 #endif
 #endif

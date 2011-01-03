@@ -31,6 +31,12 @@ CColorListCtrl::~CColorListCtrl(void)
 	}
 }
 
+DWORD CColorListCtrl::GetColorText(int fila) {
+
+	CColorItem *item=(CColorItem *) m_pMapaDeColores.GetValueAt((void *)fila);
+	return item ? item->m_dwColor : 0;
+}
+
 void CColorListCtrl::SetColorText(int fila, COLORREF color, bool negrilla/*= false */) {
 
 	m_pMapaDeColores[(void *)fila]= new CColorItem(color, negrilla);
@@ -38,7 +44,7 @@ void CColorListCtrl::SetColorText(int fila, COLORREF color, bool negrilla/*= fal
 
 void CColorListCtrl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct) {
 
-	CColorItem *colores= (CColorItem *)m_pMapaDeColores[(void *)lpDrawItemStruct->itemID];
+	CColorItem *colores= (CColorItem *)m_pMapaDeColores.GetValueAt((void *)lpDrawItemStruct->itemID);
 	if(!colores) {
 	
 		CListCtrlXP::DrawItem(lpDrawItemStruct);
@@ -220,4 +226,38 @@ void CColorListCtrl::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct) {
 	if(colores->m_bNegrilla) 
 		pDC->SelectObject(oldfont);
 	pDC->RestoreDC( nSavedDC );
+}
+
+BOOL CColorListCtrl::DeleteItem(_In_ int nItem) {
+
+	CColorItem *item=(CColorItem *) m_pMapaDeColores.GetValueAt((void *)nItem);
+	if(item) {
+		delete item;
+		m_pMapaDeColores.RemoveKey((void *)nItem);
+	}
+
+	for(int i=nItem+1; i<GetItemCount(); i++) {
+	
+		item=(CColorItem *) m_pMapaDeColores.GetValueAt((void *)i);
+		if(item) {
+			m_pMapaDeColores.RemoveKey((void *)i);
+			m_pMapaDeColores[(void *)(i-1)]= item;
+		}
+	}
+	return CListCtrlXP::DeleteItem(nItem);
+}
+
+BOOL CColorListCtrl::DeleteAllItems() {
+
+	POSITION pos;
+	DWORD_PTR key;
+	CColorItem *valor;
+
+	for (pos = m_pMapaDeColores.GetStartPosition(); pos != NULL;)
+	{
+		m_pMapaDeColores.GetNextAssoc(pos, (void *&)key, (void *&)valor);
+		delete valor;
+	}
+	m_pMapaDeColores.RemoveAll();
+	return CListCtrlXP::DeleteAllItems();
 }

@@ -93,6 +93,7 @@ void CControlCostosView::OnInitialUpdate()
 	m_LCCostos.AddColumn("Total", CListCtrlXP::tipocol_double);
 	m_LCCostos.AddColumn("Desviación", CListCtrlXP::tipocol_double);
 	m_LCCostos.AddColumn("Proyectado", CListCtrlXP::tipocol_double);
+	m_LCCostos.AddColumn("Mes actual", CListCtrlXP::tipocol_double);
 
 	m_LCCostos.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
 	m_LCCostos.AutoSizeColumns();
@@ -170,13 +171,27 @@ void CControlCostosView::OnBnClickedBrealizar()
 
 	m_pConector->Query(varios.GetSelect(temp), query_varios , this);
 
+	// primer dia del mes.
+	CMyTime actual(true), anterior;
+	actual.SetDate(actual.GetYear(), actual.GetMonth(), 1);
+	// primer dia del mes anterior
+	if(actual.GetMonth()==1) 
+		anterior.SetDate(actual.GetYear()-1, 12, 1);
+	else anterior.SetDate(actual.GetYear(), actual.GetMonth()-1, 1);
+
 	CQuery cuenta("cuenta");
 
 	cuenta+="afectacion";
 	cuenta["valor"]="SUM(valor)";
 
-	temp.Format("contrato='%d' AND tipo=0 GROUP BY afectacion", info->GetData());
+	temp.Format("contrato='%d' AND tipo=0 AND fecha>='%s' AND fecha<'%s' GROUP BY afectacion", info->GetData(), anterior.GetFormatoMysql(), actual.GetFormatoMysql());
 	m_pConector->Query(cuenta.GetSelect(temp), query_actual, this);
+
+	temp.Format("contrato='%d' AND tipo=0 AND fecha<'%s' GROUP BY afectacion", info->GetData(), anterior.GetFormatoMysql());
+	m_pConector->Query(cuenta.GetSelect(temp), query_anterior, this);
+
+	temp.Format("contrato='%d' AND tipo=0 AND fecha>='%s' GROUP BY afectacion", info->GetData(), actual.GetFormatoMysql());
+	m_pConector->Query(cuenta.GetSelect(temp), query_mes, this);
 
 
 	CQuery empleados("prestacion_de_servicios_prestadores"); 
@@ -184,9 +199,14 @@ void CControlCostosView::OnBnClickedBrealizar()
 	empleados["afectacion"]="afectacion";
 	empleados["valor"]="SUM(valor)";
 
-	temp.Format("contrato='%d' GROUP BY afectacion", info->GetData());
-	m_pConector->Query(empleados.GetSelect(temp), query_empleados, this);
+	temp.Format("prestacion_de_servicios_prestadores.contrato='%d' AND prestacion_de_servicios.fecha>='%s' AND prestacion_de_servicios.fecha<'%s' GROUP BY afectacion", info->GetData(), anterior.GetFormatoMysql(), actual.GetFormatoMysql());
+	m_pConector->Query(empleados.GetSelect(temp, "LEFT JOIN prestacion_de_servicios ON prestacion_de_servicios_prestadores.prestacion=prestacion_de_servicios.fecha"), query_empleados, this);
 
+	temp.Format("prestacion_de_servicios_prestadores.contrato='%d' AND prestacion_de_servicios.fecha<'%s' GROUP BY afectacion", info->GetData(), anterior.GetFormatoMysql());
+	m_pConector->Query(empleados.GetSelect(temp, "LEFT JOIN prestacion_de_servicios ON prestacion_de_servicios_prestadores.prestacion=prestacion_de_servicios.fecha"), query_empleadosanterior, this);
+
+	temp.Format("prestacion_de_servicios_prestadores.contrato='%d' AND prestacion_de_servicios.fecha>='%s' GROUP BY afectacion", info->GetData(), actual.GetFormatoMysql());
+	m_pConector->Query(empleados.GetSelect(temp, "LEFT JOIN prestacion_de_servicios ON prestacion_de_servicios_prestadores.prestacion=prestacion_de_servicios.fecha"), query_empleadosmes, this);
 
 	CQuery contrato("contratos");
 	
@@ -218,20 +238,22 @@ int CControlCostosView::AddFila(const CString &texto, bool color/*=true*/) {
 		m_LCFactibilidad.SetColorText(pos, ::GetSysColor(COLOR_HIGHLIGHT), true);
 
 	pos= m_LCCostos.AddItem(color ? texto : "");
-	if(color) 
+
+	if(color) {
 		m_LCCostos.SetColorText(pos, ::GetSysColor(COLOR_HIGHLIGHT), true);
-	
-	CString temp;
-	
-	temp.Format("cell(%d,0)+cell(%d,1)", pos, pos);
-	m_pFormulacion->AddRegla(pos, 2, temp);
+	} else {
 
-	temp.Format("cell(%d,2)+cell(%d,3)", pos, pos);
-	m_pFormulacion->AddRegla(pos, 4, temp);
+		CString temp;
 
-	temp.Format("cell(%d,6)-cell(%d,4)", pos, pos);
-	m_pFormulacion->AddRegla(pos, 5, temp);
+		temp.Format("cell(%d,0)+cell(%d,1)", pos, pos);
+		m_pFormulacion->AddRegla(pos, 2, temp);
 
+		temp.Format("cell(%d,2)+cell(%d,3)", pos, pos);
+		m_pFormulacion->AddRegla(pos, 4, temp);
+
+		temp.Format("cell(%d,6)-cell(%d,4)", pos, pos);
+		m_pFormulacion->AddRegla(pos, 5, temp);
+	}
 	return pos;
 }
 
@@ -249,7 +271,7 @@ void CControlCostosView::AddTotal() {
 	CString temp;
 	CString formula;
 
-	for(int j=1; j<m_LCCostos.GetColumnCount(); j++) {
+	for(int j=0; j<m_LCCostos.GetColumnCount(); j++) {
 
 		formula="";
 		for(int i=inicio; i<pos; i++) {
@@ -278,11 +300,25 @@ int CControlCostosView::FindAfectacion(const CString &afectacion) {
 	return m_nVarios;
 }
 
+void CControlCostosView::AddAnterior(const CString &afectacion, const CString &valor) {
+
+	int pos= FindAfectacion(afectacion);
+	m_LCCostos.SetItemText(pos, 0, CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCCostos.GetItemText(pos, 0)))+atof(valor)));
+	m_pFormulacion->Calcular(pos, 0);
+}
+
 void CControlCostosView::AddActual(const CString &afectacion, const CString &valor) {
 
 	int pos= FindAfectacion(afectacion);
 	m_LCCostos.SetItemText(pos, 1, CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCCostos.GetItemText(pos, 1)))+atof(valor)));
 	m_pFormulacion->Calcular(pos, 1);
+}
+
+void CControlCostosView::AddMes(const CString &afectacion, const CString &valor) {
+
+	int pos= FindAfectacion(afectacion);
+	m_LCCostos.SetItemText(pos, 7, CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCCostos.GetItemText(pos, 7)))+atof(valor)));
+	m_pFormulacion->Calcular(pos, 7);
 }
 
 LRESULT CControlCostosView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -341,11 +377,13 @@ LRESULT CControlCostosView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCCostos.SetItemText(pos, 6, CEditFloat::GetFormatNumber(query["total"]));
 
 			} else if(query.GetID()==query_actual) {
-
 				AddActual(query["afectacion"], query["valor"]);
+			} else if(query.GetID()==query_anterior) {
+				AddAnterior(query["afectacion"], query["valor"]);
 			} else if(query.GetID()==query_empleados) {
-
 				AddActual(query["afectacion"], query["valor"]);
+			} else if(query.GetID()==query_empleadosanterior) {
+				AddAnterior(query["afectacion"], query["valor"]);
 			} else if(query.GetID()==query_duracion) {
 				CMyTime final(query["final"]);
 				CMyTime inicial(query["inicial"]);
@@ -369,6 +407,10 @@ LRESULT CControlCostosView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 					m_LCCostos.SetItemText(i, 3, CEditFloat::GetFormatNumber(valor*faltante));
 					m_pFormulacion->Calcular(i, 3);
 				}
+			} else if(query.GetID()==query_empleadosmes) {
+				AddMes(query["afectacion"], query["valor"]);
+			} else if(query.GetID()==query_mes) {
+				AddMes(query["afectacion"], query["valor"]);
 			}
 			break;
 		case QUERY_END:

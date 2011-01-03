@@ -7,6 +7,7 @@
 # include "../comun/comun.h"
 # include "../comun/MathParser.h"
 # include "GraficarDlg.h"
+# include "FactibilidadDlg.h"
 
 // CFlujoDeCajaView
 
@@ -23,6 +24,8 @@ CFlujoDeCajaView::CFlujoDeCajaView()
 	m_pFormViewPrint=NULL;
 	m_pFormulacion= new CFormulacion(&m_LCResultados);
 	m_pGraficar= NULL;
+	m_bEnabledSave=false;
+	m_nGuardando=0;
 }
 
 CFlujoDeCajaView::~CFlujoDeCajaView()
@@ -37,12 +40,7 @@ CFlujoDeCajaView::~CFlujoDeCajaView()
 void CFlujoDeCajaView::DoDataExchange(CDataExchange* pDX)
 {
 	CFormViewOrganizationExample17::DoDataExchange(pDX);
-	DDX_Control(pDX, IDC_DDESDE, m_DTDesde);
-	DDX_Control(pDX, IDC_DHASTA, m_DTHasta);
-	DDX_Control(pDX, IDC_BGENERAR, m_BGenerar);
 	DDX_Control(pDX, IDC_LRESULTADO, m_LCResultados);
-	DDX_Control(pDX, IDC_EOFICINACENTRAL, m_EOficinaCentral);
-	DDX_Control(pDX, IDC_BGRAFICAR, m_BGraficar);
 }
 
 BEGIN_MESSAGE_MAP(CFlujoDeCajaView, CFormViewOrganizationExample17)
@@ -65,6 +63,20 @@ BEGIN_MESSAGE_MAP(CFlujoDeCajaView, CFormViewOrganizationExample17)
 	ON_WM_DESTROY()
 	ON_NOTIFY(LVN_ENDLABELEDIT, IDC_LRESULTADO, &CFlujoDeCajaView::OnLvnEndlabeleditLresultado)
 	ON_BN_CLICKED(IDC_BGRAFICAR, &CFlujoDeCajaView::OnBnClickedBgraficar)
+	ON_BN_CLICKED(IDC_BHISTORIAL, &CFlujoDeCajaView::OnBnClickedBhistorial)
+	ON_BN_CLICKED(IDC_BGUARDAR, &CFlujoDeCajaView::OnBnClickedBguardar)
+	ON_WM_TIMER()
+	ON_COMMAND(IDC_DDESDE, OnVacio)
+	ON_COMMAND(IDC_DHASTA, OnVacio)
+	ON_COMMAND(IDC_EOFICINACENTRAL, OnVacio)
+	ON_UPDATE_COMMAND_UI(IDC_BGUARDAR, OnUpdateFileSaveToolBar)
+	ON_UPDATE_COMMAND_UI(IDC_BGRAFICAR, OnUpdateFileSaveToolBar)
+	ON_COMMAND(4200, OnAgregarIngreso)
+	ON_COMMAND(4201, OnAgregarEgreso)
+	ON_COMMAND(IDC_BMENOS, OnEliminar)
+	ON_COMMAND(IDC_BADD, OnVacio)
+	ON_UPDATE_COMMAND_UI(IDC_BADD, OnUpdateFileSaveToolBar)
+	ON_UPDATE_COMMAND_UI(IDC_BMENOS, OnUpdateFileSaveToolBar)
 END_MESSAGE_MAP()
 
 
@@ -87,30 +99,81 @@ void CFlujoDeCajaView::Dump(CDumpContext& dc) const
 
 // Controladores de mensajes de CFlujoDeCajaView
 
+void CFlujoDeCajaView::OnVacio() {
+
+}
+
 void CFlujoDeCajaView::OnInitialUpdate()
 {
 	AddAnchor(IDC_LRESULTADO, TOP_LEFT, BOTTOM_RIGHT);
 	CFormViewOrganizationExample17::OnInitialUpdate();
 	GetDocument()->SetTitle("Flujo de caja");
+
+	CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
+
+	CMFCRibbonCategory* pCategory = main->m_wndRibbonBar.AddContextCategory("Flujo de caja", "Flujo de caja", ID_FLUJODECAJA_TOOLBAR, AFX_CategoryColor_Orange, IDB_BPEQUENO, IDB_BGRANDE);
+	CMFCRibbonPanel* pPanelAlmacen;
+
+	pPanelAlmacen= pCategory->AddPanel(_T("Generar"));
+	m_DTDesde= new CMFCRibbonDateTimerPicker(IDC_DDESDE, 120, "Desde");
 	
+	pPanelAlmacen->Add(m_DTDesde);
+	m_DTHasta= new CMFCRibbonDateTimerPicker(IDC_DHASTA, 120, "Hasta");
+	pPanelAlmacen->Add(m_DTHasta);
+	pPanelAlmacen->Add(new CMFCRibbonSeparator());
+	pPanelAlmacen->Add(new CMFCRibbonLabel("Gastos mensuales"));
+	pPanelAlmacen->Add(new CMFCRibbonLabel("oficina central"));
+	pPanelAlmacen->Add(new CMFCRibbonLabel(""));
+	pPanelAlmacen->Add(new CMFCRibbonLabel(""));
+	pPanelAlmacen->Add(new CMFCRibbonLabel(""));
+	pPanelAlmacen->Add(new CMFCRibbonLabel(""));
+	pPanelAlmacen->Add(new CMFCRibbonLabel(""));
+	m_EOficinaCentral= new CMFCRibbonEditFloat(IDC_EOFICINACENTRAL, 100);
+	m_EOficinaCentral->SetTextAlign(TA_RIGHT);
+	pPanelAlmacen->Add(m_EOficinaCentral);
+	pPanelAlmacen->Add(new CMFCRibbonSeparator());
+	pPanelAlmacen->Add(new CMFCRibbonButton(IDC_BGENERAR, "Generar", -1, 1));
+
+	pPanelAlmacen= pCategory->AddPanel(_T("Graficar"));
+	pPanelAlmacen->Add(new CMFCRibbonButton(IDC_BGRAFICAR, "Graficar", 4));
+
+	pPanelAlmacen= pCategory->AddPanel(_T("Guardar"));
+	pPanelAlmacen->Add(new CMFCRibbonButton(IDC_BHISTORIAL, "Abrir", 1));
+	pPanelAlmacen->Add(new CMFCRibbonButton(IDC_BGUARDAR, "Guardar", 3));
+	m_pProgreso=new CMFCRibbonProgressBar(IDC_PROGRESO);
+	pPanelAlmacen->Add(m_pProgreso);
+	
+	pPanelAlmacen= pCategory->AddPanel(_T("Edición"));
+
+	CMFCRibbonButton *boton= new CMFCRibbonButton(IDC_BADD, "Agregar", 4);
+	
+	CMenu menu;
+	menu.CreatePopupMenu();
+	menu.AppendMenu(MF_STRING, 4200, "Ingresos");
+	menu.AppendMenu(MF_STRING, 4201, "Egresos");
+	boton->SetMenu(menu, FALSE);
+	pPanelAlmacen->Add(boton);
+
+	pPanelAlmacen->Add(new CMFCRibbonButton(IDC_BMENOS, "Eliminar", 15));
+	
+
 	CMyTime tiempo(true);
 
-	// tiempo-=COleDateTimeSpan(30, 0, 0, 0);
-	m_DTDesde.SetTime(tiempo);
+	m_DTDesde->SetTime(tiempo);
 	tiempo+=COleDateTimeSpan(60, 0, 0, 0);
-	m_DTHasta.SetTime(tiempo);
+	m_DTHasta->SetTime(tiempo);
 
 # ifdef _DEBUG
-	m_DTDesde.SetTime(COleDateTime(2010,01,1,0,0,0));
-	m_DTHasta.SetTime(COleDateTime(2010,12,31,0,0,0));
+	m_DTDesde->SetTime(COleDateTime(2010,01,1,0,0,0));
+	m_DTHasta->SetTime(COleDateTime(2010,12,31,0,0,0));
 # endif
 
-	m_EOficinaCentral.Number=AfxGetApp()->GetProfileString("flujodecaja", "oficinacentral");
+	m_EOficinaCentral->SetEditText(AfxGetApp()->GetProfileString("flujodecaja", "oficinacentral"));
 
 	m_LCResultados.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
 	m_LCResultados.Mensaje="Seleccione el rango de fechas";
 	m_LCResultados.SetCanShowMenu();
-	m_BGraficar.EnableWindow(false);
+	m_bEnabledSave=false;
 }
 
 void CFlujoDeCajaView::AddMonth(CMyTime fecha) {
@@ -127,11 +190,6 @@ void CFlujoDeCajaView::AddMonth(CMyTime fecha) {
 }
 
 void CFlujoDeCajaView::BuildColumns(CMyTime desde, CMyTime hasta) {
-
-	m_LCResultados.Mensaje="Cargando flujo de caja";
-	m_LCResultados.DeleteAllItems();
-	while(m_LCResultados.GetColumnCount())
-		m_LCResultados.DeleteColumn(0);
 
 	m_LCResultados.SetEdit(m_LCResultados.AddColumn("Concepto"));
 	m_LCResultados.SetEdit(m_LCResultados.AddColumn("Promedio Mes", CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
@@ -156,18 +214,16 @@ void CFlujoDeCajaView::BuildColumns(CMyTime desde, CMyTime hasta) {
 		AddMonth(desde);
 }
 
-void CFlujoDeCajaView::OnBnClickedButton1()
-{		
-	CMyTime desde, hasta;
-	CString temp;
+void CFlujoDeCajaView::Clean() {
 
-	m_BGraficar.EnableWindow(false);
+	m_pFormulacion->Clean();
+	m_bEnabledSave=false;
+
 	if(m_pGraficar) {
 
 		delete m_pGraficar;
 		m_pGraficar=NULL;
 	}
-
 	m_pTotales.DeleteAll();
 	m_pFechas.DeleteAll();
 	m_nMeses=0;
@@ -176,8 +232,23 @@ void CFlujoDeCajaView::OnBnClickedButton1()
 	m_nTotalEgresos=-1;
 	m_nEgresosAcumulados=-1;
 
-	m_DTDesde.GetTime(desde);
-	m_DTHasta.GetTime(hasta);
+	m_LCResultados.Mensaje="Cargando flujo de caja";
+	m_LCResultados.DeleteAllItems();
+	while(m_LCResultados.GetColumnCount())
+		m_LCResultados.DeleteColumn(0);
+}
+
+void CFlujoDeCajaView::OnBnClickedButton1()
+{
+	CMyTime desde, hasta;
+	CString temp;
+
+	Clean();
+
+	m_LCResultados.SetFocus();
+
+	m_DTDesde->GetTime(desde);
+	m_DTHasta->GetTime(hasta);
 
 	BuildColumns(desde, hasta);
 
@@ -363,9 +434,10 @@ void CFlujoDeCajaView::AddOficinaCentral() {
 
 	// agregamos la oficina central
 	int pos= AddContrato("Oficina central");
+	AddFila(pos, 0, false);
 	for(int i=4; i<m_LCResultados.GetColumnCount(); i+=COLUMNAS_MENSUALES) {
 
-		m_LCResultados.SetItemText(pos, i, m_EOficinaCentral.Text);
+		m_LCResultados.SetItemText(pos, i, m_EOficinaCentral->GetEditText());
 		m_pFormulacion->Calcular(pos, i);
 	}
 }
@@ -379,6 +451,32 @@ void CFlujoDeCajaView::AddEgreso(const CString &egreso, int columna) {
 		temp.Format("cell(%d,%d)", m_nTotalIngresos,i);
 		m_pFormulacion->AddRegla(pos, i-(columna-4), temp);
 	}
+}
+
+void CFlujoDeCajaView::UpdateAll() {
+
+	CString temp;
+
+	AgregarTotales(m_nTotalIngresos,2);
+	AgregarTotales(m_nTotalEgresos, m_nIngresosAcumulados+4, false);
+
+	AgregarPromedios(m_nTotalIngresos, 2);
+	AgregarPromedios(m_nTotalEgresos, m_nIngresosAcumulados+4);
+
+	AgregarAcumulados(m_nTotalIngresos, m_nIngresosAcumulados);
+	AgregarAcumulados(m_nTotalEgresos, m_nEgresosAcumulados, false);
+
+	for(int i=4; i<m_LCResultados.GetColumnCount(); i+=COLUMNAS_MENSUALES) {
+
+		temp.Format("cell(%d,%d)-cell(%d,%d)", m_nTotalIngresos, i, m_nTotalEgresos, i);
+		m_pFormulacion->AddRegla(m_nTotalSaldo, i, temp);
+	}
+
+	AgregarAcumulados(m_nTotalSaldo, m_nAcumulados, false);
+
+	// el ultimo total
+	temp.Format("cell(%d,%d)-cell(%d,%d)", m_nTotalIngresos, 2, m_nTotalEgresos, 2);
+	m_pFormulacion->AddRegla(m_nTotalSaldo, 2, temp);
 }
 
 void CFlujoDeCajaView::RestoreTittle() {
@@ -414,22 +512,22 @@ void CFlujoDeCajaView::RestoreTittle() {
 	AgregarAcumulados(m_nTotalEgresos, m_nEgresosAcumulados, false);
 
 	m_LCResultados.AddItem("");
-	int saldo= m_LCResultados.AddItem("Saldo mensual");
-	m_LCResultados.SetColorText(saldo, RGB(0,85,0), true);
+	m_nTotalSaldo= m_LCResultados.AddItem("Saldo mensual");
+	m_LCResultados.SetColorText(m_nTotalSaldo, RGB(0,85,0), true);
 
 	for(int i=4; i<m_LCResultados.GetColumnCount(); i+=COLUMNAS_MENSUALES) {
 
 		temp.Format("cell(%d,%d)-cell(%d,%d)", m_nTotalIngresos, i, m_nTotalEgresos, i);
-		m_pFormulacion->AddRegla(saldo, i, temp);
+		m_pFormulacion->AddRegla(m_nTotalSaldo, i, temp);
 	}
 
-	int acumuladopos= m_LCResultados.AddItem("Saldo acumulado");
-	m_LCResultados.SetColorText(acumuladopos, RGB(0,85,0), true);	
-	AgregarAcumulados(saldo, acumuladopos, false);
+	m_nAcumulados= m_LCResultados.AddItem("Saldo acumulado");
+	m_LCResultados.SetColorText(m_nAcumulados, RGB(0,85,0), true);	
+	AgregarAcumulados(m_nTotalSaldo, m_nAcumulados, false);
 
 	// el ultimo total
 	temp.Format("cell(%d,%d)-cell(%d,%d)", m_nTotalIngresos, 2, m_nTotalEgresos, 2);
-	m_pFormulacion->AddRegla(saldo, 2, temp);
+	m_pFormulacion->AddRegla(m_nTotalSaldo, 2, temp);
 
 	// finalizamos restaurando los titulos
 	for(int i=0; i<m_LCResultados.GetColumnCount(); i++) {
@@ -448,7 +546,7 @@ void CFlujoDeCajaView::RestoreTittle() {
 			m_LCResultados.SetColumn(i, &col);
 		}
 	}
-	m_BGraficar.EnableWindow(true);
+	m_bEnabledSave=true;
 }
 
 int CFlujoDeCajaView::FindColumna(CMyTime fecha) {
@@ -660,6 +758,49 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 						SetItemText(pos, ncolumna+1, query["valor"]);
 					}
 				}
+			} else if(query.GetID()==query_guardado) {
+				
+				CMyTime tiempo;
+				tiempo.SetStringDateTime(query["desde"]);
+				m_DTDesde->SetTime(tiempo);
+				tiempo.SetStringDateTime(query["hasta"]);
+				m_DTHasta->SetTime(tiempo);
+				m_nTotalIngresos= atoi(query["ingresos"]);
+				m_nTotalEgresos= atoi(query["egresos"]);
+				m_nTotalSaldo=atoi(query["totalsaldo"]);
+				m_nAcumulados= atoi(query["acumulado"]);
+
+				CQuery items("flujo_de_caja_items");
+
+				items+="id";
+				items+="fila";
+				items+="col";
+				items+="color";
+				items+="contenido";
+				items+="formula";
+
+				m_pConector->Query(items.GetSelect("flujo_de_caja='" + query["id"] + "' ORDER BY fila,col"), query_guardadoitems, this);
+				SetModificacion(query["id"]);
+			} else if(query.GetID()==query_guardadoitems) {
+
+				int col= atoi(query["col"]);
+				int fila= atoi(query["fila"]);
+
+				if(fila==-1) {
+					if(col==0)
+						m_LCResultados.SetEdit(m_LCResultados.AddColumn(query["contenido"]));
+					else m_LCResultados.SetEdit(m_LCResultados.AddColumn(query["contenido"], CListCtrlXP::tipocol_double), CListCtrlXP::tipocol_double);
+				} else {
+
+					if(col==0) {
+						m_LCResultados.AddItem("");
+						DWORD color=atoi(query["color"]);
+						if(color)
+							m_LCResultados.SetColorText(fila, color,true);
+					}
+					m_LCResultados.SetItemText(fila, col, query["contenido"]);
+					m_pFormulacion->AddRegla(fila, col, query["formula"], false);
+				}
 			}
 			break;
 		case QUERY_END:
@@ -735,6 +876,16 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				if(!m_nCurrentPos)
 					RestoreTittle();
 				m_LCResultados.AutoSizeColumns();
+			} else if(query.GetID()==query_guardadoitems) {
+				m_LCResultados.AutoSizeColumns();
+				m_bEnabledSave=true;
+			} else if(query.GetID()==query_guardando) {
+				m_nGuardando++;
+				double pos= m_nGuardando*100/m_nTotalGuardando;
+				if(m_pProgreso->GetPos()!=(int)pos)
+					m_pProgreso->SetPos((int)pos);
+				if(m_nGuardando==m_nTotalGuardando)
+					m_pProgreso->SetPos(0);
 			}
 			break;
 	}
@@ -812,7 +963,21 @@ void CFlujoDeCajaView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo)
 
 void CFlujoDeCajaView::OnDestroy()
 {
-	AfxGetApp()->WriteProfileString("flujodecaja", "oficinacentral", m_EOficinaCentral.Number);
+	KillTimer(1);
+	AfxGetApp()->WriteProfileString("flujodecaja", "oficinacentral", m_EOficinaCentral->GetEditText());
+	CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
+	if(::IsWindow(main->m_wndRibbonBar)) {
+		for(int i=0; i<main->m_wndRibbonBar.GetCategoryCount(); i++) {
+
+			CMFCRibbonCategory *cat= main->m_wndRibbonBar.GetCategory(i);
+			if(cat->GetContextID()==ID_FLUJODECAJA_TOOLBAR) {
+				main->m_wndRibbonBar.RemoveCategory(i);
+				i--;
+			}
+		}
+		main->m_wndRibbonBar.RecalcLayout();
+		main->m_wndRibbonBar.RedrawWindow();
+	}
 	CFormViewOrganizationExample17::OnDestroy();
 }
 
@@ -835,4 +1000,197 @@ void CFlujoDeCajaView::OnBnClickedBgraficar()
 		delete m_pGraficar;
 		m_pGraficar=NULL;
 	}
+}
+
+void CFlujoDeCajaView::OnBnClickedBhistorial()
+{
+	CFactibilidadDlg dlg(false);
+	if(dlg.DoModal()==IDOK) {
+
+		Clean();
+
+		CQuery query("flujo_de_caja");
+
+		query+="id";
+		query+="desde";
+		query+="hasta";
+		query+="ingresos";
+		query+="egresos";
+		query+="totalsaldo";
+		query+="acumulado";
+
+		m_pConector->Query(query.GetSelect("id='" + dlg.m_szID + "'"), query_guardado, this);
+	}
+}
+
+void CFlujoDeCajaView::OnBnClickedBguardar()
+{
+	CFactibilidadDlg dlg(true);
+	if(dlg.DoModal()==IDOK) {
+
+		m_pProgreso->SetRange(0, 100);
+		m_pProgreso->SetPos(0);
+		
+		m_nGuardando=0;
+		m_nTotalGuardando=0;
+
+		CQuery query("flujo_de_caja");
+		CMyTime tiempo;
+		CString temp;
+
+		query["nombre"]=dlg.m_szNombre;
+		m_DTDesde->GetTime(tiempo);
+		query["desde"]=tiempo.GetFormatoMysql();
+		m_DTHasta->GetTime(tiempo);
+		query["hasta"]=tiempo.GetFormatoMysql();
+		temp.Format("%d", m_nTotalIngresos);
+		query["ingresos"]= temp;
+		temp.Format("%d", m_nTotalEgresos);
+		query["egresos"]=temp;
+		temp.Format("%d", m_nTotalSaldo);
+		query["totalsaldo"]=temp;
+		temp.Format("%d", m_nAcumulados);
+		query["acumulado"]=temp;
+		if(dlg.m_szID.IsEmpty()) {
+			query["creacion"]="SYSDATE()";
+		}
+	
+		CStringArray valores;
+		
+
+		if(dlg.m_szID.IsEmpty()) {
+			m_pConector->Find(query.GetInsert(), this, &valores);
+		} else { 
+			valores.Add(dlg.m_szID);
+			temp.Format("id='%s'", dlg.m_szID);
+			m_pConector->Query(query.GetUpdate(temp));
+			
+			temp.Format("DELETE FROM flujo_de_caja_items WHERE flujo_de_caja='%s'", valores[0]);
+			m_nTotalGuardando++;
+			m_pConector->Query(temp, query_guardando, this);
+		}
+		m_pConector->Query(InsertModification(valores[0]));
+
+		for(int i=0; i<m_LCResultados.GetColumnCount(); i++) {
+
+			CQuery celdas("flujo_de_caja_items");
+			temp.Format("%d", i);
+			celdas["col"]= temp;
+			celdas["fila"]="-1";
+			celdas["flujo_de_caja"]= valores[0];
+			
+			char texto[1024];
+			LVCOLUMN col;
+
+			col.pszText= texto;
+			col.mask= LVCF_TEXT;
+			col.cchTextMax= 1024;
+
+			m_LCResultados.GetColumn(i, &col);
+			celdas["contenido"]= texto;
+			m_nTotalGuardando++;
+			m_pConector->Query(celdas.GetInsert(), query_guardando, this);
+		}
+
+		for(int i=0; i<m_LCResultados.GetItemCount(); i++) {
+			
+			CQuery celdas("flujo_de_caja_items");
+			celdas["flujo_de_caja"]= valores[0];
+			temp.Format("%d", i);
+			celdas["fila"]= temp;
+			temp.Format("%d", m_LCResultados.GetColorText(i));
+			celdas["color"]= temp;
+			
+			for(int j=0; j<m_LCResultados.GetColumnCount(); j++) {
+
+				temp.Format("%d", j);
+				celdas["col"]=temp;
+				celdas["contenido"]= m_LCResultados.GetItemText(i, j);
+				celdas["formula"]= m_pFormulacion->GetFormula(i, j);
+
+				m_nTotalGuardando++;
+				m_pConector->Query(celdas.GetInsert(), query_guardando, this);
+			}
+		}
+	}
+}
+
+void CFlujoDeCajaView::OnTimer(UINT_PTR nIDEvent)
+{
+	if(nIDEvent==1) {
+
+		KillTimer(nIDEvent);
+		CMDIFrameWndXP *main= (CMDIFrameWndXP *)AfxGetMainWnd();
+
+		bool recal= main->m_wndRibbonBar.HideAllContextCategories();
+		CWnd *mdi;
+		for(mdi= AfxGetMainWnd()->GetTopWindow() ; mdi; mdi= mdi->GetNextWindow()) {
+			char wndClass[32];
+			::GetClassName(*mdi, wndClass, 32);
+			if (strncmp(wndClass, "MDIClient", 32) == 0) 
+				break;
+		}
+		if(mdi) {
+			mdi= mdi->GetTopWindow();
+			if( mdi&& mdi->IsKindOf(RUNTIME_CLASS(CMDIChildWnd))) {
+
+				CView *view= ((CMDIChildWnd *) mdi)->GetActiveView();
+				if(view==this) {
+					main->m_wndRibbonBar.ShowContextCategories(ID_FLUJODECAJA_TOOLBAR);
+					if(main->m_wndRibbonBar.GetHideFlags()==0)
+						main->m_wndRibbonBar.ActivateContextCategory(ID_FLUJODECAJA_TOOLBAR);
+					recal=true;
+				}
+			}
+		}
+		if(recal) {
+			main->m_wndRibbonBar.RecalcLayout();
+			main->m_wndRibbonBar.RedrawWindow();
+		}
+	}
+	CFormViewOrganizationExample17::OnTimer(nIDEvent);
+}
+
+void CFlujoDeCajaView::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView)
+{
+	SetTimer(1, 100, NULL);
+	CFormViewOrganizationExample17::OnActivateView(bActivate, pActivateView, pDeactiveView);
+}
+
+void CFlujoDeCajaView::OnUpdateFileSaveToolBar(CCmdUI *pCmdUI) {
+
+	pCmdUI->Enable(m_bEnabledSave);
+}
+
+void CFlujoDeCajaView::OnAgregarIngreso() {
+	
+}
+
+void CFlujoDeCajaView::OnAgregarEgreso() {
+	
+}
+
+void CFlujoDeCajaView::OnEliminar() {
+	
+	int pos=m_LCResultados.SelectedIndex;
+	if(pos==-1) {
+		MessageBox("Por favor seleccione la fila a eliminar");
+		return;
+	}
+	// las dos de los alrededores.
+	if(m_LCResultados.GetColorText(pos)!=0 
+		|| m_LCResultados.GetColorText(pos+1)!=0 
+		|| m_LCResultados.GetColorText(pos-1)!=0
+		|| pos>m_nTotalEgresos-7 ) {
+		MessageBox("Esta fila no se puede eliminar.");
+		return;
+	}
+	if(MessageBox("¿Esta seguro de eliminar esta fila?", NULL, MB_YESNOCANCEL)!=IDYES) {
+		return;
+	}
+	m_LCResultados.DeleteItem(pos);
+	m_nTotalEgresos--;
+	if(pos<m_nTotalIngresos)
+		m_nTotalIngresos--;
+	m_pFormulacion->EliminarFila(pos);
 }

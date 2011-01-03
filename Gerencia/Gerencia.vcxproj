@@ -124,6 +124,7 @@
   <ItemGroup>
     <ClCompile Include="ControlCostosView.cpp" />
     <ClCompile Include="ControlPresupuestoView.cpp" />
+    <ClCompile Include="FactibilidadDlg.cpp" />
     <ClCompile Include="FlujoDeCajaView.cpp" />
     <ClCompile Include="Gerencia.cpp" />
     <ClCompile Include="GraficarDlg.cpp" />
@@ -141,6 +142,7 @@
   <ItemGroup>
     <ClInclude Include="ControlCostosView.h" />
     <ClInclude Include="ControlPresupuestoView.h" />
+    <ClInclude Include="FactibilidadDlg.h" />
     <ClInclude Include="FlujoDeCajaView.h" />
     <ClInclude Include="Gerencia.h" />
     <ClInclude Include="GraficarDlg.h" />
@@ -152,6 +154,10 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Gerencia.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\grande.bmp" />
+    <Image Include="res\pequeno.bmp" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="ReadMe.txt" />

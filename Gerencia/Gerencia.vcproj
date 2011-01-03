@@ -193,6 +193,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\FactibilidadDlg.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\FlujoDeCajaView.cpp"
 				>
 			</File>
@@ -251,6 +255,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\FactibilidadDlg.h"
+				>
+			</File>
+			<File
 				RelativePath=".\FlujoDeCajaView.h"
 				>
 			</File>
@@ -294,6 +302,14 @@
 			</File>
 			<File
 				RelativePath=".\res\Gerencia.rc2"
+				>
+			</File>
+			<File
+				RelativePath=".\res\grande.bmp"
+				>
+			</File>
+			<File
+				RelativePath=".\res\pequeno.bmp"
 				>
 			</File>
 		</Filter>

@@ -3,6 +3,9 @@
 
 class CCeldaForm {
 	
+public:
+	bool		m_bModificado;
+	bool		m_bCalcular;
 protected:
 	CUIntArray  m_uaFilas;
 	CUIntArray  m_uaColumnas;
@@ -10,6 +13,8 @@ protected:
 public:
 	CCeldaForm(const CString &formula) {
 	
+		m_bModificado=false;
+		m_bCalcular=false;
 		m_szFormula= formula;
 
 		int p=0;
@@ -52,6 +57,31 @@ public:
 		double resultado= pParser->eval(formulafinal);
 		return CEditFloat::GetFormatNumber(resultado);
 	}
+	bool EliminarFila(int eliminar) {
+
+		m_bCalcular=false;
+		m_bModificado=true;
+		CString valorareemplazar, valornuevo;
+
+		for(int i=0; i<m_uaFilas.GetCount(); i++) {
+			if(m_uaFilas[i]==eliminar) {
+				
+				m_bCalcular=true;
+				valorareemplazar.Format("cell(%d,%d)", m_uaFilas[i], m_uaColumnas[i]);
+				m_szFormula.Replace(valorareemplazar, "");
+				m_uaFilas.RemoveAt(i);
+				m_uaColumnas.RemoveAt(i);
+				i--;
+			} else if(m_uaFilas[i]>eliminar) { // es superior restar 1
+				m_bCalcular=true;
+				valorareemplazar.Format("cell(%d,%d)", m_uaFilas[i], m_uaColumnas[i]);
+				valornuevo.Format("cell(%d,%d)", m_uaFilas[i]-1, m_uaColumnas[i]);
+				m_uaFilas[i]= m_uaFilas[i]-1;
+				m_szFormula.Replace(valorareemplazar, valornuevo);
+			}
+		}
+		return m_bCalcular;
+	}
 };
 
 CFormulacion::CFormulacion(CListCtrlXP *lista)
@@ -61,6 +91,11 @@ CFormulacion::CFormulacion(CListCtrlXP *lista)
 
 CFormulacion::~CFormulacion(void)
 {
+	Clean();
+}
+
+void CFormulacion::Clean() {
+
 	POSITION pos;
 	DWORD_PTR key;
 	CCeldaForm *valor;
@@ -70,14 +105,25 @@ CFormulacion::~CFormulacion(void)
 		m_pFormulas.GetNextAssoc(pos, (void *&)key, (void *&)valor);
 		delete valor;
 	}
+	m_pFormulas.RemoveAll();
 }
 
-void CFormulacion::AddRegla(int row, int col, const CString &valor) {
+void CFormulacion::AddRegla(int row, int col, const CString &valor, bool calcular/*=true*/) {
 
-	CCeldaForm *info=new CCeldaForm(valor);
+	CCeldaForm *info=(CCeldaForm *)m_pFormulas.GetValueAt((void *)MAKELPARAM(row, col));
+	if(info) {
+		delete info;
+		m_pFormulas.RemoveKey((void *)MAKELPARAM(row, col));
+	}
+	if(valor.IsEmpty()) 
+		return;
+
+	info=new CCeldaForm(valor);
 	m_pFormulas[(void *)MAKELPARAM(row, col)]= info;
-	m_pLista->SetItemText(row, col, info->Calcular(m_pLista, &m_pParser));
-	Calcular(row, col);
+	if(calcular) {
+		m_pLista->SetItemText(row, col, info->Calcular(m_pLista, &m_pParser));
+		Calcular(row, col);
+	}
 }
 
 CString CFormulacion::GetFormula(int row, int col) {
@@ -85,24 +131,73 @@ CString CFormulacion::GetFormula(int row, int col) {
 	CCeldaForm *form= (CCeldaForm *)m_pFormulas[(void *)MAKELPARAM(row, col)];
 	return form ? form->GetFormula() : NULL;
 }
-//
-//CString CFormulacion::Calcular(const CString &formula) {
-//
-//	CString formulafinal= formula;
-//	int p=0;
-//	while((p=formula.Find("cell(", p))!=-1) {
-//
-//		CString temp= formula.Mid(p+5);
-//		p++;
-//		int fila= atoi(GetLeftString(temp, ",")); // fila
-//		temp= GetRightString(temp, ",");
-//		int columna= atoi(GetLeftString(temp, ")")); // col
-//		temp.Format("cell(%d,%d)", fila, columna);
-//		formulafinal.Replace(temp, CEditFloat::GetNormal(m_pLista->GetItemText(fila, columna)));
-//	}
-//	double resultado= m_pParser.eval(formulafinal);
-//	return CEditFloat::GetFormatNumber(resultado);
-//}
+
+void CFormulacion::EliminarFila(int row, int col, int eliminar) {
+
+	DWORD_PTR key= MAKELPARAM(row, col);
+	CCeldaForm *valor=(CCeldaForm *)m_pFormulas.GetValueAt((void *)key);
+	if(valor==NULL)
+		return;
+	ASSERT(!valor->m_bModificado);
+	if(valor->m_bModificado) 
+		return;
+
+	valor->m_bModificado=true;
+	if(row==eliminar) { // eliminamos las columnas con este valor
+
+		delete valor;
+		m_pFormulas.RemoveKey((void *)key);
+		return; // no hacemos nada mas
+	}
+	
+	if(row>eliminar) { // queda por debajo toca subirlo un nivel
+
+		m_pFormulas.RemoveKey((void *)key); // dejamos libre el puesto
+		valor->EliminarFila(eliminar);
+
+		// verificamos si esta vacio
+		key= MAKELPARAM(row-1, col);
+
+		ASSERT(m_pFormulas[(void *)key]==NULL);
+		m_pFormulas[(void *)key]= valor;
+		row--;
+	} else {
+		valor->EliminarFila(eliminar);
+	}
+}
+
+void CFormulacion::EliminarFila(int row) {
+	
+	POSITION pos;
+	DWORD_PTR key;
+	CCeldaForm *valor;
+	CWaitCursor wait;
+
+	for (pos = m_pFormulas.GetStartPosition(); pos != NULL;) { // marcamos todos los elementos del mapa
+
+		m_pFormulas.GetNextAssoc(pos, (void *&)key, (void *&)valor);
+		valor->m_bModificado=false;
+		valor->m_bCalcular=false;
+	}
+
+	for(int i=0; i<m_pLista->GetItemCount(); i++) {
+		for(int j=0; j<m_pLista->GetColumnCount(); j++) {
+
+			valor= (CCeldaForm *)m_pFormulas.GetValueAt((void *)MAKELPARAM(i, j));
+			if(valor && !valor->m_bModificado) {
+				EliminarFila(i, j, row);
+			}
+		}
+	}
+
+	for (pos = m_pFormulas.GetStartPosition(); pos != NULL;) { // marcamos todos los elementos del mapa
+
+		m_pFormulas.GetNextAssoc(pos, (void *&)key, (void *&)valor);
+		if(valor->m_bCalcular) {
+			Calcular(LOWORD(key), HIWORD(key));
+		}
+	}
+}
 
 void CFormulacion::Calcular(int row, int col) {
 
@@ -121,25 +216,5 @@ void CFormulacion::Calcular(int row, int col) {
 			m_pLista->SetItemText(fila, columna, valor->Calcular(m_pLista, &m_pParser));
 			Calcular(fila, columna);
 		}
-
-		//
-		//int p=0;
-		//
-		//while((p=valor->Find("cell(", p))!=-1) {
-		//	
-		//	CString temp= valor->Mid(p+5);
-		//	p++;
-		//	int fila= atoi(GetLeftString(temp, ",")); // fila
-		//	temp= GetRightString(temp, ",");
-		//	int columna= atoi(GetLeftString(temp, ")")); // col
-		//	if(fila==row && col==columna) { // hace referencia a este 
-		//		
-		//		fila= LOWORD(key);
-		//		columna= HIWORD(key);
-		//		m_pLista->SetItemText(fila, columna, Calcular(*valor));
-		//		Calcular(fila, columna);
-		//		break;
-		//	}
-		//}
 	}
 }

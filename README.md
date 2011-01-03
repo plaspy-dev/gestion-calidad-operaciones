@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2010-12-02 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2011-01-03 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -29,7 +29,6 @@ The 2010-12-02 snapshot contains the Win32 operator workspace. The navigator ope
 - Configure the groups used to route correspondence.
 - Open the register of requests, complaints and claims.
 - Access consulting contracts from the human resources module.
-- Management includes a dedicated cost control view for reviewing its cost records.
 - Open management reviews to examine the decisions and actions recorded for the quality system.
 - Review budget control records from the finance module.
 - Open the project plan and work with the accompanying project records.
@@ -131,6 +130,11 @@ The original project definition and source files remain alongside the conversion
 The Release trial confirms the fictional MySQL sign-in and the main window.
 The add-in installer and its workflows require a separate Windows trial.
 
+The matching archived help identifier header restores resource compilation.
+The converted build compiles MFC v145 copies of the two ribbon controls while
+preserving their original source files. The fictional sign-in test covers the
+main window. It does not open the help topics or test the ribbon controls.
+
 ## Español
 
 Legado · aplicación Windows para gestionar solicitudes de compra, auditorías de calidad y operaciones internas
@@ -140,7 +144,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2010-12-02 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2011-01-03 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -158,7 +162,6 @@ El corte del 2010-12-02 conserva el entorno Win32 del operador. El navegador abr
 - Configura los grupos usados para organizar la correspondencia.
 - Abre el registro de peticiones, quejas y reclamos (PQR).
 - Consulta los contratos de consultoría desde el módulo de recursos humanos.
-- Gerencia incluye una vista dedicada al control de costos para consultar esos registros.
 - Abre revisiones por la dirección para consultar las decisiones y acciones del sistema de calidad.
 - Consulta los registros de control presupuestario desde el módulo financiero.
 - Abre el plan del proyecto y trabaja con sus registros asociados.
@@ -257,3 +260,8 @@ convertido de metadatos usa alias explícitos de exportación para MSVC. El proy
 original y sus fuentes acompañan a la conversión. La prueba de Release confirma
 el ingreso en MySQL ficticio y la ventana principal. La instalación y el recorrido
 de los complementos requieren una prueba aparte en Windows.
+
+La cabecera archivada de identificadores de ayuda permite compilar los recursos.
+El proyecto convertido compila copias para MFC v145 de los dos controles de
+la cinta y conserva las fuentes originales. El ingreso ficticio cubre la
+ventana principal. La prueba no abre los temas de ayuda ni usa los controles.

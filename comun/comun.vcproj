@@ -235,6 +235,14 @@
 				>
 			</File>
 			<File
+				RelativePath=".\MFCRibbonDateTimerPicker.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\MFCRibbonEditFloat.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\MultilineList.cpp"
 				>
 			</File>
@@ -310,6 +318,14 @@
 			</File>
 			<File
 				RelativePath=".\MathParser.h"
+				>
+			</File>
+			<File
+				RelativePath=".\MFCRibbonDateTimerPicker.h"
+				>
+			</File>
+			<File
+				RelativePath=".\MFCRibbonEditFloat.h"
 				>
 			</File>
 			<File

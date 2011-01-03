@@ -7,6 +7,10 @@
 # include "../comun/Formulacion.h"
 # include "../comun/ColorListCtrl.h"
 # include "GraficarDlg.h"
+# include "../comun/MFCRibbonDateTimerPicker.h"
+# include "../comun/MFCRibbonEditFloat.h"
+
+# define ID_FLUJODECAJA_TOOLBAR	1501
 
 // Vista de formulario de CFlujoDeCajaView
 
@@ -29,13 +33,22 @@ protected:
 	int			m_nIngresosAcumulados;
 	int			m_nTotalEgresos;
 	int			m_nEgresosAcumulados;
+	int			m_nTotalSaldo;
+	int			m_nAcumulados;
+
+	bool		m_bEnabledSave;
+	int			m_nGuardando;
+	int			m_nTotalGuardando;
 	enum {
 		query_ingresos=1,
 		query_egresos,
 		query_factibilidad,
 		query_varios,
 		query_recursoshumanos,
-		query_cuentas
+		query_cuentas,
+		query_guardado,
+		query_guardadoitems,
+		query_guardando,
 	};
 public:
 	enum { IDD = IDD_FLUJODECAJAVIEW };
@@ -51,9 +64,9 @@ protected:
 
 	DECLARE_MESSAGE_MAP()
 public:
-	CDateTimeCtrl m_DTDesde;
-	CDateTimeCtrl m_DTHasta;
-	CButtonXP m_BGenerar;
+	CMFCRibbonDateTimerPicker *m_DTDesde;
+	CMFCRibbonDateTimerPicker *m_DTHasta;
+	CMFCRibbonProgressBar		*m_pProgreso;
 	CColorListCtrl m_LCResultados;
 	virtual void OnInitialUpdate();
 	afx_msg void OnBnClickedButton1();
@@ -69,13 +82,14 @@ public:
 	void OnFileSaveAs();
 	void OnFileSendMail();
 	void OnFileSendMailRange();
+	void Clean();
 protected:
 	virtual BOOL OnPreparePrinting(CPrintInfo* pInfo);
 	virtual void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnPrint(CDC* pDC, CPrintInfo* pInfo);
 	virtual void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
 public:
-	CEditFloat m_EOficinaCentral;
+	CMFCRibbonEditFloat *m_EOficinaCentral;
 	afx_msg void OnDestroy();
 	void AddFila(int fila, double retencion, bool ingreso=true);
 	void AgregarTotales(int fila, int desde, bool ingreso=true);
@@ -86,8 +100,16 @@ public:
 	void AddEgreso(const CString &egreso, int columna);
 	void SetItemText(int fila, int columna, const CString &texto);
 	afx_msg void OnLvnEndlabeleditLresultado(NMHDR *pNMHDR, LRESULT *pResult);
-	CButton m_BGraficar;
 	afx_msg void OnBnClickedBgraficar();
+	afx_msg void OnBnClickedBhistorial();
+	afx_msg void OnBnClickedBguardar();
+	afx_msg void OnTimer(UINT_PTR nIDEvent);
+protected:
+	virtual void OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView);
+	void OnVacio();
+	void OnUpdateFileSaveToolBar(CCmdUI *pCmdUI);
+	void OnAgregarIngreso();
+	void OnAgregarEgreso();
+	void OnEliminar();
+	void UpdateAll();
 };
-
-

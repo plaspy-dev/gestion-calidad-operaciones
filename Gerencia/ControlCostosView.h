@@ -24,8 +24,12 @@ public:
 		query_varios,
 		query_cuentas,
 		query_actual,
+		query_anterior,
 		query_duracion,
-		query_empleados
+		query_empleados,
+		query_empleadosanterior,
+		query_mes,
+		query_empleadosmes,
 	};
 	CFormulacion *m_pFormulacion;
 	CSplitterControl m_SCVertical;
@@ -50,9 +54,11 @@ public:
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnDestroy();
 	int AddFila(const CString &texto, bool color=true);
-	void AddTotal();
+	void AddAnterior(const CString &afectacion, const CString &valor);
 	void AddActual(const CString &afectacion, const CString &valor);
+	void AddMes(const CString &afectacion, const CString &valor);
 	int FindAfectacion(const CString &afectacion);
+	void AddTotal();
 	afx_msg void OnLvnEndlabeleditLcostos(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnSize(UINT nType, int cx, int cy);
 protected:

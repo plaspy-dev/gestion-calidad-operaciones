@@ -136,9 +136,12 @@ double CMathParser::eval_expr(char *str,double p/*=0.0*/)
 
 double CMathParser::eval(const CString &formula) {
 
-	char *szFormula= new char[formula.GetLength()];
+	char *szFormula= new char[formula.GetLength()+1];
+	DWORD_PTR direccion= (DWORD_PTR)szFormula;
 	strcpy(szFormula, formula);
 	double resultado= eval_expr(szFormula);
+	szFormula= (char *) direccion;
+	delete szFormula;
 	return resultado;
 }
 

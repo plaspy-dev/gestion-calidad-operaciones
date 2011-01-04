@@ -2,10 +2,6 @@
 //
 #include "resource.h"
 
-// Generated Help ID header file
-#define APSTUDIO_HIDDEN_SYMBOLS
-#include "resource.hm"
-#undef APSTUDIO_HIDDEN_SYMBOLS
 
 #define APSTUDIO_READONLY_SYMBOLS
 /////////////////////////////////////////////////////////////////////////////
@@ -122,7 +118,7 @@ BEGIN
     LTEXT           "Terminación inicial",IDC_STATIC,157,219,58,8
     LTEXT           "Consecutivo",IDC_STATIC,171,14,40,8
     LTEXT           "Objeto",IDC_STATIC,11,89,23,8
-    GROUPBOX        "Contratante",IDC_STATIC,7,120,408,74,WS_GROUP,WS_EX_TRANSPARENT,HIDC_STATIC
+    GROUPBOX        "Contratante",IDC_STATIC,7,120,408,74,WS_GROUP,WS_EX_TRANSPARENT
     LTEXT           "Unidad",IDC_STATIC,21,15,23,8
     LTEXT           "Inicio",IDC_STATIC,11,204,18,8
     LTEXT           "Terminación",IDC_STATIC,157,204,39,8
@@ -136,18 +132,18 @@ BEGIN
     LTEXT           "E-Mail",IDC_STATIC,210,164,20,8
     LTEXT           "Celular",IDC_STATIC,11,164,23,8
     LTEXT           "Observaciones",IDC_STATIC,11,179,48,8
-    GROUPBOX        "Tiempos",IDC_STATIC,7,194,408,55,WS_GROUP,WS_EX_TRANSPARENT,HIDC_STATIC
+    GROUPBOX        "Tiempos",IDC_STATIC,7,194,408,55,WS_GROUP,WS_EX_TRANSPARENT
     LTEXT           "Acta de inicio",IDC_STATIC,11,219,43,8
     LTEXT           "Terminación final",IDC_STATIC,286,220,54,8
     LTEXT           "Observaciones",IDC_STATIC,11,236,48,8
-    GROUPBOX        "Pólizas",IDC_STATIC,7,401,408,98,WS_GROUP,WS_EX_TRANSPARENT,HIDC_STATIC
+    GROUPBOX        "Pólizas",IDC_STATIC,7,401,408,98,WS_GROUP,WS_EX_TRANSPARENT
     GROUPBOX        "Contrato",IDC_STATIC,7,7,408,40,WS_GROUP,WS_EX_TRANSPARENT
     LTEXT           "Cliente",IDC_STATIC,64,15,23,8
     LTEXT           "Año",IDC_STATIC,213,14,14,8
     LTEXT           "Director",IDC_STATIC,11,54,26,8
-    GROUPBOX        "Documentos",IDC_STATIC,7,497,408,99,WS_GROUP,WS_EX_TRANSPARENT,HIDC_STATIC
-    GROUPBOX        "Adiciones",IDC_STATIC,7,249,408,76,WS_GROUP,WS_EX_TRANSPARENT,HIDC_STATIC
-    GROUPBOX        "Suspensiones",IDC_STATIC,7,324,408,77,WS_GROUP,WS_EX_TRANSPARENT,HIDC_STATIC
+    GROUPBOX        "Documentos",IDC_STATIC,7,497,408,99,WS_GROUP,WS_EX_TRANSPARENT
+    GROUPBOX        "Adiciones",IDC_STATIC,7,249,408,76,WS_GROUP,WS_EX_TRANSPARENT
+    GROUPBOX        "Suspensiones",IDC_STATIC,7,324,408,77,WS_GROUP,WS_EX_TRANSPARENT
     LTEXT           "Número contrato",IDC_STATIC,210,54,55,8
     GROUPBOX        "Factibilidad",IDC_STATIC,7,65,408,39,WS_GROUP,WS_EX_TRANSPARENT
     LTEXT           "Número",IDC_STATIC,11,75,26,8
@@ -307,7 +303,7 @@ BEGIN
     GROUPBOX        "Hitos",IDC_STATIC,7,256,407,80,0,WS_EX_TRANSPARENT
     GROUPBOX        "Presupuesto estimado",IDC_STATIC,7,335,407,78,0,WS_EX_TRANSPARENT
     GROUPBOX        "Niveles de autoridad del gerente de proyecto",IDC_STATIC,7,413,407,81,0,WS_EX_TRANSPARENT
-    GROUPBOX        "Documentos",IDC_STATIC,7,494,407,89,WS_GROUP,WS_EX_TRANSPARENT,HIDC_STATIC
+    GROUPBOX        "Documentos",IDC_STATIC,7,494,407,89,WS_GROUP,WS_EX_TRANSPARENT
 END
 
 

@@ -261,3 +261,17 @@ BOOL CColorListCtrl::DeleteAllItems() {
 	m_pMapaDeColores.RemoveAll();
 	return CListCtrlXP::DeleteAllItems();
 }
+
+int	CColorListCtrl::InsertItem(int nItem,LPCTSTR lpszItem) {
+
+	CColorItem *item;
+	for(int i=GetItemCount()-1; i>=nItem; i--) {
+
+		item=(CColorItem *) m_pMapaDeColores.GetValueAt((void *)i);
+		if(item) {
+			m_pMapaDeColores.RemoveKey((void *)i);
+			m_pMapaDeColores[(void *)(i+1)]= item;
+		}
+	}
+	return CListCtrlXP::InsertItem(nItem, lpszItem);
+}

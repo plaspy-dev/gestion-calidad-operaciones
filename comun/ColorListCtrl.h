@@ -13,4 +13,5 @@ public:
 	virtual void DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct);
 	BOOL DeleteItem(_In_ int nItem);
 	BOOL DeleteAllItems();
+	int		InsertItem(int nItem,LPCTSTR lpszItem);
 };

@@ -9,6 +9,7 @@ protected:
 	CMathParser m_pParser;
 	CMapPtrToPtr m_pFormulas;
 	void EliminarFila(int row, int col, int eliminar);
+	void InsertItem(int row, int col, int nueva);
 	// CString Calcular(const CString &formula);
 public:
 	CFormulacion(CListCtrlXP *lista);
@@ -18,4 +19,5 @@ public:
 	CString GetFormula(int row, int col);
 	void Clean();
 	void EliminarFila(int row);
+	void InsertItem(int row);
 };

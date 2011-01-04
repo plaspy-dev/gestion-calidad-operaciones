@@ -30,9 +30,7 @@ protected:
 	int			m_nCurrentPos;
 	int			m_nMeses;
 	int			m_nTotalIngresos;
-	int			m_nIngresosAcumulados;
 	int			m_nTotalEgresos;
-	int			m_nEgresosAcumulados;
 	int			m_nTotalSaldo;
 	int			m_nAcumulados;
 

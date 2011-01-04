@@ -18,9 +18,7 @@ CFlujoDeCajaView::CFlujoDeCajaView()
 {
 	m_nCurrentPos=0;
 	m_nTotalIngresos=-1;
-	m_nIngresosAcumulados=-1;
 	m_nTotalEgresos=-1;
-	m_nEgresosAcumulados=-1;
 	m_pFormViewPrint=NULL;
 	m_pFormulacion= new CFormulacion(&m_LCResultados);
 	m_pGraficar= NULL;
@@ -228,9 +226,7 @@ void CFlujoDeCajaView::Clean() {
 	m_pFechas.DeleteAll();
 	m_nMeses=0;
 	m_nTotalIngresos=-1;
-	m_nIngresosAcumulados=-1;
 	m_nTotalEgresos=-1;
-	m_nEgresosAcumulados=-1;
 
 	m_LCResultados.Mensaje="Cargando flujo de caja";
 	m_LCResultados.DeleteAllItems();
@@ -302,7 +298,7 @@ void CFlujoDeCajaView::OnBnClickedButton1()
 
 int CFlujoDeCajaView::FindContrato(const CString &contrato) {
 
-	int inicial=m_nIngresosAcumulados+1, pos=-1;
+	int inicial=m_nTotalIngresos+2, pos=-1;
 
 	if(inicial!=-1) {
 		for(int i=inicial; i<m_LCResultados.GetItemCount(); i++) {
@@ -320,7 +316,7 @@ int CFlujoDeCajaView::FindContrato(DWORD id) {
 	if(id==0)
 		return FindContrato("Oficina central");
 
-	int inicial=m_nIngresosAcumulados+1, pos=-1;
+	int inicial=m_nTotalIngresos+2, pos=-1;
 
 	if(inicial!=-1) {
 		for(int i=inicial; i<m_LCResultados.GetItemCount(); i++) {
@@ -414,7 +410,7 @@ int CFlujoDeCajaView::AddContrato(const CString &contrato) {
 	int pos= FindContrato(contrato);
 	if(pos==-1) {
 
-		int inicial=m_nIngresosAcumulados+1;
+		int inicial=m_nTotalIngresos+2;
 		if(inicial!=-1) {
 			for(int i=inicial; i<m_LCResultados.GetItemCount(); i++) {
 				if(m_LCResultados.GetItemData(i)==-1) {
@@ -458,13 +454,13 @@ void CFlujoDeCajaView::UpdateAll() {
 	CString temp;
 
 	AgregarTotales(m_nTotalIngresos,2);
-	AgregarTotales(m_nTotalEgresos, m_nIngresosAcumulados+4, false);
+	AgregarTotales(m_nTotalEgresos, m_nTotalIngresos+5, false);
 
 	AgregarPromedios(m_nTotalIngresos, 2);
-	AgregarPromedios(m_nTotalEgresos, m_nIngresosAcumulados+4);
+	AgregarPromedios(m_nTotalEgresos, m_nTotalIngresos+5);
 
-	AgregarAcumulados(m_nTotalIngresos, m_nIngresosAcumulados);
-	AgregarAcumulados(m_nTotalEgresos, m_nEgresosAcumulados, false);
+	AgregarAcumulados(m_nTotalIngresos, m_nTotalIngresos+1);
+	AgregarAcumulados(m_nTotalEgresos, m_nTotalEgresos+1, false);
 
 	for(int i=4; i<m_LCResultados.GetColumnCount(); i+=COLUMNAS_MENSUALES) {
 
@@ -497,19 +493,19 @@ void CFlujoDeCajaView::RestoreTittle() {
 	AddEgreso("Otros", 7);
 
 	// agregamos los titulos que faltan
-	int pos= m_nEgresosAcumulados= m_LCResultados.AddItem("Egresos acumulados");
+	int pos= m_LCResultados.AddItem("Egresos acumulados");
 	m_LCResultados.SetColorText(pos, RGB(255,0,0), true);
 	m_LCResultados.SetColorText(m_nTotalEgresos, RGB(255,0,0), true);
 	m_LCResultados.SetItemData(pos, -2); // aqui totalizamos todo
 
 	AgregarTotales(m_nTotalIngresos,2);
-	AgregarTotales(m_nTotalEgresos, m_nIngresosAcumulados+4, false);
+	AgregarTotales(m_nTotalEgresos, m_nTotalIngresos+5, false);
 	
 	AgregarPromedios(m_nTotalIngresos, 2);
-	AgregarPromedios(m_nTotalEgresos, m_nIngresosAcumulados+4);
+	AgregarPromedios(m_nTotalEgresos, m_nTotalIngresos+5);
 
-	AgregarAcumulados(m_nTotalIngresos, m_nIngresosAcumulados);
-	AgregarAcumulados(m_nTotalEgresos, m_nEgresosAcumulados, false);
+	AgregarAcumulados(m_nTotalIngresos, m_nTotalIngresos+1);
+	AgregarAcumulados(m_nTotalEgresos, m_nTotalEgresos+1, false);
 
 	m_LCResultados.AddItem("");
 	m_nTotalSaldo= m_LCResultados.AddItem("Saldo mensual");
@@ -738,7 +734,7 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				int pos= FindContrato(atoi(query["contrato"]));
 				if(pos==-1) {
 
-					int inicial=m_nIngresosAcumulados+1;
+					int inicial=m_nTotalIngresos+2;
 					if(inicial!=-1) {
 						for(int i=inicial; i<m_LCResultados.GetItemCount(); i++) {
 							if(m_LCResultados.GetItemData(i)==-1) {
@@ -816,7 +812,7 @@ LRESULT CFlujoDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_LCResultados.SetColorText(pos, RGB(0,0,255), true);
 				m_LCResultados.SetItemData(pos, -1);
 
-				pos= m_nIngresosAcumulados= m_LCResultados.AddItem("Acumulado ingresos");
+				pos= m_LCResultados.AddItem("Acumulado ingresos");
 				m_LCResultados.SetColorText(pos, RGB(0,0,255), true);
 				m_LCResultados.SetItemData(pos, -2); // aqui totalizamos todo
 				
@@ -1163,11 +1159,32 @@ void CFlujoDeCajaView::OnUpdateFileSaveToolBar(CCmdUI *pCmdUI) {
 }
 
 void CFlujoDeCajaView::OnAgregarIngreso() {
-	
+
+	int pos= m_LCResultados.InsertItem(m_nTotalIngresos-1, "");
+	m_nTotalIngresos++;
+	m_nTotalEgresos++;
+	m_nTotalSaldo++;
+	m_nAcumulados++;
+
+	m_pFormulacion->InsertItem(pos);
+	AddFila(pos, 11, true);
+	UpdateAll();	
+
+	m_LCResultados.EditCampo(0, pos);
 }
 
 void CFlujoDeCajaView::OnAgregarEgreso() {
 	
+	int pos= m_LCResultados.InsertItem(m_nTotalEgresos-6, "");
+	m_nTotalEgresos++;
+	m_nTotalSaldo++;
+	m_nAcumulados++;
+
+	m_pFormulacion->InsertItem(pos);
+	AddFila(pos, 0, false);
+	UpdateAll();
+
+	m_LCResultados.EditCampo(0, pos);
 }
 
 void CFlujoDeCajaView::OnEliminar() {
@@ -1185,11 +1202,13 @@ void CFlujoDeCajaView::OnEliminar() {
 		MessageBox("Esta fila no se puede eliminar.");
 		return;
 	}
-	if(MessageBox("¿Esta seguro de eliminar esta fila?", NULL, MB_YESNOCANCEL)!=IDYES) {
+	if(MessageBox("¿Esta seguro de eliminar esta fila?", NULL, MB_YESNOCANCEL | MB_ICONQUESTION)!=IDYES) {
 		return;
 	}
 	m_LCResultados.DeleteItem(pos);
 	m_nTotalEgresos--;
+	m_nTotalSaldo--;
+	m_nAcumulados--;
 	if(pos<m_nTotalIngresos)
 		m_nTotalIngresos--;
 	m_pFormulacion->EliminarFila(pos);

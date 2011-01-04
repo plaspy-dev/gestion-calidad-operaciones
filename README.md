@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2011-01-03 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2011-01-04 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -130,10 +130,9 @@ The original project definition and source files remain alongside the conversion
 The Release trial confirms the fictional MySQL sign-in and the main window.
 The add-in installer and its workflows require a separate Windows trial.
 
-The matching archived help identifier header restores resource compilation.
 The converted build compiles MFC v145 copies of the two ribbon controls while
 preserving their original source files. The fictional sign-in test covers the
-main window. It does not open the help topics or test the ribbon controls.
+main window. The ribbon controls still require their own test.
 
 ## Español
 
@@ -144,7 +143,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2011-01-03 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2011-01-04 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -261,7 +260,6 @@ original y sus fuentes acompañan a la conversión. La prueba de Release confirm
 el ingreso en MySQL ficticio y la ventana principal. La instalación y el recorrido
 de los complementos requieren una prueba aparte en Windows.
 
-La cabecera archivada de identificadores de ayuda permite compilar los recursos.
 El proyecto convertido compila copias para MFC v145 de los dos controles de
 la cinta y conserva las fuentes originales. El ingreso ficticio cubre la
-ventana principal. La prueba no abre los temas de ayuda ni usa los controles.
+ventana principal. Queda por probar el uso de los controles de la cinta.

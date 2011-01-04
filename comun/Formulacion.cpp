@@ -1,10 +1,11 @@
 #include "StdAfx.h"
 #include "Formulacion.h"
 
+// #define SHOW_FORMULAS
+
 class CCeldaForm {
 	
 public:
-	bool		m_bModificado;
 	bool		m_bCalcular;
 protected:
 	CUIntArray  m_uaFilas;
@@ -13,7 +14,6 @@ protected:
 public:
 	CCeldaForm(const CString &formula) {
 	
-		m_bModificado=false;
 		m_bCalcular=false;
 		m_szFormula= formula;
 
@@ -43,6 +43,9 @@ public:
 	}
 	CString Calcular(CListCtrlXP *pLista, CMathParser *pParser) const {
 
+#ifdef SHOW_FORMULAS
+		return m_szFormula;
+#endif
 		CString temp;
 		CString formulafinal= m_szFormula;
 		int col, row;
@@ -57,10 +60,24 @@ public:
 		double resultado= pParser->eval(formulafinal);
 		return CEditFloat::GetFormatNumber(resultado);
 	}
+	bool InsertItem(int nueva) {
+
+		CString valorareemplazar, valornuevo;
+
+		for(int i=0; i<m_uaFilas.GetCount(); i++) {
+			if(m_uaFilas[i]>=nueva) { // es superior sumar 1
+				
+				valorareemplazar.Format("cell(%d,%d)", m_uaFilas[i], m_uaColumnas[i]);
+				valornuevo.Format("cell(%d,%d)", m_uaFilas[i]+1, m_uaColumnas[i]);
+				m_uaFilas[i]= m_uaFilas[i]+1;
+				m_szFormula.Replace(valorareemplazar, valornuevo);
+			}
+		}
+		return m_bCalcular;
+	}
 	bool EliminarFila(int eliminar) {
 
 		m_bCalcular=false;
-		m_bModificado=true;
 		CString valorareemplazar, valornuevo;
 
 		for(int i=0; i<m_uaFilas.GetCount(); i++) {
@@ -73,7 +90,7 @@ public:
 				m_uaColumnas.RemoveAt(i);
 				i--;
 			} else if(m_uaFilas[i]>eliminar) { // es superior restar 1
-				m_bCalcular=true;
+				
 				valorareemplazar.Format("cell(%d,%d)", m_uaFilas[i], m_uaColumnas[i]);
 				valornuevo.Format("cell(%d,%d)", m_uaFilas[i]-1, m_uaColumnas[i]);
 				m_uaFilas[i]= m_uaFilas[i]-1;
@@ -138,11 +155,7 @@ void CFormulacion::EliminarFila(int row, int col, int eliminar) {
 	CCeldaForm *valor=(CCeldaForm *)m_pFormulas.GetValueAt((void *)key);
 	if(valor==NULL)
 		return;
-	ASSERT(!valor->m_bModificado);
-	if(valor->m_bModificado) 
-		return;
 
-	valor->m_bModificado=true;
 	if(row==eliminar) { // eliminamos las columnas con este valor
 
 		delete valor;
@@ -160,7 +173,6 @@ void CFormulacion::EliminarFila(int row, int col, int eliminar) {
 
 		ASSERT(m_pFormulas[(void *)key]==NULL);
 		m_pFormulas[(void *)key]= valor;
-		row--;
 	} else {
 		valor->EliminarFila(eliminar);
 	}
@@ -176,7 +188,6 @@ void CFormulacion::EliminarFila(int row) {
 	for (pos = m_pFormulas.GetStartPosition(); pos != NULL;) { // marcamos todos los elementos del mapa
 
 		m_pFormulas.GetNextAssoc(pos, (void *&)key, (void *&)valor);
-		valor->m_bModificado=false;
 		valor->m_bCalcular=false;
 	}
 
@@ -184,7 +195,7 @@ void CFormulacion::EliminarFila(int row) {
 		for(int j=0; j<m_pLista->GetColumnCount(); j++) {
 
 			valor= (CCeldaForm *)m_pFormulas.GetValueAt((void *)MAKELPARAM(i, j));
-			if(valor && !valor->m_bModificado) {
+			if(valor) {
 				EliminarFila(i, j, row);
 			}
 		}
@@ -195,6 +206,46 @@ void CFormulacion::EliminarFila(int row) {
 		m_pFormulas.GetNextAssoc(pos, (void *&)key, (void *&)valor);
 		if(valor->m_bCalcular) {
 			Calcular(LOWORD(key), HIWORD(key));
+		}
+	}
+}
+
+void CFormulacion::InsertItem(int row, int col, int nueva) {
+
+	DWORD_PTR key= MAKELPARAM(row, col);
+	CCeldaForm *valor=(CCeldaForm *)m_pFormulas.GetValueAt((void *)key);
+	if(valor==NULL)
+		return;
+
+	if(row>=nueva) { // queda por debajo toca subirlo un nivel
+
+		m_pFormulas.RemoveKey((void *)key); // dejamos libre el puesto
+		valor->InsertItem(nueva);
+
+		// verificamos si esta vacio
+		key= MAKELPARAM(row+1, col);
+
+		ASSERT(m_pFormulas[(void *)key]==NULL);
+		m_pFormulas[(void *)key]= valor;
+	} else {
+		valor->InsertItem(nueva);
+	}
+}
+
+void CFormulacion::InsertItem(int row) {
+
+	POSITION pos;
+	DWORD_PTR key;
+	CCeldaForm *valor;
+
+	for(int i=m_pLista->GetItemCount()-1; i>=0; i--) {
+		for(int j=0; j<m_pLista->GetColumnCount(); j++) {
+
+			valor= (CCeldaForm *)m_pFormulas.GetValueAt((void *)MAKELPARAM(i, j));
+			if(valor) {
+				// TRACE("%d,%d\n", i, j);
+				InsertItem(i, j, row);
+			}
 		}
 	}
 }

@@ -125,6 +125,7 @@
     <ClCompile Include="CuentaDeCobroView.cpp" />
     <ClCompile Include="CuentaPorDlg.cpp" />
     <ClCompile Include="CuentasPorView.cpp" />
+    <ClCompile Include="FacturaConsorcioView.cpp" />
     <ClCompile Include="FacturaView.cpp" />
     <ClCompile Include="Financiero.cpp" />
     <ClCompile Include="FormadePagoView.cpp" />
@@ -145,6 +146,7 @@
     <ClInclude Include="CuentaDeCobroView.h" />
     <ClInclude Include="CuentaPorDlg.h" />
     <ClInclude Include="CuentasPorView.h" />
+    <ClInclude Include="FacturaConsorcioView.h" />
     <ClInclude Include="FacturaView.h" />
     <ClInclude Include="Financiero.h" />
     <ClInclude Include="FormadePagoView.h" />

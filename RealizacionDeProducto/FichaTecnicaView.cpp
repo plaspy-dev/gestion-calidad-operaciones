@@ -71,7 +71,7 @@ void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_EFACTIBILIDAD, m_EFactibilidad);
 	DDX_Control(pDX, IDC_BFILTRARFACTIBILIADA, m_BFiltrarFactibilidad);
 	DDX_Control(pDX, IDC_ECENTRODECOSTO, m_ECentroDeCosto);
-	DDX_Control(pDX, IDC_CCONSORCIO, m_BConsorcio);
+	DDX_Control(pDX, IDC_CCONSORCIO, m_CBConsorcio);
 }
 
 BEGIN_MESSAGE_MAP(CFichaTecnicaView, CFormViewOrganizationExample17)
@@ -154,7 +154,6 @@ void CFichaTecnicaView::OnInitialUpdate() {
 	m_ETiemposObservaciones.InitMultiline();
 	m_EAno.SetLimitText(4);
 
-
 	m_LCPolizas.AddColumn("Tipo");
 	m_LCPolizas.AddColumn("Aseguradora");
 	m_LCPolizas.AddColumn("Desde", CMyListCtrl::tipocol_fechahora);
@@ -216,11 +215,14 @@ void CFichaTecnicaView::OnInitialUpdate() {
 	m_LCSuspenciones.SetImageList(&m_imageList2,LVSIL_SMALL);
 	m_LCSuspenciones.AutoSizeColumns();
 
+	m_CBConsorcio.AddString("(Ninguno)");
+
 	CQuery query("shared");
 	query+="id";
 	query+="nombre";
 
 	m_pConector->Query(query.GetSelect("nReservado='3' AND (szReservado IS NULL OR szReservado!=-1)"), query_unidades, this);
+	m_pConector->Query(query.GetSelect("nReservado='36' AND (szReservado IS NULL OR szReservado!=-1)"), query_consorcios, this);
 
 	query.SetTabla("entidades");
 	m_pConector->Query(query.GetSelect("estado IS NULL OR estado!=-1"), query_clientes, this);
@@ -250,6 +252,10 @@ void CFichaTecnicaView::OnBnClickedOk()
 		SetErrorEx(&m_EAno, "Debe ingresar un año.", 2, "ficha tecnica");
 		return;
 	}
+	if(m_CBConsorcio.SelectedIndex==-1) {
+		SetErrorEx(&m_CBConsorcio, "Por favor seleccione un consorcio.", 2, "ficha tecnica");
+		return;
+	}
 	contrato["ano"]= m_EAno.Text;
 	contrato["numero"]=m_ENumeroContrato.Text;
 	contrato["objeto"]=m_EObjeto.Text;
@@ -261,7 +267,12 @@ void CFichaTecnicaView::OnBnClickedOk()
 	contrato["director"]= m_EDirectorProyecto.Text;
 	contrato["factibilidad"]= m_EFactibilidad.Text;
 	contrato["centrodecosto"]= m_ECentroDeCosto.Text;
-	contrato["consorcio"]= m_BConsorcio.GetCheck() ? "1" : "";
+	temp="";
+	if(m_CBConsorcio.SelectedData!=0) {
+		
+		temp.Format("%d", m_CBConsorcio.SelectedData);
+	}
+	contrato["consorcio"]= temp;
 	
 	if(m_szID.IsEmpty()) { // nuevo
 		CStringArray valores;
@@ -464,7 +475,7 @@ void CFichaTecnicaView::Clean() {
 	m_EAno.Text="";
 	m_EFactibilidad.Text="";
 	m_ECentroDeCosto.Text="";
-	m_BConsorcio.SetCheck(0);
+	m_CBConsorcio.SelectedData=0;
 
 	// tiempos
 	m_DTActaInicio.SetTime(tiempo);
@@ -514,7 +525,7 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ENumeroContrato.Text=query["numero"];
 				m_EFactibilidad.Text=query["factibilidad"];
 				m_ECentroDeCosto.Text=query["centrodecosto"];
-				m_BConsorcio.SetCheck(atoi(query["consorcio"]));
+				m_CBConsorcio.SelectedData=atoi(query["consorcio"]);
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				if(m_EObjeto.Text.IsEmpty())
@@ -603,7 +614,9 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ENumero.SetSel(0,-1);
 			} else if(query.GetID()==query_unidades) {
 				m_CBUnidad.SetItemData(m_CBUnidad.AddString(query["nombre"]), atoi(query["id"]));
-			}  else if(query.GetID()==query_clientes) {
+			} else if(query.GetID()==query_consorcios) {
+				m_CBConsorcio.SetItemData(m_CBConsorcio.AddString(query["nombre"]), atoi(query["id"]));
+			} else if(query.GetID()==query_clientes) {
 				m_CBCliente.SetItemData(m_CBCliente.AddString(query["nombre"]), atoi(query["id"]));
 			} else if(query.GetID()==query_detalle) {
 

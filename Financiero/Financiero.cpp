@@ -10,6 +10,7 @@
 # include "RecibosDeCajaView.h"
 # include "FormadePagoView.h"
 # include "PrestacionDeServiciosView.h"
+# include "FacturaConsorcioView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -102,6 +103,7 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	(*funciones).Add("MovimientoBancos");
 	(*funciones).Add("CuentasPorView");
 	(*funciones).Add("FacturaView");
+	(*funciones).Add("FacturaConsorcioView");
 	(*funciones).Add("CuentaDeCobroView");
 	(*funciones).Add("RecibosDeCajaView");
 	(*funciones).Add("FormadePagoView");
@@ -231,6 +233,24 @@ __declspec(dllexport) CMultiDocTemplateXP *PrestacionDeServiciosView(CString *st
 		RUNTIME_CLASS(CPrestacionDeServiciosView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Prestación de servicios";
+	*parent= "Pagos";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *FacturaConsorcioView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CFacturaConsorcioView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CFacturaConsorcioView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Facturación consorcios";
 	*parent= "Pagos";
 	return pDocTemplate;
 }

@@ -35,6 +35,10 @@ BEGIN_MESSAGE_MAP(CFactibilidadDlg, CDialog)
 	ON_BN_CLICKED(IDCANCEL, &CFactibilidadDlg::OnBnClickedCancel)
 	ON_NOTIFY(NM_DBLCLK, IDC_LFACTIBILIDAD, &CFactibilidadDlg::OnNMDblclkLfactibilidad)
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
+	ON_NOTIFY(LVN_KEYDOWN, IDC_LFACTIBILIDAD, &CFactibilidadDlg::OnLvnKeydownLfactibilidad)
+	ON_NOTIFY(NM_RCLICK, IDC_LFACTIBILIDAD, &CFactibilidadDlg::OnNMRClickLfactibilidad)
+	ON_COMMAND(2000, OnBnClickedOk)
+	ON_COMMAND(2001, OnEliminar)
 END_MESSAGE_MAP()
 
 
@@ -43,8 +47,11 @@ END_MESSAGE_MAP()
 BOOL CFactibilidadDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
+	m_pUsuario= (CUsuario3 *)AfxGetMainWnd()->SendMessage(WM_QUERYUSUARIO);
+
 	if(m_bGuardar) {
 		SetWindowText("Guardar flujo de caja");
+		m_BAceptar.Enable = m_pUsuario->CanInsert("CFlujoDeCajaView");
 	}
 
 	m_pConector= (CConector *)AfxGetMainWnd()->SendMessage(WM_QUERYCONECTOR);
@@ -80,6 +87,11 @@ void CFactibilidadDlg::OnBnClickedOk()
 		}
 		for(int i=0; i<m_LCFactiblidad.GetItemCount(); i++) {
 			if(m_ENombre.Text==m_LCFactiblidad.GetItemText(i, 0)) {
+				if(!m_pUsuario->CanUpdate("CFlujoDeCajaView")) {
+					MessageBox("Ya existe un flujo de caja con ese nombre.", NULL, MB_ICONERROR);
+					m_ENombre.SetFocus();
+					return;
+				}
 				if(IDYES!=MessageBox("Ya existe un flujo de caja con ese nombre.\r¿Desea reemplazarlo?", NULL, MB_ICONQUESTION | MB_YESNOCANCEL)) {
 					m_ENombre.SetFocus();
 					return;
@@ -93,7 +105,7 @@ void CFactibilidadDlg::OnBnClickedOk()
 			MessageBox("Por favor seleccione un flujo de caja");
 			return;
 		}
-		m_szID.Format("%d", m_LCFactiblidad.GetItemData(m_LCFactiblidad.SelectedIndex)); 
+		m_szID.Format("%d", m_LCFactiblidad.GetItemData(m_LCFactiblidad.SelectedIndex));
 	}
 	OnOK();
 }
@@ -135,5 +147,50 @@ void CFactibilidadDlg::OnNMDblclkLfactibilidad(NMHDR *pNMHDR, LRESULT *pResult)
 	} else {
 		OnBnClickedOk();
 	}
+	*pResult = 0;
+}
+
+void CFactibilidadDlg::OnEliminar() {
+
+	if(m_LCFactiblidad.SelectedIndex==-1)
+		return;
+	if(!m_pUsuario->CanDelete("CFlujoDeCajaView")) {
+		MessageBox("No tiene suficientes privilegios para realizar esta acción.");
+		return;
+	}
+	int pos= m_LCFactiblidad.SelectedIndex;
+	DWORD_PTR id= m_LCFactiblidad.GetItemData(pos);
+	CString temp;
+	temp.Format("DELETE FROM flujo_de_caja WHERE id=%d", id);
+	m_pConector->Query(temp);
+	temp.Format("DELETE FROM flujo_de_caja_items WHERE flujo_de_caja='%d'", id);
+	m_pConector->Query(temp);
+	m_LCFactiblidad.DeleteItem(pos);
+}
+
+void CFactibilidadDlg::OnLvnKeydownLfactibilidad(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMLVKEYDOWN pLVKeyDow = reinterpret_cast<LPNMLVKEYDOWN>(pNMHDR);
+	if(pLVKeyDow->wVKey==VK_DELETE) 
+		OnEliminar();
+	*pResult = 0;
+}
+
+void CFactibilidadDlg::OnNMRClickLfactibilidad(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<LPNMITEMACTIVATE>(pNMHDR);
+	if(pNMItemActivate->iItem==-1)
+		return;
+	CNewMenu menu;
+	menu.CreatePopupMenu();
+
+	menu.AppendMenu(MF_STRING, 2000, "Abrir");
+	menu.SetDefaultItem(2000, FALSE);
+	menu.AppendMenu(MF_SEPARATOR);
+	menu.AppendMenu(MF_STRING, 2001, "Eliminar");
+
+	POINT point;
+	GetCursorPos( &point );
+	menu.TrackPopupMenu( TPM_LEFTALIGN|TPM_RIGHTBUTTON, point.x, point.y, this);
 	*pResult = 0;
 }

@@ -5,7 +5,8 @@
 #include "Gerencia.h"
 #include "ControlCostosView.h"
 
-
+#define TIMER_FACTIBILIDAD	2
+#define TIMER_COSTOS		3
 // CControlCostosView
 
 IMPLEMENT_DYNCREATE(CControlCostosView, CFormViewOrganizationExample17)
@@ -43,6 +44,7 @@ BEGIN_MESSAGE_MAP(CControlCostosView, CFormViewOrganizationExample17)
 	ON_NOTIFY(LVN_ENDSCROLL, IDC_LFACTIBILIDAD, &CControlCostosView::OnLvnEndScrollLfactibilidad)
 	ON_NOTIFY(LVN_ITEMCHANGED, IDC_LFACTIBILIDAD, &CControlCostosView::OnLvnItemchangedLfactibilidad)
 	ON_NOTIFY(LVN_ITEMCHANGED, IDC_LCOSTOS, &CControlCostosView::OnLvnItemchangedLcostos)
+	ON_WM_TIMER()
 END_MESSAGE_MAP()
 
 
@@ -443,6 +445,8 @@ LRESULT CControlCostosView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 void CControlCostosView::OnDestroy()
 {
+	KillTimer(TIMER_FACTIBILIDAD);
+	KillTimer(TIMER_COSTOS);
 	for(int i=0; i<m_CBContrato.GetCount(); i++) {
 		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.GetItemData(i);
 		delete info;
@@ -484,23 +488,43 @@ BOOL CControlCostosView::OnNotify(WPARAM wParam, LPARAM lParam, LRESULT* pResult
 	return CFormViewOrganizationExample17::OnNotify(wParam, lParam, pResult);
 }
 
+void CControlCostosView::UpdateScrollLCostos() {
+
+	RECT rect;
+	int top_index=m_LCFactibilidad.GetTopIndex();
+	if (m_LCCostos.GetItemRect (top_index, &rect, LVIR_LABEL))
+	{
+
+		CSize size;
+		size.cx = 0;
+		size.cy = rect.bottom - rect.top;
+		size.cy *= top_index - m_LCCostos.GetTopIndex();
+		if (top_index != m_LCCostos.GetTopIndex())
+			m_LCCostos.Scroll(size);
+	}
+}
+
+void CControlCostosView::UpdateScrollLFactibilidad() {
+
+	RECT rect;
+	int top_index=m_LCCostos.GetTopIndex();
+	if (m_LCFactibilidad.GetItemRect (top_index, &rect, LVIR_LABEL))
+	{
+		CSize size;
+		size.cx = 0;
+		size.cy = rect.bottom - rect.top;
+		size.cy *= top_index - m_LCFactibilidad.GetTopIndex();
+		if (top_index != m_LCFactibilidad.GetTopIndex())
+			m_LCFactibilidad.Scroll (size);
+	}
+}
+
 void CControlCostosView::OnLvnEndScrollLcostos(NMHDR *pNMHDR, LRESULT *pResult)
 {
 	LPNMLVSCROLL pStateChanged = reinterpret_cast<LPNMLVSCROLL>(pNMHDR);
 	if(pStateChanged->dy) {
 		
-		RECT rect;
-		int top_index=m_LCCostos.GetTopIndex();
-		if (m_LCFactibilidad.GetItemRect (top_index, &rect, LVIR_LABEL))
-		{
-
-			CSize size;
-			size.cx = 0;
-			size.cy = rect.bottom - rect.top;
-			size.cy *= top_index - m_LCFactibilidad.GetTopIndex();
-			if (top_index != m_LCFactibilidad.GetTopIndex())
-				m_LCFactibilidad.Scroll (size);
-		}
+		UpdateScrollLFactibilidad();
 	}
 	*pResult = 0;
 }
@@ -510,18 +534,7 @@ void CControlCostosView::OnLvnEndScrollLfactibilidad(NMHDR *pNMHDR, LRESULT *pRe
 	LPNMLVSCROLL pStateChanged = reinterpret_cast<LPNMLVSCROLL>(pNMHDR);
 	if(pStateChanged->dy) {
 
-		RECT rect;
-		int top_index=m_LCFactibilidad.GetTopIndex();
-		if (m_LCCostos.GetItemRect (top_index, &rect, LVIR_LABEL))
-		{
-
-			CSize size;
-			size.cx = 0;
-			size.cy = rect.bottom - rect.top;
-			size.cy *= top_index - m_LCCostos.GetTopIndex();
-			if (top_index != m_LCCostos.GetTopIndex())
-				m_LCCostos.Scroll(size);
-		}
+		UpdateScrollLCostos();
 	}
 	*pResult = 0;
 }
@@ -534,6 +547,8 @@ void CControlCostosView::OnLvnItemchangedLfactibilidad(NMHDR *pNMHDR, LRESULT *p
 		if(pNMLV->uNewState&LVIS_SELECTED) {
 			
 			m_LCCostos.SelectedIndex=pNMLV->iItem;
+			KillTimer(TIMER_COSTOS);
+			SetTimer(TIMER_COSTOS, 10, NULL);
 		} else if(pNMLV->uOldState&LVIS_SELECTED) { // quitamos la seleccion
 
 			m_LCCostos.SetItemState(pNMLV->iItem, pNMLV->uNewState, LVIS_SELECTED);
@@ -550,11 +565,24 @@ void CControlCostosView::OnLvnItemchangedLcostos(NMHDR *pNMHDR, LRESULT *pResult
 		if(pNMLV->uNewState&LVIS_SELECTED) {
 
 			m_LCFactibilidad.SelectedIndex=pNMLV->iItem;
+			KillTimer(TIMER_FACTIBILIDAD);
+			SetTimer(TIMER_FACTIBILIDAD, 10, NULL);
 		} else if(pNMLV->uOldState&LVIS_SELECTED) { // quitamos la seleccion
 
 			m_LCFactibilidad.SetItemState(pNMLV->iItem, pNMLV->uNewState, LVIS_SELECTED);
-			TRACE("entro\n");
 		}
 	}
 	*pResult = 0;
+}
+
+void CControlCostosView::OnTimer(UINT_PTR nIDEvent)
+{
+	if(nIDEvent==TIMER_FACTIBILIDAD) {
+		KillTimer(TIMER_FACTIBILIDAD);
+		UpdateScrollLFactibilidad();
+	} else if(nIDEvent==TIMER_COSTOS) {
+		KillTimer(TIMER_COSTOS);
+		UpdateScrollLCostos();
+	}
+	CFormViewOrganizationExample17::OnTimer(nIDEvent);
 }

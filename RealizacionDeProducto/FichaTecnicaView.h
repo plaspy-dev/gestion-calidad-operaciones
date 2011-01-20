@@ -33,6 +33,7 @@ protected:
 		query_file,
 		query_suspenciones,
 		query_factibilidad,
+		query_consorcios,
 	};
 
 public:
@@ -134,7 +135,7 @@ public:
 	afx_msg void OnEnKillfocusEfactibilidad();
 	afx_msg void OnBnClickedBfiltrarfactibiliada();
 	CEditXP m_ECentroDeCosto;
-	CButton m_BConsorcio;
+	CComboBoxXP m_CBConsorcio;
 };
 
 

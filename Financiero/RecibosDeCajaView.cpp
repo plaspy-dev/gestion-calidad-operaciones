@@ -250,7 +250,7 @@ void CRecibosDeCajaView::OnBnClickedOk()
 			m_pConector->Query(cheques.GetInsert());
 		}
 	}
-
+	((CMDIFrameWndXP *)AfxGetMainWnd())->SendMessageBroadCast(WM_CHANGEFACTURAS, NULL, (LPARAM)this);
 	OnBnClickedCancel();
 }
 

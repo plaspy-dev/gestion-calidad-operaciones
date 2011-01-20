@@ -13,6 +13,7 @@ class CFactibilidadDlg : public CDialog
 	bool		m_bGuardar;
 	CString		m_szNombre;
 	CString		m_szID;
+	CUsuario3	*m_pUsuario;	
 public:
 	CFactibilidadDlg(bool guardar, CWnd* pParent = NULL);   // Constructor estándar
 	virtual ~CFactibilidadDlg();
@@ -37,4 +38,7 @@ public:
 	CButtonXP m_BCancelar;
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnNMDblclkLfactibilidad(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnLvnKeydownLfactibilidad(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnNMRClickLfactibilidad(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnEliminar();
 };

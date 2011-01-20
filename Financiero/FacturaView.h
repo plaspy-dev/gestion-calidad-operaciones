@@ -14,7 +14,6 @@ class CFacturaView : public CFormViewOrganizationExample17
 	CString		m_szCurrentID;
 	CHtmlPrint	m_pHtmlPrint;
 	bool		m_bEliminado;
-	CUIntArray	m_uaConsorcios;
 	DWORD_PTR	m_dwContrato;
 
 	void Clean();
@@ -90,7 +89,6 @@ public:
 	CEditXP m_ENIT;
 	CEditXP m_ECliente;
 	afx_msg void OnCbnSelchangeCcontrato();
-	bool EsConsorcio(DWORD_PTR valor=-1);
 	CString GetFile();
 	afx_msg void OnCbnKillfocusCcontrato();
 };

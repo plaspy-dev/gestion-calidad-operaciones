@@ -120,6 +120,7 @@ void CMiscelaneosView::OnInitialUpdate()
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Hitos plan de proyecto"), 33);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Presupuesto plan de proyecto"), 34);
 	m_LCTipo.SetItemData(m_LCTipo.AddItem("Nivel de autoridad plan de proyecto"), 35);
+	m_LCTipo.SetItemData(m_LCTipo.AddItem("Consorcios"), 36);
 
 	m_LCElementos.AddColumn("Nombre");
 	m_LCElementos.AddColumn("Descripción");

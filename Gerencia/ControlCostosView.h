@@ -68,6 +68,9 @@ public:
 	afx_msg void OnLvnEndScrollLfactibilidad(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnLvnItemchangedLfactibilidad(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnLvnItemchangedLcostos(NMHDR *pNMHDR, LRESULT *pResult);
+	void UpdateScrollLCostos();
+	void UpdateScrollLFactibilidad();
+	afx_msg void OnTimer(UINT_PTR nIDEvent);
 };
 
 

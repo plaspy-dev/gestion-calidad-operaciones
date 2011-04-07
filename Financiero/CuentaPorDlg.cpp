@@ -5,7 +5,7 @@
 #include "financiero.h"
 #include "CuentaPorDlg.h"
 # include "PagoDlg.h"
-
+# include "RecibosDeCajaView.h"
 // CCuentaPorDlg dialog
 
 IMPLEMENT_DYNAMIC(CCuentaPorDlg, CDialog)
@@ -95,7 +95,7 @@ BOOL CCuentaPorDlg::OnInitDialog()
 	}
 
 	m_CBContrato.SetItemData(m_CBContrato.AddString("Oficina central"), ( DWORD_PTR )m_pContratos.Add("Oficina central", 0));
-	m_pConector->Query("SELECT contratos.factibilidad AS factibilidad, contratos.id AS id,CONCAT(LPAD(contratos.id,3,'0'), '-', shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
+	m_pConector->Query("SELECT contratos.factibilidad AS factibilidad, contratos.id AS id,CONCAT(LPAD(contratos.id,3,'0'), '-', shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo,contratos.consorcio AS consorcio FROM contratos \
 					   LEFT JOIN shared ON (shared.id=contratos.unidad) \
 					   LEFT JOIN entidades ON (entidades.id=contratos.cliente) ORDER BY contratos.id", query_contratos, this);
 
@@ -152,6 +152,7 @@ void CCuentaPorDlg::OnBnClickedOk()
 	CQuery query("cuenta");
 	CString temp;
 
+	CMiscelaneosEx *info=NULL;
 	if(m_CBContrato.SelectedIndex!=-1) {
 
 		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
@@ -165,7 +166,6 @@ void CCuentaPorDlg::OnBnClickedOk()
 		SetErrorEx(&m_CBAfectacion, "Por favor seleccione una afectación", 2, "cuentasdlg");
 		return;
 	}
-
 	query["contrato"]= temp;
 	query["concepto"]= m_EConcepto.Text;
 	if(m_EConcepto.Text.IsEmpty()) {
@@ -196,12 +196,17 @@ void CCuentaPorDlg::OnBnClickedOk()
 	m_DTVencimiento.GetTime(tiempo);
 	query["vencimiento"]= tiempo.GetFormatoMysql();
 
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szID.IsEmpty()) {
 		query["tipo"]= m_bCobrar ? "1" : "0";
 		CStringArray valores;
-		if(m_pConector->Find(query.GetInsert(), this, &valores)>0) {
-			m_szID= valores[0];
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
+			return;
 		}
+		m_szID= valores[0];
+		
 	} else {
 		m_pConector->Query(query.GetUpdate("id='" + m_szID +"'"));
 	}
@@ -210,8 +215,128 @@ void CCuentaPorDlg::OnBnClickedOk()
 	CUIntArray	uaImpresiones;
 
 	for(int i=0; i<m_LCPagos.GetItemCount(); i++) {
+
+		CString IdRecibos;
+		CString szConsecutivo;
+		CMyTime tiempo;
+		tiempo.ParseDateTime(m_LCPagos.GetItemText(i,0));
+
+		if(m_bCobrar) {
+
+			CQuery recibo("recibo_caja");
+
+			recibo["fecha"]=tiempo.GetFormatoMysql();
+			recibo["contrato"]= query["contrato"];
+			recibo["recibido"]= m_EBeneficiario.Text;
+			recibo["cheque"]= m_LCPagos.GetItemText(i, 3);
+			recibo["banco"]= "";
+			recibo["concepto"]=m_EConcepto.Text;
+			recibo["observaciones"]= "";
+
+			double pagar= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 4)));
+			double total= atof(m_EValor.Number)+atof(m_EIVA.Number)-atof(m_EReteICA.Number)-atof(m_ERetencion.Number)-atof(m_EReteIVA.Number);
+
+			double retencion= atof(m_ERetencion.Number)*pagar/total;
+			double iva= atof(m_EIVA.Number)*pagar/total;
+			double reteiva= atof(m_EReteIVA.Number)*pagar/total;
+			double reteica= atof(m_EReteICA.Number)*pagar/total;
+
+			temp.Format("%lf", pagar+reteica+reteiva+retencion);
+			recibo["subtotal"]= temp;
+
+			temp.Format("%lf", reteica);
+			recibo["reteica"]= temp;
+			temp.Format("%lf", reteiva);
+			recibo["reteiva"]= temp;
+			temp.Format("%lf", retencion);
+			recibo["retefuente"]= temp;
+
+			recibo["total"]= CEditFloat::GetNormal(m_LCPagos.GetItemText(i, 4));
+			
+
+			if(m_LCPagos.GetItemData(i)==0) {
+				CStringArray valores;
+				CMyTime tiempo;
+				m_DTFecha.GetTime(tiempo);
+
+				if(info->GetNombre().Trim().IsEmpty())
+					temp.Format("SELECT IFNULL(MAX(recibo_caja.consecutivo)+1,1) FROM recibo_caja LEFT JOIN contratos ON (recibo_caja.contrato=contratos.id) WHERE DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio IS NULL", tiempo.Format("%y%m"));
+				else 
+					temp.Format("SELECT IFNULL(MAX(recibo_caja.consecutivo)+1,1) FROM recibo_caja LEFT JOIN contratos ON (recibo_caja.contrato=contratos.id) WHERE DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio='%s'", tiempo.Format("%y%m"), info->GetNombre().Trim());
+
+				if(m_pConector->QueryModal(temp, &valores)<1) {
+					m_pConector->Query("ROLLBACK;");
+					return;
+				}
+				recibo["consecutivo"]=szConsecutivo= valores[0];
+
+				if(m_pConector->QueryModal(recibo.GetInsert(), &valores)<1) {
+
+					m_pConector->Query("ROLLBACK;");
+					return ;
+				}
+				IdRecibos=valores[0];
+			} else {
+
+				CStringArray valores;
+				temp.Format("SELECT recibo_caja_items.recibo FROM cheque LEFT JOIN recibo_caja_items ON (cheque.concepto_recibo=recibo_caja_items.id) WHERE cheque.id='%d'", m_LCPagos.GetItemData(i));
+				if(m_pConector->QueryModal(temp, &valores)<0) {
+					m_pConector->Query("ROLLBACK;");
+					return;
+				}
+				if(!valores.IsEmpty()) {
+
+					IdRecibos= valores[0];
+					temp.Format("id='%s'", IdRecibos);
+					m_pConector->Query(recibo.GetUpdate(temp));
+				}
+			}
+
+			if(!IdRecibos.IsEmpty()) { // si existe el recibo de caja
+				
+				CQuery mod("modificaciones");
+
+				mod["id"]= IdRecibos;
+				mod["fecha"]="SYSDATE()";
+				CString temp;
+				temp.Format("%d", m_pUsuario3->GetID());
+				mod["usuario"]= temp;
+				mod["clase"]= "CRecibosDeCajaView";
+
+				m_pConector->Query(query.GetInsert());
+
+				CQuery detalle("recibo_caja_items");
+
+				for(int j=0; j<m_saBancos.GetCount(); j++) {
+					if(m_LCPagos.GetItemText(i, 2)==m_saBancos[j]) {
+						detalle["cuenta"]=m_saBancosID[j];
+						break;
+					}
+				}
+				temp.Format("%lf", pagar+reteica+reteiva+retencion);
+
+				if(m_bCobrar)
+					detalle["debito"]= temp;
+				else detalle["credito"]= temp;
+
+				// cheque de cuenta
+				if(m_LCPagos.GetItemData(i)) {
+
+					temp.Format("recibo='%s'", IdRecibos);
+					m_pConector->Query(detalle.GetUpdate(temp));
+				} else {
+					detalle["recibo"]= IdRecibos;
+					CStringArray valores;
+					if(m_pConector->QueryModal(detalle.GetInsert(), &valores)<0) {
+						m_pConector->Query("ROLLBACK;");
+						return;
+					}
+					IdRecibos= valores[0];
+				}
+			}
+		}
+
 		CQuery cheques("cheque");
-		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
 
 		if(m_LCPagos.GetItemData(i)==0) {
 			cheques["cuentaporpagar"]= m_szID;
@@ -223,7 +348,6 @@ void CCuentaPorDlg::OnBnClickedOk()
 			cheques["contrato"]= temp;
 		}
 
-		CMyTime tiempo;
 		tiempo.ParseDateTime(m_LCPagos.GetItemText(i,0));
 		cheques["fecha"]=tiempo.GetFormatoMysql();
 		cheques["concepto"]=m_EConcepto.Text;
@@ -245,12 +369,16 @@ void CCuentaPorDlg::OnBnClickedOk()
 		if(m_LCPagos.GetItemData(i)==0) {
 
 			// asignamos el consecutivo
-			CStringArray valores;
-			temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM cheque WHERE %s IS NULL AND DATE_FORMAT(fecha,'%%y%%m')='%s'",m_bCobrar ? "credito" : "debito",tiempo.Format("%y%m"));
-			if(m_pConector->Find(temp, this, &valores)==-1) {
-				continue;
-			}
-			cheques["consecutivo"]=valores[0];
+			if(!m_bCobrar) {
+				CStringArray valores;
+				temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM cheque WHERE %s IS NULL AND DATE_FORMAT(fecha,'%%y%%m')='%s'",m_bCobrar ? "credito" : "debito",tiempo.Format("%y%m"));
+				if(m_pConector->QueryModal(temp, &valores)==-1) {
+					continue;
+				}
+				szConsecutivo= valores[0];
+			} 
+			cheques["consecutivo"]=szConsecutivo;
+			cheques["concepto_recibo"]=IdRecibos;
 			uaImpresiones.Add(i);
 			m_pConector->Query(cheques.GetInsert());
 		} else {
@@ -258,13 +386,16 @@ void CCuentaPorDlg::OnBnClickedOk()
 			m_pConector->Query(cheques.GetUpdate(temp));
 		}
 	}
+
+	m_pConector->Query("COMMIT;");
 	for(int i=0; i<uaImpresiones.GetCount(); i++) {
 		
-		temp.Format("¿Desea imprimir %s con el valor de %s", m_bCobrar ? "la nota débito" : "el cheque", m_LCPagos.GetItemText(uaImpresiones[i], 4));
+		temp.Format("¿Desea imprimir %s por el valor de %s", m_bCobrar ? "el recibo de caja" : "el cheque", m_LCPagos.GetItemText(uaImpresiones[i], 4));
 		if(MyMessageBox(temp, MB_YESNO, m_bCobrar ?  "impresioncheque" : "impresionnotadebito")==IDYES) {
 			
 			OnPrepareToPrint(uaImpresiones[i]);
-			m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath(m_bCobrar ? "impresion\\notadebito.html" : "impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());
+			CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+			m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath(m_bCobrar ? CRecibosDeCajaView::GetFile(info ? info->GetData() : 0) : "impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());
 		}
 	}
 	OnOK();
@@ -281,7 +412,7 @@ LRESULT CCuentaPorDlg::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 	switch(wParam) {
 		case QUERY_RESULT:
 			if(query.GetID()==query_contratos) {
-				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), ( DWORD_PTR )m_pContratos.Add(query["codigo"], atoi(query["id"]), query["factibilidad"]));
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), ( DWORD_PTR )m_pContratos.Add(" " + query["consorcio"], atoi(query["id"]), query["factibilidad"]));
 			} else if(query.GetID()==query_cuenta) {
 
 				m_dwContrato= atoi(query["contrato"]);
@@ -442,7 +573,7 @@ void CCuentaPorDlg::OnEditar() {
 	dlg.m_szRetencionTotal= m_ERetencion.Number;
 	dlg.m_szValorTotal= m_EValor.Number;
 	dlg.m_szIVATotal= m_EIVA.Number;
-
+	dlg.m_szReteIVATotal= m_EReteIVA.Number;
 
 	dlg.m_bCobrar= m_bCobrar;
 	dlg.m_dtFecha.ParseDateTime(m_LCPagos.GetItemText(pos, 0));
@@ -456,6 +587,10 @@ void CCuentaPorDlg::OnEditar() {
 		dlg.m_szCurrentID.Format("%d", m_LCPagos.GetItemData(pos));
 	dlg.m_szConcepto= m_EConcepto.Text;
 	dlg.m_bCobrar=m_bCobrar;
+	CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+	dlg.m_dwContrato= info ? info->GetData() : 0;
+	dlg.m_szContrato= m_CBContrato.Text;
+
 	dlg.m_pUsuario3= m_pUsuario3;
 
 	if(dlg.DoModal()==IDOK) {
@@ -549,6 +684,43 @@ void CCuentaPorDlg::OnPrepareToPrint(int pos) {
 	valorbruto+=atof(m_EValor.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteIVA.Number)/atof(m_EValor.Number) : 0;
 
 	m_pHtmlPrint["$valorbruto"]= CEditFloat::GetFormatNumber(valorbruto);
+
+	// este es el recibo de caja
+
+	if(m_bCobrar) {
+
+		double pagar= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)));
+		double total= atof(m_EValor.Number)+atof(m_EIVA.Number)-atof(m_EReteICA.Number)-atof(m_ERetencion.Number)-atof(m_EReteIVA.Number);
+
+		double retencion= atof(m_ERetencion.Number)*pagar/total;
+		double iva= atof(m_EIVA.Number)*pagar/total;
+		double reteiva= atof(m_EReteIVA.Number)*pagar/total;
+		double reteica= atof(m_EReteICA.Number)*pagar/total;
+
+		m_pHtmlPrint["$contrato"]=m_CBContrato.Text;
+		m_pHtmlPrint["$recibidode"]=m_EBeneficiario.Text;
+		m_pHtmlPrint["$total"]= m_LCPagos.GetItemText(pos, 4);
+
+		m_pHtmlPrint["$retefuente"]= CEditFloat::GetFormatNumber(retencion);
+		m_pHtmlPrint["$reteica"]=CEditFloat::GetFormatNumber(reteica);
+		m_pHtmlPrint["$reteiva"]=CEditFloat::GetFormatNumber(reteiva);
+
+		temp= CEditFloat::GetFormatNumber(pagar+reteica+reteiva+retencion);
+
+		m_pHtmlPrint["$cuenta[0]"]=m_LCPagos.GetItemText(pos, 2);
+		m_pHtmlPrint["$debito[0]"]=m_bCobrar ? temp : "";
+		m_pHtmlPrint["$credito[0]"]=m_bCobrar ? "" : temp;
+
+
+		for(int i=1; i<10; i++) {
+			temp.Format("$cuenta[%d]", i);
+			m_pHtmlPrint[temp]="";
+			temp.Format("$debito[%d]", i);
+			m_pHtmlPrint[temp]="";
+			temp.Format("$credito[%d]", i);
+			m_pHtmlPrint[temp]="";
+		}
+	}
 	
 
 	m_pHtmlPrint["$IVA"]=CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*factoriva/factortotal);
@@ -564,7 +736,8 @@ void CCuentaPorDlg::OnImprimir() {
 	m_pHtmlPrint.SetFooter(" ");
 	OnPrepareToPrint(m_LCPagos.SelectedIndex);
 	if(m_bCobrar) {
-		m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\notadebito.html"));
+		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+		m_pHtmlPrint.OnPrint(this, CRecibosDeCajaView::GetFile(info ? info->GetData() : 0));
 	} else {
 		// 1 copia del cheque
 		if(MessageBox("Por favor inserte el cheque en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)

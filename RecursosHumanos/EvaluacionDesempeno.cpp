@@ -227,10 +227,11 @@ void CEvaluacionDesempeno::OnBnClickedOk()
 	temp.Format("%d", m_CAprobado.GetCheck());
 	evaluacion["aprobado"]= temp;
 	
+	m_pConector->Query("START TRANSACTION;");
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
-		if(m_pConector->Find(evaluacion.GetInsert(), this, &valores)<1) {
-			SetErrorEx(NULL, "Error conectando a la base de datos", 3, "evualacion desempeño");
+		if(m_pConector->QueryModal(evaluacion.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		m_szCurrentID= valores[0];
@@ -290,6 +291,7 @@ void CEvaluacionDesempeno::OnBnClickedOk()
 			} else m_pConector->Query(documentos.GetUpdate(temp));
 		}
 	}
+	m_pConector->Query("COMMIT;");
 
 	OnBnClickedCancel();
 }

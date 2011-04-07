@@ -131,6 +131,7 @@ void CNominaView::OnBnClickedOk()
 	query["hasta"]= tiempo.GetFormatoMysql();
 	query["observaciones"]=m_EObservaciones.Text;
 
+	m_pConector->Query("START TRANSACTION;");
 	if(m_szCurrentID.IsEmpty()) {
 
 		m_pConector->Query(query.GetInsert());
@@ -166,6 +167,7 @@ void CNominaView::OnBnClickedOk()
 			m_pConector->Query(empleados.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 

@@ -310,11 +310,12 @@ void CAuditoriaInternaView::OnBnClickedOk()
 	auditoria["documentos"]=m_EDocumento.Text;
 	auditoria["alcance"]= m_EAlcance.Text;
 
+	m_pConector->Query("START TRANSACTION;");
 	if(m_szCurrentID.IsEmpty()) {
 
 		CStringArray valores;
-		if(m_pConector->Find(auditoria.GetInsert(),this, &valores)<1) {
-			SetErrorEx(NULL, valores[0], 3);
+		if(m_pConector->QueryModal(auditoria.GetInsert(),&valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		m_szCurrentID= valores[0];
@@ -345,6 +346,7 @@ void CAuditoriaInternaView::OnBnClickedOk()
 			m_pConector->Query(itinerario.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 

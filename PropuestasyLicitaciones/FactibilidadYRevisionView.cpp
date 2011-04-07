@@ -586,7 +586,6 @@ LRESULT CFactibilidadYRevisionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam)
 				m_LCAIU.SetItemText(pos, 5, CEditFloat::GetFormatNumber(query["procentaje"]));
 				OnEditLista(MAKEWPARAM(pos, 0),m_LCAIU.GetDlgCtrlID());
 			} else if(query.GetID()==query_sharedpresupuesto) {
-				TRACE("%s\n", query["nombre"]);
 				m_LCPresupuesto.AddItem(query["nombre"]);
 			} else if(query.GetID()==query_sharedcostosprevios) {
 				
@@ -813,10 +812,14 @@ void CFactibilidadYRevisionView::OnBnClickedOk()
 	query["notasvalorarecibir"]= m_ENotasValorARecibir.Text;
 	query["verificacion"]=m_EVerificacion.Text;
 
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return ;
+		}
 		m_szCurrentID=valores[0];
 	} else {
 		temp.Format("id='%s'", m_szCurrentID);
@@ -921,7 +924,7 @@ void CFactibilidadYRevisionView::OnBnClickedOk()
 			m_pConector->Query(temporal.GetInsert());
 		}
 	}
-
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 
@@ -1282,13 +1285,30 @@ void CFactibilidadYRevisionView::OnEnKillfocusEduracion()
 		m_szOldMeses= m_EMeses.Text;
 		for(int i=0; i<m_LCRecursosHumanos.GetItemCount(); i++) {
 
-			if(m_LCRecursosHumanos.GetItemText(i, 5)==temp)
+			if(m_LCRecursosHumanos.GetItemText(i, 5)==temp) {
+				
 				m_LCRecursosHumanos.SetItemText(i, 5, m_EMeses.Text);
+
+				long result;
+				NMITEMACTIVATE item;
+				item.iSubItem= 5;
+				item.iItem= i;
+				OnLvnEndEditLabelLPersonal((NMHDR *) &item, &result);
+			}
 		}
 		for(int i=0; i<m_LCVarios.GetItemCount(); i++) {
 
-			if(m_LCVarios.GetItemText(i, 4)==temp)
+			if(m_LCVarios.GetItemText(i, 4)==temp) {
+				
 				m_LCVarios.SetItemText(i, 4, m_EMeses.Text);
+
+				long result;
+				NMITEMACTIVATE item;
+				item.iSubItem= 4;
+				item.iItem= i;
+
+				OnLvnEndEditLabelLvarios((NMHDR *) &item, &result);
+			}
 		}
 	}
 }

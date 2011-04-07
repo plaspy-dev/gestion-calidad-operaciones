@@ -349,10 +349,11 @@ void CContratoDeConsultoriaView::OnBnClickedOk()
 	query["calidadconsultor"] = m_ECalidadConsultor.Text;
 	query["observaciones"]= m_EObservaciones.Text;
 
+	m_pConector->Query("START TRANSACTION;");
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1) {
-			SetErrorEx(NULL, "Error conectando a la base de datos", 3, "evualacion desempeño");
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		m_szCurrentID= valores[0];
@@ -391,6 +392,7 @@ void CContratoDeConsultoriaView::OnBnClickedOk()
 			m_pConector->Query(archivo.GetInsert());
 		}
 	}	
+	m_pConector->Query("COMMIT;");
 
 	OnBnClickedCancel();
 }

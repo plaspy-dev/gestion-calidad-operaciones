@@ -195,21 +195,16 @@ void CFlujoDeCajaView::BuildColumns(CMyTime desde, CMyTime hasta) {
 
 	int pos=1;
 	CString temp;
-	int old=-1;
 
 	desde.SetDate(desde.GetYear(), desde.GetMonth(), 1);
 
-	while(desde<hasta) {
+	while(desde<=hasta) {
 
-		if(old!=desde.GetMonth())
-			AddMonth(desde);
-		old= desde.GetMonth();
+		AddMonth(desde);
 		if(desde.GetMonth()==12) // ultimo mes
 			desde.SetDate(desde.GetYear()+1, 1, 1);
 		else desde.SetDate(desde.GetYear(), desde.GetMonth()+1, 1);
 	}
-	if(old!=desde.GetMonth())
-		AddMonth(desde);
 }
 
 void CFlujoDeCajaView::Clean() {
@@ -1053,9 +1048,13 @@ void CFlujoDeCajaView::OnBnClickedBguardar()
 	
 		CStringArray valores;
 		
+		m_pConector->Query("START TRANSACTION;");
 
-		if(dlg.m_szID.IsEmpty()) {
-			m_pConector->Find(query.GetInsert(), this, &valores);
+		if(dlg.m_szID.IsEmpty()) {	
+			if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+				m_pConector->Query("ROLLBACK;");
+				return;
+			}
 		} else { 
 			valores.Add(dlg.m_szID);
 			temp.Format("id='%s'", dlg.m_szID);
@@ -1108,6 +1107,7 @@ void CFlujoDeCajaView::OnBnClickedBguardar()
 				m_pConector->Query(celdas.GetInsert(), query_guardando, this);
 			}
 		}
+		m_pConector->Query("COMMIT;");
 	}
 }
 

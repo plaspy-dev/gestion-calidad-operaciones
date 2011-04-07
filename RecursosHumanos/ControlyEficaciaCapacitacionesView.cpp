@@ -205,11 +205,15 @@ void CControlyEficaciaCapacitacionesView::OnBnClickedAceptar()
 	query["personal"]=m_EPersonal.Text;
 	query["eficacia"]=m_EEficacia.Text;
 
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 
 		CStringArray valores;
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return ;
+		}
 		m_szCurrentID=valores[0];
 	} else {
 
@@ -272,6 +276,7 @@ void CControlyEficaciaCapacitacionesView::OnBnClickedAceptar()
 			} else m_pConector->Query(documentos.GetUpdate(temp));
 		}
 	}
+	m_pConector->Query("COMMIT;");
 
 	OnBnClickedCancelar();
 }

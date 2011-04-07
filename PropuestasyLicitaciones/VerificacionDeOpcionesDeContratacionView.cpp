@@ -682,11 +682,15 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedOk()
 	query["kresidualarq"]= m_EKResidualARQ.GetNumero();
 	query["observaciones"]= m_EObservaciones.Text;
 	
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 
 		CStringArray valores;
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return ;
+		}
 		m_szCurrentID=valores[0];
 	} else {
 		temp.Format("id='%s'", m_szCurrentID);
@@ -790,7 +794,8 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedOk()
 			archivo["verificacion"]=m_szCurrentID;
 			m_pConector->Query(archivo.GetInsert());
 		}
-	}	
+	}
+	m_pConector->Query("COMMIT;");
 
 	OnBnClickedCancel();
 }

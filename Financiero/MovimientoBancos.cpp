@@ -322,6 +322,8 @@ void CMovimientoBancos::OnEliminar() {
 			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
 			return;
 		}
+		if(MessageBox("¿Esta seguro de eliminar este movimiento?", NULL, MB_ICONQUESTION | MB_YESNO)==IDNO)
+			return;
 		CString temp;
 		temp.Format("DELETE FROM cheque WHERE id='%d'", m_LCCheques.GetItemData(m_LCCheques.SelectedIndex));
 		m_pConector->Query(temp);
@@ -329,6 +331,7 @@ void CMovimientoBancos::OnEliminar() {
 		m_pConector->Query(InsertModification(temp));
 	}
 	m_LCCheques.DeleteItem(m_LCCheques.SelectedIndex);
+	OnChangeFacturas(0,0);
 }
 
 void CMovimientoBancos::OnNMDblclkLcheques(NMHDR *pNMHDR, LRESULT *pResult)
@@ -346,6 +349,8 @@ void CMovimientoBancos::OnNMRClickLcheques(NMHDR *pNMHDR, LRESULT *pResult)
 
 	menu.AppendMenu(MF_STRING, 2000, "&Editar");
 	menu.AppendMenu(MF_STRING, 2001, "&Eliminar");
+
+	menu.SetDefaultItem(2000);
 
 	POINT point;
 	GetCursorPos( &point );

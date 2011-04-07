@@ -14,6 +14,7 @@ CFacturaConsorcioView::CFacturaConsorcioView()
 	: CFormViewOrganizationExample17(CFacturaConsorcioView::IDD)
 {
 	m_bEliminado=false;
+	m_bCambiandoIVA=false;
 }
 
 CFacturaConsorcioView::~CFacturaConsorcioView()
@@ -82,6 +83,7 @@ BEGIN_MESSAGE_MAP(CFacturaConsorcioView, CFormViewOrganizationExample17)
 	ON_MESSAGE(WM_CHANGEFACTURAS, OnChangeFacturas)
 	ON_CBN_SELCHANGE(IDC_CCONTRATO, &CFacturaConsorcioView::OnCbnSelchangeCcontrato)
 	ON_CBN_KILLFOCUS(IDC_CCONTRATO, &CFacturaConsorcioView::OnCbnKillfocusCcontrato)
+	ON_EN_CHANGE(IDC_EIVA, &CFacturaConsorcioView::OnEnChangeEiva)
 END_MESSAGE_MAP()
 
 
@@ -401,17 +403,23 @@ void CFacturaConsorcioView::OnBnClickedOk()
 	query["nit"]=m_ENIT.Text;
 	query["cliente"]=m_ECliente.Text;
 
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 
 		CStringArray valores;
 		
 		temp.Format("SELECT IFNULL(MAX(numero)+1,1) FROM factura_consorcio WHERE consorcio='%s'", info->GetExtra());
-		if(m_pConector->Find(temp, this, &valores)<1)
+		if(m_pConector->QueryModal(temp, &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return ;
+		}
 		query["numero"]=numero= valores[0];
 
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return ;
+		}
 		m_szCurrentID=valores[0];
 	} else {
 		temp.Format("id='%s'", m_szCurrentID);
@@ -466,6 +474,7 @@ void CFacturaConsorcioView::OnBnClickedOk()
 			m_pConector->Query(items.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 
 	((CMDIFrameWndXP *)AfxGetMainWnd())->SendMessageBroadCast(WM_CHANGEFACTURAS, NULL, (LPARAM)this);
 	if(!m_bEliminado)
@@ -502,6 +511,7 @@ void CFacturaConsorcioView::OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *p
 				total+=numero;
 			else adelantos+=numero;
 		}
+		m_bCambiandoIVA=true;
 		m_ESubtotal.Number=total;
 		m_EIVA.Number= floor((total*atof(m_CBIVA.Text)/100) + 0.5);
 
@@ -510,6 +520,7 @@ void CFacturaConsorcioView::OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *p
 		total-=atof(m_ERenteIVA.Number);
 		total-=atof(m_EReteICA.Number);
 		m_ETotal.Number= total;
+		m_bCambiandoIVA=false;
 	}
 	*pResult=0;
 }
@@ -523,7 +534,7 @@ void CFacturaConsorcioView::OnBnClickedBfiltro()
 
 	CQuery query("factura");
 
-	query["Número"]="factura.id";
+	query["Número"]="factura.numero";
 	query["Fecha"]="factura.fecha";
 	query["Contrato"]= "IFNULL(CONCAT(shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano),'Oficina central')";
 	query["Total"]="factura.total";
@@ -708,7 +719,18 @@ void CFacturaConsorcioView::OnFileSendMailRange(UINT id) {
 
 void CFacturaConsorcioView::OnCbnSelchangeCiva()
 {
+	if(m_bCambiandoIVA || GetFocus()==&m_EIVA)
+		return;
+	m_bCambiandoIVA=true;
+	double subtotal= atof(m_ESubtotal.Number);
+	if(subtotal==0) {
+		m_bCambiandoIVA=false;
+		return;
+	}
+	double iva= floor((subtotal*atof(m_CBIVA.Text)/100)+0.5); // redondeamos
+	m_EIVA.SetNumero(iva);
 	OnEnChangeEretencion();
+	m_bCambiandoIVA=false;
 }
 
 void CFacturaConsorcioView::OnCbnSelchangeCcontrato()
@@ -739,4 +761,27 @@ void CFacturaConsorcioView::OnCbnKillfocusCcontrato()
 	CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
 	temp.Format("SELECT IFNULL(MAX(numero)+1,1) FROM factura_consorcio WHERE consorcio='%s'", info->GetExtra());
 	m_pConector->Query(temp, query_numero, this);
+}
+
+void CFacturaConsorcioView::OnEnChangeEiva()
+{
+	if(m_bCambiandoIVA || GetFocus()==m_CBContrato.GetEdit() || GetFocus()==&m_CBContrato)
+		return;
+	m_bCambiandoIVA=true;
+	CString temp;
+	double iva= atof(m_EIVA.Number);
+	double subtotal= atof(m_ESubtotal.Number);
+	if(subtotal==0) {
+		m_bCambiandoIVA=false;
+		return;
+	}
+	double piva= iva*100/subtotal;
+	temp.Format("%.2f",piva);
+	while(temp[temp.GetLength()-1]=='0')
+		temp.Delete(temp.GetLength()-1);
+	if(temp[temp.GetLength()-1]=='.')
+		temp.Delete(temp.GetLength()-1);
+	m_CBIVA.Text= temp + "%";
+	OnEnChangeEretencion();
+	m_bCambiandoIVA=false;
 }

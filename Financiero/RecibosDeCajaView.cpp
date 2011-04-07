@@ -14,7 +14,7 @@ IMPLEMENT_DYNCREATE(CRecibosDeCajaView, CFormViewOrganizationExample17)
 CRecibosDeCajaView::CRecibosDeCajaView()
 	: CFormViewOrganizationExample17(CRecibosDeCajaView::IDD)
 {
-	
+	m_dwOldContrato=-1;
 }
 
 CRecibosDeCajaView::~CRecibosDeCajaView()
@@ -76,6 +76,7 @@ BEGIN_MESSAGE_MAP(CRecibosDeCajaView, CFormViewOrganizationExample17)
 	ON_EN_CHANGE(IDC_ERETEFUENTE, &CRecibosDeCajaView::OnEnChangeEretefuente)
 	ON_EN_CHANGE(IDC_ERETEIVA, &CRecibosDeCajaView::OnEnChangeEretefuente)
 	ON_EN_CHANGE(IDC_ERETEICA, &CRecibosDeCajaView::OnEnChangeEretefuente)
+	ON_CBN_KILLFOCUS(IDC_CCONTRATO, &CRecibosDeCajaView::OnCbnKillfocusCcontrato)
 END_MESSAGE_MAP()
 
 
@@ -135,11 +136,14 @@ void CRecibosDeCajaView::OnInitialUpdate()
 LRESULT CRecibosDeCajaView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 
 	m_CBContrato.ResetContent(false);
-	m_CBContrato.AddString("Oficina central");
+	m_pContratos.DeleteAll();
+	m_CBContrato.SetItemData(m_CBContrato.AddString("Oficina central"), 
+		(DWORD_PTR)m_pContratos.Add("Oficina central", 0, ""));
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	contratos["consorcio"]= "contratos.consorcio";
 	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	return 0;
@@ -162,9 +166,12 @@ void CRecibosDeCajaView::OnBnClickedOk()
 
 	m_DTFecha.GetTime(tiempo);
 	query["fecha"]= tiempo.GetFormatoMysql();
-	if(m_CBContrato.SelectedIndex!=-1)
-		temp.Format("%d", m_CBContrato.SelectedData);
-	else temp="";
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetError("Por favor seleccione un contrato.", &m_CBContrato, 2);
+		return;
+	}
+	CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+	temp.Format("%d", info->GetData());
 	query["contrato"]= temp;
 	query["recibido"]=m_ERecibido.Text;
 	query["cheque"]= m_ECheque.Text;
@@ -177,22 +184,28 @@ void CRecibosDeCajaView::OnBnClickedOk()
 	query["reteiva"]= m_EReteIVA.Number;
 	query["retefuente"]= m_ERetefuente.Number;
 
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 
 		CStringArray valores;
 		CMyTime tiempo;
 		m_DTFecha.GetTime(tiempo);
 
-		temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM recibo_caja WHERE DATE_FORMAT(fecha,'%%y%%m')='%s'", tiempo.Format("%y%m"));
-		if(m_pConector->Find(temp, this, &valores)<1) {
-			SetErrorEx(NULL, "Error obteniendo el consecutivo", 3, "actacomite");
+		if(info->GetExtra().IsEmpty())
+			temp.Format("SELECT IFNULL(MAX(recibo_caja.consecutivo)+1,1) FROM recibo_caja LEFT JOIN contratos ON (recibo_caja.contrato=contratos.id) WHERE DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio IS NULL", tiempo.Format("%y%m"));
+		else 
+			temp.Format("SELECT IFNULL(MAX(recibo_caja.consecutivo)+1,1) FROM recibo_caja LEFT JOIN contratos ON (recibo_caja.contrato=contratos.id) WHERE DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio='%s'", tiempo.Format("%y%m"), info->GetExtra());
+
+		if(m_pConector->QueryModal(temp, &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		query["consecutivo"]=valores[0];
 
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1) {
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
 
-			SetErrorEx(NULL, "Error obteniendo el consecutivo", 3, "actacomite");
+			m_pConector->Query("ROLLBACK;");
 			return ;
 		}
 		m_szCurrentID=valores[0];
@@ -220,9 +233,10 @@ void CRecibosDeCajaView::OnBnClickedOk()
 
 		m_DTFecha.GetTime(tiempo);
 		cheques["fecha"]=tiempo.GetFormatoMysql();
-		if(m_CBContrato.SelectedIndex!=-1)
-			temp.Format("%d", m_CBContrato.SelectedData);
-		else temp="";
+		if(m_CBContrato.SelectedIndex!=-1) {
+			CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+			temp.Format("%d", info->GetData());
+		} else temp="";
 		cheques["contrato"]= temp;
 		temp.Format("%d", combo->SelectedData);
 		cheques["cuenta"]=temp;
@@ -243,13 +257,16 @@ void CRecibosDeCajaView::OnBnClickedOk()
 		} else {
 			detalle["recibo"]= m_szCurrentID;
 			CStringArray valores;
-			if(m_pConector->Find(detalle.GetInsert(), this, &valores)<0) 
+			if(m_pConector->QueryModal(detalle.GetInsert(), &valores)<0) {
+				m_pConector->Query("ROLLBACK;");
 				return;
+			}
 
 			cheques["concepto_recibo"]= valores[0];
 			m_pConector->Query(cheques.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 	((CMDIFrameWndXP *)AfxGetMainWnd())->SendMessageBroadCast(WM_CHANGEFACTURAS, NULL, (LPARAM)this);
 	OnBnClickedCancel();
 }
@@ -257,23 +274,45 @@ void CRecibosDeCajaView::OnBnClickedOk()
 void CRecibosDeCajaView::OnBnClickedCancel()
 {
 	Clean();
+	m_dwOldContrato=-1;
 	m_szCurrentNumero="";
 	m_szOldTime="";
 	m_DTFecha.SetTime(CMyTime(true));
 	m_ENumero.Text="";
-	m_ENumero.SetFocus();
+	m_CBContrato.SetFocus();
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 
 	CMyTime tiempo;
 	m_DTFecha.GetTime(tiempo);
 	CString temp;
-	temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM recibo_caja WHERE DATE_FORMAT(fecha,'%%y%%m')='%s'", tiempo.Format("%y%m"));
+	temp.Format("SELECT IFNULL(MAX(recibo_caja.consecutivo)+1,1) FROM recibo_caja LEFT JOIN contratos ON (recibo_caja.contrato=contratos.id) WHERE DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio IS NULL", tiempo.Format("%y%m"));
 	m_pConector->Query(temp, query_numero, this);
 }
 
 void CRecibosDeCajaView::OnBnClickedBadd()
 {
 	m_LCDetalle.EditCampo(0, m_LCDetalle.AddItem(""));
+}
+
+CString CRecibosDeCajaView::GetFile() {
+
+	if(m_CBContrato.SelectedIndex==-1)
+		return "";
+	CMiscelaneosEx *info=(CMiscelaneosEx *)m_CBContrato.SelectedData;
+	return GetFile(info->GetData());
+}
+
+CString CRecibosDeCajaView::GetFile(int contrato) {
+
+	CString temp;
+	temp.Format("impresion\\recibodecaja%d.html", contrato);
+	temp= CApplicacion::GetAppPath(temp);
+	CFile file;
+	if(!file.Open(temp, CFile::modeRead)) {
+		return CApplicacion::GetAppPath("impresion\\recibodecaja.html");
+	}
+	file.Close();
+	return temp;
 }
 
 void CRecibosDeCajaView::OnBnClickedBmenos()
@@ -316,7 +355,13 @@ LRESULT CRecibosDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_szCurrentID=query["id"];
 				m_EConcepto.Text=query["concepto"];
 				m_DTFecha.SetTime(CMyTime(query["fecha"]));
-				m_CBContrato.SelectedData=atoi(query["contrato"]);
+				for(int i=0; i<m_CBContrato.GetCount(); i++) {
+					CMiscelaneosEx *info=(CMiscelaneosEx *) m_CBContrato.GetItemData(i);
+					if(info->GetData()== atoi(query["contrato"])) {
+						m_CBContrato.SelectedIndex= i;
+						break;
+					}
+				}
 				m_ERecibido.Text=query["recibido"];
 				m_ECheque.Text= query["cheque"];
 				m_EBanco.Text= query["banco"];
@@ -354,7 +399,9 @@ LRESULT CRecibosDeCajaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				LRESULT result;
 				OnLvnEndEditLabelLDetalle((NMHDR *)&item, &result);
 			} else if(query.GetID()==query_contratos) {
-				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), atoi(query["id"]));
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), 
+					(DWORD_PTR)m_pContratos.Add(query["codigo"], atoi(query["id"]), query["consorcio"])
+					);
 			} else if(query.GetID()==query_cuentas) {
 				CComboBoxXP *combo= (CComboBoxXP *)m_LCDetalle.GetControl(0);
 				combo->SetItemData(combo->AddString(query["nombre"] + " - " + query["descripcion"]),atoi(query["id"]));
@@ -388,7 +435,9 @@ void CRecibosDeCajaView::Clean() {
 
 void CRecibosDeCajaView::OnEnKillfocusEnumero()
 {
-
+	if(m_CBContrato.SelectedIndex==-1)
+		return;
+	CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
 	CString temp= m_ENumero.Text;
 	if(temp.IsEmpty() || temp==m_szCurrentNumero) 
 		return;
@@ -396,25 +445,27 @@ void CRecibosDeCajaView::OnEnKillfocusEnumero()
 	Clean();
 	CQuery query("recibo_caja");
 
-	query+="id";
-	query+="fecha";
-	query+="contrato";
-	query+="recibido";
-	query+="cheque";
-	query+="banco";
-	query+="concepto";
-	query+="total";
-	query+="observaciones";
-	query+="subtotal";
-	query+="reteiva";
-	query+="reteica";
-	query+="retefuente";
+	query["id"]="recibo_caja.id";
+	query["fecha"]="recibo_caja.fecha";
+	query["contrato"]="recibo_caja.contrato";
+	query["recibido"]="recibo_caja.recibido";
+	query["cheque"]="recibo_caja.cheque";
+	query["banco"]="recibo_caja.banco";
+	query["concepto"]="recibo_caja.concepto";
+	query["total"]="recibo_caja.total";
+	query["observaciones"]="recibo_caja.observaciones";
+	query["subtotal"]="recibo_caja.subtotal";
+	query["reteiva"]="recibo_caja.reteiva";
+	query["reteica"]="recibo_caja.reteica";
+	query["retefuente"]="recibo_caja.retefuente";
 
 	CMyTime tiempo;
 	m_DTFecha.GetTime(tiempo);
-	temp.Format("consecutivo='" + temp + "' AND DATE_FORMAT(fecha,'%%y%%m')='%s'", tiempo.Format("%y%m"));
+	if(info->GetExtra().IsEmpty())
+		temp.Format("recibo_caja.consecutivo='" + temp + "' AND DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio IS NULL", tiempo.Format("%y%m"));
+	else temp.Format("recibo_caja.consecutivo='" + temp + "' AND DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio='%s'", tiempo.Format("%y%m"), info->GetExtra());
 
-	m_pConector->Query(query.GetSelect(temp), query_recibo, this);
+	m_pConector->Query(query.GetSelect(temp, "LEFT JOIN contratos ON (contratos.id=recibo_caja.contrato)"), query_recibo, this);
 }
 
 void CRecibosDeCajaView::OnLvnEndEditLabelLDetalle(NMHDR *pNMHDR, LRESULT *pResult) {
@@ -489,7 +540,7 @@ void CRecibosDeCajaView::OnPrepareToPrint() {
 	// numero-mm-aa
 	m_DTFecha.GetTime(fecha);
 
-	m_pHtmlPrint["$numero"]=m_ENumero.Text + fecha.GetCustomFormat("-MM-yy");	
+	m_pHtmlPrint["$numero"]=m_ENumero.Text + fecha.GetCustomFormat("-MM-yy");
 	m_pHtmlPrint["$fecha"]=fecha.GetFecha(true);
 	m_pHtmlPrint["$contrato"]= m_CBContrato.Text;
 	m_pHtmlPrint["$recibidode"]= m_ERecibido.Text;
@@ -526,13 +577,17 @@ void CRecibosDeCajaView::OnPrepareToPrint() {
 void CRecibosDeCajaView::OnFilePrint() {
 
 	OnPrepareToPrint();
-	m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\recibodecaja.html"), m_pUsuario3->GetNombreCompleto());
+	CString temp=GetFile();
+	if(!temp.IsEmpty())
+		m_pHtmlPrint.OnPrint(this, GetFile(), m_pUsuario3->GetNombreCompleto());
 }
 
 void CRecibosDeCajaView::OnFilePrintPreview() {
 
 	OnPrepareToPrint();
-	m_pHtmlPrint.OnPrintPreview(this, CApplicacion::GetAppPath("impresion\\recibodecaja.html"), m_pUsuario3->GetNombreCompleto());
+	CString temp=GetFile();
+	if(!temp.IsEmpty())
+		m_pHtmlPrint.OnPrintPreview(this, GetFile(), m_pUsuario3->GetNombreCompleto());
 }
 
 void CRecibosDeCajaView::OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResult)
@@ -544,7 +599,7 @@ void CRecibosDeCajaView::OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResu
 	if(temp==m_szOldTime)
 		return;
 	m_szOldTime= temp;
-	temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM recibo_caja WHERE DATE_FORMAT(fecha,'%%y%%m')='%s'", tiempo.Format("%y%m"));
+	temp.Format("SELECT IFNULL(MAX(recibo_caja.consecutivo)+1,1) FROM recibo_caja LEFT JOIN contratos ON (recibo_caja.contrato=contratos.id) WHERE DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio IS NULL", tiempo.Format("%y%m"));
 	m_pConector->Query(temp, query_numero, this);
 	*pResult = 0;
 }
@@ -553,4 +608,33 @@ void CRecibosDeCajaView::OnEnChangeEretefuente()
 {
 	double total= atof(m_ESubtotal.Number);
 	m_ETotal.SetNumero(total-atof(m_ERetefuente.Number)-atof(m_EReteICA.Number)-atof(m_EReteIVA.Number));
+}
+
+void CRecibosDeCajaView::OnCbnKillfocusCcontrato()
+{
+	if(m_CBContrato.SelectedIndex==-1) {
+		if(m_dwOldContrato==0)
+			return;
+		m_dwOldContrato=0;
+	}
+	CMyTime tiempo;
+	m_DTFecha.GetTime(tiempo);
+	CString temp;
+	temp.Format("SELECT IFNULL(MAX(recibo_caja.consecutivo)+1,1) FROM recibo_caja LEFT JOIN contratos ON (recibo_caja.contrato=contratos.id) WHERE DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio IS NULL", tiempo.Format("%y%m"));
+
+	if(m_CBContrato.SelectedIndex!=-1) {
+		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+		if(!info->GetExtra().IsEmpty()) {
+			if(m_dwOldContrato==atoi(info->GetExtra())) {
+				return;
+			}
+			m_dwOldContrato=atoi(info->GetExtra());
+			temp.Format("SELECT IFNULL(MAX(recibo_caja.consecutivo)+1,1) FROM recibo_caja LEFT JOIN contratos ON (recibo_caja.contrato=contratos.id) WHERE DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio='%s'", tiempo.Format("%y%m"), info->GetExtra());
+		} else {
+			if(m_dwOldContrato==0)
+				return;
+			m_dwOldContrato=0;
+		}
+	}	
+	m_pConector->Query(temp, query_numero, this);
 }

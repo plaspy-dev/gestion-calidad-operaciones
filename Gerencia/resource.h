@@ -48,13 +48,19 @@
 #define IDC_EOFICINACENTRAL             8008
 #define IDD_GRAFICARDLG                 8010
 #define IDD_CONTROLCOSTOSVIEW           8011
+#define IDD_FECHASDLG                   8012
+#define IDD_VERIFICACIONDEPRESUPUESTOVIEW 8013
 #define IDC_LCOSTOS                     8014
 #define IDC_LFACTIBILIDAD               8015
 #define IDC_ENOMBRE                     8016
-#define IDC_BHISTORIAL					8017
-#define IDC_BGUARDAR					8018
-#define IDC_BGRAFICAR					8019
-#define IDC_PROGRESO					8020
+#define IDC_BHISTORIAL                  8017
+#define IDC_BGUARDAR                    8018
+#define IDC_BGRAFICAR                   8019
+#define IDC_DATETIMEPICKER1             8019
+#define IDC_PROGRESO                    8020
+#define IDC_DATETIMEPICKER2             8021
+#define IDC_CFLUJO                      8022
+#define IDC_BUTTON2                     8023
 
 // Next default values for new objects
 // 
@@ -62,7 +68,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        8004
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         8019
-#define _APS_NEXT_SYMED_VALUE           8012
+#define _APS_NEXT_CONTROL_VALUE         8024
+#define _APS_NEXT_SYMED_VALUE           8014
 #endif
 #endif

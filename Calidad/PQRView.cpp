@@ -474,11 +474,13 @@ void CPQRView::OnBnClickedOk()
 	m_DTCerrada.GetTime(tiempo);
 	pqr["cerrada"]= tiempo.GetFormatoMysql();
 
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
 
-		if(m_pConector->Find(pqr.GetInsert(), this, &valores)<1) {
-			SetErrorEx(NULL, "Error conectando a la base de datos", 2, "mysql");
+		if(m_pConector->QueryModal(pqr.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		m_szCurrentID= valores[0];
@@ -520,7 +522,7 @@ void CPQRView::OnBnClickedOk()
 			} else m_pConector->Query(documentos.GetUpdate(temp));
 		}
 	}
-
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 

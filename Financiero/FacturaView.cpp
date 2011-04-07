@@ -15,6 +15,7 @@ CFacturaView::CFacturaView()
 	: CFormViewOrganizationExample17(CFacturaView::IDD)
 {
 	m_bEliminado=false;
+	m_bCambiandoIVA=false;
 }
 
 CFacturaView::~CFacturaView()
@@ -83,6 +84,7 @@ BEGIN_MESSAGE_MAP(CFacturaView, CFormViewOrganizationExample17)
 	ON_MESSAGE(WM_CHANGEFACTURAS, OnChangeFacturas)
 	ON_CBN_SELCHANGE(IDC_CCONTRATO, &CFacturaView::OnCbnSelchangeCcontrato)
 	ON_CBN_KILLFOCUS(IDC_CCONTRATO, &CFacturaView::OnCbnKillfocusCcontrato)
+	ON_EN_CHANGE(IDC_EIVA, &CFacturaView::OnEnChangeEiva)
 END_MESSAGE_MAP()
 
 
@@ -218,9 +220,15 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_ESubtotal.Number= query["subtotal"];
 				m_EIVA.Number= query["iva"];
+
 				double iva= atof(query["iva"])*100/atof(query["subtotal"]);
-				temp.Format("%d",(int)floor(iva+0.5));
-				m_CBIVA.Text=temp;
+				temp.Format("%.10f",iva);
+				while(temp[temp.GetLength()-1]=='0')
+					temp.Delete(temp.GetLength()-1);
+				if(temp[temp.GetLength()-1]=='.')
+					temp.Delete(temp.GetLength()-1);
+				m_CBIVA.Text= temp + "%";
+
 				m_ERetencion.Number=query["retencion"];
 				m_ERenteIVA.Number=query["reteiva"];
 				m_EReteICA.Number=query["reteica"];
@@ -228,7 +236,7 @@ LRESULT CFacturaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_EObservaciones.Text= query["observaciones"];
 				m_DTVencimiento.SetTime(CMyTime(query["vencimiento"]));
 
-				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));			
+				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
 				m_LCConcepto.Mensaje="Cargando conceptos";
 
@@ -335,7 +343,7 @@ void CFacturaView::OnBnClickedCancel()
 	m_szCurrentNumero="";
 	m_ENumero.Text="";
 	m_CBContrato.Text="";
-	m_CBContrato.SetFocus();
+	m_ENumero.SetFocus();
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM factura", query_numero, this);
 }
@@ -377,11 +385,14 @@ void CFacturaView::OnBnClickedOk()
 	query["nit"]=m_ENIT.Text;
 	query["cliente"]=m_ECliente.Text;
 
+	m_pConector->Query("START TRANSACTION;");
 	if(m_szCurrentID.IsEmpty()) {
 		
 		CStringArray valores;
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return ;
+		}
 		m_szCurrentID=valores[0];
 	} else {
 		temp.Format("id='%s'", m_szCurrentID);
@@ -436,6 +447,7 @@ void CFacturaView::OnBnClickedOk()
 			m_pConector->Query(items.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 
 	((CMDIFrameWndXP *)AfxGetMainWnd())->SendMessageBroadCast(WM_CHANGEFACTURAS, NULL, (LPARAM)this);
 	if(!m_bEliminado)
@@ -472,6 +484,7 @@ void CFacturaView::OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *pResult) {
 				total+=numero;
 			else adelantos+=numero;
 		}
+		m_bCambiandoIVA=true;
 		m_ESubtotal.Number=total;
 		m_EIVA.Number= floor((total*atof(m_CBIVA.Text)/100) + 0.5);
 		
@@ -480,6 +493,7 @@ void CFacturaView::OnLvnEndEditLabelLConcepto(NMHDR *pNMHDR, LRESULT *pResult) {
 		total-=atof(m_ERenteIVA.Number);
 		total-=atof(m_EReteICA.Number);
 		m_ETotal.Number= total;
+		m_bCambiandoIVA=false;
 	}
 	*pResult=0;
 }
@@ -518,9 +532,8 @@ void CFacturaView::OnBnClickedBfiltro()
 void CFacturaView::OnEnChangeEretencion()
 {
 	CString text;
-	double subtotal= floor((atof(m_ESubtotal.Number)*atof(m_CBIVA.Text)/100)+0.5); // redondeamos
-	text.Format("%lf", subtotal);
-	m_EIVA.Number= text;
+	
+	double subtotal= atof(m_EIVA.Number);
 	subtotal+=atof(m_ESubtotal.Number);
 	subtotal-=atof(m_ERetencion.Number);
 	subtotal-=atof(m_ERenteIVA.Number);
@@ -663,7 +676,18 @@ void CFacturaView::OnFileSendMailRange(UINT id) {
 
 void CFacturaView::OnCbnSelchangeCiva()
 {
+	if(m_bCambiandoIVA || GetFocus()==&m_EIVA)
+		return;
+	m_bCambiandoIVA=true;
+	double subtotal= atof(m_ESubtotal.Number);
+	if(subtotal==0) {
+		m_bCambiandoIVA=false;
+		return;
+	}
+	double iva= floor((subtotal*atof(m_CBIVA.Text)/100)+0.5); // redondeamos
+	m_EIVA.SetNumero(iva);
 	OnEnChangeEretencion();
+	m_bCambiandoIVA=false;
 }
 
 void CFacturaView::OnCbnSelchangeCcontrato()
@@ -691,4 +715,27 @@ void CFacturaView::OnCbnKillfocusCcontrato()
 	CString temp;
 
 	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM factura", query_numero, this);
+}
+
+void CFacturaView::OnEnChangeEiva()
+{
+	if(m_bCambiandoIVA || GetFocus()==m_CBContrato.GetEdit() || GetFocus()==&m_CBContrato)
+		return;
+	m_bCambiandoIVA=true;
+	CString temp;
+	double iva= atof(m_EIVA.Number);
+	double subtotal= atof(m_ESubtotal.Number);
+	if(subtotal==0) {
+		m_bCambiandoIVA=false;
+		return;
+	}
+	double piva= iva*100/subtotal;
+	temp.Format("%.10f",piva);
+	while(temp[temp.GetLength()-1]=='0')
+		temp.Delete(temp.GetLength()-1);
+	if(temp[temp.GetLength()-1]=='.')
+		temp.Delete(temp.GetLength()-1);
+	m_CBIVA.Text= temp + "%";
+	OnEnChangeEretencion();
+	m_bCambiandoIVA=false;
 }

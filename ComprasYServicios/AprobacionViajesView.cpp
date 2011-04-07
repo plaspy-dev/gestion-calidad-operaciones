@@ -256,12 +256,15 @@ void CAprobacionViajesView::OnBnClickedOk()
 		temp.Format("%d", m_BAprobado.GetCheck() ? m_pUsuario3->GetID() : 0);
 		query["aprobado"]=temp;
 	}
+	m_pConector->Query("START TRANSACTION;");
 
 	if(m_szCurrentID.IsEmpty()) {
 
 		CStringArray valores;
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return ;
+		}
 		m_szCurrentID=valores[0];
 	} else {
 		temp.Format("id='%s'", m_szCurrentID);
@@ -286,6 +289,7 @@ void CAprobacionViajesView::OnBnClickedOk()
 			m_pConector->Query(transporte.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 

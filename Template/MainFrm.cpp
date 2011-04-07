@@ -136,7 +136,6 @@ void CMainFrame::SaveState() {
 
 bool CMainFrame::Conectar() {
 
-	FUNCTION_STACK_TRACE("AAAAAAAA");
 	bool existe=false;
 	if( m_pUsuario) 
 		if( m_pUsuario->GetID())
@@ -194,8 +193,6 @@ bool CMainFrame::Conectar() {
 }
 
 bool CMainFrame::LoadDocumentos() {
-
-	FUNCTION_STACK_TRACE("AAAAAAAB");
 
 # ifdef _DEBUG
 	CMDIFrameWndXP::LoadDocumentosEx("Gerencia.dll", NULL, *m_pUsuario->GetPermisos(), m_pUsuario->GetGrupo());
@@ -326,7 +323,6 @@ bool CMainFrame::DeleteHilos( MySQLMessage *hilo) {
 
 bool CMainFrame::Messages( MySQLMessage *contenido) {
 
-	FUNCTION_STACK_TRACE("AAAAAAAE");
 	OnStatusBar(1, 0);
 	return true;
 }

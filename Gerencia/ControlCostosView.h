@@ -10,11 +10,20 @@
 class CControlCostosView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CControlCostosView)
-
+	CMiscelaneosEx	m_pCostos;
 protected:
 	CControlCostosView();           // Constructor protegido utilizado por la creación dinámica
 	virtual ~CControlCostosView();
 	int m_nVarios;
+	int m_nAiu;
+	double m_dValorARecibir;
+	double m_dValorRetenciones;
+	double m_dValorIVA;
+	double m_dValorPagarIVA;
+	double m_dValorPagarRetencion;
+	double m_dFaltante;
+	int m_nConsorciados;
+	DWORD m_dwContrato;
 public:
 	enum { IDD = IDD_CONTROLCOSTOSVIEW };
 	enum {
@@ -30,6 +39,15 @@ public:
 		query_empleadosanterior,
 		query_mes,
 		query_empleadosmes,
+		query_aiu,
+		query_valorarecibir,
+		query_valorretenciones,
+		query_consorciados,
+		query_subtotalprevios,
+		query_subtotalpersonal,
+		query_subtotalvarios,
+		query_valoriva,
+		query_costos,
 	};
 	CFormulacion *m_pFormulacion;
 	CSplitterControl m_SCVertical;
@@ -71,6 +89,15 @@ public:
 	void UpdateScrollLCostos();
 	void UpdateScrollLFactibilidad();
 	afx_msg void OnTimer(UINT_PTR nIDEvent);
+	void AddFinal();
+	CButtonXP m_BGuardar;
+	afx_msg void OnBnClickedBguardar();
+	void OnFileSave();
+	void OnUpdateFileSave(CCmdUI *pCmdUI);
+	void OnFileSaveAs();
+	void OnFileSendMail();
+	void OnFileSendMailRange();
+	bool SaveToExcel(const CString &archivo, bool show=true);
 };
 
 

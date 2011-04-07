@@ -273,11 +273,14 @@ void CFichaTecnicaView::OnBnClickedOk()
 		temp.Format("%d", m_CBConsorcio.SelectedData);
 	}
 	contrato["consorcio"]= temp;
-	
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szID.IsEmpty()) { // nuevo
 		CStringArray valores;
-		if(m_pConector->Find(contrato.GetInsert(), this, &valores)<1)
+		if(m_pConector->QueryModal(contrato.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
+		}
 		m_szID=valores[0];
 	} else {
 		m_pConector->Query(contrato.GetUpdate("id='" +  m_szID + "'"));
@@ -418,7 +421,7 @@ void CFichaTecnicaView::OnBnClickedOk()
 			m_pConector->Query(suspenciones.GetInsert());
 		}
 	}
-
+	m_pConector->Query("COMMIT;");
 	((CMDIFrameWndXP *) AfxGetMainWnd())->SendMessageBroadCast(WM_CHANGECONTRATOS);
 	OnBnClickedCancel();
 }

@@ -211,9 +211,14 @@ void CAdquisicionesDeBienesYServicios::OnBnClickedOk()
 	query["proveedor"]= temp;
 	query["observaciones"]=m_EObservaciones.Text;
 
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 
-		m_pConector->Find(query.GetInsert(), this, &valores);
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
+			return;
+		}
 		m_szCurrentID=valores[0];
 	} else {
 		m_pConector->Query(query.GetUpdate("id='" + m_szCurrentID +"'"));
@@ -235,7 +240,10 @@ void CAdquisicionesDeBienesYServicios::OnBnClickedOk()
 			temp.Format("id='%d'", data);
 			m_pConector->Query(descripcion.GetUpdate(temp));
 		} else {
-			m_pConector->Find(descripcion.GetInsert(), this, &valores);
+			if(m_pConector->QueryModal(descripcion.GetInsert(), &valores)<1) {
+				m_pConector->Query("ROLLBACK;");
+				return;
+			}
 			id=valores[0];
 		}
 
@@ -319,6 +327,7 @@ void CAdquisicionesDeBienesYServicios::OnBnClickedOk()
 			} else m_pConector->Query(documentos.GetUpdate(temp));
 		}
 	}
+	m_pConector->Query("COMMIT;");
 
 	OnBnClickedCancel();
 }

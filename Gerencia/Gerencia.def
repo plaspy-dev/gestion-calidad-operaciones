@@ -13,6 +13,7 @@ ContratoDeConsultoriaView	@6
 NovedadesAsalariales		@7
 ControlPresupuestoView		@8
 ControlCostosView			@9
+VerificacionDePresupuestoView	@10
 
 ; Explicit exports can go here
 DllRegisterServer   @20 PRIVATE

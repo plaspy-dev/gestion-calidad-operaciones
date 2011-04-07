@@ -317,18 +317,22 @@ void CCuentaDeCobroView::OnBnClickedOk()
 	query["total"]= m_ETotal.Number;
 	query["observaciones"]= m_EObservaciones.Text;
 
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 
 		CStringArray valores;
 		temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM cuenta_de_cobro WHERE contrato='%d' AND tipo%s", m_CBContrato.SelectedData, (m_szOldTipo.IsEmpty() || m_szOldTipo=="---1---?") ? " IS NULL" : "='" + m_szOldTipo + "'");
-		if(m_pConector->Find(temp, this, &valores)<1) {
-			SetError("Error obteniendo el consecutivo", NULL, 2);
+		if(m_pConector->QueryModal(temp, &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		query["consecutivo"]=valores[0];
 
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return ;
+		}
 		m_szCurrentID=valores[0];
 	} else {
 		query["consecutivo"]= m_ENumero.Text;
@@ -373,6 +377,7 @@ void CCuentaDeCobroView::OnBnClickedOk()
 			m_pConector->Query(items.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 

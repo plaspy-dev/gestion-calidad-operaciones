@@ -145,7 +145,7 @@ void CFormulacion::AddRegla(int row, int col, const CString &valor, bool calcula
 
 CString CFormulacion::GetFormula(int row, int col) {
 
-	CCeldaForm *form= (CCeldaForm *)m_pFormulas[(void *)MAKELPARAM(row, col)];
+	CCeldaForm *form= (CCeldaForm *)m_pFormulas.GetValueAt((void *)MAKELPARAM(row, col));
 	return form ? form->GetFormula() : NULL;
 }
 

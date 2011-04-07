@@ -5,6 +5,7 @@
 #include "Gerencia.h"
 #include "ControlPresupuestoView.h"
 # include "../comun/comun.h"
+# include "FechasDlg.h"
 
 # define IDC_TREERECIBIDOS			1002
 // CControlPresupuestoView
@@ -105,6 +106,7 @@ void CControlPresupuestoView::OnInitialUpdate()
 LRESULT CControlPresupuestoView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 
 	m_CBContrato.ResetContent(false);
+	m_CBContrato.AddString("(Todos)");
 
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
@@ -118,10 +120,6 @@ int CControlPresupuestoView::AddFecha(const CString &fecha) {
 
 	CMyTime myfecha(fecha);
 	CString szfecha= myfecha.GetFecha();// myfecha.GetCustomFormat("MMMM yyyy");
-
-	if(szfecha=="02/08/2010") {
-		szfecha=szfecha;
-	}
 
 	for(int i=0; i<m_TLResultados.GetColumnCount(); i++) {
 
@@ -193,7 +191,7 @@ LRESULT CControlPresupuestoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_TLResultados.SetItemText(item, CEditFloat::GetFormatNumber(query["credito"]), col);
 			} else if(query.GetID()==query_prestadores) {
 				
-				if(atoi(query["contrato"])==m_CBContrato.SelectedData) {
+				if(atoi(query["contrato"])==m_CBContrato.SelectedData || m_CBContrato.SelectedData==0) {
 
 					m_nCurrentCol= AddFecha(query["fecha"]);
 
@@ -348,11 +346,15 @@ LRESULT CControlPresupuestoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 					m_TLResultados.InsertColumn("Por ejecutar", TLF_DEFAULT_RIGHT);
 
 					CString temp;
-					temp.Format("SELECT SUM(valor_bruto) FROM forma_de_pago_pagos WHERE contrato='%d'", m_CBContrato.SelectedData);
-					m_pConector->Query(temp, query_ingresos, this);
+					if(m_CBContrato.SelectedData!=0) {
+						temp.Format("SELECT SUM(valor_bruto) FROM forma_de_pago_pagos WHERE contrato='%d'", m_CBContrato.SelectedData);
+						m_pConector->Query(temp, query_ingresos, this);
+					}
 
-					temp.Format("SELECT factibilidad FROM contratos WHERE id='%d'", m_CBContrato.SelectedData);
-					m_pConector->Query(temp, query_factibilidad, this);
+					if(m_CBContrato.SelectedData!=0) {
+						temp.Format("SELECT factibilidad FROM contratos WHERE id='%d'", m_CBContrato.SelectedData);					
+						m_pConector->Query(temp, query_factibilidad, this);
+					}
 				}
 				Resumen();
 			} else if(query.GetID()==query_factibilidad || query.GetID()==query_costosvarios) {
@@ -366,12 +368,21 @@ LRESULT CControlPresupuestoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 void CControlPresupuestoView::OnBnClickedBrealizar()
 {
+	CString fechas;
 	if(m_CBContrato.SelectedIndex==-1) {
 		SetError("Por favor seleccione un contrato", &m_CBContrato, 2);
 		return;
 	}
 
 	m_pConector->KillQuery(-1, this);
+	if(m_CBContrato.SelectedData==0) {
+		
+		CFechasDlg dlg;
+		if(dlg.DoModal()!=IDOK) {
+			return;
+		}
+		fechas.Format(" AND fecha>='%s' AND fecha<='%s'", dlg.m_dtDesde.GetFormatoMysql(), dlg.m_dtHasta.GetFormatoMysql());
+	}
 
 	m_nTotalContratos=0;
 	m_TLResultados.DeleteAllItems();
@@ -424,7 +435,11 @@ void CControlPresupuestoView::OnBnClickedBrealizar()
 	cheques+="concepto";
 	cheques+="beneficiario";
 
-	temp.Format("contrato='%d' AND concepto_recibo IS NULL ORDER BY fecha", m_CBContrato.SelectedData);
+	if(m_CBContrato.SelectedData!=0) {
+		temp.Format("contrato='%d' AND concepto_recibo IS NULL ORDER BY fecha", m_CBContrato.SelectedData);
+	} else {
+		temp="concepto_recibo IS NULL " + fechas + " ORDER BY fecha";
+	}
 	m_pConector->Query(cheques.GetSelect(temp), query_movimientos, this);
 }
 

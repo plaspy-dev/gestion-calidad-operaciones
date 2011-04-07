@@ -493,6 +493,8 @@ void CActaComiteView::OnBnClickedOk()
 	m_DTProxima.GetTime(tiempo);
 	query["proxima"]=tiempo.GetFormatoMysql();
 
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 		
 		CStringArray valores;
@@ -504,14 +506,14 @@ void CActaComiteView::OnBnClickedOk()
 		}		
 		temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM acta_comite_%s WHERE contrato='%d'", m_szProceso, m_CBContrato.SelectedData);
 		temp+=grupo;
-		if(m_pConector->Find(temp, this, &valores)<1) {
-			SetErrorEx(NULL, "Error obteniendo el consecutivo", 3, "actacomite");
+		if(m_pConector->QueryModal(temp, &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		query["consecutivo"]=valores[0];
 
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1) {
-			SetErrorEx(NULL, "Error conectando a la base de datos", 3, "actacomite");
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		m_szCurrentID= valores[0];
@@ -606,6 +608,7 @@ void CActaComiteView::OnBnClickedOk()
 			} else m_pConector->Query(documentos.GetUpdate(temp));
 		}
 	}
+	m_pConector->Query("COMMIT;");
 
 	OnBnClickedCancel();
 }
@@ -640,7 +643,6 @@ void CActaComiteView::OnEnKillfocusEnumero()
 	temp.Format("consecutivo='" + temp + "' AND contrato='%d'", m_CBContrato.SelectedData); // este es el consecutivo
 	temp+=grupo;
 	m_pConector->Query(query.GetSelect(temp), query_acta, this);
-	TRACE(query.GetSelect(temp) + "\n");
 }
 
 void CActaComiteView::OnNMRClickLparticipantes(NMHDR *pNMHDR, LRESULT *pResult)

@@ -33,6 +33,10 @@ public:
 	CString			m_szRetencionTotal;
 	CString			m_szReteICATotal;
 	CString			m_szReteIVATotal;
+	
+	// para imprimir valores 
+	DWORD_PTR		m_dwContrato;
+	CString			m_szContrato;
 
 // Dialog Data
 	enum { IDD = IDD_PAGODLG };

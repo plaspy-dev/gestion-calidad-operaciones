@@ -294,11 +294,13 @@ void CEncuestaDeSatisfaccionDelClienteView::OnBnClickedOk()
 	encuesta["debilidades"]= m_EDebilidades.Text;
 	encuesta["sugerencias"]= m_ESugerencias.Text;
 
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 
 		CStringArray valores;
-		if(m_pConector->Find(encuesta.GetInsert(),this, &valores)<1) {
-			SetErrorEx(NULL, valores[0], 3);
+		if(m_pConector->QueryModal(encuesta.GetInsert(),&valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		m_szCurrentID= valores[0];
@@ -323,6 +325,7 @@ void CEncuestaDeSatisfaccionDelClienteView::OnBnClickedOk()
 			m_pConector->Query(aspectos.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 

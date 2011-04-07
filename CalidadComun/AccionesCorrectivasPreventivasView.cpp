@@ -336,11 +336,13 @@ void CAccionesCorrectivasPreventivasView::OnBnClickedOk()
 	accion["cumplimiento"]= tiempo.GetFormatoMysql();
 	accion["verificadopor"]= m_EVerificadoPor.Text;
 
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
 
-		if(m_pConector->Find(accion.GetInsert(), this, &valores)<1) {
-			SetErrorEx(NULL, "Error conectando a la base de datos", 2, "mysql");
+		if(m_pConector->QueryModal(accion.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		m_szCurrentID= valores[0];
@@ -401,6 +403,7 @@ void CAccionesCorrectivasPreventivasView::OnBnClickedOk()
 			} else m_pConector->Query(documentos.GetUpdate(temp));
 		}
 	}
+	m_pConector->Query("COMMIT;");
 
 	OnBnClickedCancel();
 }

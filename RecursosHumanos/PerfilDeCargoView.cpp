@@ -367,11 +367,12 @@ void CPerfilDeCargoView::OnBnClickedOk()
 	query["adicional"]=m_EAdicional.Text;
 	query["observaciones"]=m_EObservaciones.Text;
 
+	m_pConector->Query("START TRANSACTION;");
 	if(m_szCurrentID.IsEmpty()) {
 		
 		CStringArray valores;
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1) {
-			SetErrorEx(NULL, valores[0], 3);
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		m_szCurrentID= valores[0];
@@ -396,6 +397,7 @@ void CPerfilDeCargoView::OnBnClickedOk()
 			m_pConector->Query(habilidades.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 

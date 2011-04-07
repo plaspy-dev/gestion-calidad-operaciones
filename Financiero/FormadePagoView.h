@@ -10,6 +10,9 @@ class CFormadePagoView : public CFormViewOrganizationExample17
 {
 	DECLARE_DYNCREATE(CFormadePagoView)
 	CCalidadPrint	*m_pFormViewPrint;
+	CMiscelaneosEx	m_pContratos;
+	CMiscelaneosEx	m_pFacturas;
+	CMiscelaneosEx *m_pCurrentContrato;
 protected:
 	CFormadePagoView();
 	virtual ~CFormadePagoView();

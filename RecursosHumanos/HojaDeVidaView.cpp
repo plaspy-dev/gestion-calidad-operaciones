@@ -432,10 +432,11 @@ void CHojaDeVidaView::OnBnClickedOk()
 	query["email"]= m_ECorreo.Text;
 	query["observaciones"]= m_EObservaciones.Text;
 
+	m_pConector->Query("START TRANSACTION;");
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1) {
-			SetErrorEx(NULL, valores[0], 3);
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		m_szCurrentID= valores[0];
@@ -516,7 +517,7 @@ void CHojaDeVidaView::OnBnClickedOk()
 			} else m_pConector->Query(documentos.GetUpdate(temp));
 		}
 	}
-
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 

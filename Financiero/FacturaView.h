@@ -14,6 +14,7 @@ class CFacturaView : public CFormViewOrganizationExample17
 	CString		m_szCurrentID;
 	CHtmlPrint	m_pHtmlPrint;
 	bool		m_bEliminado;
+	bool		m_bCambiandoIVA;
 	DWORD_PTR	m_dwContrato;
 
 	void Clean();
@@ -91,6 +92,7 @@ public:
 	afx_msg void OnCbnSelchangeCcontrato();
 	CString GetFile();
 	afx_msg void OnCbnKillfocusCcontrato();
+	void OnEnChangeEiva();
 };
 
 

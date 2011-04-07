@@ -197,6 +197,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\FechasDlg.cpp"
+				>
+			</File>
+			<File
 				RelativePath=".\FlujoDeCajaView.cpp"
 				>
 			</File>
@@ -240,6 +244,10 @@
 					/>
 				</FileConfiguration>
 			</File>
+			<File
+				RelativePath=".\VerificacionDePresupuestoView.cpp"
+				>
+			</File>
 		</Filter>
 		<Filter
 			Name="Header Files"
@@ -256,6 +264,10 @@
 			</File>
 			<File
 				RelativePath=".\FactibilidadDlg.h"
+				>
+			</File>
+			<File
+				RelativePath=".\FechasDlg.h"
 				>
 			</File>
 			<File
@@ -288,6 +300,10 @@
 			</File>
 			<File
 				RelativePath=".\targetver.h"
+				>
+			</File>
+			<File
+				RelativePath=".\VerificacionDePresupuestoView.h"
 				>
 			</File>
 		</Filter>

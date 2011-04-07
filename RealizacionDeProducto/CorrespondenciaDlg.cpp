@@ -146,9 +146,12 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 	query["registroce"]= m_ERegistroCE.Text;
 	query["modificacion"]="SYSDATE()";
 	
+	m_pConector->Query("START TRANSACTION;");
+
 	if(!m_szConsecutivo.IsEmpty()) {
 		CStringArray valores;
-		if(m_pConector->Find(GetQueryConsecutivo(), this, &valores)==-1) {
+		if(m_pConector->QueryModal(GetQueryConsecutivo(), &valores)==-1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		query["consecutivo"]= valores[0];
@@ -161,8 +164,10 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 			query["respuesta"]=m_szIDRespuesta;
 
 		CStringArray valores;
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<0)
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<0) {
+			m_pConector->Query("ROLLBACK;");
 			return;
+		}
 		m_szID=valores[0];
 	} else {
 		m_pConector->Query(query.GetUpdate("id='" +m_szID + "'"));
@@ -206,8 +211,8 @@ void CCorrespondenciaDlg::OnBnClickedOk()
 			}
 		}
 	}
-	
 	m_pConector->Query(m_pParent->InsertModification(m_szID));
+	m_pConector->Query("COMMIT;");
 	OnOK();
 }
 

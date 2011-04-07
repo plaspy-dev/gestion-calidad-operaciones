@@ -12,12 +12,14 @@ class CRecibosDeCajaView : public CFormViewOrganizationExample17
 	DECLARE_DYNCREATE(CRecibosDeCajaView)
 
 protected:
+	CMiscelaneosEx m_pContratos;
 	CHtmlPrint	m_pHtmlPrint;
 	CRecibosDeCajaView();           // protected constructor used by dynamic creation
 	virtual ~CRecibosDeCajaView();
 	CString	m_szCurrentNumero;
 	CString m_szCurrentID;
 	CString	m_szOldTime;
+	DWORD  m_dwOldContrato;
 
 public:
 	enum { IDD = IDD_RECIBOSDECAJAVIEW };
@@ -82,6 +84,9 @@ public:
 	CEditFloat m_EReteIVA;
 	CEditFloat m_EReteICA;
 	afx_msg void OnEnChangeEretefuente();
+	afx_msg void OnCbnKillfocusCcontrato();
+	CString GetFile();
+	static CString GetFile(int contrato);
 };
 
 

@@ -564,7 +564,13 @@ void CCuentasPorView::OnEliminar() {
 	if(MessageBox(temp, NULL, MB_YESNOCANCEL | MB_ICONQUESTION)!=IDYES)
 		return;
 	while(item) {
+
+		m_pConector->Query("START TRANSACTION;");
+		temp.Format("DELETE FROM cheque WHERE cuentaporpagar='%d'", m_TLResultados.GetItemData(item));
+		m_pConector->Query(temp);
 		temp.Format("UPDATE cuenta SET estado=-1 WHERE id='%d'", m_TLResultados.GetItemData(item));
+		m_pConector->Query(temp);
+		m_pConector->Query("COMMIT;");
 		temp.Format("%d", m_TLResultados.GetItemData(item));
 		m_pConector->Query(InsertModification(temp));
 		m_TLResultados.DeleteItem(item);

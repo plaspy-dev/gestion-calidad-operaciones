@@ -298,6 +298,9 @@ void CPrestacionDeServiciosView::OnBnClickedOk()
 	m_DTFecha.GetTime(tiempo);
 
 	query["observaciones"] = m_EObservaciones.Text;
+
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 
 		tiempo.SetDate(tiempo.GetYear(), tiempo.GetMonth(), 1);
@@ -332,6 +335,7 @@ void CPrestacionDeServiciosView::OnBnClickedOk()
 			m_pConector->Query(empleados.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 

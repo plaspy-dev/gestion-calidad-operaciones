@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include "financiero.h"
 #include "PagoDlg.h"
-
+# include "RecibosDeCajaView.h"
 
 // CPagoDlg dialog
 
@@ -19,6 +19,7 @@ CPagoDlg::CPagoDlg(CConector *conector, CWnd* pParent /*=NULL*/)
 	m_dtFecha= CMyTime(true);
 	m_bCobrar=false;
 	m_pUsuario3=NULL;
+	m_dwContrato=0;
 }
 
 CPagoDlg::~CPagoDlg()
@@ -163,6 +164,45 @@ void CPagoDlg::OnPrepareToPrint() {
 
 	m_pHtmlPrint["$valorbruto"]= CEditFloat::GetFormatNumber(valorbruto);
 
+	// este es el recibo de caja
+
+	if(m_bCobrar) {
+
+		double pagar= atof(m_EValor.Number);
+
+		double total= atof(m_szValorTotal)+atof(m_szIVATotal)-atof(m_szReteICATotal)-atof(m_szRetencionTotal)-atof(m_szReteIVATotal);
+
+		double retencion= atof(m_szRetencionTotal)*pagar/total;
+		double iva= atof(m_szIVATotal)*pagar/total;
+		double reteiva= atof(m_szReteIVATotal)*pagar/total;
+		double reteica= atof(m_szReteICATotal)*pagar/total;
+
+		m_pHtmlPrint["$contrato"]=m_szContrato;
+		m_pHtmlPrint["$recibidode"]=m_szBeneficiario;
+
+		m_pHtmlPrint["$total"]= m_EValor.Text;
+
+		m_pHtmlPrint["$retefuente"]= CEditFloat::GetFormatNumber(retencion);
+		m_pHtmlPrint["$reteica"]=CEditFloat::GetFormatNumber(reteica);
+		m_pHtmlPrint["$reteiva"]=CEditFloat::GetFormatNumber(reteiva);
+
+		temp= CEditFloat::GetFormatNumber(pagar+reteica+reteiva+retencion);
+
+		m_pHtmlPrint["$cuenta[0]"]=m_CBCuenta.Text;
+		m_pHtmlPrint["$debito[0]"]=m_bCobrar ? temp : "";
+		m_pHtmlPrint["$credito[0]"]=m_bCobrar ? "" : temp;
+
+
+		for(int i=1; i<10; i++) {
+			temp.Format("$cuenta[%d]", i);
+			m_pHtmlPrint[temp]="";
+			temp.Format("$debito[%d]", i);
+			m_pHtmlPrint[temp]="";
+			temp.Format("$credito[%d]", i);
+			m_pHtmlPrint[temp]="";
+		}
+	}
+
 	m_pHtmlPrint["$IVA"]=CEditFloat::GetFormatNumber(atof(m_EValor.Number)*factoriva/factortotal);
 	m_pHtmlPrint["$Retefuente"]= CEditFloat::GetFormatNumber(atof(m_EValor.Number)*factorretencion/factortotal);
 	m_pHtmlPrint["$ReteICA"]=CEditFloat::GetFormatNumber(atof(m_EValor.Number)*factorica/factortotal);
@@ -174,7 +214,7 @@ void CPagoDlg::OnBnClickedBimprimir()
 	OnPrepareToPrint();
 	m_pHtmlPrint.SetFooter(" ");
 	if(m_bCobrar) {
-		m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\notadebito.html"));
+		m_pHtmlPrint.OnPrint(this, CRecibosDeCajaView::GetFile(m_dwContrato));
 	} else {
 		// 1 copia del cheque
 		if(MessageBox("Por favor inserte el cheque en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)

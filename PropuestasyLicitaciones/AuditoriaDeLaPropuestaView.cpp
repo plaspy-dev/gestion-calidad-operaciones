@@ -330,11 +330,15 @@ void CAuditoriaDeLaPropuestaView::OnBnClickedOk()
 	auditoria["observaciones"]= m_EObservaciones.Text;
 	auditoria["observacionesa"]= m_EObservacionesAdicionales.Text;
 	
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 
 		CStringArray valores;
-		if(m_pConector->Find(query.GetInsert(), this, &valores)<1)
+		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return ;
+		}
 		m_szCurrentID=valores[0];
 		auditoria["id"]= m_szCurrentID;
 		m_pConector->Query(auditoria.GetInsert());
@@ -368,6 +372,7 @@ void CAuditoriaDeLaPropuestaView::OnBnClickedOk()
 			m_pConector->Query(temporal.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 

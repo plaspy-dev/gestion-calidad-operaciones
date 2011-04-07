@@ -328,10 +328,12 @@ void CInformeAuditoriaCalidad::OnBnClickedOk()
 	informe["observaciones"]= m_EObservaciones.Text;
 	informe["conclusiones"]= m_EConclusiones.Text;
 
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
-		if(m_pConector->Find(informe.GetInsert(), this, &valores)<1) {
-			SetErrorEx(NULL, valores[0], 3);
+		if(m_pConector->QueryModal(informe.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		m_szCurrentID=valores[0];
@@ -356,6 +358,7 @@ void CInformeAuditoriaCalidad::OnBnClickedOk()
 			m_pConector->Query(auditores.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 

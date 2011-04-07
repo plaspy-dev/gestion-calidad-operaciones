@@ -13,6 +13,7 @@ class CFacturaConsorcioView : public CFormViewOrganizationExample17
 	bool		m_bEliminado;
 	CMiscelaneosEx	m_pContratos;
 	DWORD_PTR	m_dwContrato;
+	bool		m_bCambiandoIVA;
 
 	void Clean();
 	LRESULT OnMySQLMessage(WPARAM wParam, LPARAM lParam);
@@ -92,6 +93,7 @@ public:
 	bool EsConsorcio(DWORD_PTR valor=-1);
 	CString GetFile();
 	afx_msg void OnCbnKillfocusCcontrato();
+	afx_msg void OnEnChangeEiva();
 };
 
 

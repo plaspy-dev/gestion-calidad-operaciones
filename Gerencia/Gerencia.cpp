@@ -8,6 +8,7 @@
 #include "NovedadesAsalariales.h"
 #include "ControlPresupuestoView.h"
 #include "ControlCostosView.h"
+#include "VerificacionDePresupuestoView.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -113,6 +114,7 @@ __declspec(dllexport) UINT LoadFunciones3( CStringArray *funciones) {
 	(*funciones).Add("NovedadesAsalariales");
 	(*funciones).Add("ControlPresupuestoView");
 	(*funciones).Add("ControlCostosView");
+	(*funciones).Add("VerificacionDePresupuestoView");
 	return 1;
 }
 
@@ -242,6 +244,24 @@ __declspec(dllexport) CMultiDocTemplateXP *ControlCostosView(CString *strLabel, 
 		RUNTIME_CLASS(CControlCostosView));
 	pApp->AddDocTemplate(pDocTemplate);
 	*strLabel = "Control costos";
+	*parent= "Planeación Estratégica";
+	return pDocTemplate;
+}
+
+__declspec(dllexport) CMultiDocTemplateXP *VerificacionDePresupuestoView(CString *strLabel, const CMiscelaneosEx &permisos,DWORD dwGrupo, CString *parent)
+{
+	if(dwGrupo && !CUsuario3::GetPermiso(permisos, "CVerificacionDePresupuestoView")) 
+		return NULL;
+	CWinApp* pApp = AfxGetApp();
+	ASSERT(pApp != NULL);
+	CMultiDocTemplateXP *pDocTemplate;
+
+	pDocTemplate =  new CMultiDocTemplateXP(128,
+		RUNTIME_CLASS(CComponentesDoc),
+		RUNTIME_CLASS(CMDIChildWndXP),
+		RUNTIME_CLASS(CVerificacionDePresupuestoView));
+	pApp->AddDocTemplate(pDocTemplate);
+	*strLabel = "Verificación de presupuesto";
 	*parent= "Planeación Estratégica";
 	return pDocTemplate;
 }

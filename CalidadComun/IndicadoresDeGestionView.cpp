@@ -296,10 +296,12 @@ void CIndicadoresDeGestionView::OnBnClickedOk()
 	indicadores["responsable"]=m_EResponsable.Text;
 	indicadores["proceso"]= m_CBProceso.Text;
 	
+	m_pConector->Query("START TRANSACTION;");
+
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
-		if(m_pConector->Find(indicadores.GetInsert(), this, &valores)<1) {
-			SetErrorEx(NULL, "Error en la base de datos", 3, "indicadores de gestion");
+		if(m_pConector->QueryModal(indicadores.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		m_szCurrentID= valores[0];
@@ -368,6 +370,7 @@ void CIndicadoresDeGestionView::OnBnClickedOk()
 			} else m_pConector->Query(documentos.GetUpdate(temp));
 		}
 	}
+	m_pConector->Query("COMMIT;");
 
 	OnBnClickedCancel();
 }

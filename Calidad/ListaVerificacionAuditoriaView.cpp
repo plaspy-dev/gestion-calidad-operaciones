@@ -321,10 +321,11 @@ void CListaVerificacionAuditoriaView::OnBnClickedOk()
 	listaverificacion["alcance"]= m_EAlcance.Text;
 	listaverificacion["criterios"]= m_ECriterios.Text;
 
+	m_pConector->Query("START TRANSACTION;");
 	if(m_szCurrentID.IsEmpty()) {
 		CStringArray valores;
-		if(m_pConector->Find(listaverificacion.GetInsert(), this, &valores)<1) {
-			SetErrorEx(NULL, valores[0], 3);
+		if(m_pConector->QueryModal(listaverificacion.GetInsert(), &valores)<1) {
+			m_pConector->Query("ROLLBACK;");
 			return;
 		}
 		m_szCurrentID=valores[0];
@@ -353,6 +354,7 @@ void CListaVerificacionAuditoriaView::OnBnClickedOk()
 			m_pConector->Query(items.GetInsert());
 		}
 	}
+	m_pConector->Query("COMMIT;");
 	OnBnClickedCancel();
 }
 

@@ -173,6 +173,8 @@ void CCajaMenorView::OnBnClickedOk()
 		query["valor"]= m_EValor.GetCleanNumero();
 	else query["valor"]= "-" + m_EValor.GetCleanNumero();
 
+	m_pConector->Query("START TRANSACTION;");
+
 	int pos;
 	if(m_dwCurrentCaja) {
 		CString temp;
@@ -196,6 +198,8 @@ void CCajaMenorView::OnBnClickedOk()
 		pos=m_LCCaja.InsertItem(0,tiempo.GetFecha());
 		m_pConector->Query(query.GetInsert(), query_insertar, this);
 	}
+	m_pConector->Query("COMMIT;");
+
 	m_LCCaja.SetItemText(pos, 1, m_ECodigo.Text);
 	m_LCCaja.SetItemText(pos, 2, m_EBeneficiario.Text);
 	m_LCCaja.SetItemText(pos, 3, m_EConcepto.Text);

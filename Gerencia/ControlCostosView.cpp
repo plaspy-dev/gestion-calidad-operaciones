@@ -156,6 +156,7 @@ void CControlCostosView::OnBnClickedBrealizar()
 	CString temp;
 	temp.Format("factibilidad='%s'", info->GetExtra());
 
+	m_pFormulacion->Clean();
 	m_LCFactibilidad.DeleteAllItems();
 	m_LCFactibilidad.Mensaje="Cargando factibilidad";
 	m_LCCostos.DeleteAllItems();
@@ -288,7 +289,7 @@ LRESULT CControlCostosView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	contratos["factibilidad"]="contratos.factibilidad";
-	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+	m_pConector->Query(contratos.GetSelect("contratos.estado IS NULL", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	return 0;
 }
@@ -353,6 +354,8 @@ int CControlCostosView::FindAfectacion(const CString &afectacion) {
 
 	if(afectacion.IsEmpty())
 		return m_nVarios;
+	if(afectacion=="5.2" || afectacion=="(Ninguna)")
+		return -1;
 	CString codigo;
 	for(int i=0; i<m_LCFactibilidad.GetItemCount(); i++) {
 		codigo= m_LCFactibilidad.GetItemText(i, 0);
@@ -366,6 +369,8 @@ int CControlCostosView::FindAfectacion(const CString &afectacion) {
 void CControlCostosView::AddAnterior(const CString &afectacion, const CString &valor) {
 
 	int pos= FindAfectacion(afectacion);
+	if(pos==-1)
+		return;
 	m_LCCostos.SetItemText(pos, 0, CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCCostos.GetItemText(pos, 0)))+atof(valor)));
 	m_pFormulacion->Calcular(pos, 0);
 }
@@ -373,6 +378,9 @@ void CControlCostosView::AddAnterior(const CString &afectacion, const CString &v
 void CControlCostosView::AddActual(const CString &afectacion, const CString &valor) {
 
 	int pos= FindAfectacion(afectacion);
+	if(pos==-1)
+		return;
+
 	m_LCCostos.SetItemText(pos, 1, CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCCostos.GetItemText(pos, 1)))+atof(valor)));
 	m_pFormulacion->Calcular(pos, 1);
 }
@@ -380,6 +388,8 @@ void CControlCostosView::AddActual(const CString &afectacion, const CString &val
 void CControlCostosView::AddMes(const CString &afectacion, const CString &valor) {
 
 	int pos= FindAfectacion(afectacion);
+	if(pos==-1)
+		return;
 	m_LCCostos.SetItemText(pos, 7, CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCCostos.GetItemText(pos, 7)))+atof(valor)));
 	m_pFormulacion->Calcular(pos, 7);
 }
@@ -418,7 +428,10 @@ LRESULT CControlCostosView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			} else if(query.GetID()==query_recursoshumanos) {
 
 				int pos= AddFila(query["nombre"],false);
+				CString temp=query["codigo"] + "."+ query["numero"];
 				m_LCFactibilidad.SetItemText(pos, 0, query["codigo"] + "."+ query["numero"]);
+				CString numero=query["numero"];
+				temp= m_LCFactibilidad.GetItemText(pos, 0);
 				m_LCFactibilidad.SetItemText(pos, 1, query["nombre"]);
 				m_LCFactibilidad.SetItemText(pos, 2, query["incidencia"]);
 				m_LCFactibilidad.SetItemText(pos, 3, CEditFloat::GetFormatNumber(query["cantidad"]));
@@ -926,8 +939,8 @@ void CControlCostosView::OnBnClickedBguardar()
 	for(int i=0; i<m_LCCostos.GetItemCount(); i++) {
 
 		if(m_LCFactibilidad.GetItemText(i, 0).IsEmpty()) {
-			if(m_LCFactibilidad.GetItemText(i, 1)=="SubTotal")
-				break;
+			if(m_LCFactibilidad.GetItemText(i, 1)=="SubTotal") 
+				i+=6;
 			continue;
 		}
 		

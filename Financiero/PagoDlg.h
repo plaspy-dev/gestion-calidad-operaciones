@@ -24,6 +24,8 @@ public:
 	CString			m_szCurrentID;
 	CString			m_szConcepto;
 	CString			m_szCodigoPUC;
+	CString			m_szConsorcio;
+	double			m_dAmortizacion;
 	bool			m_bCobrar;
 	CUsuario3		*m_pUsuario3;
 

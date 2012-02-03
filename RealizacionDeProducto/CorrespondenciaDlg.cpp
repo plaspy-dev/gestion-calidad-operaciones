@@ -260,7 +260,7 @@ BOOL CCorrespondenciaDlg::OnInitDialog()
 	m_CBContrato.AddString("Oficina central");
 	m_pConector->Query("SELECT contratos.id AS id,CONCAT(LPAD(contratos.id, 3, '0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo FROM contratos \
 					   LEFT JOIN shared ON (shared.id=contratos.unidad) \
-					   LEFT JOIN entidades ON (entidades.id=contratos.cliente)", query_contratos, this);
+					   LEFT JOIN entidades ON (entidades.id=contratos.cliente) WHERE contratos.estado IS NULL", query_contratos, this);
 	m_pConector->Query("SELECT id,nombre FROM usuario WHERE estado IS NULL OR estado!=-1", query_responsables, this);
 
 	if(!m_szID.IsEmpty()) {

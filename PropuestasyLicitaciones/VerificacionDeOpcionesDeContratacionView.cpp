@@ -7,6 +7,7 @@
 # include "../comun/comun.h"
 # include <IOFile/IOFile.h>
 // CVerificacionDeOpcionesDeContratacionView
+# define TAMANO_DATECTRL	100
 
 IMPLEMENT_DYNCREATE(CVerificacionDeOpcionesDeContratacionView, CFormViewOrganizationExample17)
 
@@ -58,9 +59,9 @@ void CVerificacionDeOpcionesDeContratacionView::DoDataExchange(CDataExchange* pD
 	DDX_Control(pDX, IDC_SVERIFICACION, m_SVerificaciones);
 	DDX_Control(pDX, IDC_BFILTRAR, m_BFiltrar);
 	DDX_Control(pDX, IDC_BIR, m_BIr);
-	DDX_Control(pDX, IDC_SARCHIVO, m_SArchivo);
-	DDX_Control(pDX, IDC_BEXAMINAR, m_BExaminar);
-	DDX_Control(pDX, IDC_BELIMINAR, m_BEliminar);
+	DDX_Control(pDX, IDC_LDOCUMENTOS, m_LCDocumentos);
+	DDX_Control(pDX, IDC_BMASDOCUMENTOS, m_BMasDocumentos);
+	DDX_Control(pDX, IDC_BMENOSDOCUMENTOS, m_BMenosDocumentos);
 }
 
 BEGIN_MESSAGE_MAP(CVerificacionDeOpcionesDeContratacionView, CFormViewOrganizationExample17)
@@ -116,9 +117,13 @@ BEGIN_MESSAGE_MAP(CVerificacionDeOpcionesDeContratacionView, CFormViewOrganizati
 	ON_COMMAND(ID_FILE_PRINT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_DIRECT, OnFilePrint)
 	ON_COMMAND(ID_FILE_PRINT_PREVIEW, OnFilePrintPreview)
-	ON_BN_CLICKED(IDC_SARCHIVO, &CVerificacionDeOpcionesDeContratacionView::OnBnClickedSarchivo)
-	ON_BN_CLICKED(IDC_BEXAMINAR, &CVerificacionDeOpcionesDeContratacionView::OnBnClickedBexaminar)
-	ON_BN_CLICKED(IDC_BELIMINAR, &CVerificacionDeOpcionesDeContratacionView::OnBnClickedBeliminar)
+	ON_NOTIFY(NM_RCLICK, IDC_LDOCUMENTOS, &CVerificacionDeOpcionesDeContratacionView::OnNMRClickLdocumentos)
+	ON_NOTIFY(NM_DBLCLK, IDC_LDOCUMENTOS, &CVerificacionDeOpcionesDeContratacionView::OnNMDblclkLdocumentos)
+	ON_BN_CLICKED(IDC_BMASDOCUMENTOS, &CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmasdocumentos)
+	ON_BN_CLICKED(IDC_BMENOSDOCUMENTOS, &CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmenosdocumentos)
+	ON_COMMAND(4000, OnVerDocumento)
+	ON_COMMAND(4001, OnEditarDocumento)
+	ON_COMMAND(4002, OnBnClickedBmenosdocumentos)
 END_MESSAGE_MAP()
 
 // CVerificacionDeOpcionesDeContratacionView diagnostics
@@ -189,10 +194,26 @@ void CVerificacionDeOpcionesDeContratacionView::OnInitialUpdate()
 	m_LCPersonal.AutoSizeColumns();
 	m_LCPersonal.Mensaje="No hay personal";
 
+
+	m_LCDocumentos.AddColumn("Documento");
+	m_LCDocumentos.AddColumn("Archivo");
+	m_LCDocumentos.AddColumn("Fecha", CListCtrlXP::tipocol_fechahora);
+	m_LCDocumentos.AddColumn("Ubicación");
+
+	m_LCDocumentos.Mensaje="No hay documentos";
+
+	m_LCDocumentos.SetImageList(&m_imageList2,LVSIL_SMALL);
+	m_LCDocumentos.AutoSizeColumns();
+
+	if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+		int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
+		m_LCDocumentos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+		m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
+	}
+
+
 	m_LCExperiencia.Init();
 	m_LCPersonal.Init();
-
-	m_SArchivo.m_bDefaultClickProcess=true;
 
 	CQuery query("shared");
 	query+="id";
@@ -207,6 +228,11 @@ void CVerificacionDeOpcionesDeContratacionView::OnInitialUpdate()
 void CVerificacionDeOpcionesDeContratacionView::OnDestroy()
 {
 	m_ENumero.Text="";
+	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
+		delete info;
+	}
+	m_LCDocumentos.DeleteAllItems();
 	CFormViewOrganizationExample17::OnDestroy();
 }
 
@@ -230,10 +256,18 @@ void CVerificacionDeOpcionesDeContratacionView::Clean() {
 	m_EKResidualARQ.Text="";
 	m_EObservaciones.Text="";
 
-	m_pArchivos.Clean();
-	m_SArchivo.SetWindowText("");
-	m_SArchivo.SetURL("");
-	m_BEliminar.EnableWindow(false);
+	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
+		delete info;
+	}
+	m_LCDocumentos.DeleteAllItems();
+	m_LCDocumentos.AutoSizeColumns();
+
+	if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+		int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
+		m_LCDocumentos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+		m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
+	}
 }
 
 LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -304,10 +338,19 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 				m_LCPersonal.Mensaje="Cargando personal";
 				m_pConector->Query(personal.GetSelect("verificacion=" + temp), query_personal, this);
 
-				CQuery archivo("documento_verificacion_opciones_contratacion");
-				archivo+="id";
-				archivo+="nombre";
-				m_pConector->Query(archivo.GetSelect("verificacion='" + m_szCurrentID + "'"), query_documentacion, this);
+
+				CQuery documentos("documento_verificacion_opciones_contratacion");
+
+				documentos+="id";
+				documentos+="documento";
+				documentos+="nombre";
+				documentos+="fecha";
+				documentos+="ubicacion";
+
+				m_LCDocumentos.DeleteAllItems();
+				m_LCDocumentos.Mensaje="Cargando documentos";
+
+				m_pConector->Query(documentos.GetSelect("verificacion='" +  m_szCurrentID + "'"), query_documentacion, this);
 
 				SetModificacion(m_szCurrentID);
 			} else if(query.GetID()==query_fechas) {
@@ -340,21 +383,31 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 				m_LCPersonal.SetItemText(pos, 2, query["nombre"]);
 				m_LCPersonal.SetItemText(pos, 3, query["observaciones"]);
 				m_LCPersonal.SetItemData(pos, atoi(query["id"]));
-			} else if(query.GetID()==query_archivo) {
-				m_pArchivos.SetFile(query.GetBinaryData());
-				AfxGetApp()->EndWaitCursor();
-				if(m_pArchivos.HasFile())
-					OnBnClickedSarchivo();
 			} else if(query.GetID()==query_documentacion) {
 
-				m_pArchivos.SetID(atoi(query["id"]));
-				m_pArchivos.m_szArchivo= query["nombre"];
+				int pos= m_LCDocumentos.AddItem(query["documento"]);
+				CArchivosID *info= new CArchivosID(atoi(query["id"]));
+				info->m_szDocumento=query["documento"];
+				info->m_szArchivo= query["nombre"];
+				info->m_dtFecha= CMyTime(query["fecha"]);
+				info->m_szUbicacion= query["ubicacion"];
 
-				m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
-				m_SArchivo.SetURL("");
-				m_SArchivo.SizeToContent();
-				m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
-			} 
+				m_LCDocumentos.SetItemData(pos, ( DWORD_PTR) info);
+				m_LCDocumentos.SetItemText(pos, 1, query["nombre"]);
+				m_LCDocumentos.SetItemText(pos, 2, CMyTime(query["fecha"]).GetFecha());
+				m_LCDocumentos.SetItemText(pos, 3, query["ubicacion"]);
+			}  else if(query.GetID()==query_file) {
+				CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
+				ASSERT(info);
+				if(info) {
+					info->SetFile(query.GetBinaryData());
+					AfxGetApp()->EndWaitCursor();
+					if(info->HasFile())
+						OnVerDocumento();
+				} else {
+					AfxGetApp()->EndWaitCursor();
+				}
+			}
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_fechas) {
@@ -377,6 +430,14 @@ LRESULT CVerificacionDeOpcionesDeContratacionView::OnMySQLMessage(WPARAM wParam,
 
 				m_LCPersonal.AutoSizeColumns();
 				m_LCPersonal.Mensaje="No hay personal";
+			} else if(query.GetID()==query_documentacion) {
+				m_LCDocumentos.AutoSizeColumns();
+				if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+					int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
+					m_LCDocumentos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+					m_LCDocumentos.SetColumnWidth(2,TAMANO_DATECTRL);
+				}
+				m_LCDocumentos.Mensaje="No se encontraron documentos.";
 			}
 			break;
 	}
@@ -780,19 +841,37 @@ void CVerificacionDeOpcionesDeContratacionView::OnBnClickedOk()
 		}
 	}
 
-	CQuery archivo("documento_verificacion_opciones_contratacion");
-	archivo["nombre"]= m_pArchivos.m_szArchivo;
-	if(m_pArchivos.HasFile()) {
-		if(!m_pArchivos.GetID()) 
-			archivo["verificacion"]=m_szCurrentID;
-		GetUploadDlg(&archivo, &m_pArchivos, "Subiendo " + m_pArchivos.m_szArchivo);
-	} else {
-		if(m_pArchivos.GetID()) {
-			temp.Format("id='%d'", m_pArchivos.GetID());
-			m_pConector->Query(archivo.GetUpdate(temp));
+	// insertamos los documentos
+	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
+
+		temp.Empty();
+		if(info && info->GetID()) 
+			temp.Format("id='%d'", info->GetID());
+
+		CQuery documentos("documento_verificacion_opciones_contratacion");
+		if(info->m_szDocumento.IsEmpty()) {
+			if(temp.IsEmpty())
+				continue;
+		}
+		ASSERT(info);
+		documentos["documento"]=info->m_szDocumento;
+		documentos["nombre"]=info->m_szArchivo;
+		documentos["fecha"]= info->m_dtFecha.GetFormatoMysql();
+		documentos["ubicacion"]= info->m_szUbicacion;
+		if(info->m_szArchivo.IsEmpty()) { // limpiamos el archivo.
+			documentos["archivo"]="";
+			info->GetArchivo()->RemoveAll();
+		}
+		if(info->HasFile()) {
+			if(temp.IsEmpty()) 
+				documentos["verificacion"]= m_szCurrentID;
+			GetUploadDlg(&documentos, info, "Subiendo " + info->m_szArchivo);
 		} else {
-			archivo["verificacion"]=m_szCurrentID;
-			m_pConector->Query(archivo.GetInsert());
+			if(temp.IsEmpty()) {
+				documentos["verificacion"]= m_szCurrentID;
+				m_pConector->Query(documentos.GetInsert());
+			} else m_pConector->Query(documentos.GetUpdate(temp));
 		}
 	}
 	m_pConector->Query("COMMIT;");
@@ -940,46 +1019,104 @@ void CVerificacionDeOpcionesDeContratacionView::OnEndPrinting(CDC* pDC, CPrintIn
 	m_pFormViewPrint= NULL;
 }
 
-void CVerificacionDeOpcionesDeContratacionView::OnBnClickedSarchivo()
+void CVerificacionDeOpcionesDeContratacionView::OnNMRClickLdocumentos(NMHDR *pNMHDR, LRESULT *pResult)
 {
-	if(m_pArchivos.GetID() && !m_pArchivos.m_szArchivo.IsEmpty() && !m_pArchivos.HasFile() ) { // cargamos el archivo de la base de datos
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<NMITEMACTIVATE *>(pNMHDR);
+	if(pNMItemActivate->iItem!=-1) {
+		CNewMenu menu;
+		menu.CreatePopupMenu();
+		if(!m_LCDocumentos.GetItemText(pNMItemActivate->iItem, 1).IsEmpty()) 
+			menu.AppendMenu(MF_STRING, 4000, "&Ver archivo");
+		menu.AppendMenu(MF_STRING, 4001, "&Editar");
+		menu.AppendMenu(MF_STRING, 4002, "&Eliminar");
+		menu.SetDefaultItem(0, TRUE);
 
+		POINT point;
+		GetCursorPos( &point );
+		menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, AfxGetMainWnd());
+	}
+	*pResult = 0;
+}
+
+void CVerificacionDeOpcionesDeContratacionView::OnNMDblclkLdocumentos(NMHDR *pNMHDR, LRESULT *pResult)
+{
+	LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<LPNMITEMACTIVATE>(pNMHDR);
+	if(!m_LCDocumentos.GetItemText(pNMItemActivate->iItem, 1).IsEmpty()) 
+		OnVerDocumento();
+	else OnEditarDocumento();
+	*pResult = 0;
+}
+
+void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmasdocumentos()
+{
+	CFichaTecnicaDocumentoDlg *dlg= GetDlgDocumento(m_pConector);
+	if(dlg) {
+
+		CArchivosID *info= new CArchivosID();
+		*info= dlg->m_pArchivo;
+		int pos= m_LCDocumentos.AddItem(info->m_szDocumento);
+		m_LCDocumentos.SetItemText(pos, 1, info->m_szArchivo);
+		m_LCDocumentos.SetItemText(pos, 2, info->m_dtFecha.GetFecha());
+		m_LCDocumentos.SetItemText(pos, 3, info->m_szUbicacion);
+		m_LCDocumentos.SetItemData(pos, (DWORD_PTR) info);
+		delete dlg;
+	}	
+}
+
+void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBmenosdocumentos()
+{
+	if(m_LCDocumentos.SelectedIndex==-1)
+		return;
+	if(m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex)) {
+		if(!m_pUsuario3->CanDelete(this)){
+			MessageBox("Necesita privilegios para realizar esta acción.", NULL, MB_ICONERROR);
+			return;
+		}
+		CString temp;
+		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
+		temp.Format("DELETE FROM documento_verificacion_opciones_contratacion WHERE id='%d'", info->GetID());
+		m_pConector->Query(temp);
+		m_pConector->Query(InsertModification(m_szCurrentID));
+		delete info;
+	}
+	m_LCDocumentos.DeleteItem(m_LCDocumentos.SelectedIndex);
+}
+
+void CVerificacionDeOpcionesDeContratacionView::OnVerDocumento() {
+
+	if(m_LCDocumentos.SelectedIndex==-1)
+		return;
+	CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(m_LCDocumentos.SelectedIndex);
+	if(info->GetID() && !info->m_szArchivo.IsEmpty() && !info->HasFile() ) { // cargamos el archivo de la base de datos
 		AfxGetApp()->BeginWaitCursor();
 		CString temp;
-		temp.Format("SELECT archivo FROM documento_verificacion_opciones_contratacion WHERE id='%d'", m_pArchivos.GetID());
-		m_pConector->QueryBinary(temp, query_archivo, this);
+		temp.Format("SELECT archivo FROM documento_verificacion_opciones_contratacion WHERE id='%d'", info->GetID());
+		m_pConector->QueryBinary(temp, query_file, this);
 		return;
 	}
-	if(!m_pArchivos.HasFile())
+	if(!info->HasFile())
 		return;
-
 	CWaitCursor wait;
-	CString archivo= CImport::GetTemporalPath(m_pArchivos.m_szArchivo);
-	if(m_pArchivos.SaveFile(archivo))
+	CString archivo= CImport::GetTemporalPath(info->m_szArchivo);
+	if(info->SaveFile(archivo))
 		ShellExecute(NULL, "open", archivo, NULL,NULL,SW_SHOWNORMAL);
 }
 
-void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBexaminar()
-{
-	CFileDialog dlg(true);
-	if(dlg.DoModal()==IDOK) {
-		if(!m_pArchivos.SetFile(dlg.GetPathName())) {
-			AfxMessageBox("No se puede tener acceso al archivo '" + dlg.GetPathName() + "'.\nCompruebe que el archivo no este siendo usado por otra aplicación.", MB_ICONERROR);
-			return;
-		}
-		m_pArchivos.m_szArchivo= dlg.GetFileName();
-		m_SArchivo.SetWindowText(m_pArchivos.m_szArchivo);
-		m_SArchivo.SetURL("");
-		m_SArchivo.SizeToContent();
-		m_BEliminar.EnableWindow(!m_pArchivos.m_szArchivo.IsEmpty());
-	}
-}
+void CVerificacionDeOpcionesDeContratacionView::OnEditarDocumento() {
 
-void CVerificacionDeOpcionesDeContratacionView::OnBnClickedBeliminar()
-{
-	m_pArchivos.m_szArchivo="";
-	m_pArchivos.GetArchivo()->RemoveAll();
-	m_SArchivo.SetWindowText("");
-	m_SArchivo.SetURL("");
-	m_BEliminar.EnableWindow(false);
+	if(m_LCDocumentos.SelectedIndex==-1)
+		return;
+	int pos= m_LCDocumentos.SelectedIndex;
+
+	CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(pos);
+	CFichaTecnicaDocumentoDlg *dlg= GetDlgDocumento(m_pConector, info);
+	if(dlg) {
+
+		*info= dlg->m_pArchivo;
+		m_LCDocumentos.SetItemText(pos, 0, info->m_szDocumento);
+		m_LCDocumentos.SetItemText(pos, 1, info->m_szArchivo);
+		m_LCDocumentos.SetItemText(pos, 2, info->m_dtFecha.GetFecha());
+		m_LCDocumentos.SetItemText(pos, 3, info->m_szUbicacion);
+		delete dlg;
+	}
 }

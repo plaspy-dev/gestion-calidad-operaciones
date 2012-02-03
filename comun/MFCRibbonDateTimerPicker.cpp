@@ -841,7 +841,7 @@ void CMFCRibbonDateTimeCtrl::OnPaint()
 	CMFCVisualManagerOffice2007* pVisualManager2007 = DYNAMIC_DOWNCAST(CMFCVisualManagerOffice2007, pVisualManager);
 	if (pVisualManager2007 != NULL)
 	{
-		clrBackground = pVisualManager2007->GetRibbonEditBackgroundColor(nullptr, bIsHighlighted, FALSE, bIsDisabled);
+		clrBackground = pVisualManager2007->GetRibbonEditBackgroundColor(bIsHighlighted, bIsDisabled);
 	}
 
 	// SetBackgroundColor(FALSE, clrBackground);

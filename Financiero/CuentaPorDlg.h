@@ -77,4 +77,5 @@ public:
 	afx_msg void OnCbnSelchangeCafectacion();
 	afx_msg void OnCbnSelchangeCcontrato();
 	afx_msg void OnDestroy();
+	static CString GetEgreso(int contrato);
 };

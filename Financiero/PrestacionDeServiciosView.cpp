@@ -145,7 +145,7 @@ LRESULT CPrestacionDeServiciosView::OnUpdateContratos(WPARAM wParam, LPARAM lPar
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
 	contratos["factibilidad"]="contratos.factibilidad";
-	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+	m_pConector->Query(contratos.GetSelect("contratos.estado IS NULL", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	return 0;
 }
@@ -182,7 +182,7 @@ void CPrestacionDeServiciosView::OnNMKillfocusDfecha(NMHDR *pNMHDR, LRESULT *pRe
 
 void CPrestacionDeServiciosView::OnBnClickedBfiltro()
 {
-	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, "SELECT fecha,observaciones FROM prestacion_de_servicios ORDER BY fecha", "Seleccione una fecha");
+	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, "SELECT fecha,observaciones FROM prestacion_de_servicios ORDER BY fecha DESC", "Seleccione una fecha");
 	if(dlg) {
 		CMyTime tiempo(dlg->GetSeleccion());
 		m_szOldTime="";

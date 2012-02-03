@@ -97,7 +97,7 @@ BOOL CCuentaPorDlg::OnInitDialog()
 	m_CBContrato.SetItemData(m_CBContrato.AddString("Oficina central"), ( DWORD_PTR )m_pContratos.Add("Oficina central", 0));
 	m_pConector->Query("SELECT contratos.factibilidad AS factibilidad, contratos.id AS id,CONCAT(LPAD(contratos.id,3,'0'), '-', shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano) AS codigo,contratos.consorcio AS consorcio FROM contratos \
 					   LEFT JOIN shared ON (shared.id=contratos.unidad) \
-					   LEFT JOIN entidades ON (entidades.id=contratos.cliente) ORDER BY contratos.id", query_contratos, this);
+					   LEFT JOIN entidades ON (entidades.id=contratos.cliente) contratos.estado IS NULL ORDER BY contratos.id", query_contratos, this);
 
 	CQuery query("shared");
 	query+="id";
@@ -155,7 +155,10 @@ void CCuentaPorDlg::OnBnClickedOk()
 	CMiscelaneosEx *info=NULL;
 	if(m_CBContrato.SelectedIndex!=-1) {
 
-		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+		int pos= m_CBContrato.SelectedIndex;
+		CString algo= m_CBContrato.Text;
+
+		info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
 		temp.Format("%d", info->GetData());
 	} else if(!m_CBContrato.Text.IsEmpty()) {
 		SetErrorEx(&m_CBContrato, "Por favor seleccione un contrato", 2, "cuentasdlg");
@@ -255,9 +258,8 @@ void CCuentaPorDlg::OnBnClickedOk()
 			
 
 			if(m_LCPagos.GetItemData(i)==0) {
+				
 				CStringArray valores;
-				CMyTime tiempo;
-				m_DTFecha.GetTime(tiempo);
 
 				if(info->GetNombre().Trim().IsEmpty())
 					temp.Format("SELECT IFNULL(MAX(recibo_caja.consecutivo)+1,1) FROM recibo_caja LEFT JOIN contratos ON (recibo_caja.contrato=contratos.id) WHERE DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio IS NULL", tiempo.Format("%y%m"));
@@ -303,7 +305,7 @@ void CCuentaPorDlg::OnBnClickedOk()
 				mod["usuario"]= temp;
 				mod["clase"]= "CRecibosDeCajaView";
 
-				m_pConector->Query(query.GetInsert());
+				m_pConector->Query(mod.GetInsert());
 
 				CQuery detalle("recibo_caja_items");
 
@@ -395,10 +397,37 @@ void CCuentaPorDlg::OnBnClickedOk()
 			
 			OnPrepareToPrint(uaImpresiones[i]);
 			CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
-			m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath(m_bCobrar ? CRecibosDeCajaView::GetFile(info ? info->GetData() : 0) : "impresion\\cheque.html"), m_pUsuario3->GetNombreCompleto());
+			if(m_bCobrar) {
+				m_pHtmlPrint.OnPrint(this, CRecibosDeCajaView::GetFile(info ? info->GetData() : 0));
+			} else {
+				// 1 copia del cheque
+				if(MessageBox("Por favor inserte el cheque en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
+					return;
+				m_pHtmlPrint.OnPrint(this, CApplicacion::GetAppPath("impresion\\cheque.html"));
+				// 2 copias del mismo
+				if(MessageBox("Por favor inserte el comprobante de egreso en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
+					return;
+				m_pHtmlPrint.OnPrintDirect(this, CCuentaPorDlg::GetEgreso(info ? info->GetData() : 0));
+				if(MessageBox("Por favor inserte la copia del comprobante de egreso en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
+					return;
+				m_pHtmlPrint.OnPrintDirect(this, CCuentaPorDlg::GetEgreso(info ? info->GetData() : 0));
+			}
 		}
 	}
 	OnOK();
+}
+
+CString CCuentaPorDlg::GetEgreso(int contrato) {
+
+	CString temp;
+	temp.Format("impresion\\egreso%d.html", contrato);
+	temp= CApplicacion::GetAppPath(temp);
+	CFile file;
+	if(!file.Open(temp, CFile::modeRead)) {
+		return CApplicacion::GetAppPath("impresion\\egreso.html");
+	}
+	file.Close();
+	return temp;
 }
 
 void CCuentaPorDlg::OnBnClickedCancel()
@@ -523,6 +552,12 @@ void CCuentaPorDlg::OnEnChangeEretencion()
 
 void CCuentaPorDlg::OnBnClickedBmas()
 {
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetError(&m_CBContrato, "Por favor seleccione un contrato", 2);
+		return;
+	}
+	CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+
 	CPagoDlg dlg(m_pConector);
 	dlg.m_bCobrar= m_bCobrar;
 	dlg.m_szReteICATotal= m_EReteICA.Number;
@@ -530,6 +565,8 @@ void CCuentaPorDlg::OnBnClickedBmas()
 	dlg.m_szValorTotal= m_ESaldo.Number;
 	dlg.m_szIVATotal= m_EIVA.Number;
 	dlg.m_szReteIVATotal= m_EReteIVA.Number;
+	dlg.m_szConsorcio= info ? info->GetNombre() : "";
+	dlg.m_dAmortizacion= m_dAmortizacion;
 
 	if(dlg.DoModal()==IDOK) {
 
@@ -565,6 +602,11 @@ void CCuentaPorDlg::OnEditar() {
 
 	if(m_LCPagos.SelectedIndex==-1)
 		return;
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetError(&m_CBContrato, "Por favor seleccione un contrato", 2);
+		return;
+	}
+	CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
 
 	CPagoDlg dlg(m_pConector);
 	int pos= m_LCPagos.SelectedIndex;
@@ -574,6 +616,8 @@ void CCuentaPorDlg::OnEditar() {
 	dlg.m_szValorTotal= m_EValor.Number;
 	dlg.m_szIVATotal= m_EIVA.Number;
 	dlg.m_szReteIVATotal= m_EReteIVA.Number;
+	dlg.m_szConsorcio= info ? info->GetNombre() : "";
+	dlg.m_dAmortizacion= m_dAmortizacion;
 
 	dlg.m_bCobrar= m_bCobrar;
 	dlg.m_dtFecha.ParseDateTime(m_LCPagos.GetItemText(pos, 0));
@@ -587,7 +631,6 @@ void CCuentaPorDlg::OnEditar() {
 		dlg.m_szCurrentID.Format("%d", m_LCPagos.GetItemData(pos));
 	dlg.m_szConcepto= m_EConcepto.Text;
 	dlg.m_bCobrar=m_bCobrar;
-	CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
 	dlg.m_dwContrato= info ? info->GetData() : 0;
 	dlg.m_szContrato= m_CBContrato.Text;
 
@@ -648,6 +691,8 @@ void CCuentaPorDlg::OnPrepareToPrint(int pos) {
 	CString temp;
 	CMyTime tiempo;
 	tiempo.ParseDateTime(m_LCPagos.GetItemText(pos, 0));
+	double dTotal= atof(m_EValor.Number);
+	dTotal-=m_dAmortizacion;
 
 	m_pHtmlPrint["$direccion"]="";
 	m_pHtmlPrint["$nit"]= "";
@@ -666,10 +711,10 @@ void CCuentaPorDlg::OnPrepareToPrint(int pos) {
 	m_pHtmlPrint["$banco"]=m_LCPagos.GetItemText(pos, 2);
 	m_pHtmlPrint["$cheque"]=m_LCPagos.GetItemText(pos, 3);
 
-	double factoriva= atof(m_EValor.Number) ? atof(m_EIVA.Number)/atof(m_EValor.Number) : 0;
-	double factorretencion=atof(m_EValor.Number) ? atof(m_ERetencion.Number)/atof(m_EValor.Number) : 0;
-	double factorica=atof(m_EValor.Number) ? atof(m_EReteICA.Number)/atof(m_EValor.Number) : 0;
-	double factorreteiva=atof(m_EValor.Number) ? atof(m_EReteIVA.Number)/atof(m_EValor.Number) : 0;
+	double factoriva= dTotal ? atof(m_EIVA.Number)/dTotal : 0;
+	double factorretencion=dTotal ? atof(m_ERetencion.Number)/dTotal : 0;
+	double factorica=dTotal ? atof(m_EReteICA.Number)/dTotal : 0;
+	double factorreteiva=dTotal ? atof(m_EReteIVA.Number)/dTotal : 0;
 	double factortotal=1+factoriva-factorretencion-factorica-factorreteiva; // 1.algo
 
 	double valorbruto= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)));
@@ -677,11 +722,11 @@ void CCuentaPorDlg::OnPrepareToPrint(int pos) {
 	m_pHtmlPrint["$subtotal"]= CEditFloat::GetFormatNumber(subtotal);
 
 	// + retefuente
-	valorbruto+= atof(m_EValor.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_ERetencion.Number)/atof(m_EValor.Number) : 0;
+	valorbruto+= dTotal ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_ERetencion.Number)/dTotal : 0;
 	// + reteica
-	valorbruto+=atof(m_EValor.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteICA.Number)/atof(m_EValor.Number) : 0;
+	valorbruto+=dTotal ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteICA.Number)/dTotal : 0;
 	// + reteiva
-	valorbruto+=atof(m_EValor.Number) ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteIVA.Number)/atof(m_EValor.Number) : 0;
+	valorbruto+=dTotal ? atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*atof(m_EReteIVA.Number)/dTotal : 0;
 
 	m_pHtmlPrint["$valorbruto"]= CEditFloat::GetFormatNumber(valorbruto);
 
@@ -690,12 +735,17 @@ void CCuentaPorDlg::OnPrepareToPrint(int pos) {
 	if(m_bCobrar) {
 
 		double pagar= atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)));
-		double total= atof(m_EValor.Number)+atof(m_EIVA.Number)-atof(m_EReteICA.Number)-atof(m_ERetencion.Number)-atof(m_EReteIVA.Number);
+		double total= dTotal+atof(m_EIVA.Number)-atof(m_EReteICA.Number)-atof(m_ERetencion.Number)-atof(m_EReteIVA.Number);
+		
+		factoriva= total ? atof(m_EIVA.Number)/total : 0;
+		factorretencion=total ? atof(m_ERetencion.Number)/total : 0;
+		factorica=total ? atof(m_EReteICA.Number)/total : 0;
+		factorreteiva=total ? atof(m_EReteIVA.Number)/total : 0;
 
-		double retencion= atof(m_ERetencion.Number)*pagar/total;
-		double iva= atof(m_EIVA.Number)*pagar/total;
-		double reteiva= atof(m_EReteIVA.Number)*pagar/total;
-		double reteica= atof(m_EReteICA.Number)*pagar/total;
+		double retencion= pagar*factorretencion;
+		double iva= pagar*factoriva;
+		double reteiva= pagar*factorreteiva;
+		double reteica= pagar*factorica;
 
 		m_pHtmlPrint["$contrato"]=m_CBContrato.Text;
 		m_pHtmlPrint["$recibidode"]=m_EBeneficiario.Text;
@@ -721,7 +771,6 @@ void CCuentaPorDlg::OnPrepareToPrint(int pos) {
 			m_pHtmlPrint[temp]="";
 		}
 	}
-	
 
 	m_pHtmlPrint["$IVA"]=CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*factoriva/factortotal);
 	m_pHtmlPrint["$Retefuente"]= CEditFloat::GetFormatNumber(atof(CEditFloat::GetNormal(m_LCPagos.GetItemText(pos, 4)))*factorretencion/factortotal);
@@ -735,8 +784,8 @@ void CCuentaPorDlg::OnImprimir() {
 		return;
 	m_pHtmlPrint.SetFooter(" ");
 	OnPrepareToPrint(m_LCPagos.SelectedIndex);
-	if(m_bCobrar) {
-		CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+	CMiscelaneosEx *info= (CMiscelaneosEx *)m_CBContrato.SelectedData;
+	if(m_bCobrar) {		
 		m_pHtmlPrint.OnPrint(this, CRecibosDeCajaView::GetFile(info ? info->GetData() : 0));
 	} else {
 		// 1 copia del cheque
@@ -746,10 +795,10 @@ void CCuentaPorDlg::OnImprimir() {
 		// 2 copias del mismo
 		if(MessageBox("Por favor inserte el comprobante de egreso en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
 			return;
-		m_pHtmlPrint.OnPrintDirect(this, CApplicacion::GetAppPath("impresion\\egreso.html"));
+		m_pHtmlPrint.OnPrintDirect(this, CCuentaPorDlg::GetEgreso(info ? info->GetData() : 0));
 		if(MessageBox("Por favor inserte la copia del comprobante de egreso en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
 			return;
-		m_pHtmlPrint.OnPrintDirect(this, CApplicacion::GetAppPath("impresion\\egreso.html"));
+		m_pHtmlPrint.OnPrintDirect(this, CCuentaPorDlg::GetEgreso(info ? info->GetData() : 0));
 	}
 }
 
@@ -773,6 +822,12 @@ void CCuentaPorDlg::OnCbnSelchangeCcontrato()
 			return;
 
 		m_CBAfectacion.ResetContent(false);
+
+		m_CBAfectacion.AddString("5.5.1 Administración");
+		m_CBAfectacion.AddString("5.5.2 Imprevistos");
+		m_CBAfectacion.AddString("5.5.3 Utilidad");
+		m_CBAfectacion.AddString("5.2 Total personal");
+		m_CBAfectacion.AddString("(Ninguna)");
 
 		CQuery varios("costosprevios_factibilidad");
 

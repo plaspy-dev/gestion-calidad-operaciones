@@ -99,7 +99,11 @@ void CFichaTecnicaDocumentoDlg::OnStnClickedSarchivo()
 void CFichaTecnicaDocumentoDlg::OnBnClickedBbuscar()
 {
 	CFileDialog dlg(true);
-	if(dlg.DoModal()==IDOK) {
+	TCHAR nombrearchivo[MAX_PATH];
+	dlg.GetOFN().lpstrFileTitle= nombrearchivo;
+	dlg.GetOFN().nMaxFileTitle= MAX_PATH;
+	
+	if(dlg.DoModal()==IDOK) {	
 		if(!m_pArchivo.SetFile(dlg.GetPathName())) {
 			AfxMessageBox("No se puede tener acceso al archivo '" + dlg.GetPathName() + "'.\nCompruebe que el archivo no este siendo usado por otra aplicación.", MB_ICONERROR);
 			return;

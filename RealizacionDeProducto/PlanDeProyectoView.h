@@ -28,8 +28,7 @@ protected:
 public:
 	enum { IDD = IDD_PLANDEPROYECTOVIEW };
 	enum {
-		query_numero=1,
-		query_plan,
+		query_plan=1,
 		query_sharedobjetivos,
 		query_sharedpresupuesto,
 		query_sharedhitos,
@@ -40,6 +39,7 @@ public:
 		query_autoridad,
 		query_documentos,
 		query_file,
+		query_contratos,
 	};
 #ifdef _DEBUG
 	virtual void AssertValid() const;
@@ -53,7 +53,6 @@ protected:
 
 	DECLARE_MESSAGE_MAP()
 public:
-	CEditXP m_ENumero;
 	CButtonXP m_BIr;
 	CEditXP m_ENombre;
 	CButtonXP m_BFiltro;
@@ -72,7 +71,6 @@ public:
 	afx_msg void OnBnClickedBfiltro();
 	afx_msg void OnBnClickedOk();
 	afx_msg void OnBnClickedCancel();
-	afx_msg void OnEnKillfocusEnumero();
 	virtual void OnInitialUpdate();
 	void Clean();
 	void OnFileSave();
@@ -129,6 +127,9 @@ public:
 	afx_msg void OnBnClickedBmenosdocumentos();
 	void OnVerDocumento();
 	void OnEditarDocumento();
+	LRESULT OnUpdateContratos(WPARAM wParam, LPARAM lParam);
+	CComboBoxXP m_CBContrato;
+	afx_msg void OnCbnKillfocusCcontrato();
 };
 
 

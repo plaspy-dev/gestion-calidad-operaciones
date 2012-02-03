@@ -5,7 +5,7 @@
 #include "financiero.h"
 #include "PagoDlg.h"
 # include "RecibosDeCajaView.h"
-
+# include "CuentaPorDlg.h"
 // CPagoDlg dialog
 
 IMPLEMENT_DYNAMIC(CPagoDlg, CDialog)
@@ -20,6 +20,7 @@ CPagoDlg::CPagoDlg(CConector *conector, CWnd* pParent /*=NULL*/)
 	m_bCobrar=false;
 	m_pUsuario3=NULL;
 	m_dwContrato=0;
+	m_dAmortizacion=0;
 }
 
 CPagoDlg::~CPagoDlg()
@@ -83,6 +84,9 @@ BOOL CPagoDlg::OnInitDialog()
 	m_EValor.SetNumero(m_dValor);
 	m_CBCuenta.Text= m_szCuenta;
 	m_ECodigoPUC.Text= m_szCodigoPUC;
+	
+	if(m_szCurrentID.IsEmpty())
+		m_EValor.Number= m_szValorTotal;
 
 	m_BImprimir.Enable= !m_szCurrentID.IsEmpty();
 
@@ -126,6 +130,9 @@ void CPagoDlg::OnPrepareToPrint() {
 
 	CString temp;
 	CMyTime tiempo;
+	double dTotal= atof(m_szValorTotal);
+	dTotal-=m_dAmortizacion;
+
 	m_DTFecha.GetTime(tiempo);
 	
 	m_pHtmlPrint["$direccion"]="";
@@ -145,10 +152,10 @@ void CPagoDlg::OnPrepareToPrint() {
 	m_pHtmlPrint["$banco"]=m_CBCuenta.Text;
 	m_pHtmlPrint["$cheque"]=m_ECheque.Text;
 	
-	double factoriva= atof(m_szValorTotal) ? atof(m_szIVATotal)/atof(m_szValorTotal) : 0;
-	double factorretencion=atof(m_szValorTotal) ? atof(m_szRetencionTotal)/atof(m_szValorTotal) : 0;
-	double factorica=atof(m_szValorTotal) ? atof(m_szReteICATotal)/atof(m_szValorTotal) : 0;
-	double factorreteiva=atof(m_szValorTotal) ? atof(m_szReteIVATotal)/atof(m_szValorTotal) : 0;
+	double factoriva= dTotal ? atof(m_szIVATotal)/dTotal : 0;
+	double factorretencion=dTotal ? atof(m_szRetencionTotal)/dTotal : 0;
+	double factorica=dTotal ? atof(m_szReteICATotal)/dTotal : 0;
+	double factorreteiva=dTotal ? atof(m_szReteIVATotal)/dTotal : 0;
 	double factortotal=1+factoriva-factorretencion-factorica-factorreteiva; // 1.algo
 
 	double valorbruto= atof(m_EValor.Number);
@@ -156,11 +163,11 @@ void CPagoDlg::OnPrepareToPrint() {
 	m_pHtmlPrint["$subtotal"]= CEditFloat::GetFormatNumber(subtotal);
 
 	// + retefuente
-	valorbruto+= atof(m_szValorTotal) ? atof(CEditFloat::GetNormal(m_EValor.Number))*atof(m_szRetencionTotal)/atof(m_szValorTotal) : 0;
+	valorbruto+= dTotal ? atof(CEditFloat::GetNormal(m_EValor.Number))*atof(m_szRetencionTotal)/dTotal : 0;
 	// + reteica
-	valorbruto+=atof(m_szValorTotal) ? atof(CEditFloat::GetNormal(m_EValor.Number))*atof(m_szReteICATotal)/atof(m_szValorTotal) : 0;
+	valorbruto+=dTotal ? atof(CEditFloat::GetNormal(m_EValor.Number))*atof(m_szReteICATotal)/dTotal : 0;
 	// + reteiva
-	valorbruto+=atof(m_szValorTotal) ? atof(CEditFloat::GetNormal(m_EValor.Number))*atof(m_szReteIVATotal)/atof(m_szValorTotal) : 0;
+	valorbruto+=dTotal ? atof(CEditFloat::GetNormal(m_EValor.Number))*atof(m_szReteIVATotal)/dTotal : 0;
 
 	m_pHtmlPrint["$valorbruto"]= CEditFloat::GetFormatNumber(valorbruto);
 
@@ -169,13 +176,17 @@ void CPagoDlg::OnPrepareToPrint() {
 	if(m_bCobrar) {
 
 		double pagar= atof(m_EValor.Number);
+		double total= dTotal+atof(m_szIVATotal)-atof(m_szReteICATotal)-atof(m_szRetencionTotal)-atof(m_szReteIVATotal);
 
-		double total= atof(m_szValorTotal)+atof(m_szIVATotal)-atof(m_szReteICATotal)-atof(m_szRetencionTotal)-atof(m_szReteIVATotal);
+		factoriva= total ? atof(m_szIVATotal)/total : 0;
+		factorretencion=total ? atof(m_szRetencionTotal)/total : 0;
+		factorica=total ? atof(m_szReteICATotal)/total : 0;
+		factorreteiva=total ? atof(m_szReteIVATotal)/total : 0;
 
-		double retencion= atof(m_szRetencionTotal)*pagar/total;
-		double iva= atof(m_szIVATotal)*pagar/total;
-		double reteiva= atof(m_szReteIVATotal)*pagar/total;
-		double reteica= atof(m_szReteICATotal)*pagar/total;
+		double retencion= pagar*factorretencion;
+		double iva= pagar*factoriva;
+		double reteiva= pagar*factorreteiva;
+		double reteica= pagar*factorica;
 
 		m_pHtmlPrint["$contrato"]=m_szContrato;
 		m_pHtmlPrint["$recibidode"]=m_szBeneficiario;
@@ -223,10 +234,10 @@ void CPagoDlg::OnBnClickedBimprimir()
 		// 2 copias del mismo
 		if(MessageBox("Por favor inserte el comprobante de egreso en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
 			return;
-		m_pHtmlPrint.OnPrintDirect(this, CApplicacion::GetAppPath("impresion\\egreso.html"));
+		m_pHtmlPrint.OnPrintDirect(this, CCuentaPorDlg::GetEgreso(m_dwContrato));
 		if(MessageBox("Por favor inserte la copia del comprobante de egreso en la impresora", NULL, MB_OKCANCEL)==IDCANCEL)
 			return;
-		m_pHtmlPrint.OnPrintDirect(this, CApplicacion::GetAppPath("impresion\\egreso.html"));
+		m_pHtmlPrint.OnPrintDirect(this, CCuentaPorDlg::GetEgreso(m_dwContrato));
 	}
 }
 
@@ -237,7 +248,15 @@ void CPagoDlg::OnDtnDatetimechangeDfecha(NMHDR *pNMHDR, LRESULT *pResult)
 		CMyTime tiempo;
 		CString temp;
 		m_DTFecha.GetTime(tiempo);
-		temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM cheque WHERE %s IS NULL AND DATE_FORMAT(fecha,'%%y%%m')='%s'",m_bCobrar ? "credito" : "debito",tiempo.Format("%y%m"));
+
+		if(m_bCobrar) {
+			if(m_szConsorcio.IsEmpty())
+				temp.Format("SELECT IFNULL(MAX(recibo_caja.consecutivo)+1,1) FROM recibo_caja LEFT JOIN contratos ON (recibo_caja.contrato=contratos.id) WHERE DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio IS NULL", tiempo.Format("%y%m"));
+			else 
+				temp.Format("SELECT IFNULL(MAX(recibo_caja.consecutivo)+1,1) FROM recibo_caja LEFT JOIN contratos ON (recibo_caja.contrato=contratos.id) WHERE DATE_FORMAT(recibo_caja.fecha,'%%y%%m')='%s' AND contratos.consorcio='%s'", tiempo.Format("%y%m"), m_szConsorcio.Trim());
+		} else {
+			temp.Format("SELECT IFNULL(MAX(consecutivo)+1,1) FROM cheque WHERE debito IS NULL AND DATE_FORMAT(fecha,'%%y%%m')='%s'",tiempo.Format("%y%m"));
+		}
 		m_pConector->Query(temp, query_numero, this);
 	}
 	if(pResult)

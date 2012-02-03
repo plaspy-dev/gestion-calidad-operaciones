@@ -136,6 +136,7 @@ public:
 	afx_msg void OnBnClickedBfiltrarfactibiliada();
 	CEditXP m_ECentroDeCosto;
 	CComboBoxXP m_CBConsorcio;
+	CButton m_BOcultar;
 };
 
 

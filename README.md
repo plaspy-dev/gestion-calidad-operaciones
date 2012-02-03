@@ -11,7 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2011-04-07 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The 2012-02-03 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
 
 ### Features
 
@@ -61,7 +61,7 @@ Download the [official MySQL 5.0.16 Win32 ZIP](https://cdn.mysql.com/archives/my
 
 Set `CALIDAD_DEMO_ROOT` and `CALIDAD_DEMO_PASSWORD` in the current shell to different invented values. Start MySQL with `docker compose -f demo/compose.yaml up -d`. Open the program and sign in at `127.0.0.1:33361`, schema `calidad_demo`, using `consulta_demo` and `CALIDAD_DEMO_PASSWORD`. After the trial run `docker compose -f demo/compose.yaml down --volumes`.
 
-The exact Visual C++, MFC and database client versions are unknown for this snapshot. The `.vcproj` files declare format `9,00`. The `.sln` files declare format `10.00`, `12.00`, `9.00`.
+The exact Visual C++, MFC and database client versions are unknown for this snapshot. The `.vcproj` files declare format `9,00`. The `.sln` files declare format `10.00`.
 
 ### Getting started
 
@@ -72,16 +72,6 @@ For any runtime check, configure an isolated database with fictional records and
 ### Usage
 
 Start the local fixture with fresh fictional credentials. Put the SDK runtime beside the built executable and open the module navigator with the demonstration operator.
-
-### Build the recovered Win32 solution
-
-Use Visual Studio MSBuild with MSVC v145, MFC for Win32 and the Windows SDK. Provide the Win32 MySQL client SDK through `MySqlSdkDir`. The original Visual C++ project files accompany their converted projects.
-
-```powershell
-MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Release /p:Platform=Win32 /p:MySqlSdkDir=C:\sdk\mysql-win32
-```
-
-Copy the SDK's `libmysql.dll` beside `bin/Release/Template.exe`. Start the sample database with `demo/compose.yaml` and provide the two fictional values named by Compose. In the Win32 client select host `127.0.0.1`, port `33361`, database `calidad_demo` and operator `consulta_demo`. The archived build opened its main window with a fictional account. The installed modules require their own application registration.
 
 ### Project structure
 
@@ -116,6 +106,14 @@ Use the commit history to compare this snapshot and the recovery notes with late
 
 ---
 
+### Recovered Win32 build
+
+The reconstruction builds the original project descriptors with the matching Win32 conversions from the 2012-02-21 edition. Run the Release build in Visual Studio MSVC v145 with the Win32 MySQL 5.0.16 client SDK. The local test signed in with synthetic data and observed 3 application queries.
+
+~~~~powershell
+MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Release /p:Platform=Win32 /p:MySqlSdkDir=C:\sdk\mysql-win32
+~~~~
+
 ## Español
 
 Legado · aplicación Windows para gestionar solicitudes de compra, auditorías de calidad y operaciones internas
@@ -125,7 +123,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2011-04-07 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El corte del 2012-02-03 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
 
 ### Funciones
 
@@ -175,7 +173,7 @@ Descarga el [ZIP oficial de MySQL 5.0.16 para Win32](https://cdn.mysql.com/archi
 
 Asigna a `CALIDAD_DEMO_ROOT` y `CALIDAD_DEMO_PASSWORD` dos valores ficticios distintos en esta consola. Inicia MySQL con `docker compose -f demo/compose.yaml up -d`. Abre el programa e ingresa en `127.0.0.1:33361`, base `calidad_demo`, con `consulta_demo` y `CALIDAD_DEMO_PASSWORD`. Después de la prueba ejecuta `docker compose -f demo/compose.yaml down --volumes`.
 
-Las versiones exactas de Visual C++, MFC y el cliente de base de datos son desconocidas para este corte. Los archivos `.vcproj` declaran el formato `9,00`. Las soluciones `.sln` declaran el formato `10.00`, `12.00`, `9.00`.
+Las versiones exactas de Visual C++, MFC y el cliente de base de datos son desconocidas para este corte. Los archivos `.vcproj` declaran el formato `9,00`. Las soluciones `.sln` declaran el formato `10.00`.
 
 ### Cómo empezar
 
@@ -186,16 +184,6 @@ Para comprobar la ejecución, configura una base aislada con registros ficticios
 ### Uso
 
 Inicia la base local con credenciales ficticias nuevas. Deja la biblioteca de ejecución del SDK junto al ejecutable y abre el navegador de módulos con el operador de demostración.
-
-### Compilar la solución Win32 recuperada
-
-Usa MSBuild de Visual Studio con MSVC v145, MFC para Win32 y el SDK de Windows. Indica el SDK cliente MySQL Win32 en `MySqlSdkDir`. Los proyectos originales de Visual C++ acompañan a los convertidos.
-
-```powershell
-MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Release /p:Platform=Win32 /p:MySqlSdkDir=C:\sdk\mysql-win32
-```
-
-Copia el `libmysql.dll` del SDK junto a `bin/Release/Template.exe`. Inicia la base de ejemplo con `demo/compose.yaml` e indica los dos valores ficticios que pide Compose. En el cliente Win32 selecciona el host `127.0.0.1`, puerto `33361`, base `calidad_demo` y operador `consulta_demo`. La compilación del respaldo abrió la ventana principal con una cuenta ficticia. Los módulos instalados requieren su propio registro en la aplicación.
 
 ### Estructura del proyecto
 
@@ -227,3 +215,7 @@ Consulta el historial de commits para comparar esta copia y sus notas de reconst
 ### Licencia
 
 [Licencia MIT](LICENSE).
+
+### Compilación Win32 recuperada
+
+La reconstrucción compila los descriptores originales con las conversiones Win32 correspondientes de la edición del 2012-02-21. Compila Release con Visual Studio MSVC v145 y el SDK cliente MySQL 5.0.16 Win32. La prueba inició sesión con datos ficticios y registró 3 consultas de la aplicación.

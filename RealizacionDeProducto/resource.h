@@ -107,6 +107,8 @@
 #define IDC_LAUTORIDAD                  4036
 #define IDC_CHECK1                      4037
 #define IDC_CCONSORCIO                  4037
+#define IDC_CMOSTRAR                    4040
+#define IDC_COCULTAR                    4040
 
 // Next default values for new objects
 // 
@@ -114,7 +116,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        4004
 #define _APS_NEXT_COMMAND_VALUE         32771
-#define _APS_NEXT_CONTROL_VALUE         4038
+#define _APS_NEXT_CONTROL_VALUE         4041
 #define _APS_NEXT_SYMED_VALUE           4010
 #endif
 #endif

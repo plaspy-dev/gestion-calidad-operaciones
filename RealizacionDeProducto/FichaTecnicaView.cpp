@@ -72,6 +72,7 @@ void CFichaTecnicaView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_BFILTRARFACTIBILIADA, m_BFiltrarFactibilidad);
 	DDX_Control(pDX, IDC_ECENTRODECOSTO, m_ECentroDeCosto);
 	DDX_Control(pDX, IDC_CCONSORCIO, m_CBConsorcio);
+	DDX_Control(pDX, IDC_COCULTAR, m_BOcultar);
 }
 
 BEGIN_MESSAGE_MAP(CFichaTecnicaView, CFormViewOrganizationExample17)
@@ -267,6 +268,7 @@ void CFichaTecnicaView::OnBnClickedOk()
 	contrato["director"]= m_EDirectorProyecto.Text;
 	contrato["factibilidad"]= m_EFactibilidad.Text;
 	contrato["centrodecosto"]= m_ECentroDeCosto.Text;
+	contrato["estado"]= m_BOcultar.GetCheck() ? "-1" : "";
 	temp="";
 	if(m_CBConsorcio.SelectedData!=0) {
 		
@@ -340,7 +342,7 @@ void CFichaTecnicaView::OnBnClickedOk()
 		CMyTime tiempo;
 		tiempo.ParseDateTime(m_LCPolizas.GetItemText(i,2));
 		polizas["desde"]=tiempo.GetFormatoMysql();
-		tiempo.ParseDateTime(m_LCPolizas.GetItemText(i,2));
+		tiempo.ParseDateTime(m_LCPolizas.GetItemText(i,3));
 		polizas["hasta"]=tiempo.GetFormatoMysql();
 		if(temp.IsEmpty()) {
 			polizas["contrato"]= m_szID;
@@ -478,6 +480,7 @@ void CFichaTecnicaView::Clean() {
 	m_EAno.Text="";
 	m_EFactibilidad.Text="";
 	m_ECentroDeCosto.Text="";
+	m_BOcultar.SetCheck(0);
 	m_CBConsorcio.SelectedData=0;
 
 	// tiempos
@@ -528,6 +531,7 @@ LRESULT CFichaTecnicaView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ENumeroContrato.Text=query["numero"];
 				m_EFactibilidad.Text=query["factibilidad"];
 				m_ECentroDeCosto.Text=query["centrodecosto"];
+				m_BOcultar.SetCheck(query["estado"]=="-1");
 				m_CBConsorcio.SelectedData=atoi(query["consorcio"]);
 				m_BAceptar.EnableWindow(m_pUsuario3->CanUpdate(this));
 
@@ -760,6 +764,7 @@ void CFichaTecnicaView::OnEnKillfocusEcontrato()
 	query+="numero";
 	query+="factibilidad";
 	query+="centrodecosto";
+	query+="estado";
 	query+="consorcio";
 
 	m_pConector->Query(query.GetSelect("id='" + m_szNumero + "'"), query_contrato, this);

@@ -25,7 +25,6 @@ CPlanDeProyectoView::~CPlanDeProyectoView()
 void CPlanDeProyectoView::DoDataExchange(CDataExchange* pDX)
 {
 	CFormViewOrganizationExample17::DoDataExchange(pDX);
-	DDX_Control(pDX, IDC_ENUMERO, m_ENumero);
 	DDX_Control(pDX, IDC_BIR, m_BIr);
 	DDX_Control(pDX, IDC_ENOMBRE, m_ENombre);
 	DDX_Control(pDX, IDC_BFILTRO, m_BFiltro);
@@ -55,6 +54,7 @@ void CPlanDeProyectoView::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_LDOCUMENTOS, m_LCDocumentos);
 	DDX_Control(pDX, IDC_BMASDOCUMENTOS, m_BMasDocumentos);
 	DDX_Control(pDX, IDC_BMENOSDOCUMENTOS, m_BMenosDocumentos);
+	DDX_Control(pDX, IDC_CCONTRATO, m_CBContrato);
 }
 
 BEGIN_MESSAGE_MAP(CPlanDeProyectoView, CFormViewOrganizationExample17)
@@ -62,7 +62,6 @@ BEGIN_MESSAGE_MAP(CPlanDeProyectoView, CFormViewOrganizationExample17)
 	ON_BN_CLICKED(IDC_BFILTRO, &CPlanDeProyectoView::OnBnClickedBfiltro)
 	ON_BN_CLICKED(IDOK, &CPlanDeProyectoView::OnBnClickedOk)
 	ON_BN_CLICKED(IDCANCEL, &CPlanDeProyectoView::OnBnClickedCancel)
-	ON_EN_KILLFOCUS(IDC_ENUMERO, &CPlanDeProyectoView::OnEnKillfocusEnumero)
 	ON_WM_DESTROY()
 	ON_MESSAGE(WM_MYSQL, OnMySQLMessage)
 	ON_COMMAND(ID_FILE_SAVE_AS, OnFileSave)
@@ -112,6 +111,8 @@ BEGIN_MESSAGE_MAP(CPlanDeProyectoView, CFormViewOrganizationExample17)
 	ON_COMMAND(6000, OnVerDocumento)
 	ON_COMMAND(6001, OnEditarDocumento)
 	ON_COMMAND(6002, OnBnClickedBmenosdocumentos)
+	ON_MESSAGE(WM_CHANGECONTRATOS, OnUpdateContratos)
+	ON_CBN_KILLFOCUS(IDC_CCONTRATO, &CPlanDeProyectoView::OnCbnKillfocusCcontrato)
 END_MESSAGE_MAP()
 
 
@@ -165,11 +166,17 @@ void CPlanDeProyectoView::OnInitialUpdate()
 	m_LCObjetivos.Mensaje="No hay objetivos";
 
 	m_LCHitos.SetEdit(m_LCHitos.AddColumn("Resumen"));
-	m_LCHitos.SetEdit(m_LCHitos.AddColumn("Fecha vencimiento"));
+	m_LCHitos.SetDateTimePicker(m_LCHitos.AddColumn("Fecha vencimiento", CListCtrlXP::tipocol_fechahora), true);
 	m_LCHitos.SetImageList(&m_imageList2,LVSIL_SMALL);
 	m_LCHitos.Init();
 	m_LCHitos.AutoSizeColumns();
 	m_LCHitos.Mensaje="No hay hitos";
+
+	if(m_LCHitos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+		int tamano= m_LCHitos.GetColumnWidth(1)-(TAMANO_DATECTRL-m_LCHitos.GetColumnWidth(2));
+		m_LCHitos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+		m_LCHitos.SetColumnWidth(2,TAMANO_DATECTRL);
+	}
 
 	m_LCPresupuesto.SetEdit(m_LCPresupuesto.AddColumn("Presupuesto"));
 	m_LCPresupuesto.SetEdit(m_LCPresupuesto.AddColumn("valor"));
@@ -211,7 +218,20 @@ void CPlanDeProyectoView::OnInitialUpdate()
 	m_pConector->Query(shared.GetSelect("nReservado=35 AND (szReservado IS NULL OR szReservado!=-1)"), query_sharedautoridad, this);
 
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
+	OnUpdateContratos(0,0);
 	OnBnClickedCancel();
+}
+
+LRESULT CPlanDeProyectoView::OnUpdateContratos(WPARAM wParam, LPARAM lParam) {
+
+	m_CBContrato.ResetContent(false);
+
+	CQuery contratos("contratos");
+	contratos["id"]="contratos.id";
+	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
+	m_pConector->Query(contratos.GetSelect("contratos.estado IS NULL", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
+	return 0;
 }
 
 void CPlanDeProyectoView::Clean() {
@@ -250,6 +270,13 @@ void CPlanDeProyectoView::Clean() {
 	}
 	m_LCDocumentos.DeleteAllItems();
 	m_LCDocumentos.AutoSizeColumns();
+	m_LCHitos.AutoSizeColumns();
+	
+	if(m_LCHitos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+		int tamano= m_LCHitos.GetColumnWidth(1)-(TAMANO_DATECTRL-m_LCHitos.GetColumnWidth(2));
+		m_LCHitos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+		m_LCHitos.SetColumnWidth(2,TAMANO_DATECTRL);
+	}
 
 	if(m_LCDocumentos.GetColumnWidth(2)<TAMANO_DATECTRL) {
 		int tamano= m_LCDocumentos.GetColumnWidth(3)-(TAMANO_DATECTRL-m_LCDocumentos.GetColumnWidth(2));
@@ -279,8 +306,8 @@ void CPlanDeProyectoView::OnBnClickedBfiltro()
 	CFiltroDlg *dlg= GetDlgFiltro(m_pConector, query.GetSelect("nombre LIKE '%" + m_ENombre.Text + "%'"), "Nombre " + m_ENombre.Text);
 	if(dlg) {
 		m_szCurrentNumero="";
-		m_ENumero.Text= dlg->GetSeleccion();
-		OnEnKillfocusEnumero();
+		m_CBContrato.SelectedData= atoi(dlg->GetSeleccion());
+		OnCbnKillfocusCcontrato();
 		delete dlg;
 	}
 }
@@ -290,6 +317,11 @@ void CPlanDeProyectoView::OnBnClickedOk()
 	CQuery query("plan_proyecto");
 	CMyTime tiempo;
 	CString temp;
+
+	if(m_CBContrato.SelectedIndex==-1) {
+		SetError("Por favor seleccione un contrato.", &m_CBContrato, 2);
+		return;
+	}
 
 	if(m_ENombre.Text.IsEmpty()) {
 		SetError("Por favor ingrese un nombre de proyecto.", &m_ENombre, 2);
@@ -324,12 +356,14 @@ void CPlanDeProyectoView::OnBnClickedOk()
 
 	if(m_szCurrentID.IsEmpty()) {
 
-		CStringArray valores;
-		if(m_pConector->QueryModal(query.GetInsert(), &valores)<1) {
+		temp.Format("%d", m_CBContrato.SelectedData);
+		query["id"]= temp;
+
+		if(m_pConector->QueryModal(query.GetInsert())<0) {
 			m_pConector->Query("ROLLBACK;");
 			return ;
 		}
-		m_szCurrentID=valores[0];
+		m_szCurrentID=temp;
 	} else {
 		temp.Format("id='%s'", m_szCurrentID);
 		m_pConector->Query(query.GetUpdate(temp));
@@ -358,7 +392,9 @@ void CPlanDeProyectoView::OnBnClickedOk()
 
 		CQuery hitos("plan_proyecto_hitos");
 		hitos["resumen"]=m_LCHitos.GetItemText(i, 0);
-		hitos["vencimiento"]=m_LCHitos.GetItemText(i, 1);
+		CMyTime tiempo;
+		tiempo.ParseDateTime(m_LCHitos.GetItemText(i, 1));
+		hitos["vencimiento"]=tiempo.GetFormatoMysql();
 		
 		if(m_LCHitos.GetItemData(i)) {
 			temp.Format("id='%d'", m_LCHitos.GetItemData(i));
@@ -442,33 +478,9 @@ void CPlanDeProyectoView::OnBnClickedCancel()
 {
 	Clean();
 	m_szCurrentNumero="";
-	m_ENumero.Text="";
-	m_ENumero.SetFocus();
+	m_CBContrato.Text="";
+	m_CBContrato.SetFocus();
 	m_BAceptar.EnableWindow(m_pUsuario3->CanInsert(this));
-	m_pConector->Query("SELECT IFNULL(MAX(id)+1,1) FROM plan_proyecto", query_numero, this);
-}
-
-void CPlanDeProyectoView::OnEnKillfocusEnumero()
-{
-	CString temp= m_ENumero.Text;
-	if(temp.IsEmpty() || temp==m_szCurrentNumero) 
-		return;
-	m_szCurrentNumero=temp;
-	Clean();
-	CQuery query("plan_proyecto");
-
-	query+="fecha";
-	query+="nombre";
-	query+="contratante";
-	query+="gerente";
-	query+="coordinador";
-	query+="justificacion";
-	query+="descripcion";
-	query+="productos";
-	query+="criterios";
-	query+="riesgos";
-
-	m_pConector->Query(query.GetSelect("id='" + temp + "'"), query_plan, this);
 }
 
 LRESULT CPlanDeProyectoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
@@ -476,9 +488,7 @@ LRESULT CPlanDeProyectoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 	CMySQLMessage query(lParam);
 	switch(wParam) {
 		case QUERY_RESULT:
-			if(query.GetID()==query_numero) {
-				m_ENumero.Text=m_szCurrentNumero=query[0];
-			} else if(query.GetID()==query_plan) {
+			if(query.GetID()==query_plan) {
 
 				m_szCurrentID= m_szCurrentNumero;
 				
@@ -581,7 +591,8 @@ LRESULT CPlanDeProyectoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 			} else if(query.GetID()==query_hitos) {
 
 				int pos= m_LCHitos.AddItem(query["resumen"]);
-				m_LCHitos.SetItemText(pos, 1, query["vencimiento"]);
+				CMyTime tiempo(query["vencimiento"]);
+				m_LCHitos.SetItemText(pos, 1, tiempo.GetFecha());
 				m_LCHitos.SetItemData(pos, atoi(query["id"]));
 			} else if(query.GetID()==query_presupuesto) {
 
@@ -617,7 +628,11 @@ LRESULT CPlanDeProyectoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				} else {
 					AfxGetApp()->EndWaitCursor();
 				}
-			} 
+			} else if(query.GetID()==query_contratos) {
+				m_CBContrato.SetItemData(m_CBContrato.AddString(query["codigo"]), 
+						(DWORD_PTR)atoi(query["id"])
+						);
+			}
 			break;
 		case QUERY_END:
 			if(query.GetID()==query_objetivos) {
@@ -628,6 +643,11 @@ LRESULT CPlanDeProyectoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 				m_LCHitos.AutoSizeColumns();
 				m_LCHitos.Mensaje="No se encontraron hitos";
+				if(m_LCHitos.GetColumnWidth(2)<TAMANO_DATECTRL) {
+					int tamano= m_LCHitos.GetColumnWidth(1)-(TAMANO_DATECTRL-m_LCHitos.GetColumnWidth(2));
+					m_LCHitos.SetColumnWidth(3,tamano<TAMANO_DATECTRL ? TAMANO_DATECTRL : tamano);
+					m_LCHitos.SetColumnWidth(2,TAMANO_DATECTRL);
+				}
 			} else if(query.GetID()==query_presupuesto) {
 
 				m_LCHitos.AutoSizeColumns();
@@ -652,7 +672,7 @@ LRESULT CPlanDeProyectoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 
 void CPlanDeProyectoView::OnDestroy()
 {
-	m_ENumero.Text="";
+	m_CBContrato.Text="";
 	for(int i=0; i<m_LCDocumentos.GetItemCount(); i++) {
 		CArchivosID *info= (CArchivosID *)m_LCDocumentos.GetItemData(i);
 		delete info;
@@ -1066,4 +1086,30 @@ void CPlanDeProyectoView::OnEditarDocumento() {
 		m_LCDocumentos.SetItemText(pos, 3, info->m_szUbicacion);
 		delete dlg;
 	}
+}
+
+void CPlanDeProyectoView::OnCbnKillfocusCcontrato()
+{
+	CString temp= m_CBContrato.Text;
+	if(m_CBContrato.SelectedIndex==-1)
+		return;
+	if(temp.IsEmpty() || temp==m_szCurrentNumero) 
+		return;
+	m_szCurrentNumero=temp;
+	Clean();
+	CQuery query("plan_proyecto");
+
+	query+="fecha";
+	query+="nombre";
+	query+="contratante";
+	query+="gerente";
+	query+="coordinador";
+	query+="justificacion";
+	query+="descripcion";
+	query+="productos";
+	query+="criterios";
+	query+="riesgos";
+
+	temp.Format("id='%d'", m_CBContrato.SelectedData);
+	m_pConector->Query(query.GetSelect(temp), query_plan, this);
 }

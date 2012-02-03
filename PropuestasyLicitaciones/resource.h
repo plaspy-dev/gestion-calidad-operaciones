@@ -9,10 +9,11 @@
 #define IDC_EOBSERVACIONES              1034
 #define IDC_BMENOS                      1044
 #define IDC_DFECHA                      1046
+#define IDC_LDOCUMENTOS                 1048
+#define IDC_BMASDOCUMENTOS              1049
+#define IDC_BMENOSDOCUMENTOS            1050
 #define IDC_BFILTRAR                    1063
 #define IDC_SARCHIVO                    1067
-#define IDC_BEXAMINAR                   1073
-#define IDC_BELIMINAR                   1074
 #define IDC_ECODIGO                     1106
 #define IDC_ENUMERO                     1214
 #define IDC_BAGREGAR                    1246

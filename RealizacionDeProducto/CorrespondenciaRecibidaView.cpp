@@ -231,8 +231,8 @@ LRESULT CCorrespondenciaRecibidaView::OnUpdateContratos(WPARAM wParam, LPARAM lP
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
-	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
-											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) ORDER BY contratos.id"), query_contratos, this);
+	m_pConector->Query(contratos.GetSelect("contratos.estado IS NULL ORDER BY contratos.id", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+											   LEFT JOIN entidades ON (entidades.id=contratos.cliente)"), query_contratos, this);
 	return 0;
 }
 

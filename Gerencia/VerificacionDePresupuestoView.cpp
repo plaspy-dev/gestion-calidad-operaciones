@@ -207,7 +207,7 @@ LRESULT CVerificacionDePresupuestoView::OnMySQLMessage(WPARAM wParam, LPARAM lPa
 				hasta.SetStringDateTime(query["hasta"]);
 
 				fechas.Format(" AND cheque.fecha>='%s' AND cheque.fecha<='%s'", desde.GetFormatoMysql(), hasta.GetFormatoMysql());
-				m_pConector->Query(cheques.GetSelect("cheque.concepto_recibo IS NULL " + fechas + " ORDER BY cheque.fecha",
+				m_pConector->Query(cheques.GetSelect("(cheque.concepto_recibo IS NULL OR cheque.cuentaporpagar IS NOT NULL) " + fechas + " ORDER BY cheque.fecha",
 					"LEFT JOIN contratos ON contratos.id=cheque.contrato\
 					LEFT JOIN shared ON (shared.id=contratos.unidad) \
 					LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_movimientos, this);

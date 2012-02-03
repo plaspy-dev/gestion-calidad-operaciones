@@ -111,7 +111,7 @@ LRESULT CControlPresupuestoView::OnUpdateContratos(WPARAM wParam, LPARAM lParam)
 	CQuery contratos("contratos");
 	contratos["id"]="contratos.id";
 	contratos["codigo"]="CONCAT(LPAD(contratos.id,3,'0'),'-',shared.nombre,'-',entidades.nombre,'-',contratos.id,'-',contratos.ano)";
-	m_pConector->Query(contratos.GetSelect("", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
+	m_pConector->Query(contratos.GetSelect("contratos.estado IS NULL", "LEFT JOIN shared ON (shared.id=contratos.unidad) \
 											   LEFT JOIN entidades ON (entidades.id=contratos.cliente) "), query_contratos, this);
 	return 0;
 }
@@ -273,7 +273,7 @@ LRESULT CControlPresupuestoView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 						cheques+="beneficiario";
 
 						m_nFaltantes++;
-						temp.Format("contrato='0' AND concepto_recibo IS NULL AND credito IS NOT NULL AND MONTH(fecha)='%d' AND YEAR(fecha)='%d' ORDER BY FECHA", tiempo.GetMonth(), tiempo.GetYear());
+						temp.Format("contrato='0' AND (concepto_recibo IS NULL OR cuentaporpagar IS NOT NULL) AND credito IS NOT NULL AND MONTH(fecha)='%d' AND YEAR(fecha)='%d' ORDER BY FECHA", tiempo.GetMonth(), tiempo.GetYear());
 						m_pConector->Query(cheques.GetSelect(temp), query_oficinacentral, this);
 					}
 				}
@@ -436,9 +436,9 @@ void CControlPresupuestoView::OnBnClickedBrealizar()
 	cheques+="beneficiario";
 
 	if(m_CBContrato.SelectedData!=0) {
-		temp.Format("contrato='%d' AND concepto_recibo IS NULL ORDER BY fecha", m_CBContrato.SelectedData);
+		temp.Format("contrato='%d' AND (concepto_recibo IS NULL OR cuentaporpagar IS NOT NULL) ORDER BY fecha", m_CBContrato.SelectedData);
 	} else {
-		temp="concepto_recibo IS NULL " + fechas + " ORDER BY fecha";
+		temp="(concepto_recibo IS NULL OR cuentaporpagar IS NOT NULL) " + fechas + " ORDER BY fecha";
 	}
 	m_pConector->Query(cheques.GetSelect(temp), query_movimientos, this);
 }

@@ -565,6 +565,10 @@ void COrdenDeCompraView::OnBnClickedBcancelar()
 void COrdenDeCompraView::OnBnClickedBexplorar()
 {
 	CFileDialog dlg(true);
+	TCHAR nombrearchivo[MAX_PATH];
+	dlg.GetOFN().lpstrFileTitle= nombrearchivo;
+	dlg.GetOFN().nMaxFileTitle= MAX_PATH;
+
 	if(dlg.DoModal()==IDOK) {
 		if(!m_pArchivos.SetFile(dlg.GetPathName())) {
 			AfxMessageBox("No se puede tener acceso al archivo '" + dlg.GetPathName() + "'.\nCompruebe que el archivo no este siendo usado por otra aplicación.", MB_ICONERROR);

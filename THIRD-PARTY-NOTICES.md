@@ -34,7 +34,6 @@ The archived headers and binary pair retain their original bytes. Los encabezado
 | `comun/include/hpdf_types.h` | libHaru 2.1.0 | Takeshi Kanno and libHaru contributors / Takeshi Kanno y colaboradores | Archived Win32 source / Fuente Win32 de época, 2009-06-11 | [ZLIB/LIBPNG](https://github.com/libharu/libharu/blob/master/LICENSE) | `f262c1ef51b954edc3aa408866d4874fd55f8b453ffe4528715f58f5b59ab457` |
 | `comun/include/hpdf_u3d.h` | libHaru 2.1.0 | Takeshi Kanno and libHaru contributors / Takeshi Kanno y colaboradores de libHaru | Archived Win32 project / proyecto Win32 archivado | [ZLIB/LIBPNG](https://github.com/libharu/libharu/blob/master/LICENSE) | `e36c55e800dcbfb66359575fa4892fc6f5211cb265cdd0fc9c73996a7e1e93f3` |
 | `comun/include/hpdf_utils.h` | libHaru 2.1.0 | Takeshi Kanno and libHaru contributors / Takeshi Kanno y colaboradores de libHaru | Archived Win32 project / proyecto Win32 archivado | [ZLIB/LIBPNG](https://github.com/libharu/libharu/blob/master/LICENSE) | `0ac79eb20c819412d299e7c02b57761791419f7970d98dbf518faea53fdc45c7` |
-| `comun/include/hpdf_version.h` | libHaru 2.1.0 | Takeshi Kanno and libHaru contributors | Archived Win32 source / Fuente Win32 archivada | ZLIB/LIBPNG | `e30aaa70b250ff336b18181e9932e4225a14040558d982480c13f39b237eb08b` |
 | `vendor/libharu/libhpdf.dll` | libHaru 2.1.0 | Takeshi Kanno and libHaru contributors / Takeshi Kanno y colaboradores de libHaru | Archived Win32 project / proyecto Win32 archivado | [ZLIB/LIBPNG](https://github.com/libharu/libharu/blob/master/LICENSE) | `4ba06a8728617b8d2d4098b92a77f97b056acde4d21bf21419a4a3088131efae` |
 | `vendor/libharu/libhpdf.lib` | libHaru 2.1.0 | Takeshi Kanno and libHaru contributors / Takeshi Kanno y colaboradores de libHaru | Archived Win32 project / proyecto Win32 archivado | [ZLIB/LIBPNG](https://github.com/libharu/libharu/blob/master/LICENSE) | `a323be522698d864eb90fe56ef648b1ad915399bfc879ed3fe6d9ae251d5fe09` |
 
@@ -118,6 +117,12 @@ The archived headers and binary pair retain their original bytes. Los encabezado
 | Path / Ruta | Component / Componente | Author / Autor | Source / Origen | Notice / Aviso | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
 | `comun/MultilineList.cpp` | Multi-line list control / Control de lista de varias líneas | The authors credited in MultilineList.cpp / Autores acreditados en MultilineList.cpp | Archived Win32 source / Fuente Win32 de época, 2010-06-04 | Original source credits and terms / Créditos y condiciones originales del fuente | `6112fdafa97cbeb00f1599a707cb77c87812842fe3dbc2f4cb02659b0a962bad` |
+
+## libHaru version header / Cabecera de versión de libHaru
+
+| Path / Ruta | Component / Componente | Author / Autor | Source / Origen | Notice / Aviso | SHA-256 |
+| --- | --- | --- | --- | --- | --- |
+| `comun/include/hpdf_version.h` | libHaru 2.1.0 | Takeshi Kanno and libHaru contributors | Archived Win32 source / Fuente Win32 archivada | ZLIB/LIBPNG | `e30aaa70b250ff336b18181e9932e4225a14040558d982480c13f39b237eb08b` |
 
 ## Additional source files / Archivos fuente adicionales
 

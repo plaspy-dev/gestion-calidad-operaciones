@@ -135,8 +135,8 @@
     <ClCompile Include="Formulacion.cpp" />
     <ClCompile Include="FormViewOrganizationExample17.cpp" />
     <ClCompile Include="MathParser.cpp" />
-    <ClCompile Include="MFCRibbonDateTimerPicker.cpp" />
-    <ClCompile Include="MFCRibbonEditFloat.cpp" />
+    <ClCompile Include="MFCRibbonDateTimerPickerBuild.cpp" />
+    <ClCompile Include="MFCRibbonEditFloatBuild.cpp" />
     <ClCompile Include="MultilineList.cpp" />
     <ClCompile Include="SavePDF.cpp" />
     <ClCompile Include="stdafx.cpp">

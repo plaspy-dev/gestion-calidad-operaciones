@@ -1,6 +1,8 @@
-# Quality and operations management / Gestión de calidad y operaciones
+# Gestión de calidad y operaciones / Quality and operations management
 
 [English](#english) · [Español](#español)
+
+[Español](#español) · [English](#english)
 
 ## English
 
@@ -11,7 +13,11 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The 2026-11-17 snapshot contains the Win32 operator workspace. The navigator opens the forms registered in this edition.
+The operator uses the Win32 navigator to open this edition’s records.
+
+### Usage
+
+Start the fictional MySQL demo and use the operator’s module navigator.
 
 ### Features
 
@@ -55,6 +61,16 @@ The 2026-11-17 snapshot contains the Win32 operator workspace. The navigator ope
 - Track proposals and review their feasibility.
 - Review the financial planning and management registers available in this edition.
 
+### What you can do
+
+- Review purchase requisitions and orders in the purchasing module.
+- Review quality documents, procedures, performance indicators, and audit checklists.
+- Explore payables, receivables, contracts, and budget controls.
+
+### Example
+
+Follow a fictional request for five filing cabinets from requisition to purchase order. See what information each screen requires.
+
 ### Requirements
 
 Download the [official MySQL 5.0.16 Win32 ZIP](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) and check its SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` with `Get-FileHash`. From `mysql-5.0.16-win32/`, copy `include/` into a new client SDK directory, then copy `lib/opt/libmysql.lib` and `lib/opt/libmysql.dll` alongside `include/`. Set `MySqlSdkDir` to that directory. Copy `libmysql.dll` alongside the program before running it.
@@ -78,10 +94,6 @@ docker compose -f demo/compose.yaml up -d --wait
 ```
 
 The converted project builds two separate ribbon compatibility files for MSVC. The original ribbon sources remain alongside them.
-
-### Usage
-
-Start the local fixture with fresh fictional credentials. Put the SDK runtime beside the built executable and open the module navigator with the demonstration operator.
 
 ### Project structure
 
@@ -133,7 +145,11 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El corte del 2026-11-17 conserva el entorno Win32 del operador. El navegador abre los formularios registrados en esta edición.
+El operador abre los registros de esta edición desde el navegador Win32.
+
+### Uso
+
+Inicia la demo de MySQL ficticia y usa el navegador de módulos del operador.
 
 ### Funciones
 
@@ -177,6 +193,16 @@ El corte del 2026-11-17 conserva el entorno Win32 del operador. El navegador abr
 - Haz seguimiento a propuestas y revisa su factibilidad.
 - Consulta los registros de planificación financiera y dirección de esta edición.
 
+### Qué puedes hacer
+
+- Consulta requisiciones y órdenes de compra desde el módulo de compras.
+- Consulta documentos, procedimientos, indicadores y listas de auditoría.
+- Explora cuentas por pagar y cobrar, contratos y controles de presupuesto.
+
+### Ejemplo
+
+Sigue la solicitud ficticia de cinco archivadores desde una requisición hasta la orden de compra. Consulta qué información requiere cada pantalla.
+
 ### Requisitos
 
 Descarga el [ZIP oficial de MySQL 5.0.16 para Win32](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) y comprueba su SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` con `Get-FileHash`. Desde `mysql-5.0.16-win32/`, copia `include/` a una carpeta nueva para el SDK cliente. Copia `lib/opt/libmysql.lib` y `lib/opt/libmysql.dll` junto a `include/`. Indica esa carpeta en `MySqlSdkDir` y copia `libmysql.dll` junto al ejecutable antes de abrirlo.
@@ -200,10 +226,6 @@ docker compose -f demo/compose.yaml up -d --wait
 ```
 
 El proyecto convertido compila dos archivos de compatibilidad de la cinta para MSVC. Las fuentes originales de la cinta se conservan junto a ellos.
-
-### Uso
-
-Inicia la base local con credenciales ficticias nuevas. Deja la biblioteca de ejecución del SDK junto al ejecutable y abre el navegador de módulos con el operador de demostración.
 
 ### Estructura del proyecto
 

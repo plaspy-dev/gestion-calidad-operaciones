@@ -45,6 +45,7 @@
     <_ProjectFileVersion>18.0.12313.439</_ProjectFileVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <TargetName>LAppcd</TargetName>
     <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
     <IntDir>$(SolutionDir)obj\LAppc\$(Configuration)\</IntDir>
     <LinkIncremental>true</LinkIncremental>

@@ -79,6 +79,8 @@ The navigation and record captures below were made in the 2026 privacy reconstru
 
 ![Module navigator after the fictional operator signs in](docs/media/navegacion.png)
 
+Debug Win32 builds the library targets LAppcd, JPrintd and JLangd to match their existing link references. The local Debug trial tested sign-in and the main window.
+
 The builds on 20 November 2026 used Windows 11 build 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 with MFC, Windows SDK 10.0.26100.0, and the Win32 MySQL 5.0.16 client. Docker 29.9.2 with Compose 5.6.1 ran the disposable database. The Windows build host had Excel 16.0.20527.20196 and VBA 7.01.1158 for the imported type libraries. The restored 2012 edition compiled, accepted the fictional account and opened its main window. The supplied fixture gives that edition the account fields it reads from `usuario`, and earlier editions still use `usuarios`. Earlier Win32 editions opened their navigator.
 
 Release loads extra module DLLs from the Addins list in the Windows Registry under HKLM. The local test verified operator sign-in, the main window and MySQL queries with fictional records. Testing purchase orders, audits and finance requires the corresponding add-ins configured in an isolated Windows installation.
@@ -183,6 +185,8 @@ Las capturas del navegador y de los registros se tomaron en la reconstrucción d
 ![Ventana de ingreso seguida del navegador de módulos](docs/media/ingreso-y-modulos.gif)
 
 ![Navegador de módulos después de ingresar como operador ficticio](docs/media/navegacion.png)
+
+Debug Win32 genera las bibliotecas LAppcd, JPrintd y JLangd con los nombres que esperan sus referencias de enlace. El ensayo local de Debug comprobó el ingreso y la ventana principal.
 
 Las compilaciones del 20 de noviembre de 2026 usaron Windows 11, compilación 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 con MFC, SDK de Windows 10.0.26100.0 y cliente MySQL Win32 5.0.16. Docker 29.9.2 con Compose 5.6.1 ejecutó la base desechable. El equipo de compilación tenía Excel 16.0.20527.20196 y VBA 7.01.1158 para las bibliotecas de tipos importadas. La edición recuperada de 2012 compiló, aceptó la cuenta ficticia y abrió su ventana principal. El esquema de demostración aporta los campos que esta edición consulta en `usuario`. Las ediciones anteriores mantienen sus cuentas en `usuarios`. Ediciones Win32 anteriores abrieron el navegador.
 

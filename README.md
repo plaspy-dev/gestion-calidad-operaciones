@@ -59,6 +59,14 @@ Build the recovered 2012 edition from this checkout. From Developer PowerShell, 
 MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Release /p:Platform=Win32 /p:MySqlSdkDir=C:\sdk\mysql-win32
 ```
 
+Use Debug Win32 from Developer PowerShell to load the three example modules. Build the same solution and keep the Win32 MySQL client next to the Debug executable.
+
+```powershell
+MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Debug /p:Platform=Win32 /p:MySqlSdkDir=C:\sdk\mysql-win32
+```
+
+Copy the SDK file `libmysql.dll` to `bin/Debug/` and start `bin/Debug/Template.exe`. Start the same MySQL fixture below and use its fictional operator account.
+
 Create two separate fictional database credentials and start the fixture.
 
 ```powershell
@@ -75,11 +83,19 @@ Place `libmysql.dll` beside `bin/Release/Template.exe` and open the program. Add
 
 The navigation and record captures below were made in the 2026 privacy reconstruction with a fictional operator and fictional records.
 
+![Internal audit form with its fictional record](docs/media/auditoria-interna.png)
+
+![Collection account form with its fictional record](docs/media/cuenta-cobro.png)
+
 ![Sign-in window followed by the module navigator](docs/media/ingreso-y-modulos.gif)
 
 ![Module navigator after the fictional operator signs in](docs/media/navegacion.png)
 
+![Purchase order form with its fictional record](docs/media/orden-compra.png)
+
 The disposable Debug fixture includes purchase order `781001`, audit `781002` and collection account `781003`. Open the matching view from the navigator and enter the number to load its fictional record. For the collection account, select the fictional contract first.
+
+The 20 November 2026 test opened the three original forms in Debug Win32 and loaded their examples from local MySQL. It checked read access and the related supplier, itinerary and contract records.
 
 Debug Win32 builds the library targets LAppcd, JPrintd and JLangd to match their existing link references. The local Debug trial tested sign-in and opened the main window. With the fictional group permissions from the demo schema it listed Purchase orders, Internal audits and Collection accounts in the navigator.
 
@@ -168,6 +184,14 @@ Compila la edición de 2012 recuperada en esta copia. En Developer PowerShell, i
 MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Release /p:Platform=Win32 /p:MySqlSdkDir=C:\sdk\mysql-win32
 ```
 
+Usa Debug Win32 desde Developer PowerShell para cargar los tres módulos de ejemplo. Compila la misma solución y deja el cliente MySQL Win32 junto al ejecutable de Debug.
+
+```powershell
+MSBuild gestion-calidad-operaciones.sln /m:1 /p:Configuration=Debug /p:Platform=Win32 /p:MySqlSdkDir=C:\sdk\mysql-win32
+```
+
+Copia `libmysql.dll` del SDK a `bin/Debug/` y abre `bin/Debug/Template.exe`. Inicia la misma base de prueba indicada abajo y usa su cuenta de operador ficticia.
+
 Genera dos credenciales ficticias distintas y arranca la base de prueba.
 
 ```powershell
@@ -184,11 +208,19 @@ Copia `libmysql.dll` junto a `bin/Release/Template.exe` y abre el programa. Aña
 
 Las capturas del navegador y de los registros se tomaron en la reconstrucción de privacidad de 2026 con un operador y datos ficticios.
 
+![Formulario de auditoría interna con su registro ficticio](docs/media/auditoria-interna.png)
+
+![Formulario de cuenta de cobro con su registro ficticio](docs/media/cuenta-cobro.png)
+
 ![Ventana de ingreso seguida del navegador de módulos](docs/media/ingreso-y-modulos.gif)
 
 ![Navegador de módulos después de ingresar como operador ficticio](docs/media/navegacion.png)
 
+![Formulario de orden de compra con su registro ficticio](docs/media/orden-compra.png)
+
 La base desechable para Debug incluye la orden de compra `781001`, la auditoría `781002` y la cuenta de cobro `781003`. Abre el formulario correspondiente desde el navegador y escribe el número para cargar el registro ficticio. Para la cuenta de cobro, selecciona primero el contrato ficticio.
+
+La prueba del 20 de noviembre de 2026 abrió los tres formularios en Debug Win32 y cargó sus ejemplos desde MySQL local. Verificó la consulta y los datos vinculados del proveedor, el itinerario y el contrato.
 
 Debug Win32 genera las bibliotecas LAppcd, JPrintd y JLangd con los nombres que esperan sus referencias de enlace. El ensayo local de Debug comprobó el ingreso y la ventana principal. Con los permisos ficticios del esquema de demo mostró Orden de compra, Auditoría interna y Cuenta de cobro en el navegador.
 

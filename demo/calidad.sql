@@ -198,8 +198,10 @@ INSERT INTO permisos (grupo, clase, permiso) VALUES
     (2, 'CCuentaDeCobroView', 1);
 
 -- Fictional records for the three Win32 Debug navigation examples.
-CREATE TABLE proveedores (id INT PRIMARY KEY, nombre VARCHAR(120), estado INT NULL);
-INSERT INTO proveedores VALUES (31, 'Suministros Ejemplo', NULL);
+CREATE TABLE proveedores (
+    id INT PRIMARY KEY, nombre VARCHAR(120), estado INT NULL, telefono VARCHAR(30), direccion VARCHAR(120)
+);
+INSERT INTO proveedores VALUES (31, 'Suministros Ejemplo', NULL, '+1 202 555 0143', 'Calle de Demostracion 31');
 CREATE TABLE orden_de_compra (
     id VARCHAR(16) PRIMARY KEY, fecha DATETIME, proveedor INT,
     cotizacion VARCHAR(40), observaciones TEXT, subtotal DECIMAL(12,2),

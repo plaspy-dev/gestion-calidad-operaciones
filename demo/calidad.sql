@@ -196,3 +196,51 @@ INSERT INTO permisos (grupo, clase, permiso) VALUES
     (2, 'COrdenDeCompraView', 1),
     (2, 'CAuditoriaInternaView', 1),
     (2, 'CCuentaDeCobroView', 1);
+
+-- Fictional records for the three Win32 Debug navigation examples.
+CREATE TABLE proveedores (id INT PRIMARY KEY, nombre VARCHAR(120), estado INT NULL);
+INSERT INTO proveedores VALUES (31, 'Suministros Ejemplo', NULL);
+CREATE TABLE orden_de_compra (
+    id VARCHAR(16) PRIMARY KEY, fecha DATETIME, proveedor INT,
+    cotizacion VARCHAR(40), observaciones TEXT, subtotal DECIMAL(12,2),
+    descuento DECIMAL(12,2), iva DECIMAL(12,2), total DECIMAL(12,2),
+    garantia TEXT, entrega DATETIME, aprobado INT
+);
+INSERT INTO orden_de_compra VALUES
+    ('781001', '2012-06-05 08:30:00', 31, 'COT-DEMO-007', 'Compra ficticia de material de oficina',
+     100.00, 0.00, 19.00, 119.00, 'Garantia ficticia de 30 dias', '2012-06-07 08:00:00', 0);
+CREATE TABLE descripcion_orden_de_compra (
+    id INT PRIMARY KEY, orden_de_compra VARCHAR(16), cantidad DECIMAL(12,2),
+    concepto VARCHAR(140), vrunitario DECIMAL(12,2)
+);
+INSERT INTO descripcion_orden_de_compra VALUES (901, '781001', 2, 'Papel para archivo', 50.00);
+CREATE TABLE orden_de_compra_archivo (id INT PRIMARY KEY, orden_de_compra VARCHAR(16), nombre VARCHAR(150));
+
+CREATE TABLE auditoria_interna_calidad (
+    id VARCHAR(16) PRIMARY KEY, fecha DATETIME, criterios TEXT, objetivos TEXT,
+    documentos TEXT, alcance TEXT
+);
+INSERT INTO auditoria_interna_calidad VALUES
+    ('781002', '2012-06-06 09:00:00', 'Plazos de archivo', 'Revisar expedientes de demostracion',
+     'Lista ficticia de cotejo', 'Archivo de demostracion');
+CREATE TABLE itinerario_auditoria_interna_calidad (
+    id INT PRIMARY KEY, auditoria VARCHAR(16), inicio DATETIME, lugar VARCHAR(80),
+    actividad VARCHAR(140), temas VARCHAR(140), participantes VARCHAR(140), auditor VARCHAR(100), duracion VARCHAR(30)
+);
+INSERT INTO itinerario_auditoria_interna_calidad VALUES
+    (902, '781002', '2012-06-06 09:00:00', 'Sala Ejemplo', 'Revisar los registros ficticios',
+     'Archivo', 'Equipo Ejemplo', 'Alicia Ejemplo', '45 min');
+
+CREATE TABLE entidades (id INT PRIMARY KEY, nombre VARCHAR(140), nit VARCHAR(40));
+INSERT INTO entidades VALUES (77, 'Entidad Ejemplo', 'NIT-DEMO-77');
+INSERT INTO shared (id, nombre) VALUES (431, 'Unidad ficticia');
+CREATE TABLE contratos (id INT PRIMARY KEY, unidad BIGINT UNSIGNED, cliente INT, ano INT, estado INT NULL);
+INSERT INTO contratos VALUES (431, 431, 77, 2012, NULL);
+CREATE TABLE cuenta_de_cobro (
+    id VARCHAR(16) PRIMARY KEY, consecutivo VARCHAR(16), fecha DATETIME,
+    tipo VARCHAR(50) NULL, subtotal DECIMAL(12,2), contrato INT, total DECIMAL(12,2), observaciones TEXT
+);
+INSERT INTO cuenta_de_cobro VALUES
+    ('781003', '781003', '2012-06-07 16:00:00', NULL, 120.00, 431, 120.00, 'Cobro ficticio de una visita');
+CREATE TABLE cuenta_de_cobro_items (id INT PRIMARY KEY, cuenta VARCHAR(16), concepto VARCHAR(140), valor DECIMAL(12,2));
+INSERT INTO cuenta_de_cobro_items VALUES (903, '781003', 'Visita de demostracion', 120.00);

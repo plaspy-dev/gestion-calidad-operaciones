@@ -79,6 +79,8 @@ The navigation and record captures below were made in the 2026 privacy reconstru
 
 ![Module navigator after the fictional operator signs in](docs/media/navegacion.png)
 
+The disposable Debug fixture includes purchase order `781001`, audit `781002` and collection account `781003`. Open the matching view from the navigator and enter the number to load its fictional record. For the collection account, select the fictional contract first.
+
 Debug Win32 builds the library targets LAppcd, JPrintd and JLangd to match their existing link references. The local Debug trial tested sign-in and opened the main window. With the fictional group permissions from the demo schema it listed Purchase orders, Internal audits and Collection accounts in the navigator.
 
 The builds on 20 November 2026 used Windows 11 build 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 with MFC, Windows SDK 10.0.26100.0, and the Win32 MySQL 5.0.16 client. Docker 29.9.2 with Compose 5.6.1 ran the disposable database. The Windows build host had Excel 16.0.20527.20196 and VBA 7.01.1158 for the imported type libraries. The restored 2012 edition compiled, accepted the fictional account and opened its main window. The supplied fixture gives that edition the account fields it reads from `usuario`, and earlier editions still use `usuarios`. Earlier Win32 editions opened their navigator.
@@ -185,6 +187,8 @@ Las capturas del navegador y de los registros se tomaron en la reconstrucción d
 ![Ventana de ingreso seguida del navegador de módulos](docs/media/ingreso-y-modulos.gif)
 
 ![Navegador de módulos después de ingresar como operador ficticio](docs/media/navegacion.png)
+
+La base desechable para Debug incluye la orden de compra `781001`, la auditoría `781002` y la cuenta de cobro `781003`. Abre el formulario correspondiente desde el navegador y escribe el número para cargar el registro ficticio. Para la cuenta de cobro, selecciona primero el contrato ficticio.
 
 Debug Win32 genera las bibliotecas LAppcd, JPrintd y JLangd con los nombres que esperan sus referencias de enlace. El ensayo local de Debug comprobó el ingreso y la ventana principal. Con los permisos ficticios del esquema de demo mostró Orden de compra, Auditoría interna y Cuenta de cobro en el navegador.
 

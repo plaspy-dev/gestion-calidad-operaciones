@@ -79,15 +79,15 @@ The navigation and record captures below were made in the 2026 privacy reconstru
 
 ![Module navigator after the fictional operator signs in](docs/media/navegacion.png)
 
-The builds on 20 November 2026 used Windows 11 build 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 with MFC, Windows SDK 10.0.26100.0, and the Win32 MySQL 5.0.16 client. Docker 29.9.2 ran the disposable database. The restored 2012 edition compiled and reached the fictional account lookup. Its main window still requires verification. Earlier Win32 editions opened their navigator.
+The builds on 20 November 2026 used Windows 11 build 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 with MFC, Windows SDK 10.0.26100.0, and the Win32 MySQL 5.0.16 client. Docker 29.9.2 with Compose 5.6.1 ran the disposable database. The Windows build host had Excel 16.0.20527.20196 and VBA 7.01.1158 for the imported type libraries. The restored 2012 edition compiled, accepted the fictional account and opened its main window. The supplied fixture gives that edition the account fields it reads from `usuario`, and earlier editions still use `usuarios`. Earlier Win32 editions opened their navigator.
 
-The test ran on 20 November 2026 with Windows 11 Pro build 26300 and MSBuild 18.11.1.
+Release loads extra module DLLs from the Addins list in the Windows Registry under HKLM. The local test verified operator sign-in, the main window and MySQL queries with fictional records. Testing purchase orders, audits and finance requires the corresponding add-ins configured in an isolated Windows installation.
 
 The local example verifies compilation, operator sign-in and navigation loading. Creating purchase orders, recording audits and posting financial transactions require separate module tests.  The restored 2012 solution includes the later suite of modules and has its own verification record.
 
 ### Project structure
 
-`Template/` contains the Windows shell. `Administrador/` manages user access. `ComprasYServicios/`, `Calidad/` and `Financiero/` hold the purchasing, quality and financial modules. `appt/` contains application configuration and `comun/` contains shared code. `CalidadComun/` holds shared quality controls. `Gerencia/`, `PropuestasyLicitaciones/`, `RealizacionDeProducto/` and `RecursosHumanos/` hold management, tender, production and personnel modules. The verified commit includes the top-level solution and `demo/`.
+`Template/` contains the Windows shell. `Administrador/` manages user access. `ComprasYServicios/`, `Calidad/` and `Financiero/` hold the purchasing, quality and financial modules. `appt/` contains application configuration and `comun/` contains shared code. `CalidadComun/` holds shared quality controls. `Gerencia/`, `PropuestasyLicitaciones/`, `RealizacionDeProducto/` and `RecursosHumanos/` hold management, tender, production and personnel modules. Build from `gestion-calidad-operaciones.sln`. The demo starts with `demo/compose.yaml`, which loads the fictional schema and accounts. `compat/` contains the type schema header used by the port. `vendor/` contains the shared projects, headers and PDF library. `docs/media/` contains the recorded examples.
 
 ### History
 
@@ -184,15 +184,15 @@ Las capturas del navegador y de los registros se tomaron en la reconstrucción d
 
 ![Navegador de módulos después de ingresar como operador ficticio](docs/media/navegacion.png)
 
-Las compilaciones del 20 de noviembre de 2026 usaron Windows 11, compilación 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 con MFC, SDK de Windows 10.0.26100.0 y cliente MySQL Win32 5.0.16. Docker 29.9.2 ejecutó la base desechable. La edición recuperada de 2012 compiló y llegó a la consulta de la cuenta ficticia. Su ventana principal sigue pendiente de verificación. Ediciones Win32 anteriores abrieron el navegador.
+Las compilaciones del 20 de noviembre de 2026 usaron Windows 11, compilación 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 con MFC, SDK de Windows 10.0.26100.0 y cliente MySQL Win32 5.0.16. Docker 29.9.2 con Compose 5.6.1 ejecutó la base desechable. El equipo de compilación tenía Excel 16.0.20527.20196 y VBA 7.01.1158 para las bibliotecas de tipos importadas. La edición recuperada de 2012 compiló, aceptó la cuenta ficticia y abrió su ventana principal. El esquema de demostración aporta los campos que esta edición consulta en `usuario`. Las ediciones anteriores mantienen sus cuentas en `usuarios`. Ediciones Win32 anteriores abrieron el navegador.
 
-La prueba se ejecutó el 20 de noviembre de 2026 con Windows 11 Pro, compilación 26300, y MSBuild 18.11.1.
+Release carga los módulos DLL adicionales de la lista Addins del Registro de Windows en HKLM. El ensayo local verificó el ingreso, la ventana principal y las consultas a MySQL con registros ficticios. Para probar órdenes de compra, auditorías y finanzas se requieren los complementos correspondientes en una instalación aislada de Windows.
 
 El ejemplo local comprueba la compilación, el ingreso del operador y la carga del navegador de módulos. Crear órdenes de compra, registrar auditorías y contabilizar transacciones requiere pruebas de cada módulo. Los fotogramas reales de abajo corresponden a la edición verificada de 2008. La solución de 2012 reúne los módulos posteriores y tiene su registro de verificación por separado.
 
 ### Estructura del proyecto
 
-`Template/` contiene la ventana principal de Windows. `Administrador/` gestiona el acceso de usuarios. `ComprasYServicios/`, `Calidad/` y `Financiero/` reúnen los módulos de compras, calidad y finanzas. `appt/` guarda la configuración y `comun/` el código compartido. `CalidadComun/` reúne controles comunes. `Gerencia/`, `PropuestasyLicitaciones/`, `RealizacionDeProducto/` y `RecursosHumanos/` reúnen los módulos de dirección, licitaciones, producción y personal. El commit verificado incluye la solución principal y `demo/`.
+`Template/` contiene la ventana principal de Windows. `Administrador/` gestiona el acceso de usuarios. `ComprasYServicios/`, `Calidad/` y `Financiero/` reúnen los módulos de compras, calidad y finanzas. `appt/` guarda la configuración y `comun/` el código compartido. `CalidadComun/` reúne controles comunes. `Gerencia/`, `PropuestasyLicitaciones/`, `RealizacionDeProducto/` y `RecursosHumanos/` reúnen los módulos de dirección, licitaciones, producción y personal. Compila desde `gestion-calidad-operaciones.sln`. La demo empieza en `demo/compose.yaml`, que carga el esquema y las cuentas ficticias. `compat/` contiene el archivo de tipos usado por la adaptación. `vendor/` contiene los proyectos compartidos, encabezados y la biblioteca PDF. `docs/media/` contiene las grabaciones de ejemplo.
 
 ### Historia
 

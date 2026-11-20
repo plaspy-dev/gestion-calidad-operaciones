@@ -185,3 +185,8 @@ VALUES (401,'consulta_demo','Operador ficticio','0',2);
 INSERT INTO shared (id,nombre,descripcion,nReservado,szReservado)
 VALUES (401,'consulta_demo','0',2,'2');
 INSERT INTO busqueda (pkz,texto) VALUES ('DEMO-501','Alicia Ejemplo perfil ficticio');
+
+-- The 2012 sign-in reads usuario. Earlier editions read usuarios.
+-- El ingreso de 2012 lee usuario. Las ediciones anteriores leen usuarios.
+ALTER TABLE usuario ADD COLUMN id INT, ADD COLUMN login VARCHAR(80), ADD COLUMN grupo INT;
+INSERT INTO usuario (pkz,nombre,estado,id,login,grupo) SELECT 'DEMO-OPERADOR',nombre,estado,id,login,grupo FROM usuarios WHERE login='consulta_demo';

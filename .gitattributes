@@ -460,6 +460,7 @@
 "/vendor/src/Componentes/ColorButton.cpp" -text
 "/vendor/src/IOFile/XZip.cpp" -text
 "/vendor/src/IOFile/xunzip.cpp" -text
+demo/cuentas.sh text eol=lf
 "/comun/MultilineList.cpp" -text
 "/comun/include/hpdf.h" -text
 "/comun/include/hpdf_consts.h" -text

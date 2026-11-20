@@ -49,8 +49,6 @@ This desktop suite gives purchasing, quality and finance teams a shared place to
 
 Download the [official MySQL 5.0.16 Win32 ZIP](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) and check its SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` with `Get-FileHash`. From `mysql-5.0.16-win32/`, copy `include/` into a new client SDK directory, then copy `lib/opt/libmysql.lib` and `lib/opt/libmysql.dll` alongside `include/`. Set `MySqlSdkDir` to that directory. Copy `libmysql.dll` alongside the program before running it.
 
-The exact Visual C++, MFC and database client versions are unknown for this snapshot. The `.vcproj` files declare format `9,00`. The `.sln` files declare format `10.00`.
-
 The verified edition builds on Windows with MSBuild, MSVC v145, MFC, the Windows SDK and the Win32 MySQL client SDK 5.0.16. Docker with Compose runs the disposable MySQL fixture.
 
 ### Getting started
@@ -69,8 +67,6 @@ $env:CALIDAD_DEMO_PASSWORD = [guid]::NewGuid().ToString('N')
 docker compose -f demo/compose.yaml up -d --wait
 ```
 
-The converted project builds two separate ribbon compatibility files for MSVC. The original ribbon sources remain alongside them.
-
 ### Usage
 
 Place `libmysql.dll` beside `bin/Release/Template.exe` and open the program. Add `127.0.0.1:33361` as the server and `calidad_demo` as the database. Sign in as `consulta_demo` with the value of `CALIDAD_DEMO_PASSWORD`. The test verifies the desktop shell and its MySQL queries. Retire the fixture with `docker compose -f demo/compose.yaml down --volumes`.
@@ -83,13 +79,15 @@ The navigation and record captures below were made in the 2026 privacy reconstru
 
 ![Module navigator after the fictional operator signs in](docs/media/navegacion.png)
 
+The builds on 20 November 2026 used Windows 11 build 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 with MFC, Windows SDK 10.0.26100.0, and the Win32 MySQL 5.0.16 client. Docker 29.9.2 ran the disposable database. The restored 2012 edition compiled and reached the fictional account lookup. Its main window still requires verification. Earlier Win32 editions opened their navigator.
+
 The test ran on 20 November 2026 with Windows 11 Pro build 26300 and MSBuild 18.11.1.
 
-The local example verifies compilation, operator sign-in and navigation loading. Creating purchase orders, recording audits and posting financial transactions require separate module tests. Later archived cuts include source modules whose matching build inputs are still being checked.
+The local example verifies compilation, operator sign-in and navigation loading. Creating purchase orders, recording audits and posting financial transactions require separate module tests.  The restored 2012 solution includes the later suite of modules and has its own verification record.
 
 ### Project structure
 
-`Template/` contains the Windows shell. `Administrador/` manages user access. `ComprasYServicios/`, `Calidad/` and `Financiero/` hold the purchasing, quality and financial modules. `appt/` contains application configuration and `comun/` contains shared code. `CalidadComun/` holds shared quality controls. `Gerencia/`, `PropuestasyLicitaciones/`, `RealizacionDeProducto/` and `RecursosHumanos/` hold management, tender, production and personnel modules. This edition includes the top-level solution and `demo/`.
+`Template/` contains the Windows shell. `Administrador/` manages user access. `ComprasYServicios/`, `Calidad/` and `Financiero/` hold the purchasing, quality and financial modules. `appt/` contains application configuration and `comun/` contains shared code. `CalidadComun/` holds shared quality controls. `Gerencia/`, `PropuestasyLicitaciones/`, `RealizacionDeProducto/` and `RecursosHumanos/` hold management, tender, production and personnel modules. The verified commit includes the top-level solution and `demo/`.
 
 ### History
 
@@ -156,8 +154,6 @@ La aplicación de escritorio reúne los registros que usan a diario los equipos 
 
 Descarga el [ZIP oficial de MySQL 5.0.16 para Win32](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) y comprueba su SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` con `Get-FileHash`. Desde `mysql-5.0.16-win32/`, copia `include/` a una carpeta nueva para el SDK cliente. Copia `lib/opt/libmysql.lib` y `lib/opt/libmysql.dll` junto a `include/`. Indica esa carpeta en `MySqlSdkDir` y copia `libmysql.dll` junto al ejecutable antes de abrirlo.
 
-Las versiones exactas de Visual C++, MFC y el cliente de base de datos son desconocidas para este corte. Los archivos `.vcproj` declaran el formato `9,00`. Las soluciones `.sln` declaran el formato `10.00`.
-
 La edición verificada compila en Windows con MSBuild, MSVC v145, MFC, el SDK de Windows y el SDK cliente MySQL Win32 5.0.16. Docker con Compose levanta la base desechable.
 
 ### Cómo empezar
@@ -176,8 +172,6 @@ $env:CALIDAD_DEMO_PASSWORD = [guid]::NewGuid().ToString('N')
 docker compose -f demo/compose.yaml up -d --wait
 ```
 
-El proyecto convertido compila dos archivos de compatibilidad de la cinta para MSVC. Las fuentes originales de la cinta se conservan junto a ellos.
-
 ### Uso
 
 Copia `libmysql.dll` junto a `bin/Release/Template.exe` y abre el programa. Añade `127.0.0.1:33361` como servidor y `calidad_demo` como base. Ingresa como `consulta_demo` con el valor de `CALIDAD_DEMO_PASSWORD`. La prueba verifica la ventana principal y sus consultas a MySQL. Retira la base con `docker compose -f demo/compose.yaml down --volumes`.
@@ -190,13 +184,15 @@ Las capturas del navegador y de los registros se tomaron en la reconstrucción d
 
 ![Navegador de módulos después de ingresar como operador ficticio](docs/media/navegacion.png)
 
+Las compilaciones del 20 de noviembre de 2026 usaron Windows 11, compilación 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 con MFC, SDK de Windows 10.0.26100.0 y cliente MySQL Win32 5.0.16. Docker 29.9.2 ejecutó la base desechable. La edición recuperada de 2012 compiló y llegó a la consulta de la cuenta ficticia. Su ventana principal sigue pendiente de verificación. Ediciones Win32 anteriores abrieron el navegador.
+
 La prueba se ejecutó el 20 de noviembre de 2026 con Windows 11 Pro, compilación 26300, y MSBuild 18.11.1.
 
-El ejemplo local comprueba la compilación, el ingreso del operador y la carga del navegador de módulos. Crear órdenes de compra, registrar auditorías y contabilizar transacciones requiere pruebas de cada módulo. Los cortes posteriores conservan módulos cuyo entorno de compilación se sigue cotejando.
+El ejemplo local comprueba la compilación, el ingreso del operador y la carga del navegador de módulos. Crear órdenes de compra, registrar auditorías y contabilizar transacciones requiere pruebas de cada módulo. Los fotogramas reales de abajo corresponden a la edición verificada de 2008. La solución de 2012 reúne los módulos posteriores y tiene su registro de verificación por separado.
 
 ### Estructura del proyecto
 
-`Template/` contiene la ventana principal de Windows. `Administrador/` gestiona el acceso de usuarios. `ComprasYServicios/`, `Calidad/` y `Financiero/` reúnen los módulos de compras, calidad y finanzas. `appt/` guarda la configuración y `comun/` el código compartido. `CalidadComun/` reúne controles comunes. `Gerencia/`, `PropuestasyLicitaciones/`, `RealizacionDeProducto/` y `RecursosHumanos/` reúnen los módulos de dirección, licitaciones, producción y personal. Esta edición incluye la solución principal y `demo/`.
+`Template/` contiene la ventana principal de Windows. `Administrador/` gestiona el acceso de usuarios. `ComprasYServicios/`, `Calidad/` y `Financiero/` reúnen los módulos de compras, calidad y finanzas. `appt/` guarda la configuración y `comun/` el código compartido. `CalidadComun/` reúne controles comunes. `Gerencia/`, `PropuestasyLicitaciones/`, `RealizacionDeProducto/` y `RecursosHumanos/` reúnen los módulos de dirección, licitaciones, producción y personal. El commit verificado incluye la solución principal y `demo/`.
 
 ### Historia
 

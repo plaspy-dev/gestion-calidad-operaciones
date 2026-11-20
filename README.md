@@ -83,11 +83,13 @@ The navigation and record captures below were made in the 2026 privacy reconstru
 
 ![Module navigator after the fictional operator signs in](docs/media/navegacion.png)
 
+The test ran on 20 November 2026 with Windows 11 Pro build 26300 and MSBuild 18.11.1.
+
 The local example verifies compilation, operator sign-in and navigation loading. Creating purchase orders, recording audits and posting financial transactions require separate module tests. Later archived cuts include source modules whose matching build inputs are still being checked.
 
 ### Project structure
 
-`Template/` contains the Windows shell. `Administrador/` manages user access. `ComprasYServicios/`, `Calidad/` and `Financiero/` hold the purchasing, quality and financial modules. `appt/` contains application configuration and `comun/` contains shared code. This edition includes the top-level solution and `demo/`.
+`Template/` contains the Windows shell. `Administrador/` manages user access. `ComprasYServicios/`, `Calidad/` and `Financiero/` hold the purchasing, quality and financial modules. `appt/` contains application configuration and `comun/` contains shared code. `CalidadComun/` holds shared quality controls. `Gerencia/`, `PropuestasyLicitaciones/`, `RealizacionDeProducto/` and `RecursosHumanos/` hold management, tender, production and personnel modules. This edition includes the top-level solution and `demo/`.
 
 ### History
 
@@ -188,11 +190,13 @@ Las capturas del navegador y de los registros se tomaron en la reconstrucción d
 
 ![Navegador de módulos después de ingresar como operador ficticio](docs/media/navegacion.png)
 
+La prueba se ejecutó el 20 de noviembre de 2026 con Windows 11 Pro, compilación 26300, y MSBuild 18.11.1.
+
 El ejemplo local comprueba la compilación, el ingreso del operador y la carga del navegador de módulos. Crear órdenes de compra, registrar auditorías y contabilizar transacciones requiere pruebas de cada módulo. Los cortes posteriores conservan módulos cuyo entorno de compilación se sigue cotejando.
 
 ### Estructura del proyecto
 
-`Template/` contiene la ventana principal de Windows. `Administrador/` gestiona el acceso de usuarios. `ComprasYServicios/`, `Calidad/` y `Financiero/` reúnen los módulos de compras, calidad y finanzas. `appt/` guarda la configuración y `comun/` el código compartido. Esta edición incluye la solución principal y `demo/`.
+`Template/` contiene la ventana principal de Windows. `Administrador/` gestiona el acceso de usuarios. `ComprasYServicios/`, `Calidad/` y `Financiero/` reúnen los módulos de compras, calidad y finanzas. `appt/` guarda la configuración y `comun/` el código compartido. `CalidadComun/` reúne controles comunes. `Gerencia/`, `PropuestasyLicitaciones/`, `RealizacionDeProducto/` y `RecursosHumanos/` reúnen los módulos de dirección, licitaciones, producción y personal. Esta edición incluye la solución principal y `demo/`.
 
 ### Historia
 

@@ -1,8 +1,6 @@
-# Gestión de calidad y operaciones / Quality and operations management
+# Quality and operations management / Gestión de calidad y operaciones
 
 [English](#english) · [Español](#español)
-
-[Español](#español) · [English](#english)
 
 ## English
 
@@ -13,11 +11,7 @@ Legacy Windows application for purchase requests, quality audits and internal op
 
 ### Overview
 
-The operator uses the Win32 navigator to open this edition’s records.
-
-### Usage
-
-Start the fictional MySQL demo and use the operator’s module navigator.
+This desktop suite gives purchasing, quality and finance teams a shared place to review the records used in their daily work. The desktop shell opens the modules available to the signed-in operator.
 
 ### Features
 
@@ -47,35 +41,17 @@ Start the fictional MySQL demo and use the operator’s module navigator.
 - Inspect procurement options and compare contracting records.
 - Open project plans to review the activities and their supporting information.
 - Consult sales or collections forms and their financial records.
-- Manage operator accounts, permissions and organization records.
-- Open technical files and review the associated documents.
-- Look up suppliers and record supplier evaluations.
-- Review purchasing requests and the corresponding orders.
-- Keep petty cash and bank movement records.
-- Review accounts, invoices and supporting collection records.
-- Review incoming correspondence and responses.
-- Follow management indicators and committee minutes.
-- Plan internal audits and review the checklists and findings.
-- Follow corrective and preventive actions.
-- Open payroll or personnel records available in this edition.
-- Track proposals and review their feasibility.
-- Review the financial planning and management registers available in this edition.
-
-### What you can do
-
-- Review purchase requisitions and orders in the purchasing module.
-- Review quality documents, procedures, performance indicators, and audit checklists.
-- Explore payables, receivables, contracts, and budget controls.
-
-### Example
-
-Follow a fictional request for five filing cabinets from requisition to purchase order. See what information each screen requires.
+- Follow a purchase request from the initial list of items to the related purchase order.
+- Review procedures, measures and audit checklists in the quality module.
+- Find accounts payable and receivable, contracts and budgets in the finance module.
 
 ### Requirements
 
 Download the [official MySQL 5.0.16 Win32 ZIP](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) and check its SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` with `Get-FileHash`. From `mysql-5.0.16-win32/`, copy `include/` into a new client SDK directory, then copy `lib/opt/libmysql.lib` and `lib/opt/libmysql.dll` alongside `include/`. Set `MySqlSdkDir` to that directory. Copy `libmysql.dll` alongside the program before running it.
 
 The exact Visual C++, MFC and database client versions are unknown for this snapshot. The `.vcproj` files declare format `9,00`. The `.sln` files declare format `10.00`.
+
+The verified edition builds on Windows with MSBuild, MSVC v145, MFC, the Windows SDK and the Win32 MySQL client SDK 5.0.16. Docker with Compose runs the disposable MySQL fixture.
 
 ### Getting started
 
@@ -95,38 +71,9 @@ docker compose -f demo/compose.yaml up -d --wait
 
 The converted project builds two separate ribbon compatibility files for MSVC. The original ribbon sources remain alongside them.
 
-### Project structure
+### Usage
 
-- `Administrador/` — operator, permission and organization forms.
-- `appt/` — shared application settings.
-- `Calidad/` — audit and quality records.
-- `ComprasYServicios/` — purchasing and supplier forms.
-- `demo/` — fictional local database and demo settings.
-- `Financiero/` — accounts, receipts and invoices.
-- `Gerencia/` — management review and budget records.
-- `PropuestasyLicitaciones/` — proposal and tender forms.
-- `RealizacionDeProducto/` — production and document records.
-- `RecursosHumanos/` — training, personnel and payroll forms.
-- `Template/` — desktop frame and document navigator.
-- `vendor/` — shared build inputs.
-
-### Contributing
-
-For documentation or build changes, describe the archived edition and include the steps to reproduce your result.
-
-### Support
-
-For build or demo questions, open an issue with the commit, tool version and command. Remove private data from attached logs.
-
-### History
-
-Use the commit history to compare this snapshot and the recovery notes with later editions.
-
-### License
-
-[MIT License](LICENSE).
-
----
+Place `libmysql.dll` beside `bin/Release/Template.exe` and open the program. Add `127.0.0.1:33361` as the server and `calidad_demo` as the database. Sign in as `consulta_demo` with the value of `CALIDAD_DEMO_PASSWORD`. The test verifies the desktop shell and its MySQL queries. Retire the fixture with `docker compose -f demo/compose.yaml down --volumes`.
 
 ### Verification
 
@@ -135,6 +82,30 @@ The navigation and record captures below were made in the 2026 privacy reconstru
 ![Sign-in window followed by the module navigator](docs/media/ingreso-y-modulos.gif)
 
 ![Module navigator after the fictional operator signs in](docs/media/navegacion.png)
+
+The local example verifies compilation, operator sign-in and navigation loading. Creating purchase orders, recording audits and posting financial transactions require separate module tests. Later archived cuts include source modules whose matching build inputs are still being checked.
+
+### Project structure
+
+`Template/` contains the Windows shell. `Administrador/` manages user access. `ComprasYServicios/`, `Calidad/` and `Financiero/` hold the purchasing, quality and financial modules. `appt/` contains application configuration and `comun/` contains shared code. This edition includes the top-level solution and `demo/`.
+
+### History
+
+The archived cuts retain their recovered Git dates. The 2026 reconstruction adds the restored project definitions and documents the isolated example where the matching sources are available.
+
+### Contributing
+
+In a local checkout, include the exact commit, the module, and steps to reproduce a problem with fictional records.
+
+### Support
+
+Use the repository issues to report a build or runtime problem.
+
+### License
+
+The application's own code uses the [MIT license](LICENSE). Included third-party components retain their original notices.
+
+---
 
 ## Español
 
@@ -145,11 +116,7 @@ Legado · aplicación Windows para gestionar solicitudes de compra, auditorías 
 
 ### Descripción general
 
-El operador abre los registros de esta edición desde el navegador Win32.
-
-### Uso
-
-Inicia la demo de MySQL ficticia y usa el navegador de módulos del operador.
+La aplicación de escritorio reúne los registros que usan a diario los equipos de compras, calidad y finanzas. La ventana principal abre los módulos habilitados para cada operador.
 
 ### Funciones
 
@@ -179,35 +146,17 @@ Inicia la demo de MySQL ficticia y usa el navegador de módulos del operador.
 - Consulta las opciones de contratación y compara sus registros.
 - Abre los planes de proyecto para consultar las actividades y sus datos de respaldo.
 - Consulta formularios de facturación o cobro y sus datos financieros.
-- Gestiona cuentas de operador, permisos y registros de entidades.
-- Abre fichas técnicas y consulta sus documentos.
-- Consulta proveedores y registra sus evaluaciones.
-- Consulta las solicitudes de compra y sus órdenes.
-- Registra caja menor y movimientos bancarios.
-- Consulta cuentas, facturas y sus documentos de cobro.
-- Consulta la correspondencia recibida y sus respuestas.
-- Consulta indicadores de gestión y actas de comité.
-- Planifica auditorías internas y consulta sus listas y hallazgos.
-- Haz seguimiento a las acciones correctivas y preventivas.
-- Abre los registros de nómina o personal disponibles en esta edición.
-- Haz seguimiento a propuestas y revisa su factibilidad.
-- Consulta los registros de planificación financiera y dirección de esta edición.
-
-### Qué puedes hacer
-
-- Consulta requisiciones y órdenes de compra desde el módulo de compras.
-- Consulta documentos, procedimientos, indicadores y listas de auditoría.
-- Explora cuentas por pagar y cobrar, contratos y controles de presupuesto.
-
-### Ejemplo
-
-Sigue la solicitud ficticia de cinco archivadores desde una requisición hasta la orden de compra. Consulta qué información requiere cada pantalla.
+- Sigue una solicitud de compra desde la lista inicial de artículos hasta la orden correspondiente.
+- Consulta procedimientos, indicadores y listas para las auditorías de calidad.
+- Encuentra cuentas por pagar y cobrar, contratos y presupuestos en el módulo financiero.
 
 ### Requisitos
 
 Descarga el [ZIP oficial de MySQL 5.0.16 para Win32](https://cdn.mysql.com/archives/mysql-5.0/mysql-noinstall-5.0.16-win32.zip) y comprueba su SHA-256 `7fd196125358d82817d4406b282cb95f9068723e526f29c68e1b1805130e5392` con `Get-FileHash`. Desde `mysql-5.0.16-win32/`, copia `include/` a una carpeta nueva para el SDK cliente. Copia `lib/opt/libmysql.lib` y `lib/opt/libmysql.dll` junto a `include/`. Indica esa carpeta en `MySqlSdkDir` y copia `libmysql.dll` junto al ejecutable antes de abrirlo.
 
 Las versiones exactas de Visual C++, MFC y el cliente de base de datos son desconocidas para este corte. Los archivos `.vcproj` declaran el formato `9,00`. Las soluciones `.sln` declaran el formato `10.00`.
+
+La edición verificada compila en Windows con MSBuild, MSVC v145, MFC, el SDK de Windows y el SDK cliente MySQL Win32 5.0.16. Docker con Compose levanta la base desechable.
 
 ### Cómo empezar
 
@@ -227,36 +176,9 @@ docker compose -f demo/compose.yaml up -d --wait
 
 El proyecto convertido compila dos archivos de compatibilidad de la cinta para MSVC. Las fuentes originales de la cinta se conservan junto a ellos.
 
-### Estructura del proyecto
+### Uso
 
-- `Administrador/` — formularios de operadores, permisos y entidades.
-- `appt/` — parámetros compartidos de la aplicación.
-- `Calidad/` — registros de auditoría y calidad.
-- `ComprasYServicios/` — formularios de compras y proveedores.
-- `demo/` — base local ficticia y ajustes de demostración.
-- `Financiero/` — cuentas, recibos y facturas.
-- `Gerencia/` — revisión de dirección y registros presupuestarios.
-- `PropuestasyLicitaciones/` — formularios de propuestas y licitaciones.
-- `RealizacionDeProducto/` — registros de producción y documentos.
-- `RecursosHumanos/` — formularios de capacitación, personal y nómina.
-- `Template/` — ventana principal y navegador de documentos.
-- `vendor/` — insumos de compilación compartidos.
-
-### Contribuir
-
-Si propones cambios de documentación o compilación, identifica la edición archivada e incluye los pasos para repetir el resultado.
-
-### Soporte
-
-Si tienes dudas sobre la compilación o la demostración, abre una incidencia con el commit, la versión de la herramienta y el comando. Retira los datos privados de los registros adjuntos.
-
-### Historia
-
-Consulta el historial de commits para comparar esta copia y sus notas de reconstrucción con las ediciones posteriores.
-
-### Licencia
-
-[Licencia MIT](LICENSE).
+Copia `libmysql.dll` junto a `bin/Release/Template.exe` y abre el programa. Añade `127.0.0.1:33361` como servidor y `calidad_demo` como base. Ingresa como `consulta_demo` con el valor de `CALIDAD_DEMO_PASSWORD`. La prueba verifica la ventana principal y sus consultas a MySQL. Retira la base con `docker compose -f demo/compose.yaml down --volumes`.
 
 ### Verificación
 
@@ -265,3 +187,25 @@ Las capturas del navegador y de los registros se tomaron en la reconstrucción d
 ![Ventana de ingreso seguida del navegador de módulos](docs/media/ingreso-y-modulos.gif)
 
 ![Navegador de módulos después de ingresar como operador ficticio](docs/media/navegacion.png)
+
+El ejemplo local comprueba la compilación, el ingreso del operador y la carga del navegador de módulos. Crear órdenes de compra, registrar auditorías y contabilizar transacciones requiere pruebas de cada módulo. Los cortes posteriores conservan módulos cuyo entorno de compilación se sigue cotejando.
+
+### Estructura del proyecto
+
+`Template/` contiene la ventana principal de Windows. `Administrador/` gestiona el acceso de usuarios. `ComprasYServicios/`, `Calidad/` y `Financiero/` reúnen los módulos de compras, calidad y finanzas. `appt/` guarda la configuración y `comun/` el código compartido. Esta edición incluye la solución principal y `demo/`.
+
+### Historia
+
+Los cortes archivados conservan sus fechas de Git recuperadas. La reconstrucción de 2026 incorpora proyectos restaurados y documenta el ejemplo aislado donde se conservan las fuentes correspondientes.
+
+### Contribuir
+
+En una copia local, indica el commit, el módulo y los pasos para reproducir el problema con registros ficticios.
+
+### Soporte
+
+Usa los issues del repositorio para informar de un problema de compilación o ejecución.
+
+### Licencia
+
+El código propio usa la [licencia MIT](LICENSE). Los componentes de terceros conservan sus avisos originales.

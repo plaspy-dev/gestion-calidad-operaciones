@@ -93,6 +93,8 @@ The navigation and record captures below were made in the 2026 privacy reconstru
 
 ![Purchase order form with its fictional record](docs/media/orden-compra.png)
 
+The archived purchase-order form can load an existing order, then display the next available number when its asynchronous lookup returns. If that happens before saving, the form can send the update to an order that does not exist. In the Debug test on 20 November 2026, the purchase update affected zero rows. The changes to the fictional audit and collection account persisted in local MySQL.
+
 The disposable Debug fixture includes purchase order `781001`, audit `781002` and collection account `781003`. Open the matching view from the navigator and enter the number to load its fictional record. For the collection account, select the fictional contract first.
 
 The 20 November 2026 test opened the three original forms in Debug Win32 and loaded their examples from local MySQL. It checked read access and the related supplier, itinerary and contract records.
@@ -217,6 +219,8 @@ Las capturas del navegador y de los registros se tomaron en la reconstrucción d
 ![Navegador de módulos después de ingresar como operador ficticio](docs/media/navegacion.png)
 
 ![Formulario de orden de compra con su registro ficticio](docs/media/orden-compra.png)
+
+El formulario histórico puede cargar una orden existente y mostrar después el siguiente número disponible cuando termina la consulta asíncrona. Si ocurre antes de guardar, el formulario puede enviar la actualización a una orden inexistente. En el ensayo Debug del 20 de noviembre de 2026, la actualización de la orden afectó cero filas. Los cambios en la auditoría y la cuenta de cobro ficticias quedaron guardados en MySQL local.
 
 La base desechable para Debug incluye la orden de compra `781001`, la auditoría `781002` y la cuenta de cobro `781003`. Abre el formulario correspondiente desde el navegador y escribe el número para cargar el registro ficticio. Para la cuenta de cobro, selecciona primero el contrato ficticio.
 

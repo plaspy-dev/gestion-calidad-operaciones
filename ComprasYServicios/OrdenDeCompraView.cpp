@@ -152,6 +152,7 @@ void COrdenDeCompraView::OnEnKillfocusEnumero()
 	Clean();
 	CQuery query("orden_de_compra");
 	
+	query+="id";
 	query+="fecha";
 	query+="proveedor";
 	query+="cotizacion";
@@ -189,7 +190,8 @@ LRESULT COrdenDeCompraView::OnMySQLMessage(WPARAM wParam, LPARAM lParam) {
 				m_ENumero.Text=m_szCurrentNumero=query[0];
 			} else if(query.GetID()==query_orden) {
 
-				m_szCurrentID= m_szCurrentNumero;
+				m_szCurrentID= query["id"];
+				m_ENumero.Text= m_szCurrentNumero= m_szCurrentID;
 
 				CMyTime tiempo(query["fecha"]);
 				m_DTFecha.SetTime(tiempo);

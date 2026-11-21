@@ -81,7 +81,7 @@ Place `libmysql.dll` beside `bin/Release/Template.exe` and open the program. Add
 
 ### Verification
 
-The navigation and record captures below were made in the 2026 privacy reconstruction with a fictional operator and fictional records.
+On 24 November 2026, the read-only Debug Win32 run of the privacy reconstruction loaded the fictional operator and the three example records from local MySQL. The screenshots and animation come from that run. The animation shows sign-in followed by the navigator.
 
 ![Internal audit form with its fictional record](docs/media/auditoria-interna.png)
 
@@ -95,17 +95,21 @@ The navigation and record captures below were made in the 2026 privacy reconstru
 
 The archived purchase-order form can load an existing order, then display the next available number when its asynchronous lookup returns. If that happens before saving, the form can send the update to an order that does not exist. In the Debug test on 20 November 2026, the purchase update affected zero rows. The changes to the fictional audit and collection account persisted in local MySQL.
 
+The 2026 correction uses the ID returned with the purchase-order details as the update target. A late response for the next number can still change the displayed field. In the local Debug fixture, load the sample order `781001`, edit its description, save it and reopen that same order to check the stored change.
+
+The earlier Debug Win32 test on 21 November 2026 saved the edited purchase order, audit and collection account. A separate Debug Win32 run on 24 November 2026 verified that the same three edits persisted after the privacy changes. MySQL recorded one affected purchase-order row and no error for that update. A query after the application closed confirmed all three fictional changes.
+
 The disposable Debug fixture includes purchase order `781001`, audit `781002` and collection account `781003`. Open the matching view from the navigator and enter the number to load its fictional record. For the collection account, select the fictional contract first.
 
 The 20 November 2026 test opened the three original forms in Debug Win32 and loaded their examples from local MySQL. It checked read access and the related supplier, itinerary and contract records.
 
 Debug Win32 builds the library targets LAppcd, JPrintd and JLangd to match their existing link references. The local Debug trial tested sign-in and opened the main window. With the fictional group permissions from the demo schema it listed Purchase orders, Internal audits and Collection accounts in the navigator.
 
-The builds on 20 November 2026 used Windows 11 build 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 with MFC, Windows SDK 10.0.26100.0, and the Win32 MySQL 5.0.16 client. Docker 29.9.2 with Compose 5.6.1 ran the disposable database. The Windows build host had Excel 16.0.20527.20196 and VBA 7.01.1158 for the imported type libraries. The restored 2012 edition compiled, accepted the fictional account and opened its main window. The supplied fixture gives that edition the account fields it reads from `usuario`, and earlier editions still use `usuarios`. Earlier Win32 editions opened their navigator.
+The builds on 20 November 2026 used Windows 11 build 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 with MFC, Windows SDK 10.0.26100.0, and the Win32 MySQL 5.0.16 client. Docker 29.9.2 with Compose 5.6.1 ran the disposable database. The Windows build host had Excel 16.0.20527.20196 and VBA 7.01.1158 for the imported type libraries. The 25 November 2026 Release verification at `a7e4e4faa622` compiled the restored 2012 edition, signed in with the fictional account and opened its main window. The supplied fixture gives that edition the account fields it reads from `usuario`, and earlier editions still use `usuarios`. Earlier Win32 editions opened their navigator.
 
 Release loads extra module DLLs from the Addins list in the Windows Registry under HKLM. The local test verified operator sign-in, the main window and MySQL queries with fictional records. Testing purchase orders, audits and finance requires the corresponding add-ins configured in an isolated Windows installation.
 
-The local example verifies compilation, operator sign-in and navigation loading. Creating purchase orders, recording audits and posting financial transactions require separate module tests.  The restored 2012 solution includes the later suite of modules and has its own verification record.
+The local example verifies compilation, operator sign-in and navigation loading. Creating purchase orders, recording audits and posting financial transactions require separate module tests. The restored 2012 solution includes the later suite of modules and has its own verification record.
 
 ### Project structure
 
@@ -208,7 +212,7 @@ Copia `libmysql.dll` junto a `bin/Release/Template.exe` y abre el programa. Aña
 
 ### Verificación
 
-Las capturas del navegador y de los registros se tomaron en la reconstrucción de privacidad de 2026 con un operador y datos ficticios.
+El 24 de noviembre de 2026, el ensayo de lectura en Debug Win32 de la reconstrucción de privacidad cargó el operador ficticio y los tres registros de ejemplo desde MySQL local. Las capturas y la animación proceden de ese ensayo. La animación muestra el ingreso y luego el navegador.
 
 ![Formulario de auditoría interna con su registro ficticio](docs/media/auditoria-interna.png)
 
@@ -222,17 +226,21 @@ Las capturas del navegador y de los registros se tomaron en la reconstrucción d
 
 El formulario histórico puede cargar una orden existente y mostrar después el siguiente número disponible cuando termina la consulta asíncrona. Si ocurre antes de guardar, el formulario puede enviar la actualización a una orden inexistente. En el ensayo Debug del 20 de noviembre de 2026, la actualización de la orden afectó cero filas. Los cambios en la auditoría y la cuenta de cobro ficticias quedaron guardados en MySQL local.
 
+La corrección de 2026 usa como destino de la actualización el ID devuelto con los detalles de la orden de compra. Una respuesta tardía con el número disponible aún puede cambiar el campo visible. En la base local de Debug, carga la orden de ejemplo `781001`, edita su descripción, guárdala y vuelve a abrirla para comprobar el cambio guardado.
+
+El ensayo anterior de Debug Win32 del 21 de noviembre de 2026 guardó los cambios de la orden de compra, la auditoría y la cuenta de cobro. Otro ensayo en Debug Win32 del 24 de noviembre de 2026 confirmó que los tres cambios se conservaron después de la corrección de privacidad. MySQL registró una fila afectada y ningún error en la actualización de compra. Una consulta posterior al cierre confirmó los tres cambios ficticios.
+
 La base desechable para Debug incluye la orden de compra `781001`, la auditoría `781002` y la cuenta de cobro `781003`. Abre el formulario correspondiente desde el navegador y escribe el número para cargar el registro ficticio. Para la cuenta de cobro, selecciona primero el contrato ficticio.
 
 La prueba del 20 de noviembre de 2026 abrió los tres formularios en Debug Win32 y cargó sus ejemplos desde MySQL local. Verificó la consulta y los datos vinculados del proveedor, el itinerario y el contrato.
 
 Debug Win32 genera las bibliotecas LAppcd, JPrintd y JLangd con los nombres que esperan sus referencias de enlace. El ensayo local de Debug comprobó el ingreso y la ventana principal. Con los permisos ficticios del esquema de demo mostró Orden de compra, Auditoría interna y Cuenta de cobro en el navegador.
 
-Las compilaciones del 20 de noviembre de 2026 usaron Windows 11, compilación 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 con MFC, SDK de Windows 10.0.26100.0 y cliente MySQL Win32 5.0.16. Docker 29.9.2 con Compose 5.6.1 ejecutó la base desechable. El equipo de compilación tenía Excel 16.0.20527.20196 y VBA 7.01.1158 para las bibliotecas de tipos importadas. La edición recuperada de 2012 compiló, aceptó la cuenta ficticia y abrió su ventana principal. El esquema de demostración aporta los campos que esta edición consulta en `usuario`. Las ediciones anteriores mantienen sus cuentas en `usuarios`. Ediciones Win32 anteriores abrieron el navegador.
+Las compilaciones del 20 de noviembre de 2026 usaron Windows 11, compilación 26300, MSBuild 18.11.1.51303, Visual C++ 14.51.36231 con MFC, SDK de Windows 10.0.26100.0 y cliente MySQL Win32 5.0.16. Docker 29.9.2 con Compose 5.6.1 ejecutó la base desechable. El equipo de compilación tenía Excel 16.0.20527.20196 y VBA 7.01.1158 para las bibliotecas de tipos importadas. La verificación Release del 25 de noviembre de 2026 en `a7e4e4faa622` compiló la edición recuperada de 2012, inició sesión con la cuenta ficticia y abrió su ventana principal. El esquema de demostración aporta los campos que esta edición consulta en `usuario`. Las ediciones anteriores mantienen sus cuentas en `usuarios`. Ediciones Win32 anteriores abrieron el navegador.
 
 Release carga los módulos DLL adicionales de la lista Addins del Registro de Windows en HKLM. El ensayo local verificó el ingreso, la ventana principal y las consultas a MySQL con registros ficticios. Para probar órdenes de compra, auditorías y finanzas se requieren los complementos correspondientes en una instalación aislada de Windows.
 
-El ejemplo local comprueba la compilación, el ingreso del operador y la carga del navegador de módulos. Crear órdenes de compra, registrar auditorías y contabilizar transacciones requiere pruebas de cada módulo. Los fotogramas reales de abajo corresponden a la edición verificada de 2008. La solución de 2012 reúne los módulos posteriores y tiene su registro de verificación por separado.
+El ejemplo local comprueba la compilación, el ingreso del operador y la carga del navegador de módulos. Crear órdenes de compra, registrar auditorías y contabilizar transacciones requiere pruebas de cada módulo. La solución de 2012 reúne los módulos posteriores y tiene su registro de verificación por separado.
 
 ### Estructura del proyecto
 
